@@ -68,4 +68,19 @@ public interface OauthTokenOrBuilder extends
    */
   com.google.protobuf.ByteString
       getDomainBytes();
+
+  /**
+   * <code>.google.protobuf.Timestamp expires_at = 5 [json_name = "expiresAt", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return Whether the expiresAt field is set.
+   */
+  boolean hasExpiresAt();
+  /**
+   * <code>.google.protobuf.Timestamp expires_at = 5 [json_name = "expiresAt", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The expiresAt.
+   */
+  com.google.protobuf.Timestamp getExpiresAt();
+  /**
+   * <code>.google.protobuf.Timestamp expires_at = 5 [json_name = "expiresAt", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   */
+  com.google.protobuf.TimestampOrBuilder getExpiresAtOrBuilder();
 }

@@ -354,7 +354,7 @@ public final class TriggersProto {
       "\"channel\"R\003key\022!\n\014display_name\030\002 \001(\tR\013di" +
       "splayName\022\033\n\thelp_text\030\003 \001(\tR\010helpText\022 " +
       "\n\013placeholder\030\004 \001(\tR\013placeholder\022\032\n\010requ" +
-      "ired\030\005 \001(\010R\010required\"\374\037\n\020AvailableTrigge" +
+      "ired\030\005 \001(\010R\010required\"\305#\n\020AvailableTrigge" +
       "r\022/\n\004name\030\001 \001(\tB\033\222A\030J\026\"slack_message_pos" +
       "ted\"R\004name\022!\n\014display_name\030\002 \001(\tR\013displa" +
       "yName\022 \n\013description\030\003 \001(\tR\013description\022" +
@@ -456,2335 +456,2525 @@ public final class TriggersProto {
       "ovider\'s console. True only for provider" +
       "s that send no signature of their own. A" +
       "lways false for a polled trigger.J\005false" +
-      "R\024providesBearerSecretJ\004\010\006\020\007R\005setup\"\222\007\n\017" +
-      "EligibleAccount\022\016\n\002id\030\001 \001(\tR\002id\022\036\n\nident" +
-      "ifier\030\002 \001(\tR\nidentifier\022\032\n\010eligible\030\003 \001(" +
-      "\010R\010eligible\022o\n\006reason\030\004 \001(\tBW\222AT2RWhy th" +
-      "is account cannot receive the trigger. P" +
+      "R\024providesBearerSecret\022\306\003\n\023ingress_per_a" +
+      "ccount\030\025 \001(\010B\225\003\222A\221\0032\207\003Whether this webho" +
+      "ok trigger is delivered through one webh" +
+      "ook URL per connected account rather tha" +
+      "n one per connection. When true, create " +
+      "the URL and set its signing secret per a" +
+      "ccount by passing connected_account_id t" +
+      "o CreateTriggerIngressEndpoint and the s" +
+      "igning-secret operations, and register e" +
+      "ach account\'s URL in that account\'s own " +
+      "provider settings. Always false for a po" +
+      "lled trigger.J\005falseR\021ingressPerAccountJ" +
+      "\004\010\006\020\007R\005setup\"\222\007\n\017EligibleAccount\022\016\n\002id\030\001" +
+      " \001(\tR\002id\022\036\n\nidentifier\030\002 \001(\tR\nidentifier" +
+      "\022\032\n\010eligible\030\003 \001(\010R\010eligible\022o\n\006reason\030\004" +
+      " \001(\tBW\222AT2RWhy this account cannot recei" +
+      "ve the trigger. Populated whenever eligi" +
+      "ble is false.R\006reason\022e\n\006remedy\030\005 \001(\tBM\222" +
+      "AJ2HWhat the customer can do about it. P" +
       "opulated whenever eligible is false.R\006re" +
-      "ason\022e\n\006remedy\030\005 \001(\tBM\222AJ2HWhat the cust" +
-      "omer can do about it. Populated whenever" +
-      " eligible is false.R\006remedy\022\332\004\n\006health\030\006" +
-      " \001(\0132#.scalekit.v1.triggers.AccountHealt" +
-      "hB\234\004\222A\230\0042\225\004The account\'s own state, eval" +
-      "uated for what this trigger needs captur" +
-      "ed on the account: a webhook trigger nee" +
-      "ds the provider workspace, and an accoun" +
-      "t-scoped webhook trigger also needs the " +
-      "provider user. A polled trigger needs ne" +
-      "ither, so the same account can be READY " +
-      "for one trigger and AWAITING_CONFIRMATIO" +
-      "N for another. Carried alongside eligibl" +
-      "e because they answer different question" +
-      "s: eligible is whether this trigger can " +
-      "be subscribed on this account, health is" +
-      " the account\'s own state and the single " +
-      "action that resolves it.R\006health\"\227\n\n\rAcc" +
-      "ountHealth\022\373\003\n\005state\030\001 \001(\0162(.scalekit.v1" +
-      ".triggers.AccountHealthStateB\272\003\222A\266\0032\232\003RE" +
-      "ADY \342\200\224 the account can receive triggers" +
-      ". AWAITING_CONFIRMATION \342\200\224 connected an" +
-      "d working, but Scalekit has not confirme" +
-      "d which provider workspace or user it be" +
-      "longs to, so inbound events cannot be ro" +
-      "uted to it. WRONG_APP \342\200\224 authorized und" +
-      "er a different OAuth app than the connec" +
-      "tion now uses. DISCONNECTED \342\200\224 the prov" +
-      "ider identity was revoked. NEEDS_REAUTHE" +
-      "NTICATION \342\200\224 the credential itself is u" +
-      "nusable.J\027\"AWAITING_CONFIRMATION\"R\005state" +
-      "\022]\n\006reason\030\002 \001(\tBE\222AB2@Why the account i" +
-      "s in this state. Empty when the state is" +
-      " READY.R\006reason\022^\n\006remedy\030\003 \001(\tBF\222AC2AWh" +
-      "at the customer can do about it. Empty w" +
-      "hen the state is READY.R\006remedy\022\362\001\n\006acti" +
-      "on\030\004 \001(\0162).scalekit.v1.triggers.AccountH" +
-      "ealthActionB\256\001\222A\252\0012\232\001The single action t" +
-      "hat resolves this state, so a client ren" +
-      "ders one button rather than inventing it" +
-      "s own mapping. Unspecified when there is" +
-      " nothing to do.J\013\"RECONNECT\"R\006action\022\323\002\n" +
-      "\021blocks_tool_calls\030\005 \001(\010B\246\002\222A\242\0022\237\002Whethe" +
-      "r the credential itself is unusable. Fal" +
-      "se for awaiting_confirmation and wrong_a" +
-      "pp: the token works and every tool call " +
-      "still succeeds, so an agent must not sto" +
-      "p on them \342\200\224 only the inbound route is " +
-      "missing, and pausing would break working" +
-      " functionality to signal one that is not" +
-      ".R\017blocksToolCalls\"\241\023\n\023TriggerSubscripti" +
-      "on\022\016\n\002id\030\001 \001(\tR\002id\0220\n\024connected_account_" +
-      "id\030\002 \001(\tR\022connectedAccountId\022#\n\rconnecti" +
-      "on_id\030\003 \001(\tR\014connectionId\022\032\n\010provider\030\004 " +
-      "\001(\tR\010provider\022!\n\014trigger_name\030\005 \001(\tR\013tri" +
-      "ggerName\022G\n\006status\030\006 \001(\0162/.scalekit.v1.t" +
-      "riggers.TriggerSubscriptionStatusR\006statu" +
-      "s\022\323\001\n\032requested_interval_seconds\030\007 \001(\005B\224" +
-      "\001\222A\220\0012\215\001The cadence the customer asked f" +
-      "or. Returned alongside the effective one" +
-      " so a subscription running slower than r" +
-      "equested is visibly doing so.R\030requested" +
-      "IntervalSeconds\022<\n\032effective_interval_se" +
-      "conds\030\010 \001(\005R\030effectiveIntervalSeconds\022\274\002" +
-      "\n\006config\030\t \003(\01325.scalekit.v1.triggers.Tr" +
-      "iggerSubscription.ConfigEntryB\354\001\222A\350\0012\345\001C" +
-      "ustomer-set values, keyed by the connect" +
-      "or\'s own config keys. Keys round-trip ve" +
-      "rbatim \342\200\224 a client that case-transforms" +
-      " them writes into a slot no matching rul" +
-      "e reads, and the subscription then looks" +
-      " healthy while never firing.R\006config\022\272\002\n" +
-      "\016delivery_scope\030\n \001(\0162*.scalekit.v1.trig" +
-      "gers.TriggerDeliveryScopeB\346\001\222A\342\0012\324\001Wheth" +
-      "er this subscription receives one event " +
-      "per connected account or one event for t" +
-      "he whole connection. A connection-scoped" +
-      " subscription carries no connected_accou" +
-      "nt_id \342\200\224 the connection is the only rec" +
-      "ipient.J\t\"ACCOUNT\"R\rdeliveryScope\022\231\003\n\034co" +
-      "nnected_account_identifier\030\013 \001(\tB\326\002\222A\322\0022" +
-      "\274\002The connected account\'s human-readable" +
-      " identifier, joined server-side so a cli" +
-      "ent can label the subscription without f" +
-      "etching every account separately. Empty " +
-      "for a connection-scoped subscription, an" +
-      "d empty when the account has no identifi" +
-      "er recorded \342\200\224 fall back to connected_a" +
-      "ccount_id rather than showing a blank.J\021" +
-      "\"ada@example.com\"R\032connectedAccountIdent" +
-      "ifier\022\261\001\n\ncreated_at\030\014 \001(\0132\032.google.prot" +
-      "obuf.TimestampBv\222As2qWhen the subscripti" +
-      "on was created. Returned so a list can b" +
-      "e ordered or explained by age without a " +
-      "second lookup.R\tcreatedAt\022\375\001\n\npoll_state" +
-      "\030\r \001(\0132&.scalekit.v1.triggers.TriggerPol" +
-      "lStateB\265\001\222A\261\0012\256\001How a POLL subscription\'" +
-      "s feed is doing: when it last ran, why t" +
-      "he last run failed, and whether polling " +
-      "is held off. Absent for a WEBHOOK subscr" +
-      "iption, which is never polled.R\tpollStat" +
-      "e\022\354\002\n\016account_health\030\016 \001(\0162(.scalekit.v1" +
-      ".triggers.AccountHealthStateB\225\002\222A\221\0022\205\002Ho" +
-      "w the subscribed account stands for this" +
-      " trigger. AWAITING_CONFIRMATION means Sc" +
-      "alekit cannot route this trigger\'s event" +
-      "s to the account yet, so the subscriptio" +
-      "n will not fire until the account\'s user" +
-      " reconnects it. Absent for connection-sc" +
-      "oped subscriptions.J\007\"READY\"H\000R\raccountH" +
-      "ealth\210\001\001\0329\n\013ConfigEntry\022\020\n\003key\030\001 \001(\tR\003ke" +
-      "y\022\024\n\005value\030\002 \001(\tR\005value:\0028\001B\021\n\017_account_" +
-      "health\"\324\016\n\020TriggerPollState\022\221\002\n\013last_run" +
-      "_at\030\001 \001(\0132\032.google.protobuf.TimestampB\324\001" +
-      "\222A\320\0012\315\001When Scalekit last polled the pro" +
-      "vider for this subscription, whether or " +
-      "not the run succeeded. Absent until the " +
-      "first run. A value far older than the ef" +
-      "fective interval means the feed has stop" +
-      "ped running.R\tlastRunAt\022\311\003\n\nlast_error\030\002" +
-      " \001(\tB\251\003\222A\245\0032\310\002A short, human-readable ex" +
-      "planation of why the most recent run fai" +
-      "led and what happens next. Empty when th" +
-      "e most recent run succeeded or no run ha" +
-      "s happened yet. Chosen from a fixed set " +
-      "of messages by last_error_code and never" +
-      " contains the provider\'s response. The w" +
-      "ording can change: match on last_error_c" +
-      "ode, not on this text.JX\"The provider is" +
-      " rate-limiting requests. Polling resumes" +
-      " automatically after a backoff.\"R\tlastEr" +
-      "ror\022z\n\024consecutive_failures\030\003 \001(\rBG\222AD2B" +
-      "How many runs in a row have failed. Zero" +
-      " after any successful run.R\023consecutiveF" +
-      "ailures\022\317\002\n\rbackoff_until\030\004 \001(\0132\032.google" +
-      ".protobuf.TimestampB\215\002\222A\211\0022\206\002Polling is " +
-      "held off until this time, because the pr" +
-      "ovider asked Scalekit to slow down or a " +
-      "run failed in a way retrying cannot fix." +
-      " Absent when no hold-off has been record" +
-      "ed. A time in the past means the hold-of" +
-      "f has ended and the next scheduled run p" +
-      "olls again.R\014backoffUntil\022\355\001\n\024watermark_" +
-      "updated_at\030\005 \001(\0132\032.google.protobuf.Times" +
-      "tampB\236\001\222A\232\0012\227\001When the feed\'s position l" +
-      "ast moved forward \342\200\224 the last time a ru" +
-      "n found and delivered newer events. A ru" +
-      "n that finds nothing new leaves it uncha" +
-      "nged.R\022watermarkUpdatedAt\022\241\003\n\017last_error" +
-      "_code\030\006 \001(\0162*.scalekit.v1.triggers.Trigg" +
-      "erPollErrorCodeB\314\002\222A\310\0022\265\002Why the most re" +
-      "cent run failed, as a stable code to bra" +
-      "nch on. TRIGGER_POLL_ERROR_CODE_UNSPECIF" +
-      "IED when the most recent run succeeded o" +
-      "r no run has happened yet. CREDENTIAL_RE" +
-      "VOKED and INVALID_CONFIGURATION need a c" +
-      "hange from the customer before polling c" +
-      "an succeed; every other code is retried " +
-      "automatically.J\016\"RATE_LIMITED\"R\rlastErro" +
-      "rCode\"Q\n\034ListAvailableTriggersRequest\0221\n" +
-      "\rconnection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014conn" +
-      "ectionId\"\332\003\n\035ListAvailableTriggersRespon" +
-      "se\022B\n\010triggers\030\001 \003(\0132&.scalekit.v1.trigg" +
-      "ers.AvailableTriggerR\010triggers\022\364\002\n\032conne" +
-      "ction_uses_shared_app\030\002 \001(\010B\266\002\222A\262\0022\250\002Whe" +
-      "ther the connection is configured to use" +
-      " Scalekit\'s shared provider app rather t" +
-      "han the customer\'s own. Read from the co" +
-      "nnection\'s saved configuration. When tru" +
-      "e, any trigger with platform_credentials" +
-      " UNSUPPORTED is unavailable until the cu" +
-      "stomer adds their own provider app to th" +
-      "e connection.J\005falseR\027connectionUsesShar" +
-      "edApp\"\323\005\n\033ListEligibleAccountsRequest\0221\n" +
-      "\rconnection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014conn" +
-      "ectionId\0220\n\014trigger_name\030\002 \001(\tB\r\340A\002\272H\007r\005" +
-      "\020\001\030\200\001R\013triggerName\022\247\002\n\005query\030\003 \001(\tB\220\002\222A\202" +
-      "\0022\367\001Narrows the list to accounts whose i" +
-      "dentifier contains this text, case-insen" +
-      "sitively. Matched server-side against ev" +
-      "ery account on the connection, not only " +
-      "the current page, so a client does not h" +
-      "ave to page through everything to find o" +
-      "ne account.J\006\"ada@\"\340A\001\272H\004r\002\030dR\005query\022\223\001\n" +
-      "\tpage_size\030\004 \001(\rBv\222Ap2jHow many accounts" +
-      " to return. Defaults to 10; a larger val" +
-      "ue than 100 is capped at 100 rather than" +
-      " refused.J\00225\340A\001R\010pageSize\022\216\001\n\npage_toke" +
-      "n\030\005 \001(\tBo\222Ab2`The next_page_token or pre" +
-      "v_page_token from a previous response. O" +
-      "mit it to read the first page.\340A\001\272H\004r\002\030d" +
-      "R\tpageToken\"\203\004\n\034ListEligibleAccountsResp" +
-      "onse\022A\n\010accounts\030\001 \003(\0132%.scalekit.v1.tri" +
-      "ggers.EligibleAccountR\010accounts\022&\n\017next_" +
-      "page_token\030\003 \001(\tR\rnextPageToken\022&\n\017prev_" +
-      "page_token\030\004 \001(\tR\rprevPageToken\022\273\002\n\ntota" +
-      "l_size\030\005 \001(\rB\233\002\222A\227\0022\217\002How many of THIS c" +
-      "onnection\'s own accounts match the query" +
-      " in total, across every page. Accounts b" +
-      "elonging to a different connection are n" +
-      "ever counted \342\200\224 they cannot receive thi" +
-      "s trigger under any configuration, so co" +
-      "unting them would imply a remedy that do" +
-      "es not exist.J\003104R\ttotalSizeJ\004\010\002\020\003R\014hid" +
-      "den_count\"\321\006\n\037ListTriggerSubscriptionsRe" +
-      "quest\0221\n\rconnection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001" +
-      "\030@R\014connectionId\022\263\001\n\014trigger_name\030\002 \001(\tB" +
-      "\217\001\222A\200\0012fNarrows the list to one trigger\'" +
-      "s subscriptions. Omit it to list every s" +
-      "ubscription on the connection.J\026\"slack_m" +
-      "essage_posted\"\340A\001\272H\005r\003\030\200\001R\013triggerName\022\230" +
-      "\002\n\010statuses\030\003 \003(\0162/.scalekit.v1.triggers" +
-      ".TriggerSubscriptionStatusB\312\001\222A\273\0012\270\001Narr" +
-      "ows the list to subscriptions in these s" +
-      "tatuses. Omit it for every status. Does " +
-      "not affect status_counts, so a client fi" +
-      "ltering to one status still sees the tot" +
-      "als for all of them.\340A\001\272H\005\222\001\002\020\004R\010statuse" +
-      "s\022\230\001\n\tpage_size\030\004 \001(\rB{\222Au2oHow many sub" +
-      "scriptions to return. Defaults to 10; a " +
-      "larger value than 100 is capped at 100 r" +
-      "ather than refused.J\00225\340A\001R\010pageSize\022\216\001\n" +
-      "\npage_token\030\005 \001(\tBo\222Ab2`The next_page_to" +
-      "ken or prev_page_token from a previous r" +
-      "esponse. Omit it to read the first page." +
-      "\340A\001\272H\004r\002\030dR\tpageToken\"\315\006\n ListTriggerSub" +
-      "scriptionsResponse\022O\n\rsubscriptions\030\001 \003(" +
-      "\0132).scalekit.v1.triggers.TriggerSubscrip" +
-      "tionR\rsubscriptions\022&\n\017next_page_token\030\002" +
-      " \001(\tR\rnextPageToken\022&\n\017prev_page_token\030\003" +
-      " \001(\tR\rprevPageToken\022]\n\ntotal_size\030\004 \001(\rB" +
-      ">\222A;29How many subscriptions match in to" +
-      "tal, across every page.R\ttotalSize\022\347\003\n\rs" +
-      "tatus_counts\030\005 \003(\0132H.scalekit.v1.trigger" +
-      "s.ListTriggerSubscriptionsResponse.Statu" +
-      "sCountsEntryB\367\002\222A\363\0022\300\002How many subscript" +
-      "ions sit in each status, keyed by the st" +
-      "atus name. Counted over the whole matchi" +
-      "ng set rather than the current page, so " +
-      "a client can show per-status totals with" +
-      "out fetching every page. Honours trigger" +
-      "_name but ignores statuses, so the total" +
-      "s stay still while a customer switches b" +
-      "etween status filters.J.{\"ACTIVE\":93,\"PA" +
-      "USED_CREDENTIAL\":4,\"PAUSED\":3}R\014statusCo" +
-      "unts\032?\n\021StatusCountsEntry\022\020\n\003key\030\001 \001(\tR\003" +
-      "key\022\024\n\005value\030\002 \001(\rR\005value:\0028\001\"\371\006\n Create" +
-      "TriggerSubscriptionRequest\0221\n\rconnection" +
-      "_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\022\342\002" +
-      "\n\024connected_account_id\030\002 \001(\tB\257\002\222A\241\0022\210\002Co" +
-      "nnected account to subscribe on, for an " +
-      "account-scoped trigger. Omit it for a co" +
-      "nnection-scoped trigger \342\200\224 the trigger " +
-      "is then subscribed on the connection its" +
-      "elf and no account is named. Whether omi" +
-      "tting it is valid depends on the trigger" +
-      "\'s own delivery_scope.J\024\"ca_123456789012" +
-      "345\"\340A\001\272H\004r\002\030@R\022connectedAccountId\0220\n\014tr" +
-      "igger_name\030\003 \001(\tB\r\340A\002\272H\007r\005\020\001\030\200\001R\013trigger" +
-      "Name\022\363\001\n\020interval_seconds\030\004 \001(\005B\307\001\222A\303\0012\300" +
-      "\001Cadence for a polled trigger. Omit to u" +
-      "se the trigger\'s default. Below the trig" +
-      "ger\'s floor the request is refused, nami" +
-      "ng both the minimum and what was asked f" +
-      "or \342\200\224 never silently rounded up.R\017inter" +
-      "valSeconds\022Z\n\006config\030\005 \003(\0132B.scalekit.v1" +
-      ".triggers.CreateTriggerSubscriptionReque",
-      "st.ConfigEntryR\006config\0329\n\013ConfigEntry\022\020\n" +
-      "\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028" +
-      "\001\"\264\r\n&BatchCreateTriggerSubscriptionsReq" +
-      "uest\0221\n\rconnection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030" +
-      "@R\014connectionId\022\340\005\n\025connected_account_id" +
-      "s\030\002 \003(\tB\253\005\222A\220\0052\340\004Connected accounts to s" +
-      "ubscribe, at most 100 \342\200\224 one page of th" +
-      "e account picker \342\200\224 with no repeats. Wh" +
-      "ich to send depends on the trigger\'s del" +
-      "ivery_scope, from ListAvailableTriggers." +
-      " For an ACCOUNT-scoped trigger, list at " +
-      "least one account; an empty list refuses" +
-      " the whole request with a 400. For a CON" +
-      "NECTION-scoped trigger, send an empty li" +
-      "st: the trigger is subscribed once, on t" +
-      "he connection itself, and results holds " +
-      "exactly one result, with an empty connec" +
-      "ted_account_id. Naming accounts for a co" +
-      "nnection-scoped trigger refuses each of " +
-      "them (REFUSED), since that trigger is no" +
-      "t subscribed per account.J+[\"ca_12345678" +
-      "9012345\",\"ca_123456789012346\"]\340A\001\272H\021\222\001\016\010" +
-      "\000\020d\030\001\"\006r\004\020\001\030@R\023connectedAccountIds\0220\n\014tr" +
-      "igger_name\030\003 \001(\tB\r\340A\002\272H\007r\005\020\001\030\200\001R\013trigger" +
-      "Name\022\267\003\n\020interval_seconds\030\004 \001(\005B\213\003\222A\207\0032\204" +
-      "\003Cadence for a polled trigger, applied t" +
-      "o every account in the batch. Omit to us" +
-      "e the trigger\'s default. Below the trigg" +
-      "er\'s floor the whole request is refused," +
-      " naming both the minimum and what was as" +
-      "ked for. Note that a large batch of poll" +
-      "ed subscriptions consumes the environmen" +
-      "t\'s polling budget, so the effective int" +
-      "erval the subscriptions land on may be s" +
-      "lower than the one requested.R\017intervalS" +
-      "econds\022\314\002\n\006config\030\005 \003(\0132H.scalekit.v1.tr" +
-      "iggers.BatchCreateTriggerSubscriptionsRe" +
-      "quest.ConfigEntryB\351\001\222A\345\0012\342\001The filter ap" +
-      "plied to every account in the batch. Eac" +
-      "h account gets its own subscription carr" +
-      "ying this same filter, so subscribing th" +
-      "e same accounts again with a different f" +
-      "ilter adds subscriptions rather than rep" +
-      "lacing these.R\006config\0329\n\013ConfigEntry\022\020\n\003" +
-      "key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001" +
-      "\"\265\004\n$BatchCreateTriggerSubscriptionResul" +
-      "t\0220\n\024connected_account_id\030\001 \001(\tR\022connect" +
-      "edAccountId\022E\n\007outcome\030\002 \001(\0162+.scalekit." +
-      "v1.triggers.BatchSubscribeOutcomeR\007outco" +
-      "me\022\251\001\n\014subscription\030\003 \001(\0132).scalekit.v1." +
-      "triggers.TriggerSubscriptionBZ\222AW2UThe s" +
-      "ubscription, for CREATED and ALREADY_SUB" +
-      "SCRIBED. Absent for every other outcome." +
-      "R\014subscription\022\347\001\n\006reason\030\004 \001(\tB\316\001\222A\312\0012\307" +
-      "\001Why this account was refused or failed," +
-      " and for a refusal what to do about it \342" +
-      "\200\224 the two are one sentence here, exactl" +
-      "y as the single-account endpoint reports" +
-      " them. Empty when the account succeeded." +
-      "R\006reason\"\240\004\n\'BatchCreateTriggerSubscript" +
-      "ionsResponse\022\356\002\n\007results\030\001 \003(\0132:.scaleki" +
-      "t.v1.triggers.BatchCreateTriggerSubscrip" +
-      "tionResultB\227\002\222A\223\0022\220\002One result per reque" +
-      "sted account, in the order the accounts " +
-      "were sent, so a client can pair them up " +
-      "positionally without matching on id. For" +
-      " a connection-scoped trigger subscribed " +
-      "with an empty connected_account_ids, exa" +
-      "ctly one result, with an empty connected" +
-      "_account_id.R\007results\022\203\001\n\rcreated_count\030" +
-      "\002 \001(\rB^\222A[2YHow many subscriptions this " +
-      "call created. Excludes accounts that wer" +
-      "e already subscribed.R\014createdCount\"\214\001\n " +
-      "DeleteTriggerSubscriptionRequest\0221\n\rconn" +
-      "ection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectio" +
-      "nId\0225\n\017subscription_id\030\002 \001(\tB\014\340A\002\272H\006r\004\020\001" +
-      "\030@R\016subscriptionId\"\206\017\n&BatchDeleteTrigge" +
-      "rSubscriptionsRequest\022\374\001\n\rconnection_id\030" +
-      "\001 \001(\tB\326\001\222A\306\0012\251\001ID of the connection whos" +
-      "e subscriptions to delete. Only subscrip" +
-      "tions on this connection are deleted: a " +
-      "subscription ID from another connection " +
-      "comes back as NOT_FOUND.J\030\"conn_28128748" +
-      "834787840\"\340A\002\272H\006r\004\020\001\030@R\014connectionId\022\241\003\n" +
-      "\020subscription_ids\030\002 \003(\tB\365\002\222A\334\0022\244\002Trigger" +
-      " subscription IDs (`trgs_`) to delete, a" +
-      "t most 100, with no repeats. One of the " +
-      "two selectors: send either this, or trig" +
-      "ger_name with connected_account_ids, nev" +
-      "er both. Results come back one per ID, i" +
-      "n the order sent. Works for account-scop" +
-      "ed and connection-scoped subscriptions a" +
-      "like.J3[\"trgs_28128748834787841\",\"trgs_2" +
-      "8128748834787842\"]\340A\001\272H\017\222\001\014\020d\030\001\"\006r\004\020\001\030@R" +
-      "\017subscriptionIds\022\362\003\n\014trigger_name\030\003 \001(\tB" +
-      "\316\003\222A\277\0032\244\003With connected_account_ids, the" +
-      " other selector: deletes every subscript" +
-      "ion the listed accounts hold to this tri" +
-      "gger on this connection, whatever its fi" +
-      "lter. Must be sent together with connect" +
-      "ed_account_ids; sent alone it is refused" +
-      ", so no request can delete every subscri" +
-      "ption to a trigger. Not checked against " +
-      "the trigger catalogue: a name no subscri" +
-      "ption uses gives NOT_FOUND for every acc" +
-      "ount. At most 128 characters.J\026\"slack_me" +
-      "ssage_posted\"\340A\001\272H\005r\003\030\200\001R\013triggerName\022\303\005" +
-      "\n\025connected_account_ids\030\004 \003(\tB\216\005\222A\365\0042\305\004W" +
-      "ith trigger_name, the other selector: co" +
-      "nnected account IDs (`ca_`) whose subscr" +
-      "iptions to trigger_name to delete, at mo" +
-      "st 100, with no repeats. One account can" +
-      " hold several subscriptions to one trigg" +
-      "er, one per filter; each is deleted and " +
-      "gets its own result. Results are grouped" +
-      " by account in the order sent and, withi" +
-      "n an account, ordered by ascending subsc" +
-      "ription ID. An account with no matching " +
-      "subscription gets one NOT_FOUND result w" +
-      "ith an empty subscription_id. A connecti" +
-      "on-scoped subscription names no account," +
-      " so it is never matched here: delete it " +
-      "by subscription_ids.J+[\"ca_1234567890123" +
-      "45\",\"ca_123456789012346\"]\340A\001\272H\017\222\001\014\020d\030\001\"\006" +
-      "r\004\020\001\030@R\023connectedAccountIds\"\315\013\n$BatchDel" +
-      "eteTriggerSubscriptionResult\022\316\002\n\017subscri" +
-      "ption_id\030\001 \001(\tB\244\002\222A\240\0022\203\002The subscription" +
-      " this result is about. For subscription_" +
-      "ids, the ID exactly as sent. For trigger" +
-      "_name with connected_account_ids, a subs" +
-      "cription found for the account; empty on" +
-      "ly on the single NOT_FOUND result of an " +
-      "account that held no matching subscripti" +
-      "on.J\030\"trgs_28128748834787841\"R\016subscript" +
-      "ionId\022\326\001\n\024connected_account_id\030\002 \001(\tB\243\001\222" +
-      "A\237\0012\206\001For trigger_name with connected_ac" +
-      "count_ids, the account this result belon" +
-      "gs to, as sent. Always empty for a subsc" +
-      "ription_ids request.J\024\"ca_12345678901234" +
-      "5\"R\022connectedAccountId\022\207\005\n\007outcome\030\003 \001(\016" +
-      "2(.scalekit.v1.triggers.BatchDeleteOutco" +
-      "meB\302\004\222A\276\0042\233\004What happened to this subscr" +
-      "iption. BATCH_DELETE_OUTCOME_DELETED \342\200\224" +
-      " deleted by this call. BATCH_DELETE_OUTC" +
-      "OME_NOT_FOUND \342\200\224 no such subscription o" +
-      "n this connection in this environment, i" +
-      "ncluding one an earlier attempt already " +
-      "deleted; treat it like DELETED when retr" +
-      "ying. BATCH_DELETE_OUTCOME_FAILED \342\200\224 th" +
-      "e delete could not be completed and may " +
-      "or may not have happened; retrying is sa" +
-      "fe. BATCH_DELETE_OUTCOME_NOT_ATTEMPTED \342" +
-      "\200\224 the request ran out of time before re" +
-      "aching this subscription; nothing was ch" +
-      "anged for it, so send it again.J\036\"BATCH_" +
-      "DELETE_OUTCOME_DELETED\"R\007outcome\022\360\001\n\006rea" +
-      "son\030\004 \001(\tB\327\001\222A\323\0012\256\001One sentence explaini" +
-      "ng the outcome. Empty for BATCH_DELETE_O" +
-      "UTCOME_DELETED. Never contains internal " +
-      "error detail. The wording can change: ma" +
-      "tch on outcome, not on this text.J \"trig" +
-      "ger subscription not found\"R\006reason\"\232\005\n\'" +
-      "BatchDeleteTriggerSubscriptionsResponse\022" +
-      "\253\003\n\007results\030\001 \003(\0132:.scalekit.v1.triggers" +
-      ".BatchDeleteTriggerSubscriptionResultB\324\002" +
-      "\222A\320\0022\315\002For subscription_ids, one result " +
-      "per ID in the order sent, so a client ca" +
-      "n pair them up positionally. For trigger" +
-      "_name with connected_account_ids, the re" +
-      "sults are grouped by account in the orde" +
-      "r sent, ordered by ascending subscriptio" +
-      "n ID within an account, with one NOT_FOU" +
-      "ND result for an account that held no ma" +
-      "tching subscription.R\007results\022\300\001\n\rdelete" +
-      "d_count\030\002 \001(\rB\232\001\222A\226\0012\220\001How many subscrip" +
-      "tions this call deleted. Excludes NOT_FO" +
-      "UND results, so a subscription an earlie" +
-      "r attempt already deleted is not counted" +
-      " again.J\0012R\014deletedCount\"\033\n\031GetTriggerAc" +
-      "tivityRequest\"\250\r\n\032GetTriggerActivityResp" +
-      "onse\022\237\002\n\006counts\030\001 \003(\0132<.scalekit.v1.trig" +
-      "gers.GetTriggerActivityResponse.CountsEn" +
-      "tryB\310\001\222A\304\0012\301\001Event counts over the windo" +
-      "w, keyed by outcome. Every key is always" +
-      " present, zeroes included: received, fil" +
-      "tered, unresolved, delivered, delivery_f" +
-      "ailed, duplicate, signature_failed, disc" +
-      "arded.R\006counts\022\260\001\n\014window_hours\030\002 \001(\005B\214\001" +
-      "\222A\210\0012\201\001How far back the counts reach. St" +
-      "ated rather than assumed, because two nu" +
-      "mbers are only comparable if they cover " +
-      "the same period.J\00224R\013windowHours\022\277\003\n\020si" +
-      "gnature_banner\030\003 \001(\010B\223\003\222A\217\0032\214\003True when " +
-      "most recent arrivals failed signature ve" +
-      "rification, which means the signing secr" +
-      "et installed at the provider does not ma" +
-      "tch this endpoint\'s. Raised as a share o" +
-      "f arrivals rather than a count, so one s" +
-      "tray request never raises it. Worth surf" +
-      "acing prominently: providers disable an " +
-      "endpoint that keeps failing, and re-enab" +
-      "ling it is a manual action inside the cu" +
-      "stomer\'s own provider app.R\017signatureBan" +
-      "ner\022\210\002\n\010degraded\030\004 \001(\010B\353\001\222A\347\0012\344\001True whe" +
-      "n the counts could not be read and are t" +
-      "herefore incomplete. Reported rather tha" +
-      "n returned as zeroes, because zeroes her" +
-      "e read as \"nothing is arriving\" \342\200\224 one " +
-      "of the specific answers this endpoint ex" +
-      "ists to distinguish.R\010degraded\022\365\001\n\032expla" +
-      "ins_individual_events\030\005 \001(\010B\266\001\222A\262\0012\257\001Alw" +
-      "ays false. Trigger events are not stored" +
-      " individually, so no API can explain wha" +
-      "t happened to one specific event. Surfac" +
-      "e this limitation to the user rather tha" +
-      "n hiding it.R\030explainsIndividualEvents\022\247" +
-      "\001\n\025delivery_details_path\030\006 \001(\tBs\222Ap2aRel" +
-      "ative path to the webhook delivery view," +
-      " where per-attempt failures after handof" +
-      "f are visible.J\013\"/webhooks\"R\023deliveryDet" +
-      "ailsPath\0329\n\013CountsEntry\022\020\n\003key\030\001 \001(\tR\003ke" +
-      "y\022\024\n\005value\030\002 \001(\003R\005value:\0028\001J\004\010\007\020\010R\005usage" +
-      "\"\333\014\n\026GetTriggerUsageRequest\022\233\003\n\004from\030\001 \001" +
-      "(\tB\206\003\222A\345\0022\324\002First UTC calendar date to i" +
+      "medy\022\332\004\n\006health\030\006 \001(\0132#.scalekit.v1.trig" +
+      "gers.AccountHealthB\234\004\222A\230\0042\225\004The account\'" +
+      "s own state, evaluated for what this tri" +
+      "gger needs captured on the account: a we" +
+      "bhook trigger needs the provider workspa" +
+      "ce, and an account-scoped webhook trigge" +
+      "r also needs the provider user. A polled" +
+      " trigger needs neither, so the same acco" +
+      "unt can be READY for one trigger and AWA" +
+      "ITING_CONFIRMATION for another. Carried " +
+      "alongside eligible because they answer d" +
+      "ifferent questions: eligible is whether " +
+      "this trigger can be subscribed on this a" +
+      "ccount, health is the account\'s own stat" +
+      "e and the single action that resolves it" +
+      ".R\006health\"\227\n\n\rAccountHealth\022\373\003\n\005state\030\001 " +
+      "\001(\0162(.scalekit.v1.triggers.AccountHealth" +
+      "StateB\272\003\222A\266\0032\232\003READY \342\200\224 the account can" +
+      " receive triggers. AWAITING_CONFIRMATION" +
+      " \342\200\224 connected and working, but Scalekit" +
+      " has not confirmed which provider worksp" +
+      "ace or user it belongs to, so inbound ev" +
+      "ents cannot be routed to it. WRONG_APP \342" +
+      "\200\224 authorized under a different OAuth ap" +
+      "p than the connection now uses. DISCONNE" +
+      "CTED \342\200\224 the provider identity was revok" +
+      "ed. NEEDS_REAUTHENTICATION \342\200\224 the crede" +
+      "ntial itself is unusable.J\027\"AWAITING_CON" +
+      "FIRMATION\"R\005state\022]\n\006reason\030\002 \001(\tBE\222AB2@" +
+      "Why the account is in this state. Empty " +
+      "when the state is READY.R\006reason\022^\n\006reme" +
+      "dy\030\003 \001(\tBF\222AC2AWhat the customer can do " +
+      "about it. Empty when the state is READY." +
+      "R\006remedy\022\362\001\n\006action\030\004 \001(\0162).scalekit.v1." +
+      "triggers.AccountHealthActionB\256\001\222A\252\0012\232\001Th" +
+      "e single action that resolves this state" +
+      ", so a client renders one button rather " +
+      "than inventing its own mapping. Unspecif" +
+      "ied when there is nothing to do.J\013\"RECON" +
+      "NECT\"R\006action\022\323\002\n\021blocks_tool_calls\030\005 \001(" +
+      "\010B\246\002\222A\242\0022\237\002Whether the credential itself" +
+      " is unusable. False for awaiting_confirm" +
+      "ation and wrong_app: the token works and" +
+      " every tool call still succeeds, so an a" +
+      "gent must not stop on them \342\200\224 only the " +
+      "inbound route is missing, and pausing wo" +
+      "uld break working functionality to signa" +
+      "l one that is not.R\017blocksToolCalls\"\241\023\n\023" +
+      "TriggerSubscription\022\016\n\002id\030\001 \001(\tR\002id\0220\n\024c" +
+      "onnected_account_id\030\002 \001(\tR\022connectedAcco" +
+      "untId\022#\n\rconnection_id\030\003 \001(\tR\014connection" +
+      "Id\022\032\n\010provider\030\004 \001(\tR\010provider\022!\n\014trigge" +
+      "r_name\030\005 \001(\tR\013triggerName\022G\n\006status\030\006 \001(" +
+      "\0162/.scalekit.v1.triggers.TriggerSubscrip" +
+      "tionStatusR\006status\022\323\001\n\032requested_interva" +
+      "l_seconds\030\007 \001(\005B\224\001\222A\220\0012\215\001The cadence the" +
+      " customer asked for. Returned alongside " +
+      "the effective one so a subscription runn" +
+      "ing slower than requested is visibly doi" +
+      "ng so.R\030requestedIntervalSeconds\022<\n\032effe" +
+      "ctive_interval_seconds\030\010 \001(\005R\030effectiveI" +
+      "ntervalSeconds\022\274\002\n\006config\030\t \003(\01325.scalek" +
+      "it.v1.triggers.TriggerSubscription.Confi" +
+      "gEntryB\354\001\222A\350\0012\345\001Customer-set values, key" +
+      "ed by the connector\'s own config keys. K" +
+      "eys round-trip verbatim \342\200\224 a client tha" +
+      "t case-transforms them writes into a slo" +
+      "t no matching rule reads, and the subscr" +
+      "iption then looks healthy while never fi" +
+      "ring.R\006config\022\272\002\n\016delivery_scope\030\n \001(\0162*" +
+      ".scalekit.v1.triggers.TriggerDeliverySco" +
+      "peB\346\001\222A\342\0012\324\001Whether this subscription re" +
+      "ceives one event per connected account o" +
+      "r one event for the whole connection. A " +
+      "connection-scoped subscription carries n" +
+      "o connected_account_id \342\200\224 the connectio" +
+      "n is the only recipient.J\t\"ACCOUNT\"R\rdel" +
+      "iveryScope\022\231\003\n\034connected_account_identif" +
+      "ier\030\013 \001(\tB\326\002\222A\322\0022\274\002The connected account" +
+      "\'s human-readable identifier, joined ser" +
+      "ver-side so a client can label the subsc" +
+      "ription without fetching every account s" +
+      "eparately. Empty for a connection-scoped" +
+      " subscription, and empty when the accoun" +
+      "t has no identifier recorded \342\200\224 fall ba" +
+      "ck to connected_account_id rather than s" +
+      "howing a blank.J\021\"ada@example.com\"R\032conn" +
+      "ectedAccountIdentifier\022\261\001\n\ncreated_at\030\014 " +
+      "\001(\0132\032.google.protobuf.TimestampBv\222As2qWh" +
+      "en the subscription was created. Returne" +
+      "d so a list can be ordered or explained " +
+      "by age without a second lookup.R\tcreated" +
+      "At\022\375\001\n\npoll_state\030\r \001(\0132&.scalekit.v1.tr" +
+      "iggers.TriggerPollStateB\265\001\222A\261\0012\256\001How a P" +
+      "OLL subscription\'s feed is doing: when i" +
+      "t last ran, why the last run failed, and" +
+      " whether polling is held off. Absent for" +
+      " a WEBHOOK subscription, which is never " +
+      "polled.R\tpollState\022\354\002\n\016account_health\030\016 " +
+      "\001(\0162(.scalekit.v1.triggers.AccountHealth" +
+      "StateB\225\002\222A\221\0022\205\002How the subscribed accoun" +
+      "t stands for this trigger. AWAITING_CONF" +
+      "IRMATION means Scalekit cannot route thi" +
+      "s trigger\'s events to the account yet, s" +
+      "o the subscription will not fire until t" +
+      "he account\'s user reconnects it. Absent " +
+      "for connection-scoped subscriptions.J\007\"R" +
+      "EADY\"H\000R\raccountHealth\210\001\001\0329\n\013ConfigEntry" +
+      "\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value" +
+      ":\0028\001B\021\n\017_account_health\"\324\016\n\020TriggerPollS" +
+      "tate\022\221\002\n\013last_run_at\030\001 \001(\0132\032.google.prot" +
+      "obuf.TimestampB\324\001\222A\320\0012\315\001When Scalekit la" +
+      "st polled the provider for this subscrip" +
+      "tion, whether or not the run succeeded. " +
+      "Absent until the first run. A value far " +
+      "older than the effective interval means " +
+      "the feed has stopped running.R\tlastRunAt" +
+      "\022\311\003\n\nlast_error\030\002 \001(\tB\251\003\222A\245\0032\310\002A short, " +
+      "human-readable explanation of why the mo" +
+      "st recent run failed and what happens ne" +
+      "xt. Empty when the most recent run succe" +
+      "eded or no run has happened yet. Chosen " +
+      "from a fixed set of messages by last_err" +
+      "or_code and never contains the provider\'" +
+      "s response. The wording can change: matc" +
+      "h on last_error_code, not on this text.J" +
+      "X\"The provider is rate-limiting requests" +
+      ". Polling resumes automatically after a " +
+      "backoff.\"R\tlastError\022z\n\024consecutive_fail" +
+      "ures\030\003 \001(\rBG\222AD2BHow many runs in a row " +
+      "have failed. Zero after any successful r" +
+      "un.R\023consecutiveFailures\022\317\002\n\rbackoff_unt" +
+      "il\030\004 \001(\0132\032.google.protobuf.TimestampB\215\002\222" +
+      "A\211\0022\206\002Polling is held off until this tim" +
+      "e, because the provider asked Scalekit t" +
+      "o slow down or a run failed in a way ret" +
+      "rying cannot fix. Absent when no hold-of" +
+      "f has been recorded. A time in the past " +
+      "means the hold-off has ended and the nex" +
+      "t scheduled run polls again.R\014backoffUnt" +
+      "il\022\355\001\n\024watermark_updated_at\030\005 \001(\0132\032.goog" +
+      "le.protobuf.TimestampB\236\001\222A\232\0012\227\001When the " +
+      "feed\'s position last moved forward \342\200\224 t" +
+      "he last time a run found and delivered n" +
+      "ewer events. A run that finds nothing ne" +
+      "w leaves it unchanged.R\022watermarkUpdated" +
+      "At\022\241\003\n\017last_error_code\030\006 \001(\0162*.scalekit." +
+      "v1.triggers.TriggerPollErrorCodeB\314\002\222A\310\0022" +
+      "\265\002Why the most recent run failed, as a s" +
+      "table code to branch on. TRIGGER_POLL_ER" +
+      "ROR_CODE_UNSPECIFIED when the most recen" +
+      "t run succeeded or no run has happened y" +
+      "et. CREDENTIAL_REVOKED and INVALID_CONFI" +
+      "GURATION need a change from the customer" +
+      " before polling can succeed; every other" +
+      " code is retried automatically.J\016\"RATE_L" +
+      "IMITED\"R\rlastErrorCode\"Q\n\034ListAvailableT" +
+      "riggersRequest\0221\n\rconnection_id\030\001 \001(\tB\014\340" +
+      "A\002\272H\006r\004\020\001\030@R\014connectionId\"\332\003\n\035ListAvaila" +
+      "bleTriggersResponse\022B\n\010triggers\030\001 \003(\0132&." +
+      "scalekit.v1.triggers.AvailableTriggerR\010t" +
+      "riggers\022\364\002\n\032connection_uses_shared_app\030\002" +
+      " \001(\010B\266\002\222A\262\0022\250\002Whether the connection is " +
+      "configured to use Scalekit\'s shared prov" +
+      "ider app rather than the customer\'s own." +
+      " Read from the connection\'s saved config" +
+      "uration. When true, any trigger with pla" +
+      "tform_credentials UNSUPPORTED is unavail" +
+      "able until the customer adds their own p" +
+      "rovider app to the connection.J\005falseR\027c" +
+      "onnectionUsesSharedApp\"\323\005\n\033ListEligibleA" +
+      "ccountsRequest\0221\n\rconnection_id\030\001 \001(\tB\014\340" +
+      "A\002\272H\006r\004\020\001\030@R\014connectionId\0220\n\014trigger_nam" +
+      "e\030\002 \001(\tB\r\340A\002\272H\007r\005\020\001\030\200\001R\013triggerName\022\247\002\n\005" +
+      "query\030\003 \001(\tB\220\002\222A\202\0022\367\001Narrows the list to" +
+      " accounts whose identifier contains this" +
+      " text, case-insensitively. Matched serve" +
+      "r-side against every account on the conn" +
+      "ection, not only the current page, so a " +
+      "client does not have to page through eve" +
+      "rything to find one account.J\006\"ada@\"\340A\001\272" +
+      "H\004r\002\030dR\005query\022\223\001\n\tpage_size\030\004 \001(\rBv\222Ap2j" +
+      "How many accounts to return. Defaults to" +
+      " 10; a larger value than 100 is capped a" +
+      "t 100 rather than refused.J\00225\340A\001R\010pageS" +
+      "ize\022\216\001\n\npage_token\030\005 \001(\tBo\222Ab2`The next_" +
+      "page_token or prev_page_token from a pre" +
+      "vious response. Omit it to read the firs" +
+      "t page.\340A\001\272H\004r\002\030dR\tpageToken\"\203\004\n\034ListEli" +
+      "gibleAccountsResponse\022A\n\010accounts\030\001 \003(\0132" +
+      "%.scalekit.v1.triggers.EligibleAccountR\010" +
+      "accounts\022&\n\017next_page_token\030\003 \001(\tR\rnextP" +
+      "ageToken\022&\n\017prev_page_token\030\004 \001(\tR\rprevP" +
+      "ageToken\022\273\002\n\ntotal_size\030\005 \001(\rB\233\002\222A\227\0022\217\002H" +
+      "ow many of THIS connection\'s own account" +
+      "s match the query in total, across every" +
+      " page. Accounts belonging to a different" +
+      " connection are never counted \342\200\224 they c" +
+      "annot receive this trigger under any con" +
+      "figuration, so counting them would imply" +
+      " a remedy that does not exist.J\003104R\ttot" +
+      "alSizeJ\004\010\002\020\003R\014hidden_count\"\321\006\n\037ListTrigg" +
+      "erSubscriptionsRequest\0221\n\rconnection_id\030" +
+      "\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\022\263\001\n\014tr" +
+      "igger_name\030\002 \001(\tB\217\001\222A\200\0012fNarrows the lis" +
+      "t to one trigger\'s subscriptions. Omit i" +
+      "t to list every subscription on the conn" +
+      "ection.J\026\"slack_message_posted\"\340A\001\272H\005r\003\030" +
+      "\200\001R\013triggerName\022\230\002\n\010statuses\030\003 \003(\0162/.sca" +
+      "lekit.v1.triggers.TriggerSubscriptionSta" +
+      "tusB\312\001\222A\273\0012\270\001Narrows the list to subscri" +
+      "ptions in these statuses. Omit it for ev" +
+      "ery status. Does not affect status_count" +
+      "s, so a client filtering to one status s" +
+      "till sees the totals for all of them.\340A\001" +
+      "\272H\005\222\001\002\020\004R\010statuses\022\230\001\n\tpage_size\030\004 \001(\rB{" +
+      "\222Au2oHow many subscriptions to return. D" +
+      "efaults to 10; a larger value than 100 i" +
+      "s capped at 100 rather than refused.J\00225" +
+      "\340A\001R\010pageSize\022\216\001\n\npage_token\030\005 \001(\tBo\222Ab2" +
+      "`The next_page_token or prev_page_token " +
+      "from a previous response. Omit it to rea" +
+      "d the first page.\340A\001\272H\004r\002\030dR\tpageToken\"\315" +
+      "\006\n ListTriggerSubscriptionsResponse\022O\n\rs" +
+      "ubscriptions\030\001 \003(\0132).scalekit.v1.trigger" +
+      "s.TriggerSubscriptionR\rsubscriptions\022&\n\017" +
+      "next_page_token\030\002 \001(\tR\rnextPageToken\022&\n\017" +
+      "prev_page_token\030\003 \001(\tR\rprevPageToken\022]\n\n" +
+      "total_size\030\004 \001(\rB>\222A;29How many subscrip" +
+      "tions match in total, across every page." +
+      "R\ttotalSize\022\347\003\n\rstatus_counts\030\005 \003(\0132H.sc" +
+      "alekit.v1.triggers.ListTriggerSubscripti" +
+      "onsResponse.StatusCountsEntryB\367\002\222A\363\0022\300\002H" +
+      "ow many subscriptions sit in each status" +
+      ", keyed by the status name. Counted over" +
+      " the whole matching set rather than the " +
+      "current page, so a client can show per-s" +
+      "tatus totals without fetching every page" +
+      ". Honours trigger_name but ignores statu" +
+      "ses, so the totals stay still while a cu" +
+      "stomer switches between status filters.J" +
+      ".{\"ACTIVE\":93,\"PAUSED_CREDENTIAL\":4,\"PAU" +
+      "SED\":3}R\014statusCounts\032?\n\021StatusCountsEnt" +
+      "ry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\rR\005val" +
+      "ue:\0028\001\"\224\t\n CreateTriggerSubscriptionRequ" +
+      "est\0221\n\rconnection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@" +
+      "R\014connectionId\022\342\002\n\024connected_account_id\030" +
+      "\002 \001(\tB\257\002\222A\241\0022\210\002Connected account to subs" +
+      "cribe on, for an account-scoped trigger." +
+      " Omit it for a connection-scoped trigger" +
+      " \342\200\224 the trigger is then subscribed on t" +
+      "he connection itself and no account is n" +
+      "amed. Whether omitting it is valid depen",
+      "ds on the trigger\'s own delivery_scope.J" +
+      "\024\"ca_123456789012345\"\340A\001\272H\004r\002\030@R\022connect" +
+      "edAccountId\0220\n\014trigger_name\030\003 \001(\tB\r\340A\002\272H" +
+      "\007r\005\020\001\030\200\001R\013triggerName\022\363\001\n\020interval_secon" +
+      "ds\030\004 \001(\005B\307\001\222A\303\0012\300\001Cadence for a polled t" +
+      "rigger. Omit to use the trigger\'s defaul" +
+      "t. Below the trigger\'s floor the request" +
+      " is refused, naming both the minimum and" +
+      " what was asked for \342\200\224 never silently r" +
+      "ounded up.R\017intervalSeconds\022\364\002\n\006config\030\005" +
+      " \003(\0132B.scalekit.v1.triggers.CreateTrigge" +
+      "rSubscriptionRequest.ConfigEntryB\227\002\222A\223\0022" +
+      "\220\002The filter for this subscription, keye" +
+      "d by the trigger\'s own config keys. Besi" +
+      "des settings that select which events fi" +
+      "re, config also carries any optional que" +
+      "ry settings the trigger declares, for ex" +
+      "ample a field list, a filter, and `max_r" +
+      "ecords`, the per-run record limit.R\006conf" +
+      "ig\0329\n\013ConfigEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005v" +
+      "alue\030\002 \001(\tR\005value:\0028\001\"\373\016\n&BatchCreateTri" +
+      "ggerSubscriptionsRequest\0221\n\rconnection_i" +
+      "d\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\022\340\005\n\025" +
+      "connected_account_ids\030\002 \003(\tB\253\005\222A\220\0052\340\004Con" +
+      "nected accounts to subscribe, at most 10" +
+      "0 \342\200\224 one page of the account picker \342\200\224" +
+      " with no repeats. Which to send depends " +
+      "on the trigger\'s delivery_scope, from Li" +
+      "stAvailableTriggers. For an ACCOUNT-scop" +
+      "ed trigger, list at least one account; a" +
+      "n empty list refuses the whole request w" +
+      "ith a 400. For a CONNECTION-scoped trigg" +
+      "er, send an empty list: the trigger is s" +
+      "ubscribed once, on the connection itself" +
+      ", and results holds exactly one result, " +
+      "with an empty connected_account_id. Nami" +
+      "ng accounts for a connection-scoped trig" +
+      "ger refuses each of them (REFUSED), sinc" +
+      "e that trigger is not subscribed per acc" +
+      "ount.J+[\"ca_123456789012345\",\"ca_1234567" +
+      "89012346\"]\340A\001\272H\021\222\001\016\010\000\020d\030\001\"\006r\004\020\001\030@R\023conne" +
+      "ctedAccountIds\0220\n\014trigger_name\030\003 \001(\tB\r\340A" +
+      "\002\272H\007r\005\020\001\030\200\001R\013triggerName\022\267\003\n\020interval_se" +
+      "conds\030\004 \001(\005B\213\003\222A\207\0032\204\003Cadence for a polle" +
+      "d trigger, applied to every account in t" +
+      "he batch. Omit to use the trigger\'s defa" +
+      "ult. Below the trigger\'s floor the whole" +
+      " request is refused, naming both the min" +
+      "imum and what was asked for. Note that a" +
+      " large batch of polled subscriptions con" +
+      "sumes the environment\'s polling budget, " +
+      "so the effective interval the subscripti" +
+      "ons land on may be slower than the one r" +
+      "equested.R\017intervalSeconds\022\223\004\n\006config\030\005 " +
+      "\003(\0132H.scalekit.v1.triggers.BatchCreateTr" +
+      "iggerSubscriptionsRequest.ConfigEntryB\260\003" +
+      "\222A\254\0032\251\003The filter applied to every accou" +
+      "nt in the batch. Besides settings that s" +
+      "elect which events fire, config also car" +
+      "ries any optional query settings the tri" +
+      "gger declares, for example a field list," +
+      " a filter, and `max_records`, the per-ru" +
+      "n record limit. Each account gets its ow" +
+      "n subscription carrying this same filter" +
+      ", so subscribing the same accounts again" +
+      " with a different filter adds subscripti" +
+      "ons rather than replacing these.R\006config" +
+      "\0329\n\013ConfigEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005val" +
+      "ue\030\002 \001(\tR\005value:\0028\001\"\247\007\n$BatchCreateTrigg" +
+      "erSubscriptionResult\0220\n\024connected_accoun" +
+      "t_id\030\001 \001(\tR\022connectedAccountId\022E\n\007outcom" +
+      "e\030\002 \001(\0162+.scalekit.v1.triggers.BatchSubs" +
+      "cribeOutcomeR\007outcome\022\251\001\n\014subscription\030\003" +
+      " \001(\0132).scalekit.v1.triggers.TriggerSubsc" +
+      "riptionBZ\222AW2UThe subscription, for CREA" +
+      "TED and ALREADY_SUBSCRIBED. Absent for e" +
+      "very other outcome.R\014subscription\022\331\004\n\006re" +
+      "ason\030\004 \001(\tB\300\004\222A\274\0042\271\004Why this account was" +
+      " refused, failed, or was not attempted, " +
+      "and for a refusal what to do about it \342\200" +
+      "\224 the two are one sentence here, exactly" +
+      " as the single-account endpoint reports " +
+      "them. For NOT_ATTEMPTED it says which of" +
+      " two causes stopped the batch before thi" +
+      "s account: the provider was unreachable " +
+      "while checking an earlier account\'s quer" +
+      "y, or the request ran out of its time bu" +
+      "dget (a budget that applies only to a tr" +
+      "igger whose query is checked at subscrib" +
+      "e). Either way nothing was created for t" +
+      "he account and retrying it is safe. Empt" +
+      "y when the account succeeded.R\006reason\"\240\004" +
+      "\n\'BatchCreateTriggerSubscriptionsRespons" +
+      "e\022\356\002\n\007results\030\001 \003(\0132:.scalekit.v1.trigge" +
+      "rs.BatchCreateTriggerSubscriptionResultB" +
+      "\227\002\222A\223\0022\220\002One result per requested accoun" +
+      "t, in the order the accounts were sent, " +
+      "so a client can pair them up positionall" +
+      "y without matching on id. For a connecti" +
+      "on-scoped trigger subscribed with an emp" +
+      "ty connected_account_ids, exactly one re" +
+      "sult, with an empty connected_account_id" +
+      ".R\007results\022\203\001\n\rcreated_count\030\002 \001(\rB^\222A[2" +
+      "YHow many subscriptions this call create" +
+      "d. Excludes accounts that were already s" +
+      "ubscribed.R\014createdCount\"\214\001\n DeleteTrigg" +
+      "erSubscriptionRequest\0221\n\rconnection_id\030\001" +
+      " \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\0225\n\017subs" +
+      "cription_id\030\002 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\016subscri" +
+      "ptionId\"\206\017\n&BatchDeleteTriggerSubscripti" +
+      "onsRequest\022\374\001\n\rconnection_id\030\001 \001(\tB\326\001\222A\306" +
+      "\0012\251\001ID of the connection whose subscript" +
+      "ions to delete. Only subscriptions on th" +
+      "is connection are deleted: a subscriptio" +
+      "n ID from another connection comes back " +
+      "as NOT_FOUND.J\030\"conn_28128748834787840\"\340" +
+      "A\002\272H\006r\004\020\001\030@R\014connectionId\022\241\003\n\020subscripti" +
+      "on_ids\030\002 \003(\tB\365\002\222A\334\0022\244\002Trigger subscripti" +
+      "on IDs (`trgs_`) to delete, at most 100," +
+      " with no repeats. One of the two selecto" +
+      "rs: send either this, or trigger_name wi" +
+      "th connected_account_ids, never both. Re" +
+      "sults come back one per ID, in the order" +
+      " sent. Works for account-scoped and conn" +
+      "ection-scoped subscriptions alike.J3[\"tr" +
+      "gs_28128748834787841\",\"trgs_281287488347" +
+      "87842\"]\340A\001\272H\017\222\001\014\020d\030\001\"\006r\004\020\001\030@R\017subscripti" +
+      "onIds\022\362\003\n\014trigger_name\030\003 \001(\tB\316\003\222A\277\0032\244\003Wi" +
+      "th connected_account_ids, the other sele" +
+      "ctor: deletes every subscription the lis" +
+      "ted accounts hold to this trigger on thi" +
+      "s connection, whatever its filter. Must " +
+      "be sent together with connected_account_" +
+      "ids; sent alone it is refused, so no req" +
+      "uest can delete every subscription to a " +
+      "trigger. Not checked against the trigger" +
+      " catalogue: a name no subscription uses " +
+      "gives NOT_FOUND for every account. At mo" +
+      "st 128 characters.J\026\"slack_message_poste" +
+      "d\"\340A\001\272H\005r\003\030\200\001R\013triggerName\022\303\005\n\025connected" +
+      "_account_ids\030\004 \003(\tB\216\005\222A\365\0042\305\004With trigger" +
+      "_name, the other selector: connected acc" +
+      "ount IDs (`ca_`) whose subscriptions to " +
+      "trigger_name to delete, at most 100, wit" +
+      "h no repeats. One account can hold sever" +
+      "al subscriptions to one trigger, one per" +
+      " filter; each is deleted and gets its ow" +
+      "n result. Results are grouped by account" +
+      " in the order sent and, within an accoun" +
+      "t, ordered by ascending subscription ID." +
+      " An account with no matching subscriptio" +
+      "n gets one NOT_FOUND result with an empt" +
+      "y subscription_id. A connection-scoped s" +
+      "ubscription names no account, so it is n" +
+      "ever matched here: delete it by subscrip" +
+      "tion_ids.J+[\"ca_123456789012345\",\"ca_123" +
+      "456789012346\"]\340A\001\272H\017\222\001\014\020d\030\001\"\006r\004\020\001\030@R\023con" +
+      "nectedAccountIds\"\315\013\n$BatchDeleteTriggerS" +
+      "ubscriptionResult\022\316\002\n\017subscription_id\030\001 " +
+      "\001(\tB\244\002\222A\240\0022\203\002The subscription this resul" +
+      "t is about. For subscription_ids, the ID" +
+      " exactly as sent. For trigger_name with " +
+      "connected_account_ids, a subscription fo" +
+      "und for the account; empty only on the s" +
+      "ingle NOT_FOUND result of an account tha" +
+      "t held no matching subscription.J\030\"trgs_" +
+      "28128748834787841\"R\016subscriptionId\022\326\001\n\024c" +
+      "onnected_account_id\030\002 \001(\tB\243\001\222A\237\0012\206\001For t" +
+      "rigger_name with connected_account_ids, " +
+      "the account this result belongs to, as s" +
+      "ent. Always empty for a subscription_ids" +
+      " request.J\024\"ca_123456789012345\"R\022connect" +
+      "edAccountId\022\207\005\n\007outcome\030\003 \001(\0162(.scalekit" +
+      ".v1.triggers.BatchDeleteOutcomeB\302\004\222A\276\0042\233" +
+      "\004What happened to this subscription. BAT" +
+      "CH_DELETE_OUTCOME_DELETED \342\200\224 deleted by" +
+      " this call. BATCH_DELETE_OUTCOME_NOT_FOU" +
+      "ND \342\200\224 no such subscription on this conn" +
+      "ection in this environment, including on" +
+      "e an earlier attempt already deleted; tr" +
+      "eat it like DELETED when retrying. BATCH" +
+      "_DELETE_OUTCOME_FAILED \342\200\224 the delete co" +
+      "uld not be completed and may or may not " +
+      "have happened; retrying is safe. BATCH_D" +
+      "ELETE_OUTCOME_NOT_ATTEMPTED \342\200\224 the requ" +
+      "est ran out of time before reaching this" +
+      " subscription; nothing was changed for i" +
+      "t, so send it again.J\036\"BATCH_DELETE_OUTC" +
+      "OME_DELETED\"R\007outcome\022\360\001\n\006reason\030\004 \001(\tB\327" +
+      "\001\222A\323\0012\256\001One sentence explaining the outc" +
+      "ome. Empty for BATCH_DELETE_OUTCOME_DELE" +
+      "TED. Never contains internal error detai" +
+      "l. The wording can change: match on outc" +
+      "ome, not on this text.J \"trigger subscri" +
+      "ption not found\"R\006reason\"\232\005\n\'BatchDelete" +
+      "TriggerSubscriptionsResponse\022\253\003\n\007results" +
+      "\030\001 \003(\0132:.scalekit.v1.triggers.BatchDelet" +
+      "eTriggerSubscriptionResultB\324\002\222A\320\0022\315\002For " +
+      "subscription_ids, one result per ID in t" +
+      "he order sent, so a client can pair them" +
+      " up positionally. For trigger_name with " +
+      "connected_account_ids, the results are g" +
+      "rouped by account in the order sent, ord" +
+      "ered by ascending subscription ID within" +
+      " an account, with one NOT_FOUND result f" +
+      "or an account that held no matching subs" +
+      "cription.R\007results\022\300\001\n\rdeleted_count\030\002 \001" +
+      "(\rB\232\001\222A\226\0012\220\001How many subscriptions this " +
+      "call deleted. Excludes NOT_FOUND results" +
+      ", so a subscription an earlier attempt a" +
+      "lready deleted is not counted again.J\0012R" +
+      "\014deletedCount\"\033\n\031GetTriggerActivityReque" +
+      "st\"\250\r\n\032GetTriggerActivityResponse\022\237\002\n\006co" +
+      "unts\030\001 \003(\0132<.scalekit.v1.triggers.GetTri" +
+      "ggerActivityResponse.CountsEntryB\310\001\222A\304\0012" +
+      "\301\001Event counts over the window, keyed by" +
+      " outcome. Every key is always present, z" +
+      "eroes included: received, filtered, unre" +
+      "solved, delivered, delivery_failed, dupl" +
+      "icate, signature_failed, discarded.R\006cou" +
+      "nts\022\260\001\n\014window_hours\030\002 \001(\005B\214\001\222A\210\0012\201\001How " +
+      "far back the counts reach. Stated rather" +
+      " than assumed, because two numbers are o" +
+      "nly comparable if they cover the same pe" +
+      "riod.J\00224R\013windowHours\022\277\003\n\020signature_ban" +
+      "ner\030\003 \001(\010B\223\003\222A\217\0032\214\003True when most recent" +
+      " arrivals failed signature verification," +
+      " which means the signing secret installe" +
+      "d at the provider does not match this en" +
+      "dpoint\'s. Raised as a share of arrivals " +
+      "rather than a count, so one stray reques" +
+      "t never raises it. Worth surfacing promi" +
+      "nently: providers disable an endpoint th" +
+      "at keeps failing, and re-enabling it is " +
+      "a manual action inside the customer\'s ow" +
+      "n provider app.R\017signatureBanner\022\210\002\n\010deg" +
+      "raded\030\004 \001(\010B\353\001\222A\347\0012\344\001True when the count" +
+      "s could not be read and are therefore in" +
+      "complete. Reported rather than returned " +
+      "as zeroes, because zeroes here read as \"" +
+      "nothing is arriving\" \342\200\224 one of the spec" +
+      "ific answers this endpoint exists to dis" +
+      "tinguish.R\010degraded\022\365\001\n\032explains_individ" +
+      "ual_events\030\005 \001(\010B\266\001\222A\262\0012\257\001Always false. " +
+      "Trigger events are not stored individual" +
+      "ly, so no API can explain what happened " +
+      "to one specific event. Surface this limi" +
+      "tation to the user rather than hiding it" +
+      ".R\030explainsIndividualEvents\022\247\001\n\025delivery" +
+      "_details_path\030\006 \001(\tBs\222Ap2aRelative path " +
+      "to the webhook delivery view, where per-" +
+      "attempt failures after handoff are visib" +
+      "le.J\013\"/webhooks\"R\023deliveryDetailsPath\0329\n" +
+      "\013CountsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030" +
+      "\002 \001(\003R\005value:\0028\001J\004\010\007\020\010R\005usage\"\333\014\n\026GetTri" +
+      "ggerUsageRequest\022\233\003\n\004from\030\001 \001(\tB\206\003\222A\345\0022\324" +
+      "\002First UTC calendar date to include, as " +
+      "YYYY-MM-DD. Inclusive. Required when `pe" +
+      "riod` is not sent, and must be left empt" +
+      "y when it is. Must be a real date, must " +
+      "not be after `to`, and must not be after" +
+      " today\'s UTC date. A date more than 30 d" +
+      "ays before today\'s UTC date is clamped t" +
+      "o the first day of the readable window, " +
+      "30 days before today.J\014\"2026-10-01\"\272H\032r\025" +
+      "2\023^\\d{4}-\\d{2}-\\d{2}$\330\001\001R\004from\022\310\002\n\002to\030\002 " +
+      "\001(\tB\267\002\222A\226\0022\205\002Last UTC calendar date to i" +
       "nclude, as YYYY-MM-DD. Inclusive. Requir" +
       "ed when `period` is not sent, and must b" +
       "e left empty when it is. Must be a real " +
-      "date, must not be after `to`, and must n" +
-      "ot be after today\'s UTC date. A date mor" +
-      "e than 30 days before today\'s UTC date i" +
-      "s clamped to the first day of the readab" +
-      "le window, 30 days before today.J\014\"2026-" +
-      "10-01\"\272H\032r\0252\023^\\d{4}-\\d{2}-\\d{2}$\330\001\001R\004fro" +
-      "m\022\310\002\n\002to\030\002 \001(\tB\267\002\222A\226\0022\205\002Last UTC calenda" +
-      "r date to include, as YYYY-MM-DD. Inclus" +
-      "ive. Required when `period` is not sent," +
-      " and must be left empty when it is. Must" +
-      " be a real date and must not be more tha" +
-      "n 30 days before today\'s UTC date. A dat" +
-      "e after today\'s UTC date is clamped to t" +
-      "oday.J\014\"2026-10-31\"\272H\032r\0252\023^\\d{4}-\\d{2}-\\" +
-      "d{2}$\330\001\001R\002to\022\350\003\n\006period\030\003 \001(\tB\317\003\222A\265\0032\232\003A" +
-      " preset period ending now, sent instead " +
-      "of `from` and `to`: exactly `24h`, `7d` " +
-      "or `30d`, lowercase. `24h` reads hourly " +
-      "counts for the 24 UTC clock hours ending" +
-      " with the hour in progress. `7d` and `30" +
-      "d` read daily counts for the UTC calenda" +
-      "r days ending with today\'s UTC date: the" +
-      " week ending today, or the 30 days endin" +
-      "g today. Leave `from` and `to` empty whe" +
-      "n this is set; when it is not, both are " +
-      "required.J\005\"24h\"\362\002\00324h\362\002\0027d\362\002\00330d\272H\023r\016R\003" +
-      "24hR\0027dR\00330d\330\001\001R\006period:\354\002\272H\350\002\032\211\001\n#trigg" +
-      "er_usage_period_excludes_range\022)period c" +
-      "annot be combined with from or to\0327this." +
-      "period == \'\' || (this.from == \'\' && this" +
-      ".to == \'\')\032o\n\033trigger_usage_from_require" +
-      "d\022*from is required, as a YYYY-MM-DD UTC" +
-      " date\032$this.period != \'\' || this.from !=" +
-      " \'\'\032i\n\031trigger_usage_to_required\022(to is " +
-      "required, as a YYYY-MM-DD UTC date\032\"this" +
-      ".period != \'\' || this.to != \'\'\"\222\027\n\027GetTr" +
-      "iggerUsageResponse\022\350\002\n\004from\030\001 \001(\tB\323\002\222A\317\002" +
-      "2\276\002First UTC calendar date of the range " +
-      "read, as YYYY-MM-DD. For a `from` and `t" +
-      "o` request, the requested `from`, or the" +
-      " first day of the readable window, 30 da" +
-      "ys before `today`, when the request star" +
-      "ted earlier. For a `period` request, the" +
-      " UTC date of the first hour (`24h`) or t" +
-      "he first day (`7d`, `30d`) of the period" +
-      ".J\014\"2026-10-01\"R\004from\022\342\001\n\002to\030\002 \001(\tB\321\001\222A\315" +
-      "\0012\274\001Last UTC calendar date of the range " +
-      "read, as YYYY-MM-DD. For a `from` and `t" +
-      "o` request, the requested `to`, or `toda" +
-      "y` when the request ended later. For a `" +
-      "period` request, always `today`.J\014\"2026-" +
-      "10-31\"R\002to\022\371\002\n\005today\030\003 \001(\tB\342\002\222A\336\0022\315\002The " +
-      "server\'s current UTC calendar date, as Y" +
-      "YYY-MM-DD. Deliveries on this day are st" +
-      "ill being metered, so its count grows un" +
-      "til the day ends. The readable window an" +
-      "d any clamping of `from` and `to` are me" +
-      "asured from this date. Returned so a cli" +
-      "ent tells the day in progress apart from" +
-      " completed days without relying on its o" +
-      "wn clock.J\014\"2026-10-31\"R\005today\022\201\004\n\004days\030" +
-      "\004 \003(\0132%.scalekit.v1.triggers.TriggerUsag" +
-      "eDayB\305\003\222A\301\0032\276\003One entry per UTC day with" +
-      "in the range read (`from`..`to`) that ha" +
-      "s metered deliveries, oldest first. A da" +
-      "y in that range with none is absent rath" +
-      "er than listed as zero, so a client that" +
-      " needs a continuous series fills the mis" +
-      "sing days itself, over the returned `fro" +
-      "m` and `to` rather than the range it req" +
-      "uested. Days outside the range read were" +
-      " not read and must not be drawn as zero." +
-      " Always empty for `period=24h`, whose co" +
-      "unts are in `hours`.R\004days\022\212\001\n\006period\030\005 " +
-      "\001(\tBr\222Ao2fThe `period` the request asked" +
-      " for: `24h`, `7d` or `30d`. Empty when t" +
-      "he request used `from` and `to`.J\005\"24h\"R" +
-      "\006period\022\233\003\n\006bucket\030\006 \001(\0162(.scalekit.v1.t" +
-      "riggers.TriggerUsageBucketB\330\002\222A\324\0022\264\002What" +
-      " each entry counts. `TRIGGER_USAGE_BUCKE" +
-      "T_HOUR` for `period=24h`, whose counts a" +
-      "re in `hours`. `TRIGGER_USAGE_BUCKET_DAY" +
-      "` for `period=7d` and `period=30d`, whos" +
-      "e counts are in `days`. `TRIGGER_USAGE_B" +
-      "UCKET_UNSPECIFIED` when the request used" +
-      " `from` and `to`; those counts are alway" +
-      "s by UTC day, in `days`.J\033\"TRIGGER_USAGE" +
-      "_BUCKET_HOUR\"R\006bucket\022\345\003\n\005hours\030\007 \003(\0132&." +
-      "scalekit.v1.triggers.TriggerUsageHourB\246\003" +
-      "\222A\242\0032\237\003Only for `period=24h`, and empty " +
-      "otherwise. One entry per UTC clock hour " +
-      "that has metered deliveries, oldest firs" +
-      "t, among the 24 hours from 23 hours befo" +
-      "re `current_hour` through `current_hour`" +
-      ". An hour in that range with none is abs" +
-      "ent rather than listed as zero, so a cli" +
-      "ent that needs a continuous series fills" +
-      " the missing hours itself over those 24 " +
-      "hours. Hours outside them were not read " +
-      "and must not be drawn.R\005hours\022\223\003\n\014curren" +
-      "t_hour\030\010 \001(\tB\357\002\222A\353\0022\320\002Only for `period=2" +
-      "4h`, and empty otherwise. The start of t" +
-      "he UTC clock hour in progress on the ser" +
-      "ver, as an RFC 3339 timestamp in UTC (`Z" +
-      "`). It is the last of the 24 hours `hour" +
-      "s` covers, and its count grows until the" +
-      " hour ends. Returned so a client lays ou" +
-      "t the 24 hours and marks the one in prog" +
-      "ress without relying on its own clock.J\026" +
-      "\"2026-10-14T18:00:00Z\"R\013currentHour\"\350\003\n\020" +
-      "TriggerUsageHour\022\343\001\n\005start\030\001 \001(\tB\314\001\222A\310\0012" +
-      "\255\001The start of the UTC clock hour, as an" +
-      " RFC 3339 timestamp in UTC (`Z`) with ze" +
-      "ro minutes and seconds. The hour runs fr" +
-      "om `start` up to, not including, `start`" +
-      " plus one hour.J\026\"2026-10-14T17:00:00Z\"R" +
-      "\005start\022\355\001\n\005units\030\002 \001(\003B\326\001\222A\322\0012\313\001Trigger " +
-      "deliveries Metronome metered for this en" +
-      "vironment in this hour: one for each tri" +
-      "gger event sent to one receiving endpoin" +
-      "t. Always greater than zero; an hour wit" +
-      "h none is left out of the response.J\00238R" +
-      "\005units\"\337\002\n\017TriggerUsageDay\022L\n\004date\030\001 \001(\t" +
-      "B8\222A52%The UTC calendar date, as YYYY-MM" +
-      "-DD.J\014\"2026-10-08\"R\004date\022\353\001\n\005units\030\002 \001(\003" +
-      "B\324\001\222A\320\0012\310\001Trigger deliveries Metronome m" +
-      "etered for this environment on this day:" +
-      " one for each trigger event sent to one " +
-      "receiving endpoint. Always greater than " +
-      "zero; a day with none is left out of the" +
-      " response.J\003447R\005unitsJ\004\010\003\020\004R\nupdated_at" +
-      "\"\213\020\n\026TriggerIngressEndpoint\022,\n\002id\030\001 \001(\tB" +
-      "\034\222A\031J\027\"tie_28128748834787840\"R\002id\022B\n\rcon" +
-      "nection_id\030\002 \001(\tB\035\222A\032J\030\"conn_28128748834" +
-      "787840\"R\014connectionId\022\364\002\n\003url\030\003 \001(\tB\341\002\222A" +
-      "\335\0022\235\002The URL to paste into the provider\'" +
-      "s app configuration. Unguessable from an" +
-      "y other connection\'s, and returned wheth" +
-      "er or not a signing secret has been set " +
-      "\342\200\224 a customer needs to see it while col" +
-      "lecting the secret, and withholding it w" +
-      "ould leave the setup order impossible to" +
-      " complete.J;\"https://api.scalekit.com/tr" +
-      "iggers/v1/tik_9f2c1d4b8a3e5f70\"R\003url\022\244\002\n" +
-      "\031signing_secret_configured\030\004 \001(\010B\347\001\222A\343\0012" +
-      "\340\001Whether a signing secret is stored. Wh" +
-      "ile false the provider\'s own URL verific" +
-      "ation will fail and every event is answe" +
-      "red with a retry request rather than a r" +
-      "ejection, so no traffic is lost while th" +
-      "e secret is still missing.R\027signingSecre" +
-      "tConfigured\022\265\002\n\025masked_signing_secret\030\005 " +
-      "\001(\tB\200\002\222A\374\0012\331\001The stored secret with all " +
-      "but its last four characters replaced. P" +
-      "resent only when one is configured. Enou" +
-      "gh to confirm which secret is stored aga" +
-      "inst what the provider\'s console shows, " +
-      "and never enough to sign with.J\036\"*******" +
-      "*****************a4f9\"R\023maskedSigningSec" +
-      "ret\022\213\002\n\024rotation_in_progress\030\006 \001(\010B\330\001\222A\324" +
-      "\0012\321\001Whether the previous signing secret " +
-      "is still being accepted alongside the cu" +
-      "rrent one. True from the moment a second" +
-      " secret is set until the rotation is con" +
-      "firmed, or until the previous secret\'s e" +
-      "xpiry passes.R\022rotationInProgress\022\244\002\n\"pr" +
-      "evious_signing_secret_expires_at\030\007 \001(\0132\032" +
-      ".google.protobuf.TimestampB\273\001\222A\267\0012\264\001When" +
-      " the previous secret stops being accepte" +
-      "d even if the rotation is never confirme" +
-      "d. The backstop that stops an abandoned " +
-      "rotation leaving a superseded secret val" +
-      "id indefinitely.R\036previousSigningSecretE",
-      "xpiresAt\022\363\002\n\032signing_secret_rotation_id\030" +
-      "\010 \001(\003B\265\002\222A\261\0022\253\002Identifies the current si" +
-      "gning-secret rotation. Zero when none ha" +
-      "s ever started. Pass this value back to " +
-      "ConfirmTriggerSigningSecretRotation to c" +
-      "onfirm THIS specific rotation \342\200\224 a valu" +
-      "e naming a rotation that has since been " +
-      "superseded by a newer one is refused rat" +
-      "her than confirming the wrong one.J\0013R\027s" +
-      "igningSecretRotationId\"U\n GetTriggerIngr" +
-      "essEndpointRequest\0221\n\rconnection_id\030\001 \001(" +
-      "\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\"X\n#CreateT" +
-      "riggerIngressEndpointRequest\0221\n\rconnecti" +
-      "on_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\"" +
-      "\324\003\n\036SetTriggerSigningSecretRequest\0221\n\rco" +
-      "nnection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connect" +
-      "ionId\022\376\002\n\016signing_secret\030\002 \001(\tB\326\002\200\001\001\222A\302\002" +
-      "2\277\002The secret the provider signs its eve" +
-      "nts with, copied from the provider\'s app" +
-      " configuration. For Slack this is the Si" +
-      "gning Secret under Basic Information, no" +
-      "t an API token. Between 8 and 4096 chara" +
-      "cters. For Gong, the RSA public key show" +
-      "n by \'Show public key\'. Never returned b" +
-      "y any endpoint and never written to a lo" +
-      "g.\340A\002\272H\007r\005\020\010\030\200 R\rsigningSecret\"\351\004\n*Confi" +
-      "rmTriggerSigningSecretRotationRequest\0221\n" +
-      "\rconnection_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014conn" +
-      "ectionId\022\207\004\n\032signing_secret_rotation_id\030" +
-      "\002 \001(\003B\311\003\222A\302\0032\274\003The rotation to confirm, " +
-      "from the signing_secret_rotation_id a pr" +
-      "ior SetTriggerSigningSecret or GetTrigge" +
-      "rIngressEndpoint call returned. Required" +
-      " whenever a rotation is actually in prog" +
-      "ress - a value that does not match the e" +
-      "ndpoint\'s current rotation is refused, r" +
-      "ather than confirming a rotation the cal" +
-      "ler was not actually looking at. Omit on" +
-      "ly when confirming with no rotation in p" +
-      "rogress, which is already a no-op regard" +
-      "less of this value.J\0013\340A\001R\027signingSecret" +
-      "RotationId\"\325\001\n#GenerateTriggerSigningSec" +
-      "retRequest\022\255\001\n\rconnection_id\030\001 \001(\tB\207\001\222Ax" +
-      "2\\The connection whose webhook URL recei" +
-      "ves the generated secret. Between 1 and " +
-      "64 characters.J\030\"conn_28128748834787840\"" +
-      "\340A\002\272H\006r\004\020\001\030@R\014connectionId\"\377\007\n$GenerateT" +
-      "riggerSigningSecretResponse\022\273\002\n\010endpoint" +
-      "\030\001 \001(\0132,.scalekit.v1.triggers.TriggerIng" +
-      "ressEndpointB\360\001\222A\354\0012\351\001The connection\'s i" +
-      "ngress endpoint after the secret was sto" +
-      "red, rendered exactly as GetTriggerIngre" +
-      "ssEndpoint renders it: the secret appear" +
-      "s here only in masked form, and rotation" +
-      "_in_progress is true when this call star" +
-      "ted a rotation.R\010endpoint\022\371\002\n\016signing_se" +
-      "cret\030\002 \001(\tB\321\002\200\001\001\222A\312\0022\307\002The generated sec" +
-      "ret, in plain text. Returned only in thi" +
-      "s response and never again by any endpoi" +
-      "nt, nor written to a log. The provider p" +
-      "resents it back on every event in exactl" +
-      "y one of three ways: an `Authorization: " +
-      "Bearer <secret>` header, the `X-Scalekit" +
-      "-Webhook-Secret` header, or the final pa" +
-      "th segment of url_with_secret.R\rsigningS" +
-      "ecret\022\234\002\n\017url_with_secret\030\003 \001(\tB\363\001\200\001\001\222A\354" +
-      "\0012\351\001endpoint.url with the secret appende" +
-      "d as a final path segment. Paste this in" +
-      "to the provider\'s console when the provi" +
-      "der cannot send a custom header. It is a" +
-      "s sensitive as signing_secret and is lik" +
-      "ewise returned only in this response.R\ru" +
-      "rlWithSecret\"\214\t\n\035SyncTriggerDefinitionsR" +
-      "equest\022\243\001\n\010provider\030\001 \001(\tB\206\001\222Aw2lThe con" +
-      "nector folder name this batch belongs to" +
-      ", exactly as authored in the connector r" +
-      "epository, lowercase.J\007\"slack\"\340A\002\272H\006r\004\020\001" +
-      "\030@R\010provider\022\362\002\n\013definitions\030\002 \003(\0132\027.goo" +
-      "gle.protobuf.StructB\266\002\222A\262\0022\257\002Every trigg" +
-      "er definition file this provider current" +
-      "ly declares, as authored JSON, verbatim." +
-      " Sent in full on every sync, never a par" +
-      "tial or changed-files-only set, since th" +
-      "is call replaces the provider\'s catalogu" +
-      "e rather than merging into it. May be em" +
-      "pty, meaning the connector now declares " +
-      "no triggers.R\013definitions\022\317\004\n\021provider_m" +
-      "etadata\030\003 \001(\0132\027.google.protobuf.StructB\210" +
-      "\004\222A\204\0042\201\004The connector\'s own provider fil" +
-      "e, verbatim, when the connector reposito" +
-      "ry has one. Only its triggers.identity b" +
-      "lock is read, to capture the paths that " +
-      "resolve the provider\'s OAuth credential-" +
-      "exchange (token endpoint) response to a " +
-      "tenant and, where the provider distingui" +
-      "shes one, an authorizing user - a differ" +
-      "ent document from an inbound webhook eve" +
-      "nt body. Omit this field entirely to lea" +
-      "ve a previously stored identity untouche" +
-      "d; send the provider file with no trigge" +
-      "rs.identity block to explicitly clear it" +
-      ".R\020providerMetadata\"\237\005\n\036SyncTriggerDefin" +
-      "itionsResponse\022\032\n\010provider\030\001 \001(\tR\010provid" +
-      "er\022M\n\tsubmitted\030\002 \001(\005B/\222A,2*How many def" +
-      "initions this request carried.R\tsubmitte" +
-      "d\022\276\001\n\006stored\030\003 \001(\005B\245\001\222A\241\0012\236\001How many of " +
-      "the submitted definitions were valid, no" +
-      "n-draft, and written. The difference bet" +
-      "ween submitted and stored is exactly the" +
-      " length of skipped_drafts.R\006stored\022\275\001\n\016s" +
-      "kipped_drafts\030\004 \003(\tB\225\001\222A\221\0012\216\001Names of de" +
-      "finitions that were accepted but not sto" +
-      "red because they are marked draft - auth" +
-      "ored, but not yet confirmed against thei" +
-      "r provider.R\rskippedDrafts\022\220\001\n\021identity_" +
-      "declared\030\005 \001(\010Bc\222A`2^Whether provider_me" +
-      "tadata carried a triggers.identity block" +
-      " that was stored for this provider.R\020ide" +
-      "ntityDeclared\"\355\002\n,ListTriggerDeliveryAtt" +
-      "emptsByEndpointRequest\022{\n\013endpoint_id\030\001 " +
-      "\001(\tBZ\222AQ29ID of the trigger delivery end" +
-      "point to list attempts for.J\024\"ep_1234567" +
-      "89012345\"\272H\003\310\001\001R\nendpointId\022\277\001\n\tpage_siz" +
-      "e\030\002 \001(\rB\241\001\222A\235\0012\226\001Maximum number of attem" +
-      "pts to return, newest first. Defaults to" +
-      " 20 when omitted or zero; a larger value" +
-      " than 100 is capped at 100 rather than r" +
-      "efused.J\00220R\010pageSize\"\274\001\n-ListTriggerDel" +
-      "iveryAttemptsByEndpointResponse\022\212\001\n\010atte" +
-      "mpts\030\001 \003(\0132,.scalekit.v1.triggers.Trigge" +
-      "rDeliveryAttemptB@\222A=2;The endpoint\'s mo" +
-      "st recent delivery attempts, newest firs" +
-      "t.R\010attempts\"\350\017\n&ListTriggerDeliveriesBy" +
-      "EndpointRequest\022\243\001\n\013endpoint_id\030\001 \001(\tB\201\001" +
-      "\222Aq2MID of the trigger delivery endpoint" +
-      " to list deliveries for. 1-256 character" +
-      "s.J \"ep_2yAqUuFkqbL5nXvC7HhWJRY6Gg9\"\340A\002\272" +
-      "H\007r\005\020\001\030\200\002R\nendpointId\022\304\001\n\tpage_size\030\002 \001(" +
-      "\rB\246\001\222A\237\0012\230\001Maximum number of deliveries " +
-      "to return, newest first. Defaults to 20 " +
-      "when omitted or zero; a larger value tha" +
-      "n 100 is capped at 100 rather than refus" +
-      "ed.J\00220\340A\001R\010pageSize\022\205\003\n\npage_token\030\003 \001(" +
-      "\tB\345\002\222A\326\0022\323\002The next_page_token from a pr" +
-      "evious response, to read the next page o" +
-      "f older deliveries. Omit it to read the " +
-      "newest page. A token is bound to the env" +
-      "ironment, the endpoint and the filters i" +
-      "t was issued with: a token sent with a d" +
-      "ifferent endpoint or different filters i" +
-      "s refused rather than mixing two result " +
-      "sets. At most 1024 characters.\340A\001\272H\005r\003\030\200" +
-      "\010R\tpageToken\022\345\001\n\006status\030\004 \001(\0162+.scalekit" +
-      ".v1.triggers.TriggerDeliveryStatusB\237\001\222A\230" +
-      "\0012tNarrows the list to deliveries in thi" +
-      "s state. Omit it, or send TRIGGER_DELIVE" +
-      "RY_STATUS_UNSPECIFIED, for every state.J" +
-      " \"TRIGGER_DELIVERY_STATUS_FAILED\"\340A\001R\006st" +
-      "atus\022\307\002\n\007channel\030\005 \001(\tB\254\002\222A\236\0022\201\002Narrows " +
-      "the list to deliveries of events from on" +
-      "e connection (a `conn_` ID) or one trigg" +
-      "er subscription (a `trgs_` ID). The ID m" +
-      "ust exist in this environment; any other" +
-      " value is refused before the trigger del" +
-      "ivery application is read. At most 64 ch" +
-      "aracters.J\030\"conn_28128748834787840\"\340A\001\272H" +
-      "\004r\002\030@R\007channel\022\322\002\n\005after\030\006 \001(\0132\032.google." +
-      "protobuf.TimestampB\237\002\222A\230\0022\225\002Only deliver" +
-      "ies of events created after this instant" +
-      ". Omit it to read back to the oldest ret" +
-      "ained delivery. Deliveries are kept for " +
-      "90 days, so a value earlier than that is" +
-      " moved forward to the start of the retai" +
-      "ned window. Refused when later than `bef" +
-      "ore`. Read to the second.\340A\001R\005after\022\301\002\n\006" +
-      "before\030\007 \001(\0132\032.google.protobuf.Timestamp" +
-      "B\214\002\222A\205\0022\202\002Only deliveries of events crea" +
-      "ted before this instant. Omit it to star" +
-      "t from the newest delivery. A value late" +
-      "r than the current time is treated as th" +
-      "e current time. With `after`, reads a ti" +
-      "me range; the list stays newest first wi" +
-      "thin it. Read to the second.\340A\001R\006before\"" +
-      "\212\003\n\'ListTriggerDeliveriesByEndpointRespo" +
-      "nse\022\227\001\n\ndeliveries\030\001 \003(\0132%.scalekit.v1.t" +
-      "riggers.TriggerDeliveryBP\222AM2KOne page o" +
-      "f the endpoint\'s deliveries that match t" +
-      "he filters, newest first.R\ndeliveries\022\304\001" +
-      "\n\017next_page_token\030\002 \001(\tB\233\001\222A\227\0012\224\001Pass th" +
-      "is as page_token, with the same endpoint" +
-      "_id and filters, to read the next page o" +
-      "f older deliveries. Empty when there are" +
-      " no older deliveries.R\rnextPageToken\"\237\021\n" +
-      "\017TriggerDelivery\022\210\001\n\006msg_id\030\001 \001(\tBq\222An2I" +
-      "Message ID of the event, sent to the end" +
-      "point as the `webhook-id` header.J!\"msg_" +
-      "2yAqUxVq4mTt8jHZ3fWbKcN1Pd0\"R\005msgId\022\324\001\n\010" +
-      "event_id\030\002 \001(\tB\270\001\222A\264\0012rEvent ID of the e" +
-      "vent: the payload\'s `dedupe_key` and `co" +
-      "rrelation_id`. Empty when the event was " +
-      "sent without one.J>\"ca_5F281287488347878" +
-      "40.trgs_5F28128748834787841.Ev07ABCDEF12" +
-      "\"R\007eventId\022\214\001\n\021message_timestamp\030\003 \001(\0132\032" +
-      ".google.protobuf.TimestampBC\222A@2>When th" +
-      "e event was handed to the trigger delive" +
-      "ry application.R\020messageTimestamp\022\233\001\n\006st" +
-      "atus\030\004 \001(\0162+.scalekit.v1.triggers.Trigge" +
-      "rDeliveryStatusBV\222AS2-The delivery\'s sta" +
-      "te across all its attempts.J\"\"TRIGGER_DE" +
-      "LIVERY_STATUS_RETRYING\"R\006status\022\253\001\n\017next" +
-      "_attempt_at\030\005 \001(\0132\032.google.protobuf.Time" +
-      "stampBg\222Ad2bWhen the next attempt is sch" +
-      "eduled. Present only while status is TRI" +
-      "GGER_DELIVERY_STATUS_RETRYING.R\rnextAtte" +
-      "mptAt\022\321\001\n\017subscription_id\030\006 \001(\tB\247\001\222A\243\0012\206" +
-      "\001ID of the trigger subscription that sen" +
-      "t the event. Present even after the subs" +
-      "cription is deleted. Empty when the even" +
-      "t carries none.J\030\"trgs_28128748834787841" +
-      "\"R\016subscriptionId\022\264\001\n\014trigger_name\030\007 \001(\t" +
-      "B\220\001\222A\214\0012rKey of the trigger that fired, " +
-      "as the subscription was created with. Em" +
-      "pty when the subscription no longer exis" +
-      "ts.J\026\"slack_message_posted\"R\013triggerName" +
-      "\022\320\002\n\014trigger_mode\030\010 \001(\0162!.scalekit.v1.tr" +
-      "iggers.TriggerModeB\211\002\222A\205\0022\367\001How the trig" +
-      "ger detects events, from the newest vers" +
-      "ion of its definition: WEBHOOK or POLL. " +
-      "The trigger\'s mode now, not a record of " +
-      "how this one event was detected. TRIGGER" +
+      "date and must not be more than 30 days b" +
+      "efore today\'s UTC date. A date after tod" +
+      "ay\'s UTC date is clamped to today.J\014\"202" +
+      "6-10-31\"\272H\032r\0252\023^\\d{4}-\\d{2}-\\d{2}$\330\001\001R\002t" +
+      "o\022\350\003\n\006period\030\003 \001(\tB\317\003\222A\265\0032\232\003A preset per" +
+      "iod ending now, sent instead of `from` a" +
+      "nd `to`: exactly `24h`, `7d` or `30d`, l" +
+      "owercase. `24h` reads hourly counts for " +
+      "the 24 UTC clock hours ending with the h" +
+      "our in progress. `7d` and `30d` read dai" +
+      "ly counts for the UTC calendar days endi" +
+      "ng with today\'s UTC date: the week endin" +
+      "g today, or the 30 days ending today. Le" +
+      "ave `from` and `to` empty when this is s" +
+      "et; when it is not, both are required.J\005" +
+      "\"24h\"\362\002\00324h\362\002\0027d\362\002\00330d\272H\023r\016R\00324hR\0027dR\00330" +
+      "d\330\001\001R\006period:\354\002\272H\350\002\032\211\001\n#trigger_usage_pe" +
+      "riod_excludes_range\022)period cannot be co" +
+      "mbined with from or to\0327this.period == \'" +
+      "\' || (this.from == \'\' && this.to == \'\')\032" +
+      "o\n\033trigger_usage_from_required\022*from is " +
+      "required, as a YYYY-MM-DD UTC date\032$this" +
+      ".period != \'\' || this.from != \'\'\032i\n\031trig" +
+      "ger_usage_to_required\022(to is required, a" +
+      "s a YYYY-MM-DD UTC date\032\"this.period != " +
+      "\'\' || this.to != \'\'\"\222\027\n\027GetTriggerUsageR" +
+      "esponse\022\350\002\n\004from\030\001 \001(\tB\323\002\222A\317\0022\276\002First UT" +
+      "C calendar date of the range read, as YY" +
+      "YY-MM-DD. For a `from` and `to` request," +
+      " the requested `from`, or the first day " +
+      "of the readable window, 30 days before `" +
+      "today`, when the request started earlier" +
+      ". For a `period` request, the UTC date o" +
+      "f the first hour (`24h`) or the first da" +
+      "y (`7d`, `30d`) of the period.J\014\"2026-10" +
+      "-01\"R\004from\022\342\001\n\002to\030\002 \001(\tB\321\001\222A\315\0012\274\001Last UT" +
+      "C calendar date of the range read, as YY" +
+      "YY-MM-DD. For a `from` and `to` request," +
+      " the requested `to`, or `today` when the" +
+      " request ended later. For a `period` req" +
+      "uest, always `today`.J\014\"2026-10-31\"R\002to\022" +
+      "\371\002\n\005today\030\003 \001(\tB\342\002\222A\336\0022\315\002The server\'s cu" +
+      "rrent UTC calendar date, as YYYY-MM-DD. " +
+      "Deliveries on this day are still being m" +
+      "etered, so its count grows until the day" +
+      " ends. The readable window and any clamp" +
+      "ing of `from` and `to` are measured from" +
+      " this date. Returned so a client tells t" +
+      "he day in progress apart from completed " +
+      "days without relying on its own clock.J\014" +
+      "\"2026-10-31\"R\005today\022\201\004\n\004days\030\004 \003(\0132%.sca" +
+      "lekit.v1.triggers.TriggerUsageDayB\305\003\222A\301\003" +
+      "2\276\003One entry per UTC day within the rang" +
+      "e read (`from`..`to`) that has metered d" +
+      "eliveries, oldest first. A day in that r" +
+      "ange with none is absent rather than lis" +
+      "ted as zero, so a client that needs a co" +
+      "ntinuous series fills the missing days i" +
+      "tself, over the returned `from` and `to`" +
+      " rather than the range it requested. Day" +
+      "s outside the range read were not read a" +
+      "nd must not be drawn as zero. Always emp" +
+      "ty for `period=24h`, whose counts are in" +
+      " `hours`.R\004days\022\212\001\n\006period\030\005 \001(\tBr\222Ao2fT" +
+      "he `period` the request asked for: `24h`" +
+      ", `7d` or `30d`. Empty when the request " +
+      "used `from` and `to`.J\005\"24h\"R\006period\022\233\003\n" +
+      "\006bucket\030\006 \001(\0162(.scalekit.v1.triggers.Tri" +
+      "ggerUsageBucketB\330\002\222A\324\0022\264\002What each entry" +
+      " counts. `TRIGGER_USAGE_BUCKET_HOUR` for" +
+      " `period=24h`, whose counts are in `hour" +
+      "s`. `TRIGGER_USAGE_BUCKET_DAY` for `peri" +
+      "od=7d` and `period=30d`, whose counts ar" +
+      "e in `days`. `TRIGGER_USAGE_BUCKET_UNSPE" +
+      "CIFIED` when the request used `from` and" +
+      " `to`; those counts are always by UTC da" +
+      "y, in `days`.J\033\"TRIGGER_USAGE_BUCKET_HOU" +
+      "R\"R\006bucket\022\345\003\n\005hours\030\007 \003(\0132&.scalekit.v1" +
+      ".triggers.TriggerUsageHourB\246\003\222A\242\0032\237\003Only" +
+      " for `period=24h`, and empty otherwise. " +
+      "One entry per UTC clock hour that has me" +
+      "tered deliveries, oldest first, among th" +
+      "e 24 hours from 23 hours before `current" +
+      "_hour` through `current_hour`. An hour i" +
+      "n that range with none is absent rather " +
+      "than listed as zero, so a client that ne" +
+      "eds a continuous series fills the missin" +
+      "g hours itself over those 24 hours. Hour" +
+      "s outside them were not read and must no" +
+      "t be drawn.R\005hours\022\223\003\n\014current_hour\030\010 \001(" +
+      "\tB\357\002\222A\353\0022\320\002Only for `period=24h`, and em" +
+      "pty otherwise. The start of the UTC cloc" +
+      "k hour in progress on the server, as an " +
+      "RFC 3339 timestamp in UTC (`Z`). It is t" +
+      "he last of the 24 hours `hours` covers, " +
+      "and its count grows until the hour ends." +
+      " Returned so a client lays out the 24 ho" +
+      "urs and marks the one in progress withou" +
+      "t relying on its own clock.J\026\"2026-10-14" +
+      "T18:00:00Z\"R\013currentHour\"\350\003\n\020TriggerUsag" +
+      "eHour\022\343\001\n\005start\030\001 \001(\tB\314\001\222A\310\0012\255\001The start" +
+      " of the UTC clock hour, as an RFC 3339 t" +
+      "imestamp in UTC (`Z`) with zero minutes " +
+      "and seconds. The hour runs from `start` " +
+      "up to, not including, `start` plus one h" +
+      "our.J\026\"2026-10-14T17:00:00Z\"R\005start\022\355\001\n\005" +
+      "units\030\002 \001(\003B\326\001\222A\322\0012\313\001Trigger deliveries " +
+      "Metronome metered for this environment i" +
+      "n this hour: one for each trigger event " +
+      "sent to one receiving endpoint. Always g" +
+      "reater than zero; an hour with none is l" +
+      "eft out of the response.J\00238R\005units\"\337\002\n\017" +
+      "TriggerUsageDay\022L\n\004date\030\001 \001(\tB8\222A52%The " +
+      "UTC calendar date, as YYYY-MM-DD.J\014\"2026" +
+      "-10-08\"R\004date\022\353\001\n\005units\030\002 \001(\003B\324\001\222A\320\0012\310\001T" +
+      "rigger deliveries Metronome metered for " +
+      "this environment on this day: one for ea" +
+      "ch trigger event sent to one receiving e" +
+      "ndpoint. Always greater than zero; a day" +
+      " with none is left out of the response.J" +
+      "\003447R\005unitsJ\004\010\003\020\004R\nupdated_at\"\313\023\n\026Trigge" +
+      "rIngressEndpoint\022,\n\002id\030\001 \001(\tB\034\222A\031J\027\"tie_" +
+      "28128748834787840\"R\002id\022B\n\rconnection_id\030" +
+      "\002 \001(\tB\035\222A\032J\030\"conn_28128748834787840\"R\014co" +
+      "nnectionId\022\364\002\n\003url\030\003 \001(\tB\341\002\222A\335\0022\235\002The UR" +
+      "L to paste into the provider\'s app confi" +
+      "guration. Unguessable from any other con" +
+      "nection\'s, and returned whether or not a" +
+      " signing secret has been set \342\200\224 a custo" +
+      "mer needs to see it while collecting the",
+      " secret, and withholding it would leave " +
+      "the setup order impossible to complete.J" +
+      ";\"https://api.scalekit.com/triggers/v1/t" +
+      "ik_9f2c1d4b8a3e5f70\"R\003url\022\244\002\n\031signing_se" +
+      "cret_configured\030\004 \001(\010B\347\001\222A\343\0012\340\001Whether a" +
+      " signing secret is stored. While false t" +
+      "he provider\'s own URL verification will " +
+      "fail and every event is answered with a " +
+      "retry request rather than a rejection, s" +
+      "o no traffic is lost while the secret is" +
+      " still missing.R\027signingSecretConfigured" +
+      "\022\265\002\n\025masked_signing_secret\030\005 \001(\tB\200\002\222A\374\0012" +
+      "\331\001The stored secret with all but its las" +
+      "t four characters replaced. Present only" +
+      " when one is configured. Enough to confi" +
+      "rm which secret is stored against what t" +
+      "he provider\'s console shows, and never e" +
+      "nough to sign with.J\036\"******************" +
+      "******a4f9\"R\023maskedSigningSecret\022\213\002\n\024rot" +
+      "ation_in_progress\030\006 \001(\010B\330\001\222A\324\0012\321\001Whether" +
+      " the previous signing secret is still be" +
+      "ing accepted alongside the current one. " +
+      "True from the moment a second secret is " +
+      "set until the rotation is confirmed, or " +
+      "until the previous secret\'s expiry passe" +
+      "s.R\022rotationInProgress\022\244\002\n\"previous_sign" +
+      "ing_secret_expires_at\030\007 \001(\0132\032.google.pro" +
+      "tobuf.TimestampB\273\001\222A\267\0012\264\001When the previo" +
+      "us secret stops being accepted even if t" +
+      "he rotation is never confirmed. The back" +
+      "stop that stops an abandoned rotation le" +
+      "aving a superseded secret valid indefini" +
+      "tely.R\036previousSigningSecretExpiresAt\022\363\002" +
+      "\n\032signing_secret_rotation_id\030\010 \001(\003B\265\002\222A\261" +
+      "\0022\253\002Identifies the current signing-secre" +
+      "t rotation. Zero when none has ever star" +
+      "ted. Pass this value back to ConfirmTrig" +
+      "gerSigningSecretRotation to confirm THIS" +
+      " specific rotation \342\200\224 a value naming a " +
+      "rotation that has since been superseded " +
+      "by a newer one is refused rather than co" +
+      "nfirming the wrong one.J\0013R\027signingSecre" +
+      "tRotationId\022\275\001\n\024connected_account_id\030\t \001" +
+      "(\tB\212\001\222A\206\0012nThe connected account this UR" +
+      "L delivers to, when scope is ACCOUNT. Em" +
+      "pty for the connection\'s own webhook URL" +
+      ".J\024\"ca_123456789012345\"R\022connectedAccoun" +
+      "tId\022\375\001\n\005scope\030\n \001(\0162*.scalekit.v1.trigge" +
+      "rs.TriggerDeliveryScopeB\272\001\222A\266\0012\245\001CONNECT" +
+      "ION for the connection\'s webhook URL. AC" +
+      "COUNT for one connected account\'s own UR" +
+      "L: every event posted to it is delivered" +
+      " only to that account\'s subscriptions.J\014" +
+      "\"CONNECTION\"R\005scope\"\343\003\n GetTriggerIngres" +
+      "sEndpointRequest\0221\n\rconnection_id\030\001 \001(\tB" +
+      "\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\022\213\003\n\024connecte" +
+      "d_account_id\030\002 \001(\tB\330\002\222A\312\0022\261\002Connected ac" +
+      "count whose own webhook URL this acts on" +
+      ", for a trigger delivered through one UR" +
+      "L per connected account (ingress_per_acc" +
+      "ount is true on the trigger). Omit it to" +
+      " act on the connection\'s webhook URL. An" +
+      " account that does not exist on this con" +
+      "nection in this environment is answered " +
+      "as not found.J\024\"ca_123456789012345\"\340A\001\272H" +
+      "\004r\002\030@R\022connectedAccountId\"\216\004\n#CreateTrig" +
+      "gerIngressEndpointRequest\0221\n\rconnection_" +
+      "id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId\022\263\003\n" +
+      "\024connected_account_id\030\002 \001(\tB\200\003\222A\362\0022\331\002Con" +
+      "nected account to create a webhook URL f" +
+      "or, for a trigger delivered through one " +
+      "URL per connected account (ingress_per_a" +
+      "ccount is true on the trigger). The acco" +
+      "unt must be active on this connection. O" +
+      "mit it to create the connection\'s webhoo" +
+      "k URL. An account that does not exist on" +
+      " this connection in this environment is " +
+      "answered as not found.J\024\"ca_123456789012" +
+      "345\"\340A\001\272H\004r\002\030@R\022connectedAccountId\"\342\006\n\036S" +
+      "etTriggerSigningSecretRequest\0221\n\rconnect" +
+      "ion_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionId" +
+      "\022\376\002\n\016signing_secret\030\002 \001(\tB\326\002\200\001\001\222A\302\0022\277\002Th" +
+      "e secret the provider signs its events w" +
+      "ith, copied from the provider\'s app conf" +
+      "iguration. For Slack this is the Signing" +
+      " Secret under Basic Information, not an " +
+      "API token. Between 8 and 4096 characters" +
+      ". For Gong, the RSA public key shown by " +
+      "\'Show public key\'. Never returned by any" +
+      " endpoint and never written to a log.\340A\002" +
+      "\272H\007r\005\020\010\030\200 R\rsigningSecret\022\213\003\n\024connected_" +
+      "account_id\030\003 \001(\tB\330\002\222A\312\0022\261\002Connected acco" +
+      "unt whose own webhook URL this acts on, " +
+      "for a trigger delivered through one URL " +
+      "per connected account (ingress_per_accou" +
+      "nt is true on the trigger). Omit it to a" +
+      "ct on the connection\'s webhook URL. An a" +
+      "ccount that does not exist on this conne" +
+      "ction in this environment is answered as" +
+      " not found.J\024\"ca_123456789012345\"\340A\001\272H\004r" +
+      "\002\030@R\022connectedAccountId\"\367\007\n*ConfirmTrigg" +
+      "erSigningSecretRotationRequest\0221\n\rconnec" +
+      "tion_id\030\001 \001(\tB\014\340A\002\272H\006r\004\020\001\030@R\014connectionI" +
+      "d\022\207\004\n\032signing_secret_rotation_id\030\002 \001(\003B\311" +
+      "\003\222A\302\0032\274\003The rotation to confirm, from th" +
+      "e signing_secret_rotation_id a prior Set" +
+      "TriggerSigningSecret or GetTriggerIngres" +
+      "sEndpoint call returned. Required whenev" +
+      "er a rotation is actually in progress - " +
+      "a value that does not match the endpoint" +
+      "\'s current rotation is refused, rather t" +
+      "han confirming a rotation the caller was" +
+      " not actually looking at. Omit only when" +
+      " confirming with no rotation in progress" +
+      ", which is already a no-op regardless of" +
+      " this value.J\0013\340A\001R\027signingSecretRotatio" +
+      "nId\022\213\003\n\024connected_account_id\030\003 \001(\tB\330\002\222A\312" +
+      "\0022\261\002Connected account whose own webhook " +
+      "URL this acts on, for a trigger delivere" +
+      "d through one URL per connected account " +
+      "(ingress_per_account is true on the trig" +
+      "ger). Omit it to act on the connection\'s" +
+      " webhook URL. An account that does not e" +
+      "xist on this connection in this environm" +
+      "ent is answered as not found.J\024\"ca_12345" +
+      "6789012345\"\340A\001\272H\004r\002\030@R\022connectedAccountI" +
+      "d\"\343\004\n#GenerateTriggerSigningSecretReques" +
+      "t\022\255\001\n\rconnection_id\030\001 \001(\tB\207\001\222Ax2\\The con" +
+      "nection whose webhook URL receives the g" +
+      "enerated secret. Between 1 and 64 charac" +
+      "ters.J\030\"conn_28128748834787840\"\340A\002\272H\006r\004\020" +
+      "\001\030@R\014connectionId\022\213\003\n\024connected_account_" +
+      "id\030\002 \001(\tB\330\002\222A\312\0022\261\002Connected account whos" +
+      "e own webhook URL this acts on, for a tr" +
+      "igger delivered through one URL per conn" +
+      "ected account (ingress_per_account is tr" +
+      "ue on the trigger). Omit it to act on th" +
+      "e connection\'s webhook URL. An account t" +
+      "hat does not exist on this connection in" +
+      " this environment is answered as not fou" +
+      "nd.J\024\"ca_123456789012345\"\340A\001\272H\004r\002\030@R\022con" +
+      "nectedAccountId\"\377\007\n$GenerateTriggerSigni" +
+      "ngSecretResponse\022\273\002\n\010endpoint\030\001 \001(\0132,.sc" +
+      "alekit.v1.triggers.TriggerIngressEndpoin" +
+      "tB\360\001\222A\354\0012\351\001The connection\'s ingress endp" +
+      "oint after the secret was stored, render" +
+      "ed exactly as GetTriggerIngressEndpoint " +
+      "renders it: the secret appears here only" +
+      " in masked form, and rotation_in_progres" +
+      "s is true when this call started a rotat" +
+      "ion.R\010endpoint\022\371\002\n\016signing_secret\030\002 \001(\tB" +
+      "\321\002\200\001\001\222A\312\0022\307\002The generated secret, in pla" +
+      "in text. Returned only in this response " +
+      "and never again by any endpoint, nor wri" +
+      "tten to a log. The provider presents it " +
+      "back on every event in exactly one of th" +
+      "ree ways: an `Authorization: Bearer <sec" +
+      "ret>` header, the `X-Scalekit-Webhook-Se" +
+      "cret` header, or the final path segment " +
+      "of url_with_secret.R\rsigningSecret\022\234\002\n\017u" +
+      "rl_with_secret\030\003 \001(\tB\363\001\200\001\001\222A\354\0012\351\001endpoin" +
+      "t.url with the secret appended as a fina" +
+      "l path segment. Paste this into the prov" +
+      "ider\'s console when the provider cannot " +
+      "send a custom header. It is as sensitive" +
+      " as signing_secret and is likewise retur" +
+      "ned only in this response.R\rurlWithSecre" +
+      "t\"\214\t\n\035SyncTriggerDefinitionsRequest\022\243\001\n\010" +
+      "provider\030\001 \001(\tB\206\001\222Aw2lThe connector fold" +
+      "er name this batch belongs to, exactly a" +
+      "s authored in the connector repository, " +
+      "lowercase.J\007\"slack\"\340A\002\272H\006r\004\020\001\030@R\010provide" +
+      "r\022\362\002\n\013definitions\030\002 \003(\0132\027.google.protobu" +
+      "f.StructB\266\002\222A\262\0022\257\002Every trigger definiti" +
+      "on file this provider currently declares" +
+      ", as authored JSON, verbatim. Sent in fu" +
+      "ll on every sync, never a partial or cha" +
+      "nged-files-only set, since this call rep" +
+      "laces the provider\'s catalogue rather th" +
+      "an merging into it. May be empty, meanin" +
+      "g the connector now declares no triggers" +
+      ".R\013definitions\022\317\004\n\021provider_metadata\030\003 \001" +
+      "(\0132\027.google.protobuf.StructB\210\004\222A\204\0042\201\004The" +
+      " connector\'s own provider file, verbatim" +
+      ", when the connector repository has one." +
+      " Only its triggers.identity block is rea" +
+      "d, to capture the paths that resolve the" +
+      " provider\'s OAuth credential-exchange (t" +
+      "oken endpoint) response to a tenant and," +
+      " where the provider distinguishes one, a" +
+      "n authorizing user - a different documen" +
+      "t from an inbound webhook event body. Om" +
+      "it this field entirely to leave a previo" +
+      "usly stored identity untouched; send the" +
+      " provider file with no triggers.identity" +
+      " block to explicitly clear it.R\020provider" +
+      "Metadata\"\237\005\n\036SyncTriggerDefinitionsRespo" +
+      "nse\022\032\n\010provider\030\001 \001(\tR\010provider\022M\n\tsubmi" +
+      "tted\030\002 \001(\005B/\222A,2*How many definitions th" +
+      "is request carried.R\tsubmitted\022\276\001\n\006store" +
+      "d\030\003 \001(\005B\245\001\222A\241\0012\236\001How many of the submitt" +
+      "ed definitions were valid, non-draft, an" +
+      "d written. The difference between submit" +
+      "ted and stored is exactly the length of " +
+      "skipped_drafts.R\006stored\022\275\001\n\016skipped_draf" +
+      "ts\030\004 \003(\tB\225\001\222A\221\0012\216\001Names of definitions t" +
+      "hat were accepted but not stored because" +
+      " they are marked draft - authored, but n" +
+      "ot yet confirmed against their provider." +
+      "R\rskippedDrafts\022\220\001\n\021identity_declared\030\005 " +
+      "\001(\010Bc\222A`2^Whether provider_metadata carr" +
+      "ied a triggers.identity block that was s" +
+      "tored for this provider.R\020identityDeclar" +
+      "ed\"\355\002\n,ListTriggerDeliveryAttemptsByEndp" +
+      "ointRequest\022{\n\013endpoint_id\030\001 \001(\tBZ\222AQ29I" +
+      "D of the trigger delivery endpoint to li" +
+      "st attempts for.J\024\"ep_123456789012345\"\272H" +
+      "\003\310\001\001R\nendpointId\022\277\001\n\tpage_size\030\002 \001(\rB\241\001\222" +
+      "A\235\0012\226\001Maximum number of attempts to retu" +
+      "rn, newest first. Defaults to 20 when om" +
+      "itted or zero; a larger value than 100 i" +
+      "s capped at 100 rather than refused.J\00220" +
+      "R\010pageSize\"\274\001\n-ListTriggerDeliveryAttemp" +
+      "tsByEndpointResponse\022\212\001\n\010attempts\030\001 \003(\0132" +
+      ",.scalekit.v1.triggers.TriggerDeliveryAt" +
+      "temptB@\222A=2;The endpoint\'s most recent d" +
+      "elivery attempts, newest first.R\010attempt" +
+      "s\"\350\017\n&ListTriggerDeliveriesByEndpointReq" +
+      "uest\022\243\001\n\013endpoint_id\030\001 \001(\tB\201\001\222Aq2MID of " +
+      "the trigger delivery endpoint to list de" +
+      "liveries for. 1-256 characters.J \"ep_2yA" +
+      "qUuFkqbL5nXvC7HhWJRY6Gg9\"\340A\002\272H\007r\005\020\001\030\200\002R\n" +
+      "endpointId\022\304\001\n\tpage_size\030\002 \001(\rB\246\001\222A\237\0012\230\001" +
+      "Maximum number of deliveries to return, " +
+      "newest first. Defaults to 20 when omitte" +
+      "d or zero; a larger value than 100 is ca" +
+      "pped at 100 rather than refused.J\00220\340A\001R" +
+      "\010pageSize\022\205\003\n\npage_token\030\003 \001(\tB\345\002\222A\326\0022\323\002" +
+      "The next_page_token from a previous resp" +
+      "onse, to read the next page of older del" +
+      "iveries. Omit it to read the newest page" +
+      ". A token is bound to the environment, t" +
+      "he endpoint and the filters it was issue" +
+      "d with: a token sent with a different en" +
+      "dpoint or different filters is refused r" +
+      "ather than mixing two result sets. At mo" +
+      "st 1024 characters.\340A\001\272H\005r\003\030\200\010R\tpageToke" +
+      "n\022\345\001\n\006status\030\004 \001(\0162+.scalekit.v1.trigger" +
+      "s.TriggerDeliveryStatusB\237\001\222A\230\0012tNarrows " +
+      "the list to deliveries in this state. Om" +
+      "it it, or send TRIGGER_DELIVERY_STATUS_U" +
+      "NSPECIFIED, for every state.J \"TRIGGER_D" +
+      "ELIVERY_STATUS_FAILED\"\340A\001R\006status\022\307\002\n\007ch" +
+      "annel\030\005 \001(\tB\254\002\222A\236\0022\201\002Narrows the list to" +
+      " deliveries of events from one connectio" +
+      "n (a `conn_` ID) or one trigger subscrip" +
+      "tion (a `trgs_` ID). The ID must exist i" +
+      "n this environment; any other value is r" +
+      "efused before the trigger delivery appli" +
+      "cation is read. At most 64 characters.J\030" +
+      "\"conn_28128748834787840\"\340A\001\272H\004r\002\030@R\007chan" +
+      "nel\022\322\002\n\005after\030\006 \001(\0132\032.google.protobuf.Ti" +
+      "mestampB\237\002\222A\230\0022\225\002Only deliveries of even" +
+      "ts created after this instant. Omit it t" +
+      "o read back to the oldest retained deliv" +
+      "ery. Deliveries are kept for 90 days, so" +
+      " a value earlier than that is moved forw" +
+      "ard to the start of the retained window." +
+      " Refused when later than `before`. Read " +
+      "to the second.\340A\001R\005after\022\301\002\n\006before\030\007 \001(" +
+      "\0132\032.google.protobuf.TimestampB\214\002\222A\205\0022\202\002O" +
+      "nly deliveries of events created before " +
+      "this instant. Omit it to start from the " +
+      "newest delivery. A value later than the " +
+      "current time is treated as the current t" +
+      "ime. With `after`, reads a time range; t" +
+      "he list stays newest first within it. Re" +
+      "ad to the second.\340A\001R\006before\"\212\003\n\'ListTri" +
+      "ggerDeliveriesByEndpointResponse\022\227\001\n\ndel" +
+      "iveries\030\001 \003(\0132%.scalekit.v1.triggers.Tri" +
+      "ggerDeliveryBP\222AM2KOne page of the endpo" +
+      "int\'s deliveries that match the filters," +
+      " newest first.R\ndeliveries\022\304\001\n\017next_page" +
+      "_token\030\002 \001(\tB\233\001\222A\227\0012\224\001Pass this as page_" +
+      "token, with the same endpoint_id and fil" +
+      "ters, to read the next page of older del" +
+      "iveries. Empty when there are no older d" +
+      "eliveries.R\rnextPageToken\"\237\021\n\017TriggerDel" +
+      "ivery\022\210\001\n\006msg_id\030\001 \001(\tBq\222An2IMessage ID " +
+      "of the event, sent to the endpoint as th" +
+      "e `webhook-id` header.J!\"msg_2yAqUxVq4mT" +
+      "t8jHZ3fWbKcN1Pd0\"R\005msgId\022\324\001\n\010event_id\030\002 " +
+      "\001(\tB\270\001\222A\264\0012rEvent ID of the event: the p" +
+      "ayload\'s `dedupe_key` and `correlation_i" +
+      "d`. Empty when the event was sent withou" +
+      "t one.J>\"ca_5F28128748834787840.trgs_5F2" +
+      "8128748834787841.Ev07ABCDEF12\"R\007eventId\022" +
+      "\214\001\n\021message_timestamp\030\003 \001(\0132\032.google.pro" +
+      "tobuf.TimestampBC\222A@2>When the event was" +
+      " handed to the trigger delivery applicat" +
+      "ion.R\020messageTimestamp\022\233\001\n\006status\030\004 \001(\0162" +
+      "+.scalekit.v1.triggers.TriggerDeliverySt" +
+      "atusBV\222AS2-The delivery\'s state across a" +
+      "ll its attempts.J\"\"TRIGGER_DELIVERY_STAT" +
+      "US_RETRYING\"R\006status\022\253\001\n\017next_attempt_at" +
+      "\030\005 \001(\0132\032.google.protobuf.TimestampBg\222Ad2" +
+      "bWhen the next attempt is scheduled. Pre" +
+      "sent only while status is TRIGGER_DELIVE" +
+      "RY_STATUS_RETRYING.R\rnextAttemptAt\022\321\001\n\017s" +
+      "ubscription_id\030\006 \001(\tB\247\001\222A\243\0012\206\001ID of the " +
+      "trigger subscription that sent the event" +
+      ". Present even after the subscription is" +
+      " deleted. Empty when the event carries n" +
+      "one.J\030\"trgs_28128748834787841\"R\016subscrip" +
+      "tionId\022\264\001\n\014trigger_name\030\007 \001(\tB\220\001\222A\214\0012rKe" +
+      "y of the trigger that fired, as the subs" +
+      "cription was created with. Empty when th" +
+      "e subscription no longer exists.J\026\"slack" +
+      "_message_posted\"R\013triggerName\022\320\002\n\014trigge" +
+      "r_mode\030\010 \001(\0162!.scalekit.v1.triggers.Trig" +
+      "gerModeB\211\002\222A\205\0022\367\001How the trigger detects" +
+      " events, from the newest version of its " +
+      "definition: WEBHOOK or POLL. The trigger" +
+      "\'s mode now, not a record of how this on" +
+      "e event was detected. TRIGGER_MODE_UNSPE" +
+      "CIFIED when the subscription or the defi" +
+      "nition no longer exists.J\t\"WEBHOOK\"R\013tri" +
+      "ggerMode\022\300\001\n\rconnection_id\030\t \001(\tB\232\001\222A\226\0012" +
+      "zID of the connection the event came fro" +
+      "m. Present even after the connection is " +
+      "deleted. Empty when the event carries no" +
+      "ne.J\030\"conn_28128748834787840\"R\014connectio" +
+      "nId\022\232\001\n\023connection_provider\030\n \001(\tBi\222Af2[" +
+      "Provider of the connection the event cam" +
+      "e from. Empty when the connection no lon" +
+      "ger exists.J\007\"SLACK\"R\022connectionProvider" +
+      "\022\230\001\n\021connection_key_id\030\013 \001(\tBl\222Ai2YKey I" +
+      "D of the connection the event came from." +
+      " Empty when the connection no longer exi" +
+      "sts.J\014\"slack-acme\"R\017connectionKeyId\022v\n\013e" +
+      "ndpoint_id\030\014 \001(\tBU\222AR2.ID of the endpoin" +
+      "t the event was delivered to.J \"ep_2yAqU" +
+      "uFkqbL5nXvC7HhWJRY6Gg9\"R\nendpointId\"\277\003\n+" +
+      "ListTriggerDeliveryAttemptsByMessageRequ" +
+      "est\022\246\001\n\013endpoint_id\030\001 \001(\tB\204\001\222At2PID of t" +
+      "he trigger delivery endpoint the attempt" +
+      "s were made to. 1-256 characters.J \"ep_2" +
+      "yAqUuFkqbL5nXvC7HhWJRY6Gg9\"\340A\002\272H\007r\005\020\001\030\200\002" +
+      "R\nendpointId\022\346\001\n\006msg_id\030\002 \001(\tB\316\001\222A\251\0012\203\001M" +
+      "essage ID of the delivery, as returned i" +
+      "n msg_id by ListTriggerDeliveriesByEndpo" +
+      "int: `msg_` followed by 1 to 64 letters " +
+      "or digits.J!\"msg_2yAqUxVq4mTt8jHZ3fWbKcN" +
+      "1Pd0\"\340A\002\272H\033r\0312\027^msg_[A-Za-z0-9]{1,64}$R\005" +
+      "msgId\"\355\002\n,ListTriggerDeliveryAttemptsByM" +
+      "essageResponse\022\206\001\n\010attempts\030\001 \003(\0132,.scal" +
+      "ekit.v1.triggers.TriggerDeliveryAttemptB" +
+      "<\222A927The delivery\'s attempts to this en" +
+      "dpoint, oldest first.R\010attempts\022\263\001\n\ttrun" +
+      "cated\030\002 \001(\010B\224\001\222A\220\0012\215\001True when the deliv" +
+      "ery has more than the 50 attempts return" +
+      "ed. The newest 50 are returned, so the f" +
+      "irst attempt is missing when this is tru" +
+      "e.R\ttruncated\"\362\002\n\034LookupTriggerDeliveryR" +
+      "equest\022\321\002\n\002id\030\001 \001(\tB\300\002\222A\234\0022\366\001The message" +
+      " ID (`msg_\342\200\246`, sent to the endpoint as " +
+      "the `webhook-id` header) or the event ID" +
+      " (the payload\'s `dedupe_key`) of the tri" +
+      "gger event to find. 1 to 256 characters:" +
+      " letters, digits, `.`, `_` and `-`. An a" +
+      "ttempt ID (`atmpt_\342\200\246`) is refused.J!\"ms" +
+      "g_2yAqUxVq4mTt8jHZ3fWbKcN1Pd0\"\340A\002\272H\032r\030\020\001" +
+      "\030\200\0022\021^[A-Za-z0-9._-]+$R\002id\"\303\020\n\035LookupTri" +
+      "ggerDeliveryResponse\022\211\001\n\006msg_id\030\001 \001(\tBr\222" +
+      "Ao2JMessage ID of the event, sent to eac" +
+      "h endpoint as the `webhook-id` header.J!" +
+      "\"msg_2yAqUxVq4mTt8jHZ3fWbKcN1Pd0\"R\005msgId" +
+      "\022\324\001\n\010event_id\030\002 \001(\tB\270\001\222A\264\0012rEvent ID of " +
+      "the event: the payload\'s `dedupe_key` an" +
+      "d `correlation_id`. Empty when the event" +
+      " was sent without one.J>\"ca_5F2812874883" +
+      "4787840.trgs_5F28128748834787841.Ev07ABC" +
+      "DEF12\"R\007eventId\022\214\001\n\021message_timestamp\030\003 " +
+      "\001(\0132\032.google.protobuf.TimestampBC\222A@2>Wh" +
+      "en the event was handed to the trigger d" +
+      "elivery application.R\020messageTimestamp\022\321" +
+      "\001\n\017subscription_id\030\004 \001(\tB\247\001\222A\243\0012\206\001ID of " +
+      "the trigger subscription that sent the e" +
+      "vent. Present even after the subscriptio" +
+      "n is deleted. Empty when the event carri" +
+      "es none.J\030\"trgs_28128748834787841\"R\016subs" +
+      "criptionId\022\264\001\n\014trigger_name\030\005 \001(\tB\220\001\222A\214\001" +
+      "2rKey of the trigger that fired, as the " +
+      "subscription was created with. Empty whe" +
+      "n the subscription no longer exists.J\026\"s" +
+      "lack_message_posted\"R\013triggerName\022\204\002\n\014tr" +
+      "igger_mode\030\006 \001(\0162!.scalekit.v1.triggers." +
+      "TriggerModeB\275\001\222A\271\0012\256\001How the trigger det" +
+      "ects events, from the newest version of " +
+      "its definition: WEBHOOK or POLL. TRIGGER",
       "_MODE_UNSPECIFIED when the subscription " +
-      "or the definition no longer exists.J\t\"WE" +
-      "BHOOK\"R\013triggerMode\022\300\001\n\rconnection_id\030\t " +
-      "\001(\tB\232\001\222A\226\0012zID of the connection the eve" +
-      "nt came from. Present even after the con" +
-      "nection is deleted. Empty when the event" +
-      " carries none.J\030\"conn_28128748834787840\"" +
-      "R\014connectionId\022\232\001\n\023connection_provider\030\n" +
-      " \001(\tBi\222Af2[Provider of the connection th" +
-      "e event came from. Empty when the connec" +
-      "tion no longer exists.J\007\"SLACK\"R\022connect" +
-      "ionProvider\022\230\001\n\021connection_key_id\030\013 \001(\tB" +
-      "l\222Ai2YKey ID of the connection the event" +
-      " came from. Empty when the connection no" +
-      " longer exists.J\014\"slack-acme\"R\017connectio" +
-      "nKeyId\022v\n\013endpoint_id\030\014 \001(\tBU\222AR2.ID of " +
-      "the endpoint the event was delivered to." +
-      "J \"ep_2yAqUuFkqbL5nXvC7HhWJRY6Gg9\"R\nendp" +
-      "ointId\"\277\003\n+ListTriggerDeliveryAttemptsBy" +
-      "MessageRequest\022\246\001\n\013endpoint_id\030\001 \001(\tB\204\001\222" +
-      "At2PID of the trigger delivery endpoint " +
-      "the attempts were made to. 1-256 charact" +
-      "ers.J \"ep_2yAqUuFkqbL5nXvC7HhWJRY6Gg9\"\340A" +
-      "\002\272H\007r\005\020\001\030\200\002R\nendpointId\022\346\001\n\006msg_id\030\002 \001(\t" +
-      "B\316\001\222A\251\0012\203\001Message ID of the delivery, as" +
-      " returned in msg_id by ListTriggerDelive" +
-      "riesByEndpoint: `msg_` followed by 1 to " +
-      "64 letters or digits.J!\"msg_2yAqUxVq4mTt" +
-      "8jHZ3fWbKcN1Pd0\"\340A\002\272H\033r\0312\027^msg_[A-Za-z0-" +
-      "9]{1,64}$R\005msgId\"\355\002\n,ListTriggerDelivery" +
-      "AttemptsByMessageResponse\022\206\001\n\010attempts\030\001" +
-      " \003(\0132,.scalekit.v1.triggers.TriggerDeliv" +
-      "eryAttemptB<\222A927The delivery\'s attempts" +
-      " to this endpoint, oldest first.R\010attemp" +
-      "ts\022\263\001\n\ttruncated\030\002 \001(\010B\224\001\222A\220\0012\215\001True whe" +
-      "n the delivery has more than the 50 atte" +
-      "mpts returned. The newest 50 are returne" +
-      "d, so the first attempt is missing when " +
-      "this is true.R\ttruncated\"\362\002\n\034LookupTrigg" +
-      "erDeliveryRequest\022\321\002\n\002id\030\001 \001(\tB\300\002\222A\234\0022\366\001" +
-      "The message ID (`msg_\342\200\246`, sent to the e" +
-      "ndpoint as the `webhook-id` header) or t" +
-      "he event ID (the payload\'s `dedupe_key`)" +
-      " of the trigger event to find. 1 to 256 " +
-      "characters: letters, digits, `.`, `_` an" +
-      "d `-`. An attempt ID (`atmpt_\342\200\246`) is re" +
-      "fused.J!\"msg_2yAqUxVq4mTt8jHZ3fWbKcN1Pd0" +
-      "\"\340A\002\272H\032r\030\020\001\030\200\0022\021^[A-Za-z0-9._-]+$R\002id\"\303\020" +
-      "\n\035LookupTriggerDeliveryResponse\022\211\001\n\006msg_" +
-      "id\030\001 \001(\tBr\222Ao2JMessage ID of the event, " +
-      "sent to each endpoint as the `webhook-id" +
-      "` header.J!\"msg_2yAqUxVq4mTt8jHZ3fWbKcN1" +
-      "Pd0\"R\005msgId\022\324\001\n\010event_id\030\002 \001(\tB\270\001\222A\264\0012rE" +
-      "vent ID of the event: the payload\'s `ded" +
-      "upe_key` and `correlation_id`. Empty whe" +
-      "n the event was sent without one.J>\"ca_5" +
-      "F28128748834787840.trgs_5F28128748834787" +
-      "841.Ev07ABCDEF12\"R\007eventId\022\214\001\n\021message_t" +
-      "imestamp\030\003 \001(\0132\032.google.protobuf.Timesta" +
-      "mpBC\222A@2>When the event was handed to th" +
-      "e trigger delivery application.R\020message" +
-      "Timestamp\022\321\001\n\017subscription_id\030\004 \001(\tB\247\001\222A" +
-      "\243\0012\206\001ID of the trigger subscription that" +
-      " sent the event. Present even after the " +
-      "subscription is deleted. Empty when the " +
-      "event carries none.J\030\"trgs_2812874883478" +
-      "7841\"R\016subscriptionId\022\264\001\n\014trigger_name\030\005" +
-      " \001(\tB\220\001\222A\214\0012rKey of the trigger that fir" +
-      "ed, as the subscription was created with" +
-      ". Empty when the subscription no longer " +
-      "exists.J\026\"slack_message_posted\"R\013trigger" +
-      "Name\022\204\002\n\014trigger_mode\030\006 \001(\0162!.scalekit.v" +
-      "1.triggers.TriggerModeB\275\001\222A\271\0012\256\001How the " +
-      "trigger detects events, from the newest " +
-      "version of its definition: WEBHOOK or PO" +
-      "LL. TRIGGER_MODE_UNSPECIFIED when the su" +
-      "bscription or the definition no longer e" +
-      "xists.J\006\"POLL\"R\013triggerMode\022\300\001\n\rconnecti" +
-      "on_id\030\007 \001(\tB\232\001\222A\226\0012zID of the connection" +
-      " the event came from. Present even after" +
-      " the connection is deleted. Empty when t" +
-      "he event carries none.J\030\"conn_2812874883" +
-      "4787840\"R\014connectionId\022\237\001\n\023connection_pr" +
-      "ovider\030\010 \001(\tBn\222Ak2[Provider of the conne" +
-      "ction the event came from. Empty when th" +
-      "e connection no longer exists.J\014\"SALESFO" +
-      "RCE\"R\022connectionProvider\022\235\001\n\021connection_" +
-      "key_id\030\t \001(\tBq\222An2YKey ID of the connect" +
-      "ion the event came from. Empty when the " +
-      "connection no longer exists.J\021\"salesforc" +
-      "e-acme\"R\017connectionKeyId\022\340\001\n\010attempts\030\n " +
-      "\003(\0132,.scalekit.v1.triggers.TriggerDelive" +
-      "ryAttemptB\225\001\222A\221\0012\216\001The event\'s delivery " +
-      "attempts to every endpoint in this envir" +
-      "onment, oldest first. Each names the end" +
-      "point_id and endpoint_url it was sent to" +
-      ".R\010attempts\022\265\001\n\ttruncated\030\013 \001(\010B\226\001\222A\222\0012\217" +
-      "\001True when the event has more than the 5" +
-      "0 attempts returned. The newest 50 are r" +
-      "eturned, so the earliest attempts are mi" +
-      "ssing when this is true.R\ttruncated\"\221\004\n#" +
-      "BatchLookupTriggerDeliveriesRequest\022\351\003\n\003" +
-      "ids\030\001 \003(\tB\326\003\222A\247\0032\300\002Message IDs (`msg_\342\200\246" +
-      "`, sent to the endpoint as the `webhook-" +
-      "id` header) or event IDs (the payload\'s " +
-      "`dedupe_key`) of the trigger events to f" +
-      "ind, in any mix: at least 1 and at most " +
-      "25, with no repeats. Each is 1 to 256 ch" +
-      "aracters: letters, digits, `.`, `_` and " +
-      "`-`. An attempt ID (`atmpt_\342\200\246`) refuses" +
-      " the whole request.Jb[\"msg_2yAqUxVq4mTt8" +
-      "jHZ3fWbKcN1Pd0\",\"ca_5F28128748834787840." +
-      "trgs_5F28128748834787841.Ev07ABCDEF12\"]\340" +
-      "A\002\272H%\222\001\"\010\001\020\031\030\001\"\032r\030\020\001\030\200\0022\021^[A-Za-z0-9._-]" +
-      "+$R\003ids\"\247\014\n BatchLookupTriggerDeliveryRe" +
-      "sult\022e\n\002id\030\001 \001(\tBU\222AR2-The ID this resul" +
-      "t is about, exactly as sent.J!\"msg_2yAqU" +
-      "xVq4mTt8jHZ3fWbKcN1Pd0\"R\002id\022\304\005\n\007outcome\030" +
-      "\002 \001(\0162(.scalekit.v1.triggers.BatchLookup" +
-      "OutcomeB\377\004\222A\373\0042\332\004What happened to this I" +
-      "D. BATCH_LOOKUP_OUTCOME_FOUND \342\200\224 the ev" +
-      "ent was found and delivery holds it. BAT" +
-      "CH_LOOKUP_OUTCOME_NOT_FOUND \342\200\224 no trigg" +
-      "er event with this message ID or event I" +
-      "D exists in this environment\'s trigger d" +
-      "elivery application. BATCH_LOOKUP_OUTCOM" +
-      "E_RATE_LIMITED \342\200\224 the trigger delivery " +
-      "application refused the read for volume;" +
-      " look the ID up again shortly. BATCH_LOO" +
-      "KUP_OUTCOME_FAILED \342\200\224 the lookup could " +
-      "not be completed; retrying may succeed. " +
-      "BATCH_LOOKUP_OUTCOME_NOT_ATTEMPTED \342\200\224 n" +
-      "ot looked up, because an earlier ID was " +
-      "rate limited or the request ran out of t" +
-      "ime; send it again.J\034\"BATCH_LOOKUP_OUTCO" +
-      "ME_FOUND\"R\007outcome\022\213\002\n\006reason\030\003 \001(\tB\362\001\222A" +
-      "\356\0012\254\001One sentence explaining the outcome" +
-      ". Empty for BATCH_LOOKUP_OUTCOME_FOUND. " +
-      "Never contains internal error detail. Th" +
-      "e wording can change: match on outcome, " +
-      "not on this text.J=\"no trigger delivery " +
-      "with this id exists in this environment\"" +
-      "R\006reason\022\306\003\n\010delivery\030\004 \001(\01323.scalekit.v" +
-      "1.triggers.LookupTriggerDeliveryResponse" +
-      "B\364\002\222A\360\0022\355\002The event and its delivery att" +
-      "empts to every endpoint, oldest first, a" +
-      "s LookupTriggerDelivery returns them, ex" +
-      "cept that no attempt carries a response " +
-      "body: each attempt\'s `response` is empty" +
-      " and its `response_truncated` is false. " +
-      "`truncated` keeps its meaning: true when" +
-      " the event has more than the 50 attempts" +
-      " returned. Present only for BATCH_LOOKUP" +
-      "_OUTCOME_FOUND.R\010delivery\"\274\002\n$BatchLooku" +
-      "pTriggerDeliveriesResponse\022\276\001\n\007results\030\001" +
-      " \003(\01326.scalekit.v1.triggers.BatchLookupT" +
-      "riggerDeliveryResultBl\222Ai2gOne result pe" +
-      "r requested ID, in the order the IDs wer" +
-      "e sent, so a client can pair them up pos" +
-      "itionally.R\007results\022S\n\013found_count\030\002 \001(\r" +
-      "B2\222A/2)How many of the requested IDs wer" +
-      "e found.J\00224R\nfoundCount\"\360\003\n\033TriggerDeli" +
-      "veryResendTarget\022\374\001\n\006msg_id\030\001 \001(\tB\344\001\222A\277\001" +
-      "2\231\001Message ID of the trigger event to de" +
-      "liver again, as returned in msg_id by Li" +
-      "stTriggerDeliveriesByEndpoint: `msg_` fo" +
-      "llowed by 1 to 64 letters or digits.J!\"m" +
-      "sg_2yAqUxVq4mTt8jHZ3fWbKcN1Pd0\"\340A\002\272H\033r\0312" +
-      "\027^msg_[A-Za-z0-9]{1,64}$R\005msgId\022\321\001\n\013endp" +
-      "oint_id\030\002 \001(\tB\257\001\222A\213\0012gID of the delivery",
-      " endpoint to deliver the event to again:" +
-      " `ep_` followed by 1 to 64 letters or di" +
-      "gits.J \"ep_2yAqUuFkqbL5nXvC7HhWJRY6Gg9\"\340" +
-      "A\002\272H\032r\0302\026^ep_[A-Za-z0-9]{1,64}$R\nendpoin" +
-      "tId\"\311\003\n#BatchResendTriggerDeliveriesRequ" +
-      "est\022\241\003\n\007targets\030\001 \003(\01321.scalekit.v1.trig" +
-      "gers.TriggerDeliveryResendTargetB\323\002\222A\302\0022" +
-      "\277\002The deliveries to retry, each a messag" +
-      "e ID and an endpoint ID: at least 1 and " +
-      "at most 50. A msg_id and endpoint_id pai" +
-      "r may appear only once; a repeated pair " +
-      "refuses the whole request rather than qu" +
-      "eueing two attempts. The same message ma" +
-      "y appear with different endpoints, and t" +
-      "he same endpoint with different messages" +
-      ".\340A\002\272H\007\222\001\004\010\001\0202R\007targets\"\254\013\n BatchResendT" +
-      "riggerDeliveryResult\022i\n\006msg_id\030\001 \001(\tBR\222A" +
-      "O2*Message ID of the target, exactly as " +
-      "sent.J!\"msg_2yAqUxVq4mTt8jHZ3fWbKcN1Pd0\"" +
-      "R\005msgId\022s\n\013endpoint_id\030\002 \001(\tBR\222AO2+Endpo" +
-      "int ID of the target, exactly as sent.J " +
-      "\"ep_2yAqUuFkqbL5nXvC7HhWJRY6Gg9\"R\nendpoi" +
-      "ntId\022\206\007\n\007outcome\030\003 \001(\0162(.scalekit.v1.tri" +
-      "ggers.BatchResendOutcomeB\301\006\222A\275\0062\233\006What h" +
-      "appened to this target. BATCH_RESEND_OUT" +
-      "COME_QUEUED \342\200\224 a new manual attempt was" +
-      " queued; it has not been delivered yet. " +
-      "BATCH_RESEND_OUTCOME_NOT_FOUND \342\200\224 the m" +
-      "essage or the endpoint does not exist in" +
+      "or the definition no longer exists.J\006\"PO" +
+      "LL\"R\013triggerMode\022\300\001\n\rconnection_id\030\007 \001(\t" +
+      "B\232\001\222A\226\0012zID of the connection the event " +
+      "came from. Present even after the connec" +
+      "tion is deleted. Empty when the event ca" +
+      "rries none.J\030\"conn_28128748834787840\"R\014c" +
+      "onnectionId\022\237\001\n\023connection_provider\030\010 \001(" +
+      "\tBn\222Ak2[Provider of the connection the e" +
+      "vent came from. Empty when the connectio" +
+      "n no longer exists.J\014\"SALESFORCE\"R\022conne" +
+      "ctionProvider\022\235\001\n\021connection_key_id\030\t \001(" +
+      "\tBq\222An2YKey ID of the connection the eve" +
+      "nt came from. Empty when the connection " +
+      "no longer exists.J\021\"salesforce-acme\"R\017co" +
+      "nnectionKeyId\022\340\001\n\010attempts\030\n \003(\0132,.scale" +
+      "kit.v1.triggers.TriggerDeliveryAttemptB\225" +
+      "\001\222A\221\0012\216\001The event\'s delivery attempts to" +
+      " every endpoint in this environment, old" +
+      "est first. Each names the endpoint_id an" +
+      "d endpoint_url it was sent to.R\010attempts" +
+      "\022\265\001\n\ttruncated\030\013 \001(\010B\226\001\222A\222\0012\217\001True when " +
+      "the event has more than the 50 attempts " +
+      "returned. The newest 50 are returned, so" +
+      " the earliest attempts are missing when " +
+      "this is true.R\ttruncated\"\221\004\n#BatchLookup" +
+      "TriggerDeliveriesRequest\022\351\003\n\003ids\030\001 \003(\tB\326" +
+      "\003\222A\247\0032\300\002Message IDs (`msg_\342\200\246`, sent to " +
+      "the endpoint as the `webhook-id` header)" +
+      " or event IDs (the payload\'s `dedupe_key" +
+      "`) of the trigger events to find, in any" +
+      " mix: at least 1 and at most 25, with no" +
+      " repeats. Each is 1 to 256 characters: l" +
+      "etters, digits, `.`, `_` and `-`. An att" +
+      "empt ID (`atmpt_\342\200\246`) refuses the whole " +
+      "request.Jb[\"msg_2yAqUxVq4mTt8jHZ3fWbKcN1" +
+      "Pd0\",\"ca_5F28128748834787840.trgs_5F2812" +
+      "8748834787841.Ev07ABCDEF12\"]\340A\002\272H%\222\001\"\010\001\020" +
+      "\031\030\001\"\032r\030\020\001\030\200\0022\021^[A-Za-z0-9._-]+$R\003ids\"\247\014\n" +
+      " BatchLookupTriggerDeliveryResult\022e\n\002id\030" +
+      "\001 \001(\tBU\222AR2-The ID this result is about," +
+      " exactly as sent.J!\"msg_2yAqUxVq4mTt8jHZ" +
+      "3fWbKcN1Pd0\"R\002id\022\304\005\n\007outcome\030\002 \001(\0162(.sca" +
+      "lekit.v1.triggers.BatchLookupOutcomeB\377\004\222" +
+      "A\373\0042\332\004What happened to this ID. BATCH_LO" +
+      "OKUP_OUTCOME_FOUND \342\200\224 the event was fou" +
+      "nd and delivery holds it. BATCH_LOOKUP_O" +
+      "UTCOME_NOT_FOUND \342\200\224 no trigger event wi" +
+      "th this message ID or event ID exists in" +
       " this environment\'s trigger delivery app" +
-      "lication. BATCH_RESEND_OUTCOME_RATE_LIMI" +
-      "TED \342\200\224 refused for volume; send this ta" +
-      "rget again shortly. BATCH_RESEND_OUTCOME" +
-      "_FAILED \342\200\224 no new attempt could be conf" +
-      "irmed as queued; one whose request timed" +
-      " out may still have been, so a retry can" +
-      " queue a second attempt. A target whose " +
-      "event payload is no longer stored is als" +
-      "o FAILED, with a reason saying it cannot" +
-      " be resent; retrying it will not help. B" +
-      "ATCH_RESEND_OUTCOME_NOT_ATTEMPTED \342\200\224 no" +
-      "t sent, because an earlier target was ra" +
-      "te limited or the request ran out of tim" +
-      "e; nothing was queued for it.J\035\"BATCH_RE" +
-      "SEND_OUTCOME_QUEUED\"R\007outcome\022\236\002\n\006reason" +
-      "\030\004 \001(\tB\205\002\222A\201\0022\255\001One sentence explaining " +
-      "the outcome. Empty for BATCH_RESEND_OUTC" +
-      "OME_QUEUED. Never contains internal erro" +
-      "r detail. The wording can change: match " +
-      "on outcome, not on this text.JO\"not atte" +
-      "mpted: an earlier target was rate limite" +
-      "d; resend this target shortly\"R\006reason\"\303" +
-      "\002\n$BatchResendTriggerDeliveriesResponse\022" +
-      "\274\001\n\007results\030\001 \003(\01326.scalekit.v1.triggers" +
-      ".BatchResendTriggerDeliveryResultBj\222Ag2e" +
-      "One result per target, in the order the " +
-      "targets were sent, so a client can pair " +
-      "them up positionally.R\007results\022\\\n\014queued" +
-      "_count\030\002 \001(\rB9\222A620How many new delivery" +
-      " attempts this call queued.J\00212R\013queuedC" +
-      "ount\"\372\005\n\037RecoverTriggerDeliveriesRequest" +
-      "\022\325\001\n\013endpoint_id\030\001 \001(\tB\263\001\222A\217\0012kID of the" +
-      " delivery endpoint whose failed deliveri" +
-      "es to resend: `ep_` followed by 1 to 64 " +
-      "letters or digits.J \"ep_2yAqUuFkqbL5nXvC" +
-      "7HhWJRY6Gg9\"\340A\002\272H\032r\0302\026^ep_[A-Za-z0-9]{1," +
-      "64}$R\nendpointId\022\246\002\n\005since\030\002 \001(\0132\032.googl" +
-      "e.protobuf.TimestampB\363\001\222A\346\0012\343\001Start of t" +
-      "he window, inclusive: events with a fail" +
-      "ed attempt to this endpoint at or after " +
-      "this instant are recovered. Must not be " +
-      "in the future, and must be at most 14 da" +
-      "ys before `until`, or before now when `u" +
-      "ntil` is omitted.\340A\002\272H\003\310\001\001R\005since\022\325\001\n\005un" +
-      "til\030\003 \001(\0132\032.google.protobuf.TimestampB\242\001" +
-      "\222A\233\0012\230\001End of the window, exclusive. Omi" +
-      "t it to recover up to now. Must be after" +
-      " `since`, must not be in the future, and" +
-      " must be at most 14 days after `since`.\340" +
-      "A\001R\005until\"\254\003\n RecoverTriggerDeliveriesRe" +
-      "sponse\022\305\001\n\007task_id\030\001 \001(\tB\253\001\222A\247\0012\200\001Identi" +
-      "fies this recovery in Scalekit\'s logs; q" +
-      "uote it when contacting support. It cann" +
-      "ot be looked up or polled through the AP" +
-      "I.J\"\"qtask_2yAqV1pZbF8sRj3nWkXcT5mLh0\"R\006" +
-      "taskId\022\277\001\n\006status\030\002 \001(\tB\246\001\222A\242\0012\224\001The rec" +
-      "overy\'s state when this call returned. `" +
-      "running` in practice: the recovery conti" +
-      "nues after the response, and its later s" +
-      "tate is not reported.J\t\"running\"R\006status" +
-      "\"\222\016\n\026TriggerDeliveryAttempt\022J\n\002id\030\001 \001(\tB" +
-      ":\222A72\034ID of this delivery attempt.J\027\"atm" +
-      "pt_123456789012345\"R\002id\022m\n\013endpoint_id\030\002" +
-      " \001(\tBL\222AI21ID of the endpoint this attem" +
-      "pt was made against.J\024\"ep_12345678901234" +
-      "5\"R\nendpointId\022j\n\006msg_id\030\003 \001(\tBS\222AP27ID " +
-      "of the trigger event message this attemp" +
-      "t delivered.J\025\"msg_123456789012345\"R\005msg" +
-      "Id\022\310\002\n\006status\030\004 \001(\01622.scalekit.v1.trigge" +
-      "rs.TriggerDeliveryAttemptStatusB\373\001\222A\367\0012\351" +
-      "\001Whether this attempt succeeded, is stil" +
-      "l in flight, or failed. A failed attempt" +
-      " is retried by the delivery application," +
-      " so FAIL on one attempt does not mean th" +
-      "e event was never delivered \342\200\224 check th" +
-      "e newest attempt for that message.J\t\"SUC" +
-      "CESS\"R\006status\022t\n\024response_status_code\030\005 " +
-      "\001(\005BB\222A?28HTTP status code the endpoint " +
-      "returned for this attempt.J\003200R\022respons" +
-      "eStatusCode\022\206\001\n\010response\030\006 \001(\tBj\222Ag2eRes" +
-      "ponse body the endpoint returned for thi" +
-      "s attempt, truncated by the delivery app" +
-      "lication if large.R\010response\022Z\n\ttimestam" +
-      "p\030\007 \001(\0132\032.google.protobuf.TimestampB \222A\035" +
-      "2\033When this attempt was made.R\ttimestamp" +
-      "\022\203\001\n\024response_duration_ms\030\010 \001(\005BQ\222AN2GHo" +
-      "w long the endpoint took to respond to t" +
-      "his attempt, in milliseconds.J\003182R\022resp" +
-      "onseDurationMs\022\340\002\n\014trigger_type\030\t \001(\01627." +
-      "scalekit.v1.triggers.TriggerDeliveryAtte" +
-      "mptTriggerTypeB\203\002\222A\377\0012\311\001Why this attempt" +
-      " was made: TRIGGER_DELIVERY_ATTEMPT_TRIG" +
-      "GER_TYPE_SCHEDULED for the first attempt" +
-      " or an automatic retry, TRIGGER_DELIVERY" +
-      "_ATTEMPT_TRIGGER_TYPE_MANUAL for a retry" +
-      " someone started by hand.J1\"TRIGGER_DELI" +
-      "VERY_ATTEMPT_TRIGGER_TYPE_SCHEDULED\"R\013tr" +
-      "iggerType\022\316\001\n\022response_truncated\030\n \001(\010B\236" +
-      "\001\222A\232\0012\227\001True when `response` was cut to " +
-      "its first 4096 bytes. Set only by ListTr" +
-      "iggerDeliveryAttemptsByMessage and Looku" +
-      "pTriggerDelivery, which apply that cap.R" +
-      "\021responseTruncated\022q\n\014endpoint_url\030\013 \001(\t" +
-      "BN\222AK2\035URL this attempt was sent to.J*\"h" +
-      "ttps://agent.example.com/hooks/triggers\"" +
-      "R\013endpointUrl\"\271\001\n\034TriggerWebhookWrapperR" +
-      "equest\022\207\001\n\014request_body\030\001 \001(\0132\027.google.p" +
-      "rotobuf.StructBF\222AC2ARequest body payloa" +
-      "d. Only used for POST, PUT, and PATCH me" +
-      "thods.H\000R\013requestBody\210\001\001B\017\n\r_request_bod" +
-      "y*B\n\013TriggerMode\022\034\n\030TRIGGER_MODE_UNSPECI" +
-      "FIED\020\000\022\013\n\007WEBHOOK\020\001\022\010\n\004POLL\020\002*[\n\024Trigger" +
-      "DeliveryScope\022&\n\"TRIGGER_DELIVERY_SCOPE_" +
-      "UNSPECIFIED\020\000\022\013\n\007ACCOUNT\020\001\022\016\n\nCONNECTION" +
-      "\020\002*j\n\032TriggerPlatformCredentials\022,\n(TRIG" +
-      "GER_PLATFORM_CREDENTIALS_UNSPECIFIED\020\000\022\r" +
-      "\n\tSUPPORTED\020\001\022\017\n\013UNSUPPORTED\020\002*e\n\022Trigge" +
-      "rRefusalCode\022$\n TRIGGER_REFUSAL_CODE_UNS" +
-      "PECIFIED\020\000\022\016\n\nSHARED_APP\020\001\022\031\n\025POLL_CONNE" +
-      "CTION_SCOPE\020\002*\235\001\n\022AccountHealthState\022$\n " +
-      "ACCOUNT_HEALTH_STATE_UNSPECIFIED\020\000\022\t\n\005RE" +
-      "ADY\020\001\022\031\n\025AWAITING_CONFIRMATION\020\002\022\r\n\tWRON" +
-      "G_APP\020\003\022\020\n\014DISCONNECTED\020\004\022\032\n\026NEEDS_REAUT" +
-      "HENTICATION\020\005*_\n\023AccountHealthAction\022%\n!" +
-      "ACCOUNT_HEALTH_ACTION_UNSPECIFIED\020\000\022\r\n\tR" +
-      "ECONNECT\020\001\022\022\n\016COMPLETE_SETUP\020\002*\206\001\n\031Trigg" +
-      "erSubscriptionStatus\022+\n\'TRIGGER_SUBSCRIP" +
-      "TION_STATUS_UNSPECIFIED\020\000\022\n\n\006ACTIVE\020\001\022\r\n" +
-      "\tTHROTTLED\020\002\022\n\n\006PAUSED\020\003\022\025\n\021PAUSED_CREDE" +
-      "NTIAL\020\004*\315\001\n\024TriggerPollErrorCode\022\'\n#TRIG" +
-      "GER_POLL_ERROR_CODE_UNSPECIFIED\020\000\022\020\n\014RAT" +
-      "E_LIMITED\020\001\022\026\n\022CREDENTIAL_REVOKED\020\002\022\031\n\025I" +
-      "NVALID_CONFIGURATION\020\003\022\022\n\016PROVIDER_ERROR" +
-      "\020\004\022\023\n\017DELIVERY_FAILED\020\005\022\r\n\tTIMED_OUT\020\006\022\017" +
-      "\n\013POLL_FAILED\020\007*\215\001\n\025BatchSubscribeOutcom" +
-      "e\022\'\n#BATCH_SUBSCRIBE_OUTCOME_UNSPECIFIED" +
-      "\020\000\022\013\n\007CREATED\020\001\022\026\n\022ALREADY_SUBSCRIBED\020\002\022" +
-      "\013\n\007REFUSED\020\003\022\r\n\tNOT_FOUND\020\004\022\n\n\006FAILED\020\005*" +
-      "\311\001\n\022BatchDeleteOutcome\022$\n BATCH_DELETE_O" +
-      "UTCOME_UNSPECIFIED\020\000\022 \n\034BATCH_DELETE_OUT" +
-      "COME_DELETED\020\001\022\"\n\036BATCH_DELETE_OUTCOME_N" +
-      "OT_FOUND\020\002\022\037\n\033BATCH_DELETE_OUTCOME_FAILE" +
-      "D\020\003\022&\n\"BATCH_DELETE_OUTCOME_NOT_ATTEMPTE" +
-      "D\020\004*w\n\022TriggerUsageBucket\022$\n TRIGGER_USA" +
-      "GE_BUCKET_UNSPECIFIED\020\000\022\034\n\030TRIGGER_USAGE" +
-      "_BUCKET_DAY\020\001\022\035\n\031TRIGGER_USAGE_BUCKET_HO" +
-      "UR\020\002*\326\001\n\025TriggerDeliveryStatus\022\'\n#TRIGGE" +
-      "R_DELIVERY_STATUS_UNSPECIFIED\020\000\022%\n!TRIGG" +
-      "ER_DELIVERY_STATUS_DELIVERED\020\001\022#\n\037TRIGGE" +
-      "R_DELIVERY_STATUS_PENDING\020\002\022\"\n\036TRIGGER_D" +
-      "ELIVERY_STATUS_FAILED\020\003\022$\n TRIGGER_DELIV" +
-      "ERY_STATUS_RETRYING\020\004*\356\001\n\022BatchLookupOut" +
-      "come\022$\n BATCH_LOOKUP_OUTCOME_UNSPECIFIED" +
-      "\020\000\022\036\n\032BATCH_LOOKUP_OUTCOME_FOUND\020\001\022\"\n\036BA" +
-      "TCH_LOOKUP_OUTCOME_NOT_FOUND\020\002\022%\n!BATCH_" +
-      "LOOKUP_OUTCOME_RATE_LIMITED\020\003\022\037\n\033BATCH_L" +
-      "OOKUP_OUTCOME_FAILED\020\004\022&\n\"BATCH_LOOKUP_O" +
-      "UTCOME_NOT_ATTEMPTED\020\005*\357\001\n\022BatchResendOu" +
-      "tcome\022$\n BATCH_RESEND_OUTCOME_UNSPECIFIE" +
-      "D\020\000\022\037\n\033BATCH_RESEND_OUTCOME_QUEUED\020\001\022\"\n\036" +
-      "BATCH_RESEND_OUTCOME_NOT_FOUND\020\002\022%\n!BATC" +
-      "H_RESEND_OUTCOME_RATE_LIMITED\020\003\022\037\n\033BATCH" +
-      "_RESEND_OUTCOME_FAILED\020\004\022&\n\"BATCH_RESEND" +
-      "_OUTCOME_NOT_ATTEMPTED\020\005*\301\001\n!TriggerDeli" +
-      "veryAttemptTriggerType\0225\n1TRIGGER_DELIVE" +
-      "RY_ATTEMPT_TRIGGER_TYPE_UNSPECIFIED\020\000\0223\n" +
-      "/TRIGGER_DELIVERY_ATTEMPT_TRIGGER_TYPE_S" +
-      "CHEDULED\020\001\0220\n,TRIGGER_DELIVERY_ATTEMPT_T" +
-      "RIGGER_TYPE_MANUAL\020\002*\216\001\n\034TriggerDelivery" +
-      "AttemptStatus\022/\n+TRIGGER_DELIVERY_ATTEMP" +
-      "T_STATUS_UNSPECIFIED\020\000\022\013\n\007SUCCESS\020\001\022\013\n\007P" +
-      "ENDING\020\002\022\010\n\004FAIL\020\003\022\013\n\007SENDING\020\004\022\014\n\010CANCE" +
-      "LED\020\0052\273\307\002\n\016TriggerService\022\225\005\n\025ListAvaila" +
-      "bleTriggers\0222.scalekit.v1.triggers.ListA" +
-      "vailableTriggersRequest\0323.scalekit.v1.tr" +
-      "iggers.ListAvailableTriggersResponse\"\222\004\222" +
-      "A\254\003\n\010Triggers\022\027List available triggers\032\276" +
-      "\002Retrieves every trigger the connection\'" +
-      "s provider publishes, each marked availa" +
-      "ble or not for this specific connection." +
-      " A trigger that cannot run here is still" +
-      " returned, carrying both the reason it w" +
-      "as refused and the remedy \342\200\224 omitting i" +
-      "t would leave a customer unable to work " +
-      "out why a documented option is missing.J" +
-      "F\n\003200\022?\n=Successfully retrieved the tri" +
-      "ggers this connection can offer\202\265\030\033\n\027con" +
-      "nected_accounts:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344" +
-      "\223\002.\022,/api/v1/connections/{connection_id}" +
-      "/triggers\022\372\006\n\024ListEligibleAccounts\0221.sca" +
-      "lekit.v1.triggers.ListEligibleAccountsRe" +
-      "quest\0322.scalekit.v1.triggers.ListEligibl" +
-      "eAccountsResponse\"\372\005\222A\363\004\n\010Triggers\022$List" +
-      " accounts eligible for a trigger\032\374\003Retri" +
-      "eves the connection\'s accounts, each mar" +
-      "ked eligible or not for this trigger. An" +
-      " ineligible account is returned with the" +
-      " reason and remedy rather than filtered " +
-      "out, so a customer can see why the accou" +
-      "nt they expected to pick is refused. The" +
-      " list is paginated and searchable by ide" +
-      "ntifier: total_size counts this connecti" +
-      "on\'s own accounts matching the query \342\200\224" +
-      " never accounts belonging to another con" +
-      "nector, which cannot receive this trigge" +
-      "r under any configuration and play no pa" +
-      "rt in the count at all.JB\n\003200\022;\n9Succes" +
-      "sfully retrieved the accounts and their " +
-      "eligibility\202\265\030\033\n\027connected_accounts:read" +
-      "\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002O\022M/api/v1/connect" +
-      "ions/{connection_id}/triggers/{trigger_n" +
-      "ame}/eligible-accounts\022\377\004\n\030ListTriggerSu" +
-      "bscriptions\0225.scalekit.v1.triggers.ListT" +
-      "riggerSubscriptionsRequest\0326.scalekit.v1" +
-      ".triggers.ListTriggerSubscriptionsRespon" +
-      "se\"\363\003\222A\200\003\n\010Triggers\022\032List trigger subscr" +
-      "iptions\032\217\002Retrieves the trigger subscrip" +
-      "tions on a connection, including their s" +
-      "tatus and, for polled triggers, both the" +
-      " requested and the effective interval. B" +
-      "oth intervals are returned because a sub" +
-      "scription showing only its effective rat" +
-      "e is indistinguishable from a broken one" +
-      ".JF\n\003200\022?\n=Successfully retrieved the c" +
-      "onnection\'s trigger subscriptions\202\265\030\033\n\027c" +
-      "onnected_accounts:read\030D\372\322\344\223\002\t\022\007PREVIEW\202" +
-      "\323\344\223\002;\0229/api/v1/connections/{connection_i" +
-      "d}/trigger-subscriptions\022\372\005\n\031CreateTrigg" +
-      "erSubscription\0226.scalekit.v1.triggers.Cr" +
-      "eateTriggerSubscriptionRequest\032).scaleki" +
-      "t.v1.triggers.TriggerSubscription\"\371\004\222A\202\004" +
-      "\n\010Triggers\022\026Subscribe to a trigger\032\245\003Sub" +
-      "scribes a connected account to a trigger" +
-      ". Every refusal names its remedy: a miss" +
-      "ing scope names the scope, an interval b" +
-      "elow the trigger\'s floor names the minim" +
-      "um and what was asked for, and an accoun" +
-      "t authorized under a different app says " +
-      "so. An interval below the floor is refus" +
-      "ed rather than rounded up, because a cus" +
-      "tomer who asked for 30 seconds and was s" +
-      "ilently given 300 will build on the numb" +
-      "er they asked for.J6\n\003200\022/\n-Successfull" +
-      "y created the trigger subscription\202\265\030\034\n\030" +
-      "connected_accounts:write\030D\372\322\344\223\002\t\022\007PREVIE" +
-      "W\202\323\344\223\002>\"9/api/v1/connections/{connection" +
-      "_id}/trigger-subscriptions:\001*\022\264\020\n\037BatchC" +
-      "reateTriggerSubscriptions\022<.scalekit.v1." +
-      "triggers.BatchCreateTriggerSubscriptions" +
-      "Request\032=.scalekit.v1.triggers.BatchCrea" +
-      "teTriggerSubscriptionsResponse\"\223\017\222A\220\016\n\010T" +
-      "riggers\022\'Subscribe several accounts to a" +
-      " trigger\032\236\007Subscribes many connected acc" +
-      "ounts to one trigger with one filter, an" +
-      "d reports what happened to each account " +
-      "separately. Use this instead of repeatin" +
-      "g the single-account call when onboardin" +
-      "g a connection that already has many acc" +
-      "ounts. The call is best-effort rather th" +
-      "an all-or-nothing: a refused account doe" +
-      "s not undo one that succeeded, because r" +
-      "efusals here are ordinary rather than ex" +
-      "ceptional \342\200\224 an account may hold a revo" +
-      "ked credential, lack a scope, or already" +
-      " carry this exact filter. Each result na" +
-      "mes its own outcome, and a refusal names" +
-      " its remedy. Retrying the whole request " +
-      "is safe: an account subscribed by an ear" +
-      "lier attempt comes back as already subsc" +
-      "ribed rather than as an error. A connect" +
-      "ion-scoped trigger is subscribed on the " +
-      "connection itself rather than per accoun" +
-      "t: send an empty connected_account_ids f" +
-      "or it, and the one subscription comes ba" +
-      "ck as a single result with an empty conn" +
-      "ected_account_id.J\201\001\n\003200\022z\nxRequest pro" +
-      "cessed; every account has its own outcom" +
-      "e in results, and created_count says how" +
-      " many subscriptions were madeJ\212\004\n\003400\022\202\004" +
-      "\n\377\003The request was refused as a whole \342\200" +
-      "\224 the filter is invalid for this trigger" +
-      ", the requested interval is below the tr" +
-      "igger\'s minimum, an account id is malfor" +
-      "med, or connected_account_ids is empty f" +
-      "or a trigger that is subscribed per conn" +
-      "ected account. No subscription was creat" +
-      "ed. A well-formed id naming an account t" +
-      "hat does not exist is NOT this case: it " +
-      "comes back as a per-account NOT_FOUND re" +
-      "sult with a 200, so one bad id in a batc" +
-      "h of a hundred does not discard the nine" +
-      "ty-nine that would have succeeded.J\250\001\n\0034" +
-      "04\022\240\001\n\235\001The trigger does not exist on th" +
-      "is connection\'s provider. Refused as a w" +
-      "hole, since a trigger nothing can subscr" +
-      "ibe to has no per-account outcomes to re" +
-      "port.\202\265\030\034\n\030connected_accounts:write\030D\372\322\344" +
-      "\223\002\t\022\007PREVIEW\202\323\344\223\002J\"E/api/v1/connections/" +
-      "{connection_id}/trigger-subscriptions:ba" +
-      "tchCreate:\001*\022\274\003\n\031DeleteTriggerSubscripti" +
-      "on\0226.scalekit.v1.triggers.DeleteTriggerS" +
-      "ubscriptionRequest\032\026.google.protobuf.Emp" +
-      "ty\"\316\002\222A\310\001\n\010Triggers\022\035Delete a trigger su" +
-      "bscription\032eRemoves a trigger subscripti" +
-      "on. Delivery stops immediately; events a" +
-      "lready handed off are unaffected.J6\n\003200" +
-      "\022/\n-Successfully deleted the trigger sub" +
-      "scription\202\265\030\034\n\030connected_accounts:write\030" +
-      "D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002M*K/api/v1/connecti" +
-      "ons/{connection_id}/trigger-subscription" +
-      "s/{subscription_id}\022\313\034\n\037BatchDeleteTrigg" +
-      "erSubscriptions\022<.scalekit.v1.triggers.B" +
-      "atchDeleteTriggerSubscriptionsRequest\032=." +
-      "scalekit.v1.triggers.BatchDeleteTriggerS" +
-      "ubscriptionsResponse\"\252\033\222A\247\032\n\010Triggers\022$D" +
-      "elete several trigger subscriptions\032\343\nDe" +
-      "letes many trigger subscriptions on one " +
-      "connection, and reports what happened to" +
-      " each one separately. Use this to unsubs" +
-      "cribe a selection from the subscription " +
-      "list, or every subscription a set of con" +
-      "nected accounts holds to one trigger, in" +
-      "stead of repeating DeleteTriggerSubscrip" +
-      "tion. Name the subscriptions in exactly " +
-      "one of two ways: by `subscription_ids`, " +
-      "or by `trigger_name` together with `conn" +
-      "ected_account_ids`, which deletes every " +
-      "subscription those accounts hold to that" +
-      " trigger on this connection, whatever it" +
-      "s filter. `trigger_name` alone is refuse" +
-      "d, so no request can delete every subscr" +
-      "iption to a trigger. The call is best-ef" +
-      "fort rather than all-or-nothing: a subsc" +
-      "ription that could not be deleted does n" +
-      "ot bring back one that was. Each result " +
-      "names its own outcome: DELETED, NOT_FOUN" +
-      "D, FAILED, or NOT_ATTEMPTED when the req" +
-      "uest ran out of time before reaching it." +
-      " Retrying the whole request is safe: a s" +
-      "ubscription deleted by an earlier attemp" +
-      "t comes back as NOT_FOUND, so treat DELE" +
-      "TED and NOT_FOUND alike as gone. This is" +
-      " where the batch differs from DeleteTrig" +
-      "gerSubscription, which answers 404 for a" +
-      " missing subscription because that subsc" +
-      "ription is its whole answer; in a batch " +
-      "it is one result among many. Delivery st" +
-      "ops for each deleted subscription exactl" +
-      "y as with DeleteTriggerSubscription: an " +
-      "event already handed off for delivery is" +
-      " still delivered.J\212\002\n\003200\022\202\002\n\274\001Request p" +
-      "rocessed; every subscription ID, or ever" +
-      "y subscription found for the named accou" +
-      "nts, has its own result in results, and " +
-      "deleted_count says how many subscription" +
-      "s this call deleted\022A\n?\032=.scalekit.v1.tr" +
-      "iggers.BatchDeleteTriggerSubscriptionsRe" +
-      "sponseJ\307\010\n\003400\022\277\010\n\274\010The request was refu" +
-      "sed as a whole and nothing was deleted: " +
-      "both selectors or neither were sent, `tr" +
-      "igger_name` was sent without `connected_" +
-      "account_ids`, or `connected_account_ids`" +
-      " without `trigger_name` (`choose one sel" +
-      "ector: subscription_ids, or trigger_name" +
-      " with connected_account_ids`); a list ho" +
-      "lds more than 100 IDs or repeats one, in" +
-      "cluding two spellings of the same ID (`d" +
-      "uplicate subscription_id at index N: \342\200\246" +
-      "`); an ID is malformed \342\200\224 `connection_i" +
-      "d` is not a connection ID, an entry of `",
-      "subscription_ids` is not a trigger subsc" +
-      "ription ID (`trgs_`), or an entry of `co" +
-      "nnected_account_ids` is not a connected " +
-      "account ID (`ca_`); or the named account" +
-      "s hold more than 1000 subscriptions to t" +
-      "he trigger (`the selected accounts hold " +
-      "more than 1000 subscriptions to this tri" +
-      "gger; send fewer connected_account_ids p" +
-      "er request`). A well-formed ID naming a " +
-      "subscription that does not exist, was al" +
-      "ready deleted, or belongs to another con" +
-      "nection or environment is NOT this case:" +
-      " it comes back as a NOT_FOUND result wit" +
-      "h a 200, so one stale ID does not discar" +
-      "d the rest of the batch.J\346\001\n\003404\022\336\001\n\333\001Ag" +
-      "entKit Triggers is not enabled for this " +
-      "workspace, or `connection_id` can never " +
-      "name a connection. Refused as a whole; n" +
-      "othing was deleted. A missing subscripti" +
-      "on is NOT this case: it is a NOT_FOUND r" +
-      "esult with a 200.J\232\001\n\003429\022\222\001\n\217\001This envi" +
-      "ronment has sent too many batch delete r" +
-      "equests in the last minute. Refused as a" +
-      " whole; nothing was deleted. Retry after" +
-      " a short wait.J\261\001\n\003500\022\251\001\n\246\001The subscrip" +
-      "tions that `trigger_name` and `connected" +
-      "_account_ids` name could not be read, so" +
-      " nothing was deleted. Only that selector" +
-      " fails this way; retrying is safe.\202\265\030\034\n\030" +
-      "connected_accounts:write\030D\372\322\344\223\002\t\022\007PREVIE" +
-      "W\202\323\344\223\002J\"E/api/v1/connections/{connection" +
-      "_id}/trigger-subscriptions:batchDelete:\001" +
-      "*\022\276\005\n\022GetTriggerActivity\022/.scalekit.v1.t" +
-      "riggers.GetTriggerActivityRequest\0320.scal" +
-      "ekit.v1.triggers.GetTriggerActivityRespo" +
-      "nse\"\304\004\222A\374\003\n\010Triggers\022\034Read trigger activ" +
-      "ity counts\032\231\003Counts of what happened to " +
-      "this environment\'s trigger events over t" +
-      "he last day, so the three common causes " +
-      "of \"my trigger didn\'t fire\" can be told " +
-      "apart without contacting support: nothin" +
-      "g arriving, events arriving and being fi" +
-      "ltered out, or events arriving for a pro" +
-      "vider workspace no connected account hol" +
-      "ds. Counts only \342\200\224 there is no per-even" +
-      "t record to look up, and `explains_indiv" +
-      "idual_events` says so.J6\n\003200\022/\n-Success" +
-      "fully read the trigger activity counts\202\265" +
-      "\030\021\n\rwebhooks:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\032" +
-      "\022\030/api/v1/trigger-activity\022\354\035\n\017GetTrigge" +
-      "rUsage\022,.scalekit.v1.triggers.GetTrigger" +
-      "UsageRequest\032-.scalekit.v1.triggers.GetT" +
-      "riggerUsageResponse\"\373\034\222A\266\034\n\010Triggers\022\032Re" +
-      "ad metered trigger usage\032\272\021Returns the t" +
-      "rigger deliveries metered for this envir" +
-      "onment over a period, either a preset pe" +
-      "riod ending now or a range of UTC calend" +
-      "ar dates. Use it to chart trigger usage," +
-      " for example the last 24 hours by the ho" +
-      "ur or the current month by the day. Ask " +
-      "for the period in one of two ways, never" +
-      " both: `period`, or `from` and `to`. Wit" +
-      "h `period=24h` the counts are hourly, in" +
-      " `hours`, for the 24 UTC clock hours end" +
-      "ing with the hour in progress, which the" +
-      " response names as `current_hour`; that " +
-      "hour\'s count grows until it ends. With `" +
-      "period=7d` or `period=30d` the counts ar" +
-      "e daily, in `days`, for the UTC calendar" +
-      " days ending with today\'s UTC date: the " +
-      "week ending today, or the 30 days ending" +
-      " today. Days follow UTC, not the caller\'" +
-      "s time zone. With `from` and `to` the co" +
-      "unts are daily, in `days`, for each UTC " +
-      "calendar day from `from` to `to`, both i" +
-      "nclusive. Units are deliveries metered b" +
-      "y Metronome, the billing system: one uni" +
-      "t for each trigger event sent to one rec" +
-      "eiving endpoint, so an event accepted fo" +
-      "r delivery to a subscription counts once" +
-      " for every endpoint it is sent to, and a" +
-      " filtered, duplicate or failed handoff, " +
-      "or an event no endpoint receives, counts" +
-      " none. Only hours and days with metered " +
-      "units are returned: one with none is abs" +
-      "ent rather than listed as zero, so a cli" +
-      "ent fills the gaps itself over the bound" +
-      "s the response returns. The figures trai" +
-      "l deliveries by Metronome\'s ingestion de" +
-      "lay plus up to a minute of caching, so t" +
-      "he latest deliveries can be missing from" +
-      " the current hour\'s and today\'s count fo" +
-      "r a short while. The readable window is " +
-      "today\'s UTC date and the 30 days before " +
-      "it, and every `period` falls inside it. " +
-      "A `from` and `to` range that extends pas" +
-      "t the window is clamped to it: a `from` " +
-      "more than 30 days before today\'s UTC dat" +
-      "e reads from the first day of the window" +
-      ", and a `to` after today\'s UTC date read" +
-      "s through today. A range with no day ins" +
-      "ide the window is refused, as is a `from" +
-      "` after `to`. The response returns the r" +
-      "ange actually read as `from` and `to`, w" +
-      "hich differ from the request when it was" +
-      " clamped, the `period` asked for, the si" +
-      "ze of each entry as `bucket`, and the se" +
-      "rver\'s UTC date as `today`, so a client " +
-      "can tell the day still in progress apart" +
-      " from completed ones.J\352\001\n\003200\022\342\001\n\254\001Succe" +
-      "ssfully read the metered usage; includes" +
-      " one entry per hour (`period=24h`, in `h" +
-      "ours`) or per UTC day (every other reque" +
-      "st, in `days`) with metered units, oldes" +
-      "t first\0221\n/\032-.scalekit.v1.triggers.GetTr" +
-      "iggerUsageResponseJ\257\005\n\003400\022\247\005\n\244\005Invalid " +
-      "request. Refused as a validation error w" +
-      "hose details name the rule that failed: " +
-      "`period` is not exactly `24h`, `7d` or `" +
-      "30d`; `period` is sent together with `fr" +
-      "om` or `to`; `period` is not sent and `f" +
-      "rom` or `to` is missing, reported as `fr" +
-      "om is required, as a YYYY-MM-DD UTC date" +
-      "` or `to is required, as a YYYY-MM-DD UT" +
-      "C date`; or a date is not in YYYY-MM-DD " +
-      "form. Refused with the reason as the err" +
-      "or message: a date is not a real calenda" +
-      "r date, `from` is after `to`, `from` is " +
-      "after today\'s UTC date, or `to` is more " +
-      "than 30 days before today\'s UTC date. A " +
-      "range that only extends past the readabl" +
-      "e window is clamped, not refused. Checke" +
-      "d before Metronome is calledJ\240\002\n\003404\022\230\002\n" +
-      "\225\002Trigger usage is not metered for this " +
-      "environment - its workspace has no Metro" +
-      "nome customer, or Metronome is not confi" +
-      "gured in this region. The error code is " +
-      "`TRIGGER_USAGE_NOT_METERED`. A workspace" +
-      " without AgentKit Triggers enabled also " +
-      "gets a 404, with a different error codeJ" +
-      "\216\001\n\003503\022\206\001\n\203\001Metronome is unavailable - " +
-      "it returned an error or did not answer i" +
-      "n time. No partial figures are returned;" +
-      " retry the request later\202\265\030\021\n\rwebhooks:r" +
-      "ead\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\027\022\025/api/v1/trig" +
-      "ger-usage\022\344\t\n\031GetTriggerIngressEndpoint\022" +
-      "6.scalekit.v1.triggers.GetTriggerIngress" +
-      "EndpointRequest\032,.scalekit.v1.triggers.T" +
-      "riggerIngressEndpoint\"\340\010\222A\363\007\n\010Triggers\022#" +
-      "Get a connection\'s ingress endpoint\032\242\004Re" +
-      "trieves the URL a provider posts events " +
-      "to for this connection, together with wh" +
-      "ether a signing secret has been set and " +
-      "where any rotation has got to. Use this " +
-      "operation when setting a webhook trigger" +
-      " up: the URL goes into the provider\'s co" +
-      "nsole, and the signing secret must be se" +
-      "t before the provider will accept it. Th" +
-      "e signing secret is never returned \342\200\224 o" +
-      "nly a masked form, enough to tell which " +
-      "secret is stored without disclosing it. " +
-      "Read-only: this operation never creates " +
-      "the endpoint. Create it first with Creat" +
-      "eTriggerIngressEndpoint.J\246\001\n\003200\022\236\001\njSuc" +
-      "cessfully retrieved the ingress endpoint" +
-      ", its masked signing-secret state, and a" +
-      "ny rotation in progress\0220\n.\032,.scalekit.v" +
-      "1.triggers.TriggerIngressEndpointJ\363\001\n\00340" +
-      "4\022\353\001\n\350\001No webhook URL has been created f" +
-      "or this connection yet (error_code TRIGG" +
-      "ER_INGRESS_ENDPOINT_NOT_CREATED); call C" +
-      "reateTriggerIngressEndpoint. Also return" +
-      "ed when the connection does not exist in" +
-      " this environment (RESOURCE_NOT_FOUND).\202" +
+      "lication. BATCH_LOOKUP_OUTCOME_RATE_LIMI" +
+      "TED \342\200\224 the trigger delivery application" +
+      " refused the read for volume; look the I" +
+      "D up again shortly. BATCH_LOOKUP_OUTCOME" +
+      "_FAILED \342\200\224 the lookup could not be comp" +
+      "leted; retrying may succeed. BATCH_LOOKU" +
+      "P_OUTCOME_NOT_ATTEMPTED \342\200\224 not looked u" +
+      "p, because an earlier ID was rate limite" +
+      "d or the request ran out of time; send i" +
+      "t again.J\034\"BATCH_LOOKUP_OUTCOME_FOUND\"R\007" +
+      "outcome\022\213\002\n\006reason\030\003 \001(\tB\362\001\222A\356\0012\254\001One se" +
+      "ntence explaining the outcome. Empty for" +
+      " BATCH_LOOKUP_OUTCOME_FOUND. Never conta" +
+      "ins internal error detail. The wording c" +
+      "an change: match on outcome, not on this" +
+      " text.J=\"no trigger delivery with this i" +
+      "d exists in this environment\"R\006reason\022\306\003" +
+      "\n\010delivery\030\004 \001(\01323.scalekit.v1.triggers." +
+      "LookupTriggerDeliveryResponseB\364\002\222A\360\0022\355\002T" +
+      "he event and its delivery attempts to ev" +
+      "ery endpoint, oldest first, as LookupTri" +
+      "ggerDelivery returns them, except that n" +
+      "o attempt carries a response body: each " +
+      "attempt\'s `response` is empty and its `r" +
+      "esponse_truncated` is false. `truncated`" +
+      " keeps its meaning: true when the event " +
+      "has more than the 50 attempts returned. " +
+      "Present only for BATCH_LOOKUP_OUTCOME_FO" +
+      "UND.R\010delivery\"\274\002\n$BatchLookupTriggerDel" +
+      "iveriesResponse\022\276\001\n\007results\030\001 \003(\01326.scal" +
+      "ekit.v1.triggers.BatchLookupTriggerDeliv" +
+      "eryResultBl\222Ai2gOne result per requested" +
+      " ID, in the order the IDs were sent, so " +
+      "a client can pair them up positionally.R" +
+      "\007results\022S\n\013found_count\030\002 \001(\rB2\222A/2)How " +
+      "many of the requested IDs were found.J\0022" +
+      "4R\nfoundCount\"\360\003\n\033TriggerDeliveryResendT" +
+      "arget\022\374\001\n\006msg_id\030\001 \001(\tB\344\001\222A\277\0012\231\001Message " +
+      "ID of the trigger event to deliver again" +
+      ", as returned in msg_id by ListTriggerDe" +
+      "liveriesByEndpoint: `msg_` followed by 1" +
+      " to 64 letters or digits.J!\"msg_2yAqUxVq" +
+      "4mTt8jHZ3fWbKcN1Pd0\"\340A\002\272H\033r\0312\027^msg_[A-Za" +
+      "-z0-9]{1,64}$R\005msgId\022\321\001\n\013endpoint_id\030\002 \001" +
+      "(\tB\257\001\222A\213\0012gID of the delivery endpoint t" +
+      "o deliver the event to again: `ep_` foll" +
+      "owed by 1 to 64 letters or digits.J \"ep_" +
+      "2yAqUuFkqbL5nXvC7HhWJRY6Gg9\"\340A\002\272H\032r\0302\026^e" +
+      "p_[A-Za-z0-9]{1,64}$R\nendpointId\"\311\003\n#Bat" +
+      "chResendTriggerDeliveriesRequest\022\241\003\n\007tar" +
+      "gets\030\001 \003(\01321.scalekit.v1.triggers.Trigge" +
+      "rDeliveryResendTargetB\323\002\222A\302\0022\277\002The deliv" +
+      "eries to retry, each a message ID and an" +
+      " endpoint ID: at least 1 and at most 50." +
+      " A msg_id and endpoint_id pair may appea" +
+      "r only once; a repeated pair refuses the" +
+      " whole request rather than queueing two " +
+      "attempts. The same message may appear wi" +
+      "th different endpoints, and the same end" +
+      "point with different messages.\340A\002\272H\007\222\001\004\010" +
+      "\001\0202R\007targets\"\254\013\n BatchResendTriggerDeliv" +
+      "eryResult\022i\n\006msg_id\030\001 \001(\tBR\222AO2*Message " +
+      "ID of the target, exactly as sent.J!\"msg" +
+      "_2yAqUxVq4mTt8jHZ3fWbKcN1Pd0\"R\005msgId\022s\n\013" +
+      "endpoint_id\030\002 \001(\tBR\222AO2+Endpoint ID of t" +
+      "he target, exactly as sent.J \"ep_2yAqUuF" +
+      "kqbL5nXvC7HhWJRY6Gg9\"R\nendpointId\022\206\007\n\007ou" +
+      "tcome\030\003 \001(\0162(.scalekit.v1.triggers.Batch" +
+      "ResendOutcomeB\301\006\222A\275\0062\233\006What happened to " +
+      "this target. BATCH_RESEND_OUTCOME_QUEUED" +
+      " \342\200\224 a new manual attempt was queued; it" +
+      " has not been delivered yet. BATCH_RESEN" +
+      "D_OUTCOME_NOT_FOUND \342\200\224 the message or t" +
+      "he endpoint does not exist in this envir" +
+      "onment\'s trigger delivery application. B" +
+      "ATCH_RESEND_OUTCOME_RATE_LIMITED \342\200\224 ref" +
+      "used for volume; send this target again " +
+      "shortly. BATCH_RESEND_OUTCOME_FAILED \342\200\224" +
+      " no new attempt could be confirmed as qu" +
+      "eued; one whose request timed out may st" +
+      "ill have been, so a retry can queue a se" +
+      "cond attempt. A target whose event paylo" +
+      "ad is no longer stored is also FAILED, w" +
+      "ith a reason saying it cannot be resent;" +
+      " retrying it will not help. BATCH_RESEND" +
+      "_OUTCOME_NOT_ATTEMPTED \342\200\224 not sent, bec" +
+      "ause an earlier target was rate limited " +
+      "or the request ran out of time; nothing " +
+      "was queued for it.J\035\"BATCH_RESEND_OUTCOM" +
+      "E_QUEUED\"R\007outcome\022\236\002\n\006reason\030\004 \001(\tB\205\002\222A" +
+      "\201\0022\255\001One sentence explaining the outcome" +
+      ". Empty for BATCH_RESEND_OUTCOME_QUEUED." +
+      " Never contains internal error detail. T" +
+      "he wording can change: match on outcome," +
+      " not on this text.JO\"not attempted: an e" +
+      "arlier target was rate limited; resend t" +
+      "his target shortly\"R\006reason\"\303\002\n$BatchRes" +
+      "endTriggerDeliveriesResponse\022\274\001\n\007results" +
+      "\030\001 \003(\01326.scalekit.v1.triggers.BatchResen" +
+      "dTriggerDeliveryResultBj\222Ag2eOne result " +
+      "per target, in the order the targets wer" +
+      "e sent, so a client can pair them up pos" +
+      "itionally.R\007results\022\\\n\014queued_count\030\002 \001(" +
+      "\rB9\222A620How many new delivery attempts t" +
+      "his call queued.J\00212R\013queuedCount\"\372\005\n\037Re" +
+      "coverTriggerDeliveriesRequest\022\325\001\n\013endpoi" +
+      "nt_id\030\001 \001(\tB\263\001\222A\217\0012kID of the delivery e" +
+      "ndpoint whose failed deliveries to resen" +
+      "d: `ep_` followed by 1 to 64 letters or " +
+      "digits.J \"ep_2yAqUuFkqbL5nXvC7HhWJRY6Gg9" +
+      "\"\340A\002\272H\032r\0302\026^ep_[A-Za-z0-9]{1,64}$R\nendpo" +
+      "intId\022\246\002\n\005since\030\002 \001(\0132\032.google.protobuf." +
+      "TimestampB\363\001\222A\346\0012\343\001Start of the window, " +
+      "inclusive: events with a failed attempt " +
+      "to this endpoint at or after this instan" +
+      "t are recovered. Must not be in the futu" +
+      "re, and must be at most 14 days before `" +
+      "until`, or before now when `until` is om" +
+      "itted.\340A\002\272H\003\310\001\001R\005since\022\325\001\n\005until\030\003 \001(\0132\032" +
+      ".google.protobuf.TimestampB\242\001\222A\233\0012\230\001End " +
+      "of the window, exclusive. Omit it to rec" +
+      "over up to now. Must be after `since`, m" +
+      "ust not be in the future, and must be at" +
+      " most 14 days after `since`.\340A\001R\005until\"\254" +
+      "\003\n RecoverTriggerDeliveriesResponse\022\305\001\n\007" +
+      "task_id\030\001 \001(\tB\253\001\222A\247\0012\200\001Identifies this r" +
+      "ecovery in Scalekit\'s logs; quote it whe" +
+      "n contacting support. It cannot be looke" +
+      "d up or polled through the API.J\"\"qtask_" +
+      "2yAqV1pZbF8sRj3nWkXcT5mLh0\"R\006taskId\022\277\001\n\006" +
+      "status\030\002 \001(\tB\246\001\222A\242\0012\224\001The recovery\'s sta" +
+      "te when this call returned. `running` in" +
+      " practice: the recovery continues after " +
+      "the response, and its later state is not" +
+      " reported.J\t\"running\"R\006status\"\222\016\n\026Trigge" +
+      "rDeliveryAttempt\022J\n\002id\030\001 \001(\tB:\222A72\034ID of" +
+      " this delivery attempt.J\027\"atmpt_12345678" +
+      "9012345\"R\002id\022m\n\013endpoint_id\030\002 \001(\tBL\222AI21" +
+      "ID of the endpoint this attempt was made" +
+      " against.J\024\"ep_123456789012345\"R\nendpoin" +
+      "tId\022j\n\006msg_id\030\003 \001(\tBS\222AP27ID of the trig" +
+      "ger event message this attempt delivered" +
+      ".J\025\"msg_123456789012345\"R\005msgId\022\310\002\n\006stat" +
+      "us\030\004 \001(\01622.scalekit.v1.triggers.TriggerD" +
+      "eliveryAttemptStatusB\373\001\222A\367\0012\351\001Whether th" +
+      "is attempt succeeded, is still in flight" +
+      ", or failed. A failed attempt is retried" +
+      " by the delivery application, so FAIL on" +
+      " one attempt does not mean the event was" +
+      " never delivered \342\200\224 check the newest at" +
+      "tempt for that message.J\t\"SUCCESS\"R\006stat" +
+      "us\022t\n\024response_status_code\030\005 \001(\005BB\222A?28H" +
+      "TTP status code the endpoint returned fo" +
+      "r this attempt.J\003200R\022responseStatusCode" +
+      "\022\206\001\n\010response\030\006 \001(\tBj\222Ag2eResponse body " +
+      "the endpoint returned for this attempt, " +
+      "truncated by the delivery application if" +
+      " large.R\010response\022Z\n\ttimestamp\030\007 \001(\0132\032.g" +
+      "oogle.protobuf.TimestampB \222A\0352\033When this" +
+      " attempt was made.R\ttimestamp\022\203\001\n\024respon" +
+      "se_duration_ms\030\010 \001(\005BQ\222AN2GHow long the " +
+      "endpoint took to respond to this attempt" +
+      ", in milliseconds.J\003182R\022responseDuratio" +
+      "nMs\022\340\002\n\014trigger_type\030\t \001(\01627.scalekit.v1" +
+      ".triggers.TriggerDeliveryAttemptTriggerT" +
+      "ypeB\203\002\222A\377\0012\311\001Why this attempt was made: " +
+      "TRIGGER_DELIVERY_ATTEMPT_TRIGGER_TYPE_SC" +
+      "HEDULED for the first attempt or an auto" +
+      "matic retry, TRIGGER_DELIVERY_ATTEMPT_TR" +
+      "IGGER_TYPE_MANUAL for a retry someone st" +
+      "arted by hand.J1\"TRIGGER_DELIVERY_ATTEMP" +
+      "T_TRIGGER_TYPE_SCHEDULED\"R\013triggerType\022\316" +
+      "\001\n\022response_truncated\030\n \001(\010B\236\001\222A\232\0012\227\001Tru" +
+      "e when `response` was cut to its first 4" +
+      "096 bytes. Set only by ListTriggerDelive" +
+      "ryAttemptsByMessage and LookupTriggerDel" +
+      "ivery, which apply that cap.R\021responseTr" +
+      "uncated\022q\n\014endpoint_url\030\013 \001(\tBN\222AK2\035URL " +
+      "this attempt was sent to.J*\"https://agen" +
+      "t.example.com/hooks/triggers\"R\013endpointU" +
+      "rl\"\271\001\n\034TriggerWebhookWrapperRequest\022\207\001\n\014" +
+      "request_body\030\001 \001(\0132\027.google.protobuf.Str" +
+      "uctBF\222AC2ARequest body payload. Only use" +
+      "d for POST, PUT, and PATCH methods.H\000R\013r" +
+      "equestBody\210\001\001B\017\n\r_request_body*B\n\013Trigge" +
+      "rMode\022\034\n\030TRIGGER_MODE_UNSPECIFIED\020\000\022\013\n\007W" +
+      "EBHOOK\020\001\022\010\n\004POLL\020\002*[\n\024TriggerDeliverySco" +
+      "pe\022&\n\"TRIGGER_DELIVERY_SCOPE_UNSPECIFIED" +
+      "\020\000\022\013\n\007ACCOUNT\020\001\022\016\n\nCONNECTION\020\002*j\n\032Trigg" +
+      "erPlatformCredentials\022,\n(TRIGGER_PLATFOR" +
+      "M_CREDENTIALS_UNSPECIFIED\020\000\022\r\n\tSUPPORTED" +
+      "\020\001\022\017\n\013UNSUPPORTED\020\002*e\n\022TriggerRefusalCod" +
+      "e\022$\n TRIGGER_REFUSAL_CODE_UNSPECIFIED\020\000\022" +
+      "\016\n\nSHARED_APP\020\001\022\031\n\025POLL_CONNECTION_SCOPE" +
+      "\020\002*\235\001\n\022AccountHealthState\022$\n ACCOUNT_HEA" +
+      "LTH_STATE_UNSPECIFIED\020\000\022\t\n\005READY\020\001\022\031\n\025AW" +
+      "AITING_CONFIRMATION\020\002\022\r\n\tWRONG_APP\020\003\022\020\n\014" +
+      "DISCONNECTED\020\004\022\032\n\026NEEDS_REAUTHENTICATION" +
+      "\020\005*_\n\023AccountHealthAction\022%\n!ACCOUNT_HEA" +
+      "LTH_ACTION_UNSPECIFIED\020\000\022\r\n\tRECONNECT\020\001\022" +
+      "\022\n\016COMPLETE_SETUP\020\002*\206\001\n\031TriggerSubscript" +
+      "ionStatus\022+\n\'TRIGGER_SUBSCRIPTION_STATUS" +
+      "_UNSPECIFIED\020\000\022\n\n\006ACTIVE\020\001\022\r\n\tTHROTTLED\020" +
+      "\002\022\n\n\006PAUSED\020\003\022\025\n\021PAUSED_CREDENTIAL\020\004*\315\001\n" +
+      "\024TriggerPollErrorCode\022\'\n#TRIGGER_POLL_ER" +
+      "ROR_CODE_UNSPECIFIED\020\000\022\020\n\014RATE_LIMITED\020\001" +
+      "\022\026\n\022CREDENTIAL_REVOKED\020\002\022\031\n\025INVALID_CONF" +
+      "IGURATION\020\003\022\022\n\016PROVIDER_ERROR\020\004\022\023\n\017DELIV" +
+      "ERY_FAILED\020\005\022\r\n\tTIMED_OUT\020\006\022\017\n\013POLL_FAIL" +
+      "ED\020\007*\240\001\n\025BatchSubscribeOutcome\022\'\n#BATCH_" +
+      "SUBSCRIBE_OUTCOME_UNSPECIFIED\020\000\022\013\n\007CREAT" +
+      "ED\020\001\022\026\n\022ALREADY_SUBSCRIBED\020\002\022\013\n\007REFUSED\020" +
+      "\003\022\r\n\tNOT_FOUND\020\004\022\n\n\006FAILED\020\005\022\021\n\rNOT_ATTE" +
+      "MPTED\020\006*\311\001\n\022BatchDeleteOutcome\022$\n BATCH_" +
+      "DELETE_OUTCOME_UNSPECIFIED\020\000\022 \n\034BATCH_DE" +
+      "LETE_OUTCOME_DELETED\020\001\022\"\n\036BATCH_DELETE_O" +
+      "UTCOME_NOT_FOUND\020\002\022\037\n\033BATCH_DELETE_OUTCO" +
+      "ME_FAILED\020\003\022&\n\"BATCH_DELETE_OUTCOME_NOT_" +
+      "ATTEMPTED\020\004*w\n\022TriggerUsageBucket\022$\n TRI" +
+      "GGER_USAGE_BUCKET_UNSPECIFIED\020\000\022\034\n\030TRIGG" +
+      "ER_USAGE_BUCKET_DAY\020\001\022\035\n\031TRIGGER_USAGE_B" +
+      "UCKET_HOUR\020\002*\326\001\n\025TriggerDeliveryStatus\022\'" +
+      "\n#TRIGGER_DELIVERY_STATUS_UNSPECIFIED\020\000\022" +
+      "%\n!TRIGGER_DELIVERY_STATUS_DELIVERED\020\001\022#" +
+      "\n\037TRIGGER_DELIVERY_STATUS_PENDING\020\002\022\"\n\036T" +
+      "RIGGER_DELIVERY_STATUS_FAILED\020\003\022$\n TRIGG" +
+      "ER_DELIVERY_STATUS_RETRYING\020\004*\356\001\n\022BatchL" +
+      "ookupOutcome\022$\n BATCH_LOOKUP_OUTCOME_UNS" +
+      "PECIFIED\020\000\022\036\n\032BATCH_LOOKUP_OUTCOME_FOUND" +
+      "\020\001\022\"\n\036BATCH_LOOKUP_OUTCOME_NOT_FOUND\020\002\022%" +
+      "\n!BATCH_LOOKUP_OUTCOME_RATE_LIMITED\020\003\022\037\n" +
+      "\033BATCH_LOOKUP_OUTCOME_FAILED\020\004\022&\n\"BATCH_" +
+      "LOOKUP_OUTCOME_NOT_ATTEMPTED\020\005*\357\001\n\022Batch" +
+      "ResendOutcome\022$\n BATCH_RESEND_OUTCOME_UN" +
+      "SPECIFIED\020\000\022\037\n\033BATCH_RESEND_OUTCOME_QUEU" +
+      "ED\020\001\022\"\n\036BATCH_RESEND_OUTCOME_NOT_FOUND\020\002" +
+      "\022%\n!BATCH_RESEND_OUTCOME_RATE_LIMITED\020\003\022" +
+      "\037\n\033BATCH_RESEND_OUTCOME_FAILED\020\004\022&\n\"BATC" +
+      "H_RESEND_OUTCOME_NOT_ATTEMPTED\020\005*\301\001\n!Tri" +
+      "ggerDeliveryAttemptTriggerType\0225\n1TRIGGE" +
+      "R_DELIVERY_ATTEMPT_TRIGGER_TYPE_UNSPECIF" +
+      "IED\020\000\0223\n/TRIGGER_DELIVERY_ATTEMPT_TRIGGE" +
+      "R_TYPE_SCHEDULED\020\001\0220\n,TRIGGER_DELIVERY_A" +
+      "TTEMPT_TRIGGER_TYPE_MANUAL\020\002*\216\001\n\034Trigger" +
+      "DeliveryAttemptStatus\022/\n+TRIGGER_DELIVER" +
+      "Y_ATTEMPT_STATUS_UNSPECIFIED\020\000\022\013\n\007SUCCES" +
+      "S\020\001\022\013\n\007PENDING\020\002\022\010\n\004FAIL\020\003\022\013\n\007SENDING\020\004\022" +
+      "\014\n\010CANCELED\020\0052\353\344\002\n\016TriggerService\022\225\005\n\025Li" +
+      "stAvailableTriggers\0222.scalekit.v1.trigge" +
+      "rs.ListAvailableTriggersRequest\0323.scalek" +
+      "it.v1.triggers.ListAvailableTriggersResp" +
+      "onse\"\222\004\222A\254\003\n\010Triggers\022\027List available tr" +
+      "iggers\032\276\002Retrieves every trigger the con" +
+      "nection\'s provider publishes, each marke" +
+      "d available or not for this specific con" +
+      "nection. A trigger that cannot run here " +
+      "is still returned, carrying both the rea" +
+      "son it was refused and the remedy \342\200\224 om" +
+      "itting it would leave a customer unable " +
+      "to work out why a documented option is m" +
+      "issing.JF\n\003200\022?\n=Successfully retrieved" +
+      " the triggers this connection can offer\202" +
       "\265\030\033\n\027connected_accounts:read\030D\372\322\344\223\002\t\022\007PR" +
-      "EVIEW\202\323\344\223\0025\0223/api/v1/connections/{connec" +
-      "tion_id}/trigger-ingress\022\354\013\n\034CreateTrigg" +
-      "erIngressEndpoint\0229.scalekit.v1.triggers" +
-      ".CreateTriggerIngressEndpointRequest\032,.s" +
-      "calekit.v1.triggers.TriggerIngressEndpoi" +
-      "nt\"\342\n\222A\364\t\n\010Triggers\022!Create a connection" +
-      "\'s webhook URL\032\242\005Creates the URL a provi" +
-      "der posts this connection\'s events to, a" +
-      "nd returns it with its signing-secret st" +
-      "ate. Use this operation when setting a w" +
-      "ebhook trigger up: the URL goes into the" +
-      " provider\'s console, and must exist befo" +
-      "re a signing secret can be set with SetT" +
-      "riggerSigningSecret. Only connections wh" +
-      "ose provider publishes at least one webh" +
-      "ook trigger can have one; a provider who" +
-      "se triggers are all polled receives noth" +
-      "ing and is refused. Idempotent: when the" +
-      " connection already has a URL, it is ret" +
-      "urned unchanged and nothing is written, " +
-      "so retrying never replaces a URL already" +
-      " registered with the provider. The signi" +
-      "ng secret is never returned \342\200\224 only a m" +
-      "asked form.J\225\001\n\003200\022\215\001\nYSuccessfully cre" +
-      "ated the webhook URL, or returned the co" +
-      "nnection\'s existing one unchanged\0220\n.\032,." +
-      "scalekit.v1.triggers.TriggerIngressEndpo" +
-      "intJ\313\002\n\003400\022\303\002\n\300\002The connection\'s provid" +
-      "er publishes no webhook trigger, so it h" +
-      "as no use for a webhook URL (error_code " +
-      "TRIGGER_INGRESS_NOT_APPLICABLE); or the " +
-      "connector\'s webhook trigger definitions " +
-      "are not available right now and need to " +
-      "be re-synced (error_code TRIGGER_INGRESS" +
-      "_DEFINITIONS_UNAVAILABLE). Nothing is cr" +
-      "eated either way.J:\n\003404\0223\n1The connecti" +
-      "on does not exist in this environment\202\265\030" +
-      "\034\n\030connected_accounts:write\030D\372\322\344\223\002\t\022\007PRE" +
-      "VIEW\202\323\344\223\0025\"3/api/v1/connections/{connect" +
-      "ion_id}/trigger-ingress\022\233\016\n\027SetTriggerSi" +
-      "gningSecret\0224.scalekit.v1.triggers.SetTr" +
-      "iggerSigningSecretRequest\032,.scalekit.v1." +
-      "triggers.TriggerIngressEndpoint\"\233\r\222A\233\014\n\010" +
-      "Triggers\022!Set a connection\'s signing sec" +
-      "ret\032\342\004Stores the secret the provider sig" +
-      "ns its events with, taken from the provi" +
-      "der\'s own app configuration. Setting a s" +
-      "ecret where one already exists starts a " +
-      "rotation rather than replacing it: both " +
-      "the old and the new secret are accepted " +
-      "until the rotation is confirmed, so even" +
-      "ts in flight while the customer updates " +
-      "their provider console are not rejected " +
-      "as forgeries. The response reports the r" +
-      "otation state, including signing_secret_" +
-      "rotation_id; confirm it with ConfirmTrig" +
-      "gerSigningSecretRotation, passing that i" +
-      "d, once the provider has been updated. T" +
-      "he secret is write-only and is never ret" +
-      "urned or logged.J\235\001\n\003200\022\225\001\naSuccessfull" +
-      "y stored the signing secret; the respons" +
-      "e states whether a rotation is now in pr" +
-      "ogress\0220\n.\032,.scalekit.v1.triggers.Trigge" +
-      "rIngressEndpointJ\275\002\n\003400\022\265\002\n\262\002The signin" +
-      "g secret is empty or longer than the acc" +
-      "epted maximum; or the connection\'s provi" +
-      "der sends no signature of its own, so it" +
-      "s secret is generated by Scalekit rather" +
-      " than set (error_code TRIGGER_SIGNING_SE" +
-      "CRET_GENERATED_ONLY) - call GenerateTrig" +
-      "gerSigningSecret instead. Nothing is wri" +
-      "tten either way.J\371\001\n\003404\022\361\001\n\356\001No webhook" +
-      " URL has been created for this connectio" +
-      "n yet (error_code TRIGGER_INGRESS_ENDPOI" +
-      "NT_NOT_CREATED); call CreateTriggerIngre" +
-      "ssEndpoint first. Also returned when the" +
-      " connection does not exist in this envir" +
-      "onment (RESOURCE_NOT_FOUND).J\252\001\n\003409\022\242\001\n" +
-      "\237\001A rotation is already in progress - co" +
-      "nfirm the current one before starting an" +
-      "other, or the secret the customer has ju" +
-      "st installed would be retired unconfirme" +
-      "d\202\265\030\034\n\030connected_accounts:write\030D\372\322\344\223\002\t\022" +
-      "\007PREVIEW\202\323\344\223\002G\032B/api/v1/connections/{con" +
-      "nection_id}/trigger-ingress/signing-secr" +
-      "et:\001*\022\357\016\n#ConfirmTriggerSigningSecretRot" +
-      "ation\022@.scalekit.v1.triggers.ConfirmTrig" +
-      "gerSigningSecretRotationRequest\032,.scalek" +
-      "it.v1.triggers.TriggerIngressEndpoint\"\327\r" +
-      "\222A\317\014\n\010Triggers\022!Confirm a signing-secret" +
-      " rotation\032\352\006Retires the previous signing" +
-      " secret, ending a rotation. Call this on" +
-      "ce the provider\'s console holds the new " +
-      "secret. Retirement is deliberately expli" +
-      "cit rather than automatic: a request arr" +
-      "iving under the new secret proves the ne" +
-      "w secret works, but not that the custome" +
-      "r has finished, and a provider that sign" +
-      "s some traffic with each would have the " +
-      "old secret withdrawn mid-changeover. Unt" +
-      "il this is called the previous secret st" +
-      "ays accepted, bounded by its expiry so a" +
-      "n abandoned rotation cannot leave it val" +
-      "id indefinitely. Pass the signing_secret" +
-      "_rotation_id from the SetTriggerSigningS" +
-      "ecret or GetTriggerIngressEndpoint respo" +
-      "nse to confirm that specific rotation. I" +
-      "dempotent: calling this when no rotation" +
-      " is in progress returns the endpoint\'s c" +
-      "urrent state rather than an error, since" +
-      " the caller\'s intent \342\200\224 only the curren" +
-      "t secret should be accepted \342\200\224 already " +
-      "holds.J\307\001\n\003200\022\277\001\n\212\001Successfully retired" +
-      " the previous signing secret, or confirm" +
-      "ed there was none in progress; only the " +
-      "current secret is accepted from now on\0220" +
-      "\n.\032,.scalekit.v1.triggers.TriggerIngress" +
-      "EndpointJ\354\001\n\003400\022\344\001\n\341\001signing_secret_rot" +
-      "ation_id does not match the endpoint\'s c" +
-      "urrent rotation - a newer rotation has a" +
-      "lready started since the caller last rea" +
-      "d the endpoint\'s state; fetch it again w" +
-      "ith GetTriggerIngressEndpoint before con" +
-      "firmingJ\371\001\n\003404\022\361\001\n\356\001No webhook URL has " +
-      "been created for this connection yet (er" +
-      "ror_code TRIGGER_INGRESS_ENDPOINT_NOT_CR" +
-      "EATED); call CreateTriggerIngressEndpoin" +
-      "t first. Also returned when the connecti" +
-      "on does not exist in this environment (R" +
-      "ESOURCE_NOT_FOUND).\202\265\030\034\n\030connected_accou" +
-      "nts:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002O\"J/api/v" +
-      "1/connections/{connection_id}/trigger-in" +
-      "gress/signing-secret/confirm:\001*\022\264\023\n\034Gene" +
-      "rateTriggerSigningSecret\0229.scalekit.v1.t" +
-      "riggers.GenerateTriggerSigningSecretRequ" +
-      "est\032:.scalekit.v1.triggers.GenerateTrigg" +
-      "erSigningSecretResponse\"\234\022\222A\223\021\n\010Triggers" +
-      "\022&Generate a connection\'s signing secret" +
-      "\032\376\007Generates a random signing secret for" +
-      " this connection\'s webhook URL, stores i" +
-      "t, and returns it in plain text together" +
-      " with the URL that carries it. Use this " +
-      "operation for a provider that sends no s" +
-      "ignature of its own (provides_bearer_sec" +
-      "ret is true on its triggers): the provid" +
-      "er presents the secret back on every eve" +
-      "nt, in an `Authorization: Bearer <secret" +
-      ">` header, the `X-Scalekit-Webhook-Secre" +
-      "t` header, or the final path segment of " +
-      "url_with_secret, and an event without it" +
-      " is rejected. The first call on an endpo" +
-      "int with no secret sets one. A call wher" +
-      "e a secret already exists starts a rotat" +
-      "ion rather than replacing it, exactly as" +
-      " SetTriggerSigningSecret does: both secr" +
-      "ets are accepted until the rotation is c" +
-      "onfirmed with ConfirmTriggerSigningSecre" +
-      "tRotation. The plaintext secret appears " +
-      "only in this response and is never retur" +
-      "ned again or logged; generate another if" +
-      " it is lost. A provider that signs its o" +
-      "wn events takes its secret from its cons" +
-      "ole through SetTriggerSigningSecret inst" +
-      "ead, and is refused here.J\233\002\n\003200\022\223\002\n\320\001S" +
-      "uccessfully generated and stored the sig" +
-      "ning secret; the response carries it in " +
-      "plain text, the webhook URL with the sec" +
-      "ret appended, and the endpoint\'s state, " +
-      "including whether a rotation is now in p" +
-      "rogress\022>\n<\032:.scalekit.v1.triggers.Gener" +
-      "ateTriggerSigningSecretResponseJ\353\002\n\003400\022" +
-      "\343\002\n\340\002The connection\'s provider signs its" +
-      " own events, so its secret is copied fro" +
-      "m the provider\'s console and set with Se" +
-      "tTriggerSigningSecret rather than genera" +
-      "ted (error_code TRIGGER_SIGNING_SECRET_N" +
-      "OT_GENERATABLE); nothing is written. Als" +
-      "o returned when connection_id is empty, " +
-      "longer than 64 characters, or not a conn" +
-      "ection identifier (INVALID_ARGUMENT).J\371\001" +
-      "\n\003404\022\361\001\n\356\001No webhook URL has been creat" +
+      "EVIEW\202\323\344\223\002.\022,/api/v1/connections/{connec" +
+      "tion_id}/triggers\022\372\006\n\024ListEligibleAccoun" +
+      "ts\0221.scalekit.v1.triggers.ListEligibleAc" +
+      "countsRequest\0322.scalekit.v1.triggers.Lis" +
+      "tEligibleAccountsResponse\"\372\005\222A\363\004\n\010Trigge" +
+      "rs\022$List accounts eligible for a trigger" +
+      "\032\374\003Retrieves the connection\'s accounts, " +
+      "each marked eligible or not for this tri" +
+      "gger. An ineligible account is returned " +
+      "with the reason and remedy rather than f" +
+      "iltered out, so a customer can see why t" +
+      "he account they expected to pick is refu" +
+      "sed. The list is paginated and searchabl" +
+      "e by identifier: total_size counts this " +
+      "connection\'s own accounts matching the q" +
+      "uery \342\200\224 never accounts belonging to ano" +
+      "ther connector, which cannot receive thi" +
+      "s trigger under any configuration and pl" +
+      "ay no part in the count at all.JB\n\003200\022;" +
+      "\n9Successfully retrieved the accounts an" +
+      "d their eligibility\202\265\030\033\n\027connected_accou" +
+      "nts:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002O\022M/api/v1" +
+      "/connections/{connection_id}/triggers/{t" +
+      "rigger_name}/eligible-accounts\022\377\004\n\030ListT" +
+      "riggerSubscriptions\0225.scalekit.v1.trigge" +
+      "rs.ListTriggerSubscriptionsRequest\0326.sca" +
+      "lekit.v1.triggers.ListTriggerSubscriptio" +
+      "nsResponse\"\363\003\222A\200\003\n\010Triggers\022\032List trigge" +
+      "r subscriptions\032\217\002Retrieves the trigger " +
+      "subscriptions on a connection, including" +
+      " their status and, for polled triggers, " +
+      "both the requested and the effective int" +
+      "erval. Both intervals are returned becau" +
+      "se a subscription showing only its effec" +
+      "tive rate is indistinguishable from a br" +
+      "oken one.JF\n\003200\022?\n=Successfully retriev" +
+      "ed the connection\'s trigger subscription" +
+      "s\202\265\030\033\n\027connected_accounts:read\030D\372\322\344\223\002\t\022\007" +
+      "PREVIEW\202\323\344\223\002;\0229/api/v1/connections/{conn" +
+      "ection_id}/trigger-subscriptions\022\372\005\n\031Cre" +
+      "ateTriggerSubscription\0226.scalekit.v1.tri" +
+      "ggers.CreateTriggerSubscriptionRequest\032)" +
+      ".scalekit.v1.triggers.TriggerSubscriptio" +
+      "n\"\371\004\222A\202\004\n\010Triggers\022\026Subscribe to a trigg" +
+      "er\032\245\003Subscribes a connected account to a" +
+      " trigger. Every refusal names its remedy" +
+      ": a missing scope names the scope, an in" +
+      "terval below the trigger\'s floor names t" +
+      "he minimum and what was asked for, and a" +
+      "n account authorized under a different a" +
+      "pp says so. An interval below the floor " +
+      "is refused rather than rounded up, becau" +
+      "se a customer who asked for 30 seconds a" +
+      "nd was silently given 300 will build on " +
+      "the number they asked for.J6\n\003200\022/\n-Suc" +
+      "cessfully created the trigger subscripti" +
+      "on\202\265\030\034\n\030connected_accounts:write\030D\372\322\344\223\002\t" +
+      "\022\007PREVIEW\202\323\344\223\002>\"9/api/v1/connections/{co" +
+      "nnection_id}/trigger-subscriptions:\001*\022\264\020" +
+      "\n\037BatchCreateTriggerSubscriptions\022<.scal" +
+      "ekit.v1.triggers.BatchCreateTriggerSubsc" +
+      "riptionsRequest\032=.scalekit.v1.triggers.B" +
+      "atchCreateTriggerSubscriptionsResponse\"\223" +
+      "\017\222A\220\016\n\010Triggers\022\'Subscribe several accou" +
+      "nts to a trigger\032\236\007Subscribes many conne" +
+      "cted accounts to one trigger with one fi" +
+      "lter, and reports what happened to each " +
+      "account separately. Use this instead of " +
+      "repeating the single-account call when o" +
+      "nboarding a connection that already has " +
+      "many accounts. The call is best-effort r" +
+      "ather than all-or-nothing: a refused acc" +
+      "ount does not undo one that succeeded, b" +
+      "ecause refusals here are ordinary rather" +
+      " than exceptional \342\200\224 an account may hol" +
+      "d a revoked credential, lack a scope, or" +
+      " already carry this exact filter. Each r" +
+      "esult names its own outcome, and a refus" +
+      "al names its remedy. Retrying the whole " +
+      "request is safe: an account subscribed b" +
+      "y an earlier attempt comes back as alrea" +
+      "dy subscribed rather than as an error. A" +
+      " connection-scoped trigger is subscribed" +
+      " on the connection itself rather than pe" +
+      "r account: send an empty connected_accou" +
+      "nt_ids for it, and the one subscription " +
+      "comes back as a single result with an em",
+      "pty connected_account_id.J\201\001\n\003200\022z\nxReq" +
+      "uest processed; every account has its ow" +
+      "n outcome in results, and created_count " +
+      "says how many subscriptions were madeJ\212\004" +
+      "\n\003400\022\202\004\n\377\003The request was refused as a " +
+      "whole \342\200\224 the filter is invalid for this" +
+      " trigger, the requested interval is belo" +
+      "w the trigger\'s minimum, an account id i" +
+      "s malformed, or connected_account_ids is" +
+      " empty for a trigger that is subscribed " +
+      "per connected account. No subscription w" +
+      "as created. A well-formed id naming an a" +
+      "ccount that does not exist is NOT this c" +
+      "ase: it comes back as a per-account NOT_" +
+      "FOUND result with a 200, so one bad id i" +
+      "n a batch of a hundred does not discard " +
+      "the ninety-nine that would have succeede" +
+      "d.J\250\001\n\003404\022\240\001\n\235\001The trigger does not exi" +
+      "st on this connection\'s provider. Refuse" +
+      "d as a whole, since a trigger nothing ca" +
+      "n subscribe to has no per-account outcom" +
+      "es to report.\202\265\030\034\n\030connected_accounts:wr" +
+      "ite\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002J\"E/api/v1/conn" +
+      "ections/{connection_id}/trigger-subscrip" +
+      "tions:batchCreate:\001*\022\274\003\n\031DeleteTriggerSu" +
+      "bscription\0226.scalekit.v1.triggers.Delete" +
+      "TriggerSubscriptionRequest\032\026.google.prot" +
+      "obuf.Empty\"\316\002\222A\310\001\n\010Triggers\022\035Delete a tr" +
+      "igger subscription\032eRemoves a trigger su" +
+      "bscription. Delivery stops immediately; " +
+      "events already handed off are unaffected" +
+      ".J6\n\003200\022/\n-Successfully deleted the tri" +
+      "gger subscription\202\265\030\034\n\030connected_account" +
+      "s:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002M*K/api/v1/" +
+      "connections/{connection_id}/trigger-subs" +
+      "criptions/{subscription_id}\022\313\034\n\037BatchDel" +
+      "eteTriggerSubscriptions\022<.scalekit.v1.tr" +
+      "iggers.BatchDeleteTriggerSubscriptionsRe" +
+      "quest\032=.scalekit.v1.triggers.BatchDelete" +
+      "TriggerSubscriptionsResponse\"\252\033\222A\247\032\n\010Tri" +
+      "ggers\022$Delete several trigger subscripti" +
+      "ons\032\343\nDeletes many trigger subscriptions" +
+      " on one connection, and reports what hap" +
+      "pened to each one separately. Use this t" +
+      "o unsubscribe a selection from the subsc" +
+      "ription list, or every subscription a se" +
+      "t of connected accounts holds to one tri" +
+      "gger, instead of repeating DeleteTrigger" +
+      "Subscription. Name the subscriptions in " +
+      "exactly one of two ways: by `subscriptio" +
+      "n_ids`, or by `trigger_name` together wi" +
+      "th `connected_account_ids`, which delete" +
+      "s every subscription those accounts hold" +
+      " to that trigger on this connection, wha" +
+      "tever its filter. `trigger_name` alone i" +
+      "s refused, so no request can delete ever" +
+      "y subscription to a trigger. The call is" +
+      " best-effort rather than all-or-nothing:" +
+      " a subscription that could not be delete" +
+      "d does not bring back one that was. Each" +
+      " result names its own outcome: DELETED, " +
+      "NOT_FOUND, FAILED, or NOT_ATTEMPTED when" +
+      " the request ran out of time before reac" +
+      "hing it. Retrying the whole request is s" +
+      "afe: a subscription deleted by an earlie" +
+      "r attempt comes back as NOT_FOUND, so tr" +
+      "eat DELETED and NOT_FOUND alike as gone." +
+      " This is where the batch differs from De" +
+      "leteTriggerSubscription, which answers 4" +
+      "04 for a missing subscription because th" +
+      "at subscription is its whole answer; in " +
+      "a batch it is one result among many. Del" +
+      "ivery stops for each deleted subscriptio" +
+      "n exactly as with DeleteTriggerSubscript" +
+      "ion: an event already handed off for del" +
+      "ivery is still delivered.J\212\002\n\003200\022\202\002\n\274\001R" +
+      "equest processed; every subscription ID," +
+      " or every subscription found for the nam" +
+      "ed accounts, has its own result in resul" +
+      "ts, and deleted_count says how many subs" +
+      "criptions this call deleted\022A\n?\032=.scalek" +
+      "it.v1.triggers.BatchDeleteTriggerSubscri" +
+      "ptionsResponseJ\307\010\n\003400\022\277\010\n\274\010The request " +
+      "was refused as a whole and nothing was d" +
+      "eleted: both selectors or neither were s" +
+      "ent, `trigger_name` was sent without `co" +
+      "nnected_account_ids`, or `connected_acco" +
+      "unt_ids` without `trigger_name` (`choose" +
+      " one selector: subscription_ids, or trig" +
+      "ger_name with connected_account_ids`); a" +
+      " list holds more than 100 IDs or repeats" +
+      " one, including two spellings of the sam" +
+      "e ID (`duplicate subscription_id at inde" +
+      "x N: \342\200\246`); an ID is malformed \342\200\224 `conn" +
+      "ection_id` is not a connection ID, an en" +
+      "try of `subscription_ids` is not a trigg" +
+      "er subscription ID (`trgs_`), or an entr" +
+      "y of `connected_account_ids` is not a co" +
+      "nnected account ID (`ca_`); or the named" +
+      " accounts hold more than 1000 subscripti" +
+      "ons to the trigger (`the selected accoun" +
+      "ts hold more than 1000 subscriptions to " +
+      "this trigger; send fewer connected_accou" +
+      "nt_ids per request`). A well-formed ID n" +
+      "aming a subscription that does not exist" +
+      ", was already deleted, or belongs to ano" +
+      "ther connection or environment is NOT th" +
+      "is case: it comes back as a NOT_FOUND re" +
+      "sult with a 200, so one stale ID does no" +
+      "t discard the rest of the batch.J\346\001\n\003404" +
+      "\022\336\001\n\333\001AgentKit Triggers is not enabled f" +
+      "or this workspace, or `connection_id` ca" +
+      "n never name a connection. Refused as a " +
+      "whole; nothing was deleted. A missing su" +
+      "bscription is NOT this case: it is a NOT" +
+      "_FOUND result with a 200.J\232\001\n\003429\022\222\001\n\217\001T" +
+      "his environment has sent too many batch " +
+      "delete requests in the last minute. Refu" +
+      "sed as a whole; nothing was deleted. Ret" +
+      "ry after a short wait.J\261\001\n\003500\022\251\001\n\246\001The " +
+      "subscriptions that `trigger_name` and `c" +
+      "onnected_account_ids` name could not be " +
+      "read, so nothing was deleted. Only that " +
+      "selector fails this way; retrying is saf" +
+      "e.\202\265\030\034\n\030connected_accounts:write\030D\372\322\344\223\002\t" +
+      "\022\007PREVIEW\202\323\344\223\002J\"E/api/v1/connections/{co" +
+      "nnection_id}/trigger-subscriptions:batch" +
+      "Delete:\001*\022\276\005\n\022GetTriggerActivity\022/.scale" +
+      "kit.v1.triggers.GetTriggerActivityReques" +
+      "t\0320.scalekit.v1.triggers.GetTriggerActiv" +
+      "ityResponse\"\304\004\222A\374\003\n\010Triggers\022\034Read trigg" +
+      "er activity counts\032\231\003Counts of what happ" +
+      "ened to this environment\'s trigger event" +
+      "s over the last day, so the three common" +
+      " causes of \"my trigger didn\'t fire\" can " +
+      "be told apart without contacting support" +
+      ": nothing arriving, events arriving and " +
+      "being filtered out, or events arriving f" +
+      "or a provider workspace no connected acc" +
+      "ount holds. Counts only \342\200\224 there is no " +
+      "per-event record to look up, and `explai" +
+      "ns_individual_events` says so.J6\n\003200\022/\n" +
+      "-Successfully read the trigger activity " +
+      "counts\202\265\030\021\n\rwebhooks:read\030D\372\322\344\223\002\t\022\007PREVI" +
+      "EW\202\323\344\223\002\032\022\030/api/v1/trigger-activity\022\354\035\n\017G" +
+      "etTriggerUsage\022,.scalekit.v1.triggers.Ge" +
+      "tTriggerUsageRequest\032-.scalekit.v1.trigg" +
+      "ers.GetTriggerUsageResponse\"\373\034\222A\266\034\n\010Trig" +
+      "gers\022\032Read metered trigger usage\032\272\021Retur" +
+      "ns the trigger deliveries metered for th" +
+      "is environment over a period, either a p" +
+      "reset period ending now or a range of UT" +
+      "C calendar dates. Use it to chart trigge" +
+      "r usage, for example the last 24 hours b" +
+      "y the hour or the current month by the d" +
+      "ay. Ask for the period in one of two way" +
+      "s, never both: `period`, or `from` and `" +
+      "to`. With `period=24h` the counts are ho" +
+      "urly, in `hours`, for the 24 UTC clock h" +
+      "ours ending with the hour in progress, w" +
+      "hich the response names as `current_hour" +
+      "`; that hour\'s count grows until it ends" +
+      ". With `period=7d` or `period=30d` the c" +
+      "ounts are daily, in `days`, for the UTC " +
+      "calendar days ending with today\'s UTC da" +
+      "te: the week ending today, or the 30 day" +
+      "s ending today. Days follow UTC, not the" +
+      " caller\'s time zone. With `from` and `to" +
+      "` the counts are daily, in `days`, for e" +
+      "ach UTC calendar day from `from` to `to`" +
+      ", both inclusive. Units are deliveries m" +
+      "etered by Metronome, the billing system:" +
+      " one unit for each trigger event sent to" +
+      " one receiving endpoint, so an event acc" +
+      "epted for delivery to a subscription cou" +
+      "nts once for every endpoint it is sent t" +
+      "o, and a filtered, duplicate or failed h" +
+      "andoff, or an event no endpoint receives" +
+      ", counts none. Only hours and days with " +
+      "metered units are returned: one with non" +
+      "e is absent rather than listed as zero, " +
+      "so a client fills the gaps itself over t" +
+      "he bounds the response returns. The figu" +
+      "res trail deliveries by Metronome\'s inge" +
+      "stion delay plus up to a minute of cachi" +
+      "ng, so the latest deliveries can be miss" +
+      "ing from the current hour\'s and today\'s " +
+      "count for a short while. The readable wi" +
+      "ndow is today\'s UTC date and the 30 days" +
+      " before it, and every `period` falls ins" +
+      "ide it. A `from` and `to` range that ext" +
+      "ends past the window is clamped to it: a" +
+      " `from` more than 30 days before today\'s" +
+      " UTC date reads from the first day of th" +
+      "e window, and a `to` after today\'s UTC d" +
+      "ate reads through today. A range with no" +
+      " day inside the window is refused, as is" +
+      " a `from` after `to`. The response retur" +
+      "ns the range actually read as `from` and" +
+      " `to`, which differ from the request whe" +
+      "n it was clamped, the `period` asked for" +
+      ", the size of each entry as `bucket`, an" +
+      "d the server\'s UTC date as `today`, so a" +
+      " client can tell the day still in progre" +
+      "ss apart from completed ones.J\352\001\n\003200\022\342\001" +
+      "\n\254\001Successfully read the metered usage; " +
+      "includes one entry per hour (`period=24h" +
+      "`, in `hours`) or per UTC day (every oth" +
+      "er request, in `days`) with metered unit" +
+      "s, oldest first\0221\n/\032-.scalekit.v1.trigge" +
+      "rs.GetTriggerUsageResponseJ\257\005\n\003400\022\247\005\n\244\005" +
+      "Invalid request. Refused as a validation" +
+      " error whose details name the rule that " +
+      "failed: `period` is not exactly `24h`, `" +
+      "7d` or `30d`; `period` is sent together " +
+      "with `from` or `to`; `period` is not sen" +
+      "t and `from` or `to` is missing, reporte" +
+      "d as `from is required, as a YYYY-MM-DD " +
+      "UTC date` or `to is required, as a YYYY-" +
+      "MM-DD UTC date`; or a date is not in YYY" +
+      "Y-MM-DD form. Refused with the reason as" +
+      " the error message: a date is not a real" +
+      " calendar date, `from` is after `to`, `f" +
+      "rom` is after today\'s UTC date, or `to` " +
+      "is more than 30 days before today\'s UTC " +
+      "date. A range that only extends past the" +
+      " readable window is clamped, not refused" +
+      ". Checked before Metronome is calledJ\240\002\n" +
+      "\003404\022\230\002\n\225\002Trigger usage is not metered f" +
+      "or this environment - its workspace has " +
+      "no Metronome customer, or Metronome is n" +
+      "ot configured in this region. The error " +
+      "code is `TRIGGER_USAGE_NOT_METERED`. A w" +
+      "orkspace without AgentKit Triggers enabl" +
+      "ed also gets a 404, with a different err" +
+      "or codeJ\216\001\n\003503\022\206\001\n\203\001Metronome is unavai" +
+      "lable - it returned an error or did not " +
+      "answer in time. No partial figures are r" +
+      "eturned; retry the request later\202\265\030\021\n\rwe" +
+      "bhooks:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\027\022\025/api" +
+      "/v1/trigger-usage\022\272\016\n\031GetTriggerIngressE" +
+      "ndpoint\0226.scalekit.v1.triggers.GetTrigge" +
+      "rIngressEndpointRequest\032,.scalekit.v1.tr" +
+      "iggers.TriggerIngressEndpoint\"\266\r\222A\311\014\n\010Tr" +
+      "iggers\022#Get a connection\'s ingress endpo" +
+      "int\032\256\006Retrieves the URL a provider posts" +
+      " events to for this connection, together" +
+      " with whether a signing secret has been " +
+      "set and where any rotation has got to. U" +
+      "se this operation when setting a webhook" +
+      " trigger up: the URL goes into the provi" +
+      "der\'s console, and the signing secret mu" +
+      "st be set before the provider will accep" +
+      "t it. The signing secret is never return" +
+      "ed \342\200\224 only a masked form, enough to tel" +
+      "l which secret is stored without disclos" +
+      "ing it. Read-only: this operation never " +
+      "creates the endpoint. Create it first wi" +
+      "th CreateTriggerIngressEndpoint. Pass co" +
+      "nnected_account_id to act on one connect" +
+      "ed account\'s own URL instead: required f" +
+      "or a trigger whose ingress_per_account i" +
+      "s true (Fathom and Gong deliver through " +
+      "one URL per connected account, each with" +
+      " its own signing secret); omit it for ev" +
+      "ery other connector.J\246\001\n\003200\022\236\001\njSuccess" +
+      "fully retrieved the ingress endpoint, it" +
+      "s masked signing-secret state, and any r" +
+      "otation in progress\0220\n.\032,.scalekit.v1.tr" +
+      "iggers.TriggerIngressEndpointJV\n\003400\022O\nM" +
+      "connected_account_id is not a connected " +
+      "account identifier (INVALID_ARGUMENT)J\345\003" +
+      "\n\003404\022\335\003\n\332\003No webhook URL has been creat" +
+      "ed for this connection yet (error_code T" +
+      "RIGGER_INGRESS_ENDPOINT_NOT_CREATED); ca" +
+      "ll CreateTriggerIngressEndpoint. Also re" +
+      "turned when the connection does not exis" +
+      "t in this environment (RESOURCE_NOT_FOUN" +
+      "D). When connected_account_id is set, th" +
+      "e not-created answer names the connected" +
+      " account, and an account that is not on " +
+      "this connection in this environment is R" +
+      "ESOURCE_NOT_FOUND (\"connected account no" +
+      "t found\") whether or not it exists elsew" +
+      "here.\202\265\030\033\n\027connected_accounts:read\030D\372\322\344\223" +
+      "\002\t\022\007PREVIEW\202\323\344\223\0025\0223/api/v1/connections/{" +
+      "connection_id}/trigger-ingress\022\363\024\n\034Creat" +
+      "eTriggerIngressEndpoint\0229.scalekit.v1.tr" +
+      "iggers.CreateTriggerIngressEndpointReque" +
+      "st\032,.scalekit.v1.triggers.TriggerIngress" +
+      "Endpoint\"\351\023\222A\373\022\n\010Triggers\022!Create a conn" +
+      "ection\'s webhook URL\032\227\010Creates the URL a" +
+      " provider posts this connection\'s events" +
+      " to, and returns it with its signing-sec" +
+      "ret state. Use this operation when setti" +
+      "ng a webhook trigger up: the URL goes in" +
+      "to the provider\'s console, and must exis" +
+      "t before a signing secret can be set wit" +
+      "h SetTriggerSigningSecret. Only connecti" +
+      "ons whose provider publishes at least on" +
+      "e webhook trigger can have one; a provid" +
+      "er whose triggers are all polled receive" +
+      "s nothing and is refused. Idempotent: wh" +
+      "en the connection already has a URL, it " +
+      "is returned unchanged and nothing is wri" +
+      "tten, so retrying never replaces a URL a" +
+      "lready registered with the provider. The" +
+      " signing secret is never returned \342\200\224 on" +
+      "ly a masked form. Pass connected_account" +
+      "_id to create one connected account\'s ow" +
+      "n URL instead: required for a trigger wh" +
+      "ose ingress_per_account is true (Fathom " +
+      "and Gong deliver through one URL per con" +
+      "nected account, each with its own signin" +
+      "g secret), and the account must be activ" +
+      "e, and not a consent-only account on an " +
+      "org-wide connection. Each account\'s URL " +
+      "is idempotent in the same way.J\225\001\n\003200\022\215" +
+      "\001\nYSuccessfully created the webhook URL," +
+      " or returned the connection\'s existing o" +
+      "ne unchanged\0220\n.\032,.scalekit.v1.triggers." +
+      "TriggerIngressEndpointJ\245\007\n\003400\022\235\007\n\232\007The " +
+      "connection\'s provider publishes no webho" +
+      "ok trigger, so it has no use for a webho" +
+      "ok URL (error_code TRIGGER_INGRESS_NOT_A" +
+      "PPLICABLE); or the connector\'s webhook t" +
+      "rigger definitions are not available rig" +
+      "ht now and need to be re-synced (error_c" +
+      "ode TRIGGER_INGRESS_DEFINITIONS_UNAVAILA" +
+      "BLE); or the request named the wrong kin" +
+      "d of URL for the connector (error_code T" +
+      "RIGGER_INGRESS_SCOPE_MISMATCH) - a conne" +
+      "ction URL for a connector whose webhook " +
+      "triggers are delivered per connected acc" +
+      "ount (add connected_account_id), or a co" +
+      "nnected account\'s URL for one delivered " +
+      "through the connection\'s URL (omit it); " +
+      "or the connected account cannot receive " +
+      "what the URL would deliver - it is not a" +
+      "ctive, or it is a consent-only account o" +
+      "n an org-wide connection (INVALID_ARGUME" +
+      "NT, the message names the remedy); or co" +
+      "nnected_account_id is not a connected ac" +
+      "count identifier (INVALID_ARGUMENT). Not" +
+      "hing is created in any of these cases.J\361" +
+      "\001\n\003404\022\351\001\n\346\001The connection does not exis" +
+      "t in this environment; or connected_acco" +
+      "unt_id names an account that is not on t" +
+      "his connection in this environment (RESO" +
+      "URCE_NOT_FOUND, \"connected account not f" +
+      "ound\", whether or not it exists elsewher" +
+      "e)\202\265\030\034\n\030connected_accounts:write\030D\372\322\344\223\002\t" +
+      "\022\007PREVIEW\202\323\344\223\0025\"3/api/v1/connections/{co" +
+      "nnection_id}/trigger-ingress\022\326\023\n\027SetTrig" +
+      "gerSigningSecret\0224.scalekit.v1.triggers." +
+      "SetTriggerSigningSecretRequest\032,.scaleki" +
+      "t.v1.triggers.TriggerIngressEndpoint\"\326\022\222" +
+      "A\326\021\n\010Triggers\022!Set a connection\'s signin" +
+      "g secret\032\316\007Stores the secret the provide" +
+      "r signs its events with, taken from the " +
+      "provider\'s own app configuration. Settin" +
+      "g a secret where one already exists star" +
+      "ts a rotation rather than replacing it: " +
+      "both the old and the new secret are acce" +
+      "pted until the rotation is confirmed, so" +
+      " events in flight while the customer upd" +
+      "ates their provider console are not reje" +
+      "cted as forgeries. The response reports " +
+      "the rotation state, including signing_se" +
+      "cret_rotation_id; confirm it with Confir" +
+      "mTriggerSigningSecretRotation, passing t" +
+      "hat id, once the provider has been updat" +
+      "ed. The secret is write-only and is neve" +
+      "r returned or logged. Pass connected_acc" +
+      "ount_id to act on one connected account\'" +
+      "s own URL instead: required for a trigge" +
+      "r whose ingress_per_account is true (Fat" +
+      "hom and Gong deliver through one URL per" +
+      " connected account, each with its own si" +
+      "gning secret); omit it for every other c" +
+      "onnector. One account\'s secret, and its " +
+      "rotation, never affect another account\'s" +
+      " URL or the connection\'s.J\235\001\n\003200\022\225\001\naSu" +
+      "ccessfully stored the signing secret; th" +
+      "e response states whether a rotation is " +
+      "now in progress\0220\n.\032,.scalekit.v1.trigge" +
+      "rs.TriggerIngressEndpointJ\232\003\n\003400\022\222\003\n\217\003T" +
+      "he signing secret is empty or longer tha" +
+      "n the accepted maximum; or the connectio" +
+      "n\'s provider sends no signature of its o" +
+      "wn, so its secret is generated by Scalek" +
+      "it rather than set (error_code TRIGGER_S" +
+      "IGNING_SECRET_GENERATED_ONLY) - call Gen" +
+      "erateTriggerSigningSecret instead; or co" +
+      "nnected_account_id is not a connected ac" +
+      "count identifier (INVALID_ARGUMENT). Not" +
+      "hing is written in any of these cases.J\353" +
+      "\003\n\003404\022\343\003\n\340\003No webhook URL has been crea" +
+      "ted for this connection yet (error_code " +
+      "TRIGGER_INGRESS_ENDPOINT_NOT_CREATED); c",
+      "all CreateTriggerIngressEndpoint first. " +
+      "Also returned when the connection does n" +
+      "ot exist in this environment (RESOURCE_N" +
+      "OT_FOUND). When connected_account_id is " +
+      "set, the not-created answer names the co" +
+      "nnected account, and an account that is " +
+      "not on this connection in this environme" +
+      "nt is RESOURCE_NOT_FOUND (\"connected acc" +
+      "ount not found\") whether or not it exist" +
+      "s elsewhere.J\252\001\n\003409\022\242\001\n\237\001A rotation is " +
+      "already in progress - confirm the curren" +
+      "t one before starting another, or the se" +
+      "cret the customer has just installed wou" +
+      "ld be retired unconfirmed\202\265\030\034\n\030connected" +
+      "_accounts:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002G\032B" +
+      "/api/v1/connections/{connection_id}/trig" +
+      "ger-ingress/signing-secret:\001*\022\367\023\n#Confir" +
+      "mTriggerSigningSecretRotation\022@.scalekit" +
+      ".v1.triggers.ConfirmTriggerSigningSecret" +
+      "RotationRequest\032,.scalekit.v1.triggers.T" +
+      "riggerIngressEndpoint\"\337\022\222A\327\021\n\010Triggers\022!" +
+      "Confirm a signing-secret rotation\032\235\tReti" +
+      "res the previous signing secret, ending " +
+      "a rotation. Call this once the provider\'" +
+      "s console holds the new secret. Retireme" +
+      "nt is deliberately explicit rather than " +
+      "automatic: a request arriving under the " +
+      "new secret proves the new secret works, " +
+      "but not that the customer has finished, " +
+      "and a provider that signs some traffic w" +
+      "ith each would have the old secret withd" +
+      "rawn mid-changeover. Until this is calle" +
+      "d the previous secret stays accepted, bo" +
+      "unded by its expiry so an abandoned rota" +
+      "tion cannot leave it valid indefinitely." +
+      " Pass the signing_secret_rotation_id fro" +
+      "m the SetTriggerSigningSecret or GetTrig" +
+      "gerIngressEndpoint response to confirm t" +
+      "hat specific rotation. Idempotent: calli" +
+      "ng this when no rotation is in progress " +
+      "returns the endpoint\'s current state rat" +
+      "her than an error, since the caller\'s in" +
+      "tent \342\200\224 only the current secret should " +
+      "be accepted \342\200\224 already holds. Pass conn" +
+      "ected_account_id to act on one connected" +
+      " account\'s own URL instead: required for" +
+      " a trigger whose ingress_per_account is " +
+      "true (Fathom and Gong deliver through on" +
+      "e URL per connected account, each with i" +
+      "ts own signing secret); omit it for ever" +
+      "y other connector. Only that URL\'s rotat" +
+      "ion is confirmed.J\307\001\n\003200\022\277\001\n\212\001Successfu" +
+      "lly retired the previous signing secret," +
+      " or confirmed there was none in progress" +
+      "; only the current secret is accepted fr" +
+      "om now on\0220\n.\032,.scalekit.v1.triggers.Tri" +
+      "ggerIngressEndpointJ\317\002\n\003400\022\307\002\n\304\002signing" +
+      "_secret_rotation_id does not match the e" +
+      "ndpoint\'s current rotation - a newer rot" +
+      "ation has already started since the call" +
+      "er last read the endpoint\'s state; fetch" +
+      " it again with GetTriggerIngressEndpoint" +
+      " before confirming. Also returned when c" +
+      "onnected_account_id is not a connected a" +
+      "ccount identifier (INVALID_ARGUMENT).J\353\003" +
+      "\n\003404\022\343\003\n\340\003No webhook URL has been creat" +
       "ed for this connection yet (error_code T" +
       "RIGGER_INGRESS_ENDPOINT_NOT_CREATED); ca" +
       "ll CreateTriggerIngressEndpoint first. A" +
       "lso returned when the connection does no" +
       "t exist in this environment (RESOURCE_NO" +
-      "T_FOUND).J\325\001\n\003409\022\315\001\n\312\001A rotation is alr" +
-      "eady in progress - confirm the current o" +
-      "ne with ConfirmTriggerSigningSecretRotat" +
-      "ion before generating another, or the se" +
-      "cret the customer has just installed wou" +
-      "ld be retired unconfirmed\202\265\030\034\n\030connected" +
-      "_accounts:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002P\"K" +
-      "/api/v1/connections/{connection_id}/trig" +
-      "ger-ingress/signing-secret/generate:\001*\022\317" +
-      "\r\n\026SyncTriggerDefinitions\0223.scalekit.v1." +
-      "triggers.SyncTriggerDefinitionsRequest\0324" +
-      ".scalekit.v1.triggers.SyncTriggerDefinit" +
-      "ionsResponse\"\311\014\222A\377\013\n\010Triggers\022)Replace a" +
-      " connector\'s trigger definitions\032\220\007Repla" +
-      "ces every trigger definition one connect" +
-      "or declares, together with its provider " +
-      "identity path when supplied. Synced from" +
-      " the connector repository on every merge" +
-      ", the same mechanism that already syncs " +
-      "that repository\'s tool and provider defi" +
-      "nitions. The call is a full replace: a d" +
-      "efinition previously stored for this pro" +
-      "vider but absent from this request is re" +
-      "moved, so a rename or a deletion in the " +
-      "connector repository is reflected exactl" +
-      "y rather than surviving under its old na" +
-      "me. An empty definitions list clears the" +
-      " provider\'s entire trigger catalogue. A " +
-      "definition marked draft is accepted but " +
-      "not stored, and is named in skipped_draf" +
-      "ts, since a draft has not been confirmed" +
-      " against its provider and must not becom" +
-      "e live through a sync. Restricted to Sca" +
-      "lekit\'s own internal client - trigger de" +
-      "finitions are catalogue-global, shared b" +
-      "y every tenant, so no customer-facing cr" +
-      "edential may write to them.J\360\001\n\003200\022\350\001\n\253" +
-      "\001The provider\'s trigger catalogue was re" +
-      "placed; the response reports how many de",
-      "finitions were stored, which were skippe" +
-      "d as drafts, and whether an identity pat" +
-      "h was stored\0228\n6\0324.scalekit.v1.triggers." +
-      "SyncTriggerDefinitionsResponseJt\n\003400\022m\n" +
-      "kA definition failed validation, or a de" +
-      "finition\'s own provider field does not m" +
-      "atch the provider in the URLJ9\n\003401\0222\n0T" +
-      "he caller is not Scalekit\'s own internal" +
-      " clientJ\220\001\n\003409\022\210\001\n\205\001A definition would " +
-      "change an already-published trigger vers" +
-      "ion, which is immutable - ship the chang" +
-      "e as a new trigger_version instead\202\265\030\002\030\004" +
-      "\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002+\032&/api/v1/trigger-d" +
-      "efinitions/{provider}:\001*\022\231\010\n%ListTrigger" +
-      "DeliveryAttemptsByEndpoint\022B.scalekit.v1" +
-      ".triggers.ListTriggerDeliveryAttemptsByE" +
-      "ndpointRequest\032C.scalekit.v1.triggers.Li" +
-      "stTriggerDeliveryAttemptsByEndpointRespo" +
-      "nse\"\346\006\222A\375\005\n\010Triggers\022.List trigger deliv" +
-      "ery attempts for an endpoint\032\305\003Retrieves" +
-      " the most recent trigger delivery attemp" +
-      "ts made to one delivery endpoint, newest" +
-      " first. Use this to check whether fired " +
-      "triggers actually reached a customer-con" +
-      "figured endpoint and to inspect the resp" +
-      "onse each attempt received. Delivery att" +
-      "empts are not stored in Scalekit\'s own d" +
-      "atabase - this reads directly from the t" +
-      "rigger delivery application, and only th" +
-      "e most recent attempts per endpoint are " +
-      "returned, with no cross-endpoint paginat" +
-      "ion.J\221\001\n\003200\022\211\001\n>Successfully retrieved " +
-      "the endpoint\'s recent delivery attempts\022" +
-      "G\nE\032C.scalekit.v1.triggers.ListTriggerDe" +
-      "liveryAttemptsByEndpointResponseJe\n\003400\022" +
-      "^\n\\endpoint_id is missing or does not be" +
-      "long to this environment\'s trigger deliv" +
-      "ery application\202\265\030\021\n\rwebhooks:read\030D\372\322\344\223" +
-      "\002\t\022\007PREVIEW\202\323\344\223\002;\0229/api/v1/trigger-deliv" +
-      "ery/endpoints/{endpoint_id}/attempts\022\366\016\n" +
-      "\037ListTriggerDeliveriesByEndpoint\022<.scale" +
-      "kit.v1.triggers.ListTriggerDeliveriesByE" +
-      "ndpointRequest\032=.scalekit.v1.triggers.Li" +
-      "stTriggerDeliveriesByEndpointResponse\"\325\r" +
-      "\222A\352\014\n\010Triggers\022&List trigger deliveries " +
-      "to an endpoint\032\241\007Retrieves one page of t" +
-      "he trigger events delivered to one deliv" +
-      "ery endpoint, newest first, one entry pe" +
-      "r event however many attempts it took. U" +
-      "se this to check whether fired triggers " +
-      "reached a customer-configured endpoint, " +
-      "and to find the deliveries that failed o" +
-      "r are still being retried. Narrow the li" +
-      "st by delivery state (`status`), by the " +
-      "connection or trigger subscription the e" +
-      "vent came from (`channel`), and by time " +
-      "(`after`, `before`). Each delivery names" +
-      " the trigger, its detection mode and the" +
-      " connection it came from when they still" +
-      " exist. Pass `next_page_token` back as `" +
-      "page_token`, with the same endpoint and " +
-      "filters, to read older deliveries. Read " +
-      "the attempts behind one delivery with Li" +
-      "stTriggerDeliveryAttemptsByMessage. Deli" +
-      "veries are not stored in Scalekit\'s own " +
-      "database: this reads directly from the t" +
-      "rigger delivery application, which keeps" +
-      " them for 90 days. The event payload is " +
-      "never fetched or returned.J\313\001\n\003200\022\303\001\n~S" +
-      "uccessfully retrieved one page of the en" +
-      "dpoint\'s deliveries, newest first, with " +
-      "a next_page_token when older deliveries " +
-      "exist\022A\n?\032=.scalekit.v1.triggers.ListTri" +
-      "ggerDeliveriesByEndpointResponseJ\262\002\n\003400" +
-      "\022\252\002\n\247\002endpoint_id is missing or does not" +
-      " belong to this environment\'s trigger de" +
-      "livery application; page_token is malfor" +
-      "med or was issued for a different enviro" +
-      "nment, endpoint or set of filters; chann" +
-      "el is not a connection or trigger subscr" +
-      "iption in this environment; or `after` i" +
-      "s later than `before`J\216\001\n\003429\022\206\001\n\203\001The t" +
-      "rigger delivery application is refusing " +
-      "reads for volume. Try again shortly; the" +
-      " request is not retried on the caller\'s " +
-      "behalf\202\265\030\021\n\rwebhooks:read\030D\372\322\344\223\002\t\022\007PREVI" +
-      "EW\202\323\344\223\002=\022;/api/v1/trigger-delivery/endpo" +
-      "ints/{endpoint_id}/deliveries\022\230\013\n$ListTr" +
-      "iggerDeliveryAttemptsByMessage\022A.scaleki" +
-      "t.v1.triggers.ListTriggerDeliveryAttempt" +
-      "sByMessageRequest\032B.scalekit.v1.triggers" +
-      ".ListTriggerDeliveryAttemptsByMessageRes" +
-      "ponse\"\350\t\222A\353\010\n\010Triggers\022%List the attempt" +
-      "s behind one delivery\032\232\004Retrieves every " +
-      "attempt made to deliver one trigger even" +
-      "t to one delivery endpoint, oldest first" +
-      ": the first attempt, each automatic retr" +
-      "y, and any manual retry. Use this to sho" +
-      "w how one delivery from ListTriggerDeliv" +
-      "eriesByEndpoint went, attempt by attempt" +
-      ". Each attempt carries its outcome, HTTP" +
-      " status code, response body, response ti" +
-      "me and the URL it was sent to, and wheth" +
-      "er it was a scheduled attempt or a manua" +
-      "l retry. Returns at most 50 attempts; `t" +
-      "runcated` is true when the delivery has " +
-      "more. The event payload is never returne" +
-      "d.J\272\001\n\003200\022\262\001\nhSuccessfully retrieved th" +
-      "e delivery\'s attempts, oldest first, wit" +
-      "h truncated set when more than 50 exist\022" +
-      "F\nD\032B.scalekit.v1.triggers.ListTriggerDe" +
-      "liveryAttemptsByMessageResponseJ\314\001\n\003400\022" +
-      "\304\001\n\301\001endpoint_id is missing, msg_id is n" +
-      "ot a message ID (msg_ followed by 1 to 6" +
-      "4 letters or digits), or the endpoint or" +
-      " the message does not exist in this envi" +
-      "ronment\'s trigger delivery applicationJ\216" +
-      "\001\n\003429\022\206\001\n\203\001The trigger delivery applica" +
-      "tion is refusing reads for volume. Try a" +
-      "gain shortly; the request is not retried" +
-      " on the caller\'s behalf\202\265\030\021\n\rwebhooks:re" +
-      "ad\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002O\022M/api/v1/trigg" +
-      "er-delivery/endpoints/{endpoint_id}/deli" +
-      "veries/{msg_id}/attempts\022\264\r\n\025LookupTrigg" +
-      "erDelivery\0222.scalekit.v1.triggers.Lookup" +
-      "TriggerDeliveryRequest\0323.scalekit.v1.tri" +
-      "ggers.LookupTriggerDeliveryResponse\"\261\014\222A" +
-      "\331\013\n\010Triggers\022\035Find a trigger delivery by" +
-      " ID\032\372\005Finds one trigger event by its mes" +
-      "sage ID or its event ID, and returns eve" +
-      "ry delivery attempt made for it across e" +
-      "very delivery endpoint in this environme" +
-      "nt, oldest first. Use this when a develo" +
-      "per holds an ID from their own server: t" +
-      "he message ID arrives as the `webhook-id" +
-      "` header, and the event ID is the payloa" +
-      "d\'s `dedupe_key`. Attempt IDs are not ac" +
-      "cepted. Only this environment\'s trigger " +
-      "delivery application is searched, so an " +
-      "ID from another environment is reported " +
-      "as not found. The response names the tri" +
-      "gger and the connection the event came f" +
-      "rom when they still exist, and each atte" +
-      "mpt names the endpoint and URL it was se" +
-      "nt to. Returns at most 50 attempts; `tru" +
-      "ncated` is true when the event has more." +
-      " The event payload is never fetched or r" +
-      "eturned.J\354\001\n\003200\022\344\001\n\250\001Found the event; i" +
-      "ncludes its message ID, event ID and cre" +
-      "ation time, the trigger and connection i" +
-      "t came from, and its delivery attempts t" +
-      "o every endpoint, oldest first\0227\n5\0323.sca" +
-      "lekit.v1.triggers.LookupTriggerDeliveryR" +
-      "esponseJ\272\001\n\003400\022\262\001\n\257\001id is empty, longer" +
-      " than 256 characters, contains character" +
-      "s outside letters, digits, `.`, `_` and " +
-      "`-`, is an attempt ID (`atmpt_`), or is " +
-      "neither a message ID nor an event IDJt\n\003" +
-      "404\022m\nkNo trigger event with this messag" +
-      "e ID or event ID exists in this environm" +
-      "ent\'s trigger delivery applicationJ\216\001\n\0034" +
-      "29\022\206\001\n\203\001The trigger delivery application" +
-      " is refusing reads for volume. Try again" +
-      " shortly; the request is not retried on " +
-      "the caller\'s behalf\202\265\030\021\n\rwebhooks:read\030D" +
-      "\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002*\022(/api/v1/trigger-d" +
-      "elivery/deliveries/{id}\022\322\022\n\034BatchLookupT" +
-      "riggerDeliveries\0229.scalekit.v1.triggers." +
-      "BatchLookupTriggerDeliveriesRequest\032:.sc" +
-      "alekit.v1.triggers.BatchLookupTriggerDel" +
-      "iveriesResponse\"\272\021\222A\330\020\n\010Triggers\022%Find s" +
-      "everal trigger deliveries by ID\032\336\007Finds " +
-      "up to 25 trigger events by message ID or" +
-      " event ID, and returns each one\'s delive" +
-      "ry attempts across every delivery endpoi" +
-      "nt in this environment, as LookupTrigger" +
-      "Delivery does for one. Use this when a d" +
-      "eveloper holds a list of IDs from their " +
-      "own server, for example to check which o" +
-      "f a day\'s events reached them. Each ID g" +
-      "ets its own result, in the order sent: F" +
-      "OUND with the delivery, NOT_FOUND, RATE_" +
-      "LIMITED, FAILED, or NOT_ATTEMPTED. Attem" +
-      "pts in a batch result carry no response " +
-      "body; look one delivery up with LookupTr" +
-      "iggerDelivery to read the bodies. Only t" +
+      "T_FOUND). When connected_account_id is s" +
+      "et, the not-created answer names the con" +
+      "nected account, and an account that is n" +
+      "ot on this connection in this environmen" +
+      "t is RESOURCE_NOT_FOUND (\"connected acco" +
+      "unt not found\") whether or not it exists" +
+      " elsewhere.\202\265\030\034\n\030connected_accounts:writ" +
+      "e\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002O\"J/api/v1/connec" +
+      "tions/{connection_id}/trigger-ingress/si" +
+      "gning-secret/confirm:\001*\022\304\030\n\034GenerateTrig" +
+      "gerSigningSecret\0229.scalekit.v1.triggers." +
+      "GenerateTriggerSigningSecretRequest\032:.sc" +
+      "alekit.v1.triggers.GenerateTriggerSignin" +
+      "gSecretResponse\"\254\027\222A\243\026\n\010Triggers\022&Genera" +
+      "te a connection\'s signing secret\032\330\nGener" +
+      "ates a random signing secret for this co" +
+      "nnection\'s webhook URL, stores it, and r" +
+      "eturns it in plain text together with th" +
+      "e URL that carries it. Use this operatio" +
+      "n for a provider that sends no signature" +
+      " of its own (provides_bearer_secret is t" +
+      "rue on its triggers): the provider prese" +
+      "nts the secret back on every event, in a" +
+      "n `Authorization: Bearer <secret>` heade" +
+      "r, the `X-Scalekit-Webhook-Secret` heade" +
+      "r, or the final path segment of url_with" +
+      "_secret, and an event without it is reje" +
+      "cted. The first call on an endpoint with" +
+      " no secret sets one. A call where a secr" +
+      "et already exists starts a rotation rath" +
+      "er than replacing it, exactly as SetTrig" +
+      "gerSigningSecret does: both secrets are " +
+      "accepted until the rotation is confirmed" +
+      " with ConfirmTriggerSigningSecretRotatio" +
+      "n. The plaintext secret appears only in " +
+      "this response and is never returned agai" +
+      "n or logged; generate another if it is l" +
+      "ost. A provider that signs its own event" +
+      "s takes its secret from its console thro" +
+      "ugh SetTriggerSigningSecret instead, and" +
+      " is refused here. Pass connected_account" +
+      "_id to act on one connected account\'s ow" +
+      "n URL instead: required for a trigger wh" +
+      "ose ingress_per_account is true (Fathom " +
+      "and Gong deliver through one URL per con" +
+      "nected account, each with its own signin" +
+      "g secret); omit it for every other conne" +
+      "ctor. One account\'s secret never affects" +
+      " another account\'s URL or the connection" +
+      "\'s.J\233\002\n\003200\022\223\002\n\320\001Successfully generated " +
+      "and stored the signing secret; the respo" +
+      "nse carries it in plain text, the webhoo" +
+      "k URL with the secret appended, and the " +
+      "endpoint\'s state, including whether a ro" +
+      "tation is now in progress\022>\n<\032:.scalekit" +
+      ".v1.triggers.GenerateTriggerSigningSecre" +
+      "tResponseJ\257\003\n\003400\022\247\003\n\244\003The connection\'s " +
+      "provider signs its own events, so its se" +
+      "cret is copied from the provider\'s conso" +
+      "le and set with SetTriggerSigningSecret " +
+      "rather than generated (error_code TRIGGE" +
+      "R_SIGNING_SECRET_NOT_GENERATABLE); nothi" +
+      "ng is written. Also returned when connec" +
+      "tion_id is empty, longer than 64 charact" +
+      "ers, or not a connection identifier, or " +
+      "when connected_account_id is not a conne" +
+      "cted account identifier (INVALID_ARGUMEN" +
+      "T).J\353\003\n\003404\022\343\003\n\340\003No webhook URL has been" +
+      " created for this connection yet (error_" +
+      "code TRIGGER_INGRESS_ENDPOINT_NOT_CREATE" +
+      "D); call CreateTriggerIngressEndpoint fi" +
+      "rst. Also returned when the connection d" +
+      "oes not exist in this environment (RESOU" +
+      "RCE_NOT_FOUND). When connected_account_i" +
+      "d is set, the not-created answer names t" +
+      "he connected account, and an account tha" +
+      "t is not on this connection in this envi" +
+      "ronment is RESOURCE_NOT_FOUND (\"connecte" +
+      "d account not found\") whether or not it " +
+      "exists elsewhere.J\325\001\n\003409\022\315\001\n\312\001A rotatio" +
+      "n is already in progress - confirm the c" +
+      "urrent one with ConfirmTriggerSigningSec" +
+      "retRotation before generating another, o" +
+      "r the secret the customer has just insta" +
+      "lled would be retired unconfirmed\202\265\030\034\n\030c" +
+      "onnected_accounts:write\030D\372\322\344\223\002\t\022\007PREVIEW" +
+      "\202\323\344\223\002P\"K/api/v1/connections/{connection_" +
+      "id}/trigger-ingress/signing-secret/gener" +
+      "ate:\001*\022\317\r\n\026SyncTriggerDefinitions\0223.scal" +
+      "ekit.v1.triggers.SyncTriggerDefinitionsR" +
+      "equest\0324.scalekit.v1.triggers.SyncTrigge" +
+      "rDefinitionsResponse\"\311\014\222A\377\013\n\010Triggers\022)R" +
+      "eplace a connector\'s trigger definitions" +
+      "\032\220\007Replaces every trigger definition one" +
+      " connector declares, together with its p" +
+      "rovider identity path when supplied. Syn" +
+      "ced from the connector repository on eve" +
+      "ry merge, the same mechanism that alread" +
+      "y syncs that repository\'s tool and provi" +
+      "der definitions. The call is a full repl" +
+      "ace: a definition previously stored for " +
+      "this provider but absent from this reque" +
+      "st is removed, so a rename or a deletion" +
+      " in the connector repository is reflecte" +
+      "d exactly rather than surviving under it" +
+      "s old name. An empty definitions list cl" +
+      "ears the provider\'s entire trigger catal" +
+      "ogue. A definition marked draft is accep" +
+      "ted but not stored, and is named in skip" +
+      "ped_drafts, since a draft has not been c" +
+      "onfirmed against its provider and must n" +
+      "ot become live through a sync. Restricte" +
+      "d to Scalekit\'s own internal client - tr" +
+      "igger definitions are catalogue-global, " +
+      "shared by every tenant, so no customer-f" +
+      "acing credential may write to them.J\360\001\n\003" +
+      "200\022\350\001\n\253\001The provider\'s trigger catalogu" +
+      "e was replaced; the response reports how" +
+      " many definitions were stored, which wer" +
+      "e skipped as drafts, and whether an iden" +
+      "tity path was stored\0228\n6\0324.scalekit.v1.t" +
+      "riggers.SyncTriggerDefinitionsResponseJt" +
+      "\n\003400\022m\nkA definition failed validation," +
+      " or a definition\'s own provider field do" +
+      "es not match the provider in the URLJ9\n\003" +
+      "401\0222\n0The caller is not Scalekit\'s own " +
+      "internal clientJ\220\001\n\003409\022\210\001\n\205\001A definitio" +
+      "n would change an already-published trig" +
+      "ger version, which is immutable - ship t" +
+      "he change as a new trigger_version inste" +
+      "ad\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002+\032&/api/v1/t" +
+      "rigger-definitions/{provider}:\001*\022\231\010\n%Lis" +
+      "tTriggerDeliveryAttemptsByEndpoint\022B.sca" +
+      "lekit.v1.triggers.ListTriggerDeliveryAtt" +
+      "emptsByEndpointRequest\032C.scalekit.v1.tri" +
+      "ggers.ListTriggerDeliveryAttemptsByEndpo" +
+      "intResponse\"\346\006\222A\375\005\n\010Triggers\022.List trigg" +
+      "er delivery attempts for an endpoint\032\305\003R" +
+      "etrieves the most recent trigger deliver" +
+      "y attempts made to one delivery endpoint" +
+      ", newest first. Use this to check whethe" +
+      "r fired triggers actually reached a cust" +
+      "omer-configured endpoint and to inspect " +
+      "the response each attempt received. Deli" +
+      "very attempts are not stored in Scalekit" +
+      "\'s own database - this reads directly fr" +
+      "om the trigger delivery application, and" +
+      " only the most recent attempts per endpo" +
+      "int are returned, with no cross-endpoint" +
+      " pagination.J\221\001\n\003200\022\211\001\n>Successfully re" +
+      "trieved the endpoint\'s recent delivery a" +
+      "ttempts\022G\nE\032C.scalekit.v1.triggers.ListT" +
+      "riggerDeliveryAttemptsByEndpointResponse" +
+      "Je\n\003400\022^\n\\endpoint_id is missing or doe" +
+      "s not belong to this environment\'s trigg" +
+      "er delivery application\202\265\030\021\n\rwebhooks:re" +
+      "ad\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002;\0229/api/v1/trigg" +
+      "er-delivery/endpoints/{endpoint_id}/atte" +
+      "mpts\022\366\016\n\037ListTriggerDeliveriesByEndpoint" +
+      "\022<.scalekit.v1.triggers.ListTriggerDeliv" +
+      "eriesByEndpointRequest\032=.scalekit.v1.tri" +
+      "ggers.ListTriggerDeliveriesByEndpointRes" +
+      "ponse\"\325\r\222A\352\014\n\010Triggers\022&List trigger del" +
+      "iveries to an endpoint\032\241\007Retrieves one p" +
+      "age of the trigger events delivered to o" +
+      "ne delivery endpoint, newest first, one " +
+      "entry per event however many attempts it" +
+      " took. Use this to check whether fired t" +
+      "riggers reached a customer-configured en" +
+      "dpoint, and to find the deliveries that " +
+      "failed or are still being retried. Narro" +
+      "w the list by delivery state (`status`)," +
+      " by the connection or trigger subscripti" +
+      "on the event came from (`channel`), and " +
+      "by time (`after`, `before`). Each delive" +
+      "ry names the trigger, its detection mode" +
+      " and the connection it came from when th" +
+      "ey still exist. Pass `next_page_token` b" +
+      "ack as `page_token`, with the same endpo" +
+      "int and filters, to read older deliverie" +
+      "s. Read the attempts behind one delivery" +
+      " with ListTriggerDeliveryAttemptsByMessa" +
+      "ge. Deliveries are not stored in Scaleki" +
+      "t\'s own database: this reads directly fr" +
+      "om the trigger delivery application, whi" +
+      "ch keeps them for 90 days. The event pay" +
+      "load is never fetched or returned.J\313\001\n\0032" +
+      "00\022\303\001\n~Successfully retrieved one page o" +
+      "f the endpoint\'s deliveries, newest firs" +
+      "t, with a next_page_token when older del" +
+      "iveries exist\022A\n?\032=.scalekit.v1.triggers" +
+      ".ListTriggerDeliveriesByEndpointResponse" +
+      "J\262\002\n\003400\022\252\002\n\247\002endpoint_id is missing or " +
+      "does not belong to this environment\'s tr" +
+      "igger delivery application; page_token i" +
+      "s malformed or was issued for a differen" +
+      "t environment, endpoint or set of filter" +
+      "s; channel is not a connection or trigge" +
+      "r subscription in this environment; or `" +
+      "after` is later than `before`J\216\001\n\003429\022\206\001" +
+      "\n\203\001The trigger delivery application is r" +
+      "efusing reads for volume. Try again shor" +
+      "tly; the request is not retried on the c" +
+      "aller\'s behalf\202\265\030\021\n\rwebhooks:read\030D\372\322\344\223\002" +
+      "\t\022\007PREVIEW\202\323\344\223\002=\022;/api/v1/trigger-delive" +
+      "ry/endpoints/{endpoint_id}/deliveries\022\230\013" +
+      "\n$ListTriggerDeliveryAttemptsByMessage\022A" +
+      ".scalekit.v1.triggers.ListTriggerDeliver" +
+      "yAttemptsByMessageRequest\032B.scalekit.v1." +
+      "triggers.ListTriggerDeliveryAttemptsByMe" +
+      "ssageResponse\"\350\t\222A\353\010\n\010Triggers\022%List the" +
+      " attempts behind one delivery\032\232\004Retrieve" +
+      "s every attempt made to deliver one trig" +
+      "ger event to one delivery endpoint, olde" +
+      "st first: the first attempt, each automa" +
+      "tic retry, and any manual retry. Use thi" +
+      "s to show how one delivery from ListTrig" +
+      "gerDeliveriesByEndpoint went, attempt by" +
+      " attempt. Each attempt carries its outco" +
+      "me, HTTP status code, response body, res" +
+      "ponse time and the URL it was sent to, a" +
+      "nd whether it was a scheduled attempt or" +
+      " a manual retry. Returns at most 50 atte" +
+      "mpts; `truncated` is true when the deliv" +
+      "ery has more. The event payload is never" +
+      " returned.J\272\001\n\003200\022\262\001\nhSuccessfully retr" +
+      "ieved the delivery\'s attempts, oldest fi" +
+      "rst, with truncated set when more than 5" +
+      "0 exist\022F\nD\032B.scalekit.v1.triggers.ListT" +
+      "riggerDeliveryAttemptsByMessageResponseJ" +
+      "\314\001\n\003400\022\304\001\n\301\001endpoint_id is missing, msg" +
+      "_id is not a message ID (msg_ followed b" +
+      "y 1 to 64 letters or digits), or the end" +
+      "point or the message does not exist in t" +
       "his environment\'s trigger delivery appli" +
-      "cation is searched, so an ID from anothe" +
-      "r environment comes back as NOT_FOUND. W" +
-      "hen the trigger delivery application ref" +
-      "uses a read for volume, that ID comes ba" +
-      "ck RATE_LIMITED and the batch stops: IDs" +
-      " not yet looked up come back NOT_ATTEMPT" +
-      "ED, to be sent again shortly. The call o" +
-      "nly reads, so retrying the whole request" +
-      " is always safe. The event payload is ne" +
-      "ver fetched or returned.J\300\001\n\003200\022\270\001\nvReq" +
-      "uest processed; every ID has its own res" +
-      "ult in results, in the order sent, and f" +
-      "ound_count says how many were found\022>\n<\032" +
-      ":.scalekit.v1.triggers.BatchLookupTrigge" +
-      "rDeliveriesResponseJ\274\003\n\003400\022\264\003\n\261\003The req" +
-      "uest was refused as a whole: `ids` is em" +
-      "pty, holds more than 25 IDs (`at most 25" +
-      " ids per request`) or repeats one; an ID" +
-      " is longer than 256 characters or contai" +
-      "ns characters outside letters, digits, `" +
-      ".`, `_` and `-`; or an ID is an attempt " +
-      "ID (`atmpt_`), which LookupTriggerDelive" +
-      "ry refuses too. A well-formed ID that na" +
-      "mes no trigger event in this environment" +
-      " is NOT this case: it comes back as a NO" +
-      "T_FOUND result with a 200.J\254\001\n\003404\022\244\001\n\241\001" +
-      "AgentKit Triggers is not enabled for thi" +
-      "s workspace. Refused as a whole. An ID t" +
-      "hat names no trigger event is NOT this c" +
-      "ase: it is a NOT_FOUND result with a 200" +
-      ".J\222\002\n\003429\022\212\002\n\207\002This environment has sent" +
-      " too many batch lookup requests in the l" +
-      "ast minute. Refused as a whole; retry af" +
-      "ter a short wait. The trigger delivery a" +
-      "pplication refusing reads partway throug" +
-      "h a batch is NOT this case: it is report" +
-      "ed per ID as RATE_LIMITED, with a 200.\202\265" +
-      "\030\021\n\rwebhooks:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\0024" +
-      "\"//api/v1/trigger-delivery/deliveries:ba" +
-      "tchLookup:\001*\022\302\027\n\034BatchResendTriggerDeliv" +
-      "eries\0229.scalekit.v1.triggers.BatchResend" +
-      "TriggerDeliveriesRequest\032:.scalekit.v1.t" +
-      "riggers.BatchResendTriggerDeliveriesResp" +
-      "onse\"\252\026\222A\307\025\n\010Triggers\022!Resend several tr" +
-      "igger deliveries\032\236\nQueues a new delivery" +
-      " attempt for up to 50 trigger events, ea" +
-      "ch to one delivery endpoint, and reports" +
-      " what happened to each target separately" +
-      ". Use this to retry deliveries that fail" +
-      "ed, for example a selection from ListTri" +
-      "ggerDeliveriesByEndpoint, instead of res" +
-      "ending them one at a time. Each target n" +
-      "ames a message ID and the endpoint to de" +
-      "liver that event to again. QUEUED means " +
-      "the trigger delivery application accepte" +
-      "d a new manual attempt, not that the eve" +
-      "nt was delivered: the attempt and its ou" +
-      "tcome appear in ListTriggerDeliveryAttem" +
-      "ptsByMessage as a TRIGGER_DELIVERY_ATTEM" +
-      "PT_TRIGGER_TYPE_MANUAL attempt. The call" +
-      " is best-effort: a target that fails doe" +
-      "s not undo one that was queued. Resendin" +
-      "g is not idempotent: each time a target " +
-      "is sent it queues one more attempt, so a" +
-      "fter a partial failure retry only the ta" +
-      "rgets that came back RATE_LIMITED, FAILE" +
-      "D or NOT_ATTEMPTED, never the whole requ" +
-      "est. A FAILED target whose request timed" +
-      " out may still have been queued, so retr" +
-      "ying it can queue a second attempt. A FA" +
-      "ILED target whose event payload is no lo" +
-      "nger stored can never be resent; its rea" +
-      "son says so. When a target is rate limit" +
-      "ed the batch stops: targets not yet star" +
-      "ted come back NOT_ATTEMPTED, while a tar" +
-      "get already in flight finishes with its " +
-      "own outcome. The event payload is never " +
-      "returned.J\331\001\n\003200\022\321\001\n\216\001Request processed" +
-      "; every target has its own result in res" +
-      "ults, in the order sent, and queued_coun" +
-      "t says how many new attempts this call q" +
-      "ueued\022>\n<\032:.scalekit.v1.triggers.BatchRe" +
-      "sendTriggerDeliveriesResponseJ\275\005\n\003400\022\265\005" +
-      "\n\262\005The request was refused as a whole an" +
-      "d nothing was queued: `targets` is empty" +
-      " or holds more than 50 (`at most 50 targ" +
-      "ets per request`); a `msg_id` is not a m" +
-      "essage ID (`msg_` followed by 1 to 64 le" +
-      "tters or digits) or an `endpoint_id` is " +
-      "not an endpoint ID (`ep_` followed by 1 " +
-      "to 64 letters or digits); or the same `m" +
-      "sg_id` and `endpoint_id` pair appears tw" +
-      "ice (`duplicate target at index N: each " +
-      "msg_id and endpoint_id pair may appear o" +
-      "nly once`, N counting from 0), since sen" +
-      "ding it twice would queue two attempts. " +
-      "A well-formed message or endpoint ID tha" +
-      "t does not exist in this environment\'s t" +
-      "rigger delivery application is NOT this " +
-      "case: it comes back as a NOT_FOUND resul" +
-      "t with a 200.J\310\001\n\003404\022\300\001\n\275\001AgentKit Trig" +
-      "gers is not enabled for this workspace. " +
-      "Refused as a whole; nothing was queued. " +
-      "A message or endpoint that does not exis" +
-      "t is NOT this case: it is a NOT_FOUND re" +
-      "sult with a 200.J\217\002\n\003429\022\207\002\n\204\002This envir" +
-      "onment has sent too many batch resend re" +
-      "quests in the last minute. Refused as a " +
-      "whole; nothing was queued. Retry after a" +
-      " short wait. A rate limit reached partwa" +
+      "cationJ\216\001\n\003429\022\206\001\n\203\001The trigger delivery" +
+      " application is refusing reads for volum" +
+      "e. Try again shortly; the request is not" +
+      " retried on the caller\'s behalf\202\265\030\021\n\rweb" +
+      "hooks:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002O\022M/api/" +
+      "v1/trigger-delivery/endpoints/{endpoint_" +
+      "id}/deliveries/{msg_id}/attempts\022\264\r\n\025Loo" +
+      "kupTriggerDelivery\0222.scalekit.v1.trigger" +
+      "s.LookupTriggerDeliveryRequest\0323.scaleki" +
+      "t.v1.triggers.LookupTriggerDeliveryRespo" +
+      "nse\"\261\014\222A\331\013\n\010Triggers\022\035Find a trigger del" +
+      "ivery by ID\032\372\005Finds one trigger event by" +
+      " its message ID or its event ID, and ret" +
+      "urns every delivery attempt made for it " +
+      "across every delivery endpoint in this e" +
+      "nvironment, oldest first. Use this when " +
+      "a developer holds an ID from their own s" +
+      "erver: the message ID arrives as the `we" +
+      "bhook-id` header, and the event ID is th" +
+      "e payload\'s `dedupe_key`. Attempt IDs ar" +
+      "e not accepted. Only this environment\'s " +
+      "trigger delivery application is searched" +
+      ", so an ID from another environment is r" +
+      "eported as not found. The response names" +
+      " the trigger and the connection the even" +
+      "t came from when they still exist, and e" +
+      "ach attempt names the endpoint and URL i" +
+      "t was sent to. Returns at most 50 attemp" +
+      "ts; `truncated` is true when the event h" +
+      "as more. The event payload is never fetc" +
+      "hed or returned.J\354\001\n\003200\022\344\001\n\250\001Found the " +
+      "event; includes its message ID, event ID" +
+      " and creation time, the trigger and conn" +
+      "ection it came from, and its delivery at" +
+      "tempts to every endpoint, oldest first\0227" +
+      "\n5\0323.scalekit.v1.triggers.LookupTriggerD" +
+      "eliveryResponseJ\272\001\n\003400\022\262\001\n\257\001id is empty" +
+      ", longer than 256 characters, contains c" +
+      "haracters outside letters, digits, `.`, " +
+      "`_` and `-`, is an attempt ID (`atmpt_`)" +
+      ", or is neither a message ID nor an even" +
+      "t IDJt\n\003404\022m\nkNo trigger event with thi" +
+      "s message ID or event ID exists in this " +
+      "environment\'s trigger delivery applicati" +
+      "onJ\216\001\n\003429\022\206\001\n\203\001The trigger delivery app" +
+      "lication is refusing reads for volume. T" +
+      "ry again shortly; the request is not ret" +
+      "ried on the caller\'s behalf\202\265\030\021\n\rwebhook" +
+      "s:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002*\022(/api/v1/t" +
+      "rigger-delivery/deliveries/{id}\022\322\022\n\034Batc" +
+      "hLookupTriggerDeliveries\0229.scalekit.v1.t" +
+      "riggers.BatchLookupTriggerDeliveriesRequ" +
+      "est\032:.scalekit.v1.triggers.BatchLookupTr" +
+      "iggerDeliveriesResponse\"\272\021\222A\330\020\n\010Triggers" +
+      "\022%Find several trigger deliveries by ID\032" +
+      "\336\007Finds up to 25 trigger events by messa" +
+      "ge ID or event ID, and returns each one\'" +
+      "s delivery attempts across every deliver" +
+      "y endpoint in this environment, as Looku" +
+      "pTriggerDelivery does for one. Use this " +
+      "when a developer holds a list of IDs fro" +
+      "m their own server, for example to check" +
+      " which of a day\'s events reached them. E" +
+      "ach ID gets its own result, in the order" +
+      " sent: FOUND with the delivery, NOT_FOUN" +
+      "D, RATE_LIMITED, FAILED, or NOT_ATTEMPTE" +
+      "D. Attempts in a batch result carry no r" +
+      "esponse body; look one delivery up with " +
+      "LookupTriggerDelivery to read the bodies" +
+      ". Only this environment\'s trigger delive" +
+      "ry application is searched, so an ID fro" +
+      "m another environment comes back as NOT_" +
+      "FOUND. When the trigger delivery applica" +
+      "tion refuses a read for volume, that ID " +
+      "comes back RATE_LIMITED and the batch st" +
+      "ops: IDs not yet looked up come back NOT" +
+      "_ATTEMPTED, to be sent again shortly. Th" +
+      "e call only reads, so retrying the whole" +
+      " request is always safe. The event paylo" +
+      "ad is never fetched or returned.J\300\001\n\003200" +
+      "\022\270\001\nvRequest processed; every ID has its" +
+      " own result in results, in the order sen" +
+      "t, and found_count says how many were fo" +
+      "und\022>\n<\032:.scalekit.v1.triggers.BatchLook" +
+      "upTriggerDeliveriesResponseJ\274\003\n\003400\022\264\003\n\261" +
+      "\003The request was refused as a whole: `id" +
+      "s` is empty, holds more than 25 IDs (`at" +
+      " most 25 ids per request`) or repeats on" +
+      "e; an ID is longer than 256 characters o" +
+      "r contains characters outside letters, d" +
+      "igits, `.`, `_` and `-`; or an ID is an " +
+      "attempt ID (`atmpt_`), which LookupTrigg" +
+      "erDelivery refuses too. A well-formed ID" +
+      " that names no trigger event in this env",
+      "ironment is NOT this case: it comes back" +
+      " as a NOT_FOUND result with a 200.J\254\001\n\0034" +
+      "04\022\244\001\n\241\001AgentKit Triggers is not enabled" +
+      " for this workspace. Refused as a whole." +
+      " An ID that names no trigger event is NO" +
+      "T this case: it is a NOT_FOUND result wi" +
+      "th a 200.J\222\002\n\003429\022\212\002\n\207\002This environment " +
+      "has sent too many batch lookup requests " +
+      "in the last minute. Refused as a whole; " +
+      "retry after a short wait. The trigger de" +
+      "livery application refusing reads partwa" +
       "y through a batch is NOT this case: it i" +
-      "s reported per target as RATE_LIMITED, w" +
-      "ith a 200.\202\265\030\022\n\016webhooks:write\030D\372\322\344\223\002\t\022\007" +
-      "PREVIEW\202\323\344\223\0024\"//api/v1/trigger-delivery/" +
-      "deliveries:batchResend:\001*\022\274\034\n\030RecoverTri" +
-      "ggerDeliveries\0225.scalekit.v1.triggers.Re" +
-      "coverTriggerDeliveriesRequest\0326.scalekit" +
-      ".v1.triggers.RecoverTriggerDeliveriesRes" +
-      "ponse\"\260\033\222A\304\032\n\010Triggers\022\'Resend failed de" +
-      "liveries to an endpoint\032\231\013Starts a recov" +
-      "ery that resends every trigger event who" +
-      "se delivery to one endpoint failed withi" +
-      "n a time window. Use this once an endpoi" +
-      "nt is healthy again after an outage, ins" +
-      "tead of resending each failed delivery w" +
-      "ith BatchResendTriggerDeliveries. The re" +
-      "covery covers events with a failed attem" +
-      "pt to this endpoint from `since` up to, " +
-      "not including, `until`. It skips an even" +
-      "t that also has a successful attempt to " +
-      "this endpoint within the window, and it " +
-      "never sends an event that was not alread" +
-      "y sent to this endpoint. The window is a" +
-      "t most 14 days; omit `until` to recover " +
-      "up to the present. The recovery runs asy" +
-      "nchronously in the trigger delivery appl" +
-      "ication after this call returns, so the " +
-      "response confirms that it started, not t" +
-      "hat anything was delivered. Each recover" +
-      "ed event gets a new attempt, which appea" +
-      "rs in ListTriggerDeliveriesByEndpoint an" +
-      "d ListTriggerDeliveryAttemptsByMessage l" +
-      "ike any other. One call recovers at most" +
-      " 10,000 events and stops there without r" +
-      "eporting it: when more may have failed, " +
-      "cover the period with several calls over" +
-      " narrower windows. Recovery progress can" +
-      "not be read through the API. `task_id` i" +
-      "dentifies this recovery in Scalekit\'s lo" +
-      "gs for support, and there is no endpoint" +
-      " to poll it. Not idempotent: calling aga" +
-      "in re-queues every event that is still f" +
-      "ailed, and a second call made before the" +
-      " first finishes can queue a second attem" +
-      "pt for the same event. The event payload" +
-      " is never returned.J\345\002\n\003200\022\335\002\n\236\002The rec" +
-      "overy started; includes its task_id and " +
-      "its status when this call returned. Even" +
-      "ts are resent asynchronously after this " +
-      "response. In the rare case that the trig" +
-      "ger delivery application accepted the re" +
-      "covery without naming it, task_id and st" +
-      "atus are empty; the recovery still runs\022" +
-      ":\n8\0326.scalekit.v1.triggers.RecoverTrigge" +
-      "rDeliveriesResponseJ\213\005\n\003400\022\203\005\n\200\005The req" +
-      "uest was refused as a whole and no recov" +
-      "ery started: `endpoint_id` is not an end" +
-      "point ID (`ep_` followed by 1 to 64 lett" +
-      "ers or digits); `since` is missing (`sin" +
-      "ce is required`), or `since` or `until` " +
-      "is not a valid timestamp; or the window " +
-      "is invalid \342\200\224 `since` is in the future " +
-      "(`since must not be in the future`), `un" +
-      "til` is in the future (`until must not b" +
-      "e in the future; omit it to recover up t" +
-      "o now`), `until` is not after `since` (`" +
-      "until must be after since`), or `until` " +
-      "is more than 14 days after `since`, meas" +
-      "ured to now when `until` is omitted (`th" +
-      "e recovery window must be at most 14 day" +
-      "s; split it into several calls`).J\247\001\n\00340" +
-      "4\022\237\001\n\234\001The endpoint does not exist in th" +
-      "is environment\'s trigger delivery applic" +
-      "ation, or AgentKit Triggers is not enabl" +
-      "ed for this workspace. No recovery start" +
-      "ed.J\302\001\n\003429\022\272\001\n\267\001This environment has st" +
-      "arted too many recoveries in a short per" +
-      "iod, or the trigger delivery application" +
-      " is refusing requests for volume. No rec" +
-      "overy started; retry after a short wait." +
-      "J\215\004\n\003500\022\205\004\n\202\004The recovery was not confi" +
-      "rmed. Either the trigger delivery applic" +
-      "ation refused it (`could not start the r" +
-      "ecovery`), or the request timed out or f" +
-      "ailed after it may have reached that app" +
-      "lication (`could not confirm the recover" +
-      "y started; it may be running \342\200\224 check t" +
-      "he endpoint\'s deliveries before retrying" +
-      "`). In the second case the recovery may " +
-      "be running: look for new manual attempts" +
-      " with ListTriggerDeliveriesByEndpoint be" +
-      "fore calling again, because a second cal" +
-      "l can queue a second attempt for the sam" +
-      "e event.\202\265\030\022\n\016webhooks:write\030D\372\322\344\223\002\t\022\007PR" +
-      "EVIEW\202\323\344\223\002=\"8/api/v1/trigger-delivery/en" +
-      "dpoints/{endpoint_id}:recover:\001*\022\232\021\n\025Tri" +
-      "ggerWebhookWrapper\0222.scalekit.v1.trigger" +
-      "s.TriggerWebhookWrapperRequest\032\027.google." +
-      "protobuf.Struct\"\263\020\222A\262\016\n\010Triggers\0223Proxy " +
-      "a request to the trigger delivery applic" +
-      "ation\032\251\010Forwards a request to the applic" +
-      "ation that delivers this environment\'s f" +
-      "ired trigger events, scoped to that appl",
-      "ication only - never the environment\'s g" +
-      "eneral webhook application. Used to list" +
-      ", create, update and delete the endpoint" +
-      "s that receive trigger deliveries, and t" +
-      "o read their delivery attempts, through " +
-      "the provider\'s own REST shape below /api" +
-      "/v1/trigger-delivery/wb/. Provisions the" +
-      " trigger delivery application on first u" +
-      "se, if one does not already exist. Messa" +
-      "ge reads never return event payloads: a " +
-      "GET of `msg`, `msg/{msg_id}` or `endpoin" +
-      "t/{endpoint_id}/msg` is always forwarded" +
-      " with `with_content=false`, replacing an" +
-      "y `with_content` the request sent, so th" +
-      "ose responses carry each message\'s metad" +
-      "ata without its payload. Governed by the" +
-      " webhooks permissions, not the connected" +
-      "-accounts ones: reading endpoints, messa" +
-      "ges and delivery attempts requires webho" +
-      "oks:read, while reading or rotating an e" +
-      "ndpoint\'s signing secret, resending a de" +
-      "livery, creating, updating or deleting a" +
-      "n endpoint, and any path not recognised " +
-      "as a read require webhooks:write.JX\n\003200" +
-      "\022Q\nOThe proxied request succeeded; the r" +
-      "esponse body is the provider\'s own respo" +
-      "nseJ\352\004\n\003400\022\342\004\n\337\004The request was refused" +
-      " before anything was forwarded or provis" +
-      "ioned, for any HTTP method: the path doe" +
-      "s not begin with exactly /api/v1/trigger" +
-      "-delivery/wb/ (a percent-encoded or re-c" +
-      "ased prefix is refused); a segment below" +
-      " that prefix percent-encodes a slash (`%" +
-      "2F`); the path below the prefix is empty" +
-      ", or contains an empty, `.` or `..` segm" +
-      "ent (encoded forms such as `%2E%2E` incl" +
-      "uded), a control character or invalid pe" +
-      "rcent-encoding; or a GET of `msg`, `msg/" +
-      "{msg_id}` or `endpoint/{endpoint_id}/msg" +
-      "` has a query string that cannot be pars" +
-      "ed, such as one with invalid percent-enc" +
-      "oding or a `;` separator\202\265\030\021\n\rwebhooks:r" +
-      "ead\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\322\001\022\036/api/v1/tri" +
-      "gger-delivery/wb/**Z.\"\036/api/v1/trigger-d" +
-      "elivery/wb/**:\014request_bodyZ.\032\036/api/v1/t" +
-      "rigger-delivery/wb/**:\014request_bodyZ.2\036/" +
+      "s reported per ID as RATE_LIMITED, with " +
+      "a 200.\202\265\030\021\n\rwebhooks:read\030D\372\322\344\223\002\t\022\007PREVI" +
+      "EW\202\323\344\223\0024\"//api/v1/trigger-delivery/deliv" +
+      "eries:batchLookup:\001*\022\302\027\n\034BatchResendTrig" +
+      "gerDeliveries\0229.scalekit.v1.triggers.Bat" +
+      "chResendTriggerDeliveriesRequest\032:.scale" +
+      "kit.v1.triggers.BatchResendTriggerDelive" +
+      "riesResponse\"\252\026\222A\307\025\n\010Triggers\022!Resend se" +
+      "veral trigger deliveries\032\236\nQueues a new " +
+      "delivery attempt for up to 50 trigger ev" +
+      "ents, each to one delivery endpoint, and" +
+      " reports what happened to each target se" +
+      "parately. Use this to retry deliveries t" +
+      "hat failed, for example a selection from" +
+      " ListTriggerDeliveriesByEndpoint, instea" +
+      "d of resending them one at a time. Each " +
+      "target names a message ID and the endpoi" +
+      "nt to deliver that event to again. QUEUE" +
+      "D means the trigger delivery application" +
+      " accepted a new manual attempt, not that" +
+      " the event was delivered: the attempt an" +
+      "d its outcome appear in ListTriggerDeliv" +
+      "eryAttemptsByMessage as a TRIGGER_DELIVE" +
+      "RY_ATTEMPT_TRIGGER_TYPE_MANUAL attempt. " +
+      "The call is best-effort: a target that f" +
+      "ails does not undo one that was queued. " +
+      "Resending is not idempotent: each time a" +
+      " target is sent it queues one more attem" +
+      "pt, so after a partial failure retry onl" +
+      "y the targets that came back RATE_LIMITE" +
+      "D, FAILED or NOT_ATTEMPTED, never the wh" +
+      "ole request. A FAILED target whose reque" +
+      "st timed out may still have been queued," +
+      " so retrying it can queue a second attem" +
+      "pt. A FAILED target whose event payload " +
+      "is no longer stored can never be resent;" +
+      " its reason says so. When a target is ra" +
+      "te limited the batch stops: targets not " +
+      "yet started come back NOT_ATTEMPTED, whi" +
+      "le a target already in flight finishes w" +
+      "ith its own outcome. The event payload i" +
+      "s never returned.J\331\001\n\003200\022\321\001\n\216\001Request p" +
+      "rocessed; every target has its own resul" +
+      "t in results, in the order sent, and que" +
+      "ued_count says how many new attempts thi" +
+      "s call queued\022>\n<\032:.scalekit.v1.triggers" +
+      ".BatchResendTriggerDeliveriesResponseJ\275\005" +
+      "\n\003400\022\265\005\n\262\005The request was refused as a " +
+      "whole and nothing was queued: `targets` " +
+      "is empty or holds more than 50 (`at most" +
+      " 50 targets per request`); a `msg_id` is" +
+      " not a message ID (`msg_` followed by 1 " +
+      "to 64 letters or digits) or an `endpoint" +
+      "_id` is not an endpoint ID (`ep_` follow" +
+      "ed by 1 to 64 letters or digits); or the" +
+      " same `msg_id` and `endpoint_id` pair ap" +
+      "pears twice (`duplicate target at index " +
+      "N: each msg_id and endpoint_id pair may " +
+      "appear only once`, N counting from 0), s" +
+      "ince sending it twice would queue two at" +
+      "tempts. A well-formed message or endpoin" +
+      "t ID that does not exist in this environ" +
+      "ment\'s trigger delivery application is N" +
+      "OT this case: it comes back as a NOT_FOU" +
+      "ND result with a 200.J\310\001\n\003404\022\300\001\n\275\001Agent" +
+      "Kit Triggers is not enabled for this wor" +
+      "kspace. Refused as a whole; nothing was " +
+      "queued. A message or endpoint that does " +
+      "not exist is NOT this case: it is a NOT_" +
+      "FOUND result with a 200.J\217\002\n\003429\022\207\002\n\204\002Th" +
+      "is environment has sent too many batch r" +
+      "esend requests in the last minute. Refus" +
+      "ed as a whole; nothing was queued. Retry" +
+      " after a short wait. A rate limit reache" +
+      "d partway through a batch is NOT this ca" +
+      "se: it is reported per target as RATE_LI" +
+      "MITED, with a 200.\202\265\030\022\n\016webhooks:write\030D" +
+      "\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\0024\"//api/v1/trigger-d" +
+      "elivery/deliveries:batchResend:\001*\022\274\034\n\030Re" +
+      "coverTriggerDeliveries\0225.scalekit.v1.tri" +
+      "ggers.RecoverTriggerDeliveriesRequest\0326." +
+      "scalekit.v1.triggers.RecoverTriggerDeliv" +
+      "eriesResponse\"\260\033\222A\304\032\n\010Triggers\022\'Resend f" +
+      "ailed deliveries to an endpoint\032\231\013Starts" +
+      " a recovery that resends every trigger e" +
+      "vent whose delivery to one endpoint fail" +
+      "ed within a time window. Use this once a" +
+      "n endpoint is healthy again after an out" +
+      "age, instead of resending each failed de" +
+      "livery with BatchResendTriggerDeliveries" +
+      ". The recovery covers events with a fail" +
+      "ed attempt to this endpoint from `since`" +
+      " up to, not including, `until`. It skips" +
+      " an event that also has a successful att" +
+      "empt to this endpoint within the window," +
+      " and it never sends an event that was no" +
+      "t already sent to this endpoint. The win" +
+      "dow is at most 14 days; omit `until` to " +
+      "recover up to the present. The recovery " +
+      "runs asynchronously in the trigger deliv" +
+      "ery application after this call returns," +
+      " so the response confirms that it starte" +
+      "d, not that anything was delivered. Each" +
+      " recovered event gets a new attempt, whi" +
+      "ch appears in ListTriggerDeliveriesByEnd" +
+      "point and ListTriggerDeliveryAttemptsByM" +
+      "essage like any other. One call recovers" +
+      " at most 10,000 events and stops there w" +
+      "ithout reporting it: when more may have " +
+      "failed, cover the period with several ca" +
+      "lls over narrower windows. Recovery prog" +
+      "ress cannot be read through the API. `ta" +
+      "sk_id` identifies this recovery in Scale" +
+      "kit\'s logs for support, and there is no " +
+      "endpoint to poll it. Not idempotent: cal" +
+      "ling again re-queues every event that is" +
+      " still failed, and a second call made be" +
+      "fore the first finishes can queue a seco" +
+      "nd attempt for the same event. The event" +
+      " payload is never returned.J\345\002\n\003200\022\335\002\n\236" +
+      "\002The recovery started; includes its task" +
+      "_id and its status when this call return" +
+      "ed. Events are resent asynchronously aft" +
+      "er this response. In the rare case that " +
+      "the trigger delivery application accepte" +
+      "d the recovery without naming it, task_i" +
+      "d and status are empty; the recovery sti" +
+      "ll runs\022:\n8\0326.scalekit.v1.triggers.Recov" +
+      "erTriggerDeliveriesResponseJ\213\005\n\003400\022\203\005\n\200" +
+      "\005The request was refused as a whole and " +
+      "no recovery started: `endpoint_id` is no" +
+      "t an endpoint ID (`ep_` followed by 1 to" +
+      " 64 letters or digits); `since` is missi" +
+      "ng (`since is required`), or `since` or " +
+      "`until` is not a valid timestamp; or the" +
+      " window is invalid \342\200\224 `since` is in the" +
+      " future (`since must not be in the futur" +
+      "e`), `until` is in the future (`until mu" +
+      "st not be in the future; omit it to reco" +
+      "ver up to now`), `until` is not after `s" +
+      "ince` (`until must be after since`), or " +
+      "`until` is more than 14 days after `sinc" +
+      "e`, measured to now when `until` is omit" +
+      "ted (`the recovery window must be at mos" +
+      "t 14 days; split it into several calls`)" +
+      ".J\247\001\n\003404\022\237\001\n\234\001The endpoint does not exi" +
+      "st in this environment\'s trigger deliver" +
+      "y application, or AgentKit Triggers is n" +
+      "ot enabled for this workspace. No recove" +
+      "ry started.J\302\001\n\003429\022\272\001\n\267\001This environmen" +
+      "t has started too many recoveries in a s" +
+      "hort period, or the trigger delivery app" +
+      "lication is refusing requests for volume" +
+      ". No recovery started; retry after a sho" +
+      "rt wait.J\215\004\n\003500\022\205\004\n\202\004The recovery was n" +
+      "ot confirmed. Either the trigger deliver" +
+      "y application refused it (`could not sta" +
+      "rt the recovery`), or the request timed " +
+      "out or failed after it may have reached " +
+      "that application (`could not confirm the" +
+      " recovery started; it may be running \342\200\224" +
+      " check the endpoint\'s deliveries before " +
+      "retrying`). In the second case the recov" +
+      "ery may be running: look for new manual " +
+      "attempts with ListTriggerDeliveriesByEnd" +
+      "point before calling again, because a se" +
+      "cond call can queue a second attempt for" +
+      " the same event.\202\265\030\022\n\016webhooks:write\030D\372\322" +
+      "\344\223\002\t\022\007PREVIEW\202\323\344\223\002=\"8/api/v1/trigger-del" +
+      "ivery/endpoints/{endpoint_id}:recover:\001*" +
+      "\022\232\021\n\025TriggerWebhookWrapper\0222.scalekit.v1" +
+      ".triggers.TriggerWebhookWrapperRequest\032\027" +
+      ".google.protobuf.Struct\"\263\020\222A\262\016\n\010Triggers" +
+      "\0223Proxy a request to the trigger deliver" +
+      "y application\032\251\010Forwards a request to th" +
+      "e application that delivers this environ" +
+      "ment\'s fired trigger events, scoped to t" +
+      "hat application only - never the environ" +
+      "ment\'s general webhook application. Used" +
+      " to list, create, update and delete the " +
+      "endpoints that receive trigger deliverie" +
+      "s, and to read their delivery attempts, " +
+      "through the provider\'s own REST shape be" +
+      "low /api/v1/trigger-delivery/wb/. Provis" +
+      "ions the trigger delivery application on" +
+      " first use, if one does not already exis" +
+      "t. Message reads never return event payl" +
+      "oads: a GET of `msg`, `msg/{msg_id}` or " +
+      "`endpoint/{endpoint_id}/msg` is always f" +
+      "orwarded with `with_content=false`, repl" +
+      "acing any `with_content` the request sen" +
+      "t, so those responses carry each message" +
+      "\'s metadata without its payload. Governe" +
+      "d by the webhooks permissions, not the c" +
+      "onnected-accounts ones: reading endpoint" +
+      "s, messages and delivery attempts requir" +
+      "es webhooks:read, while reading or rotat" +
+      "ing an endpoint\'s signing secret, resend" +
+      "ing a delivery, creating, updating or de" +
+      "leting an endpoint, and any path not rec" +
+      "ognised as a read require webhooks:write" +
+      ".JX\n\003200\022Q\nOThe proxied request succeede" +
+      "d; the response body is the provider\'s o" +
+      "wn responseJ\352\004\n\003400\022\342\004\n\337\004The request was" +
+      " refused before anything was forwarded o" +
+      "r provisioned, for any HTTP method: the " +
+      "path does not begin with exactly /api/v1" +
+      "/trigger-delivery/wb/ (a percent-encoded" +
+      " or re-cased prefix is refused); a segme" +
+      "nt below that prefix percent-encodes a s" +
+      "lash (`%2F`); the path below the prefix " +
+      "is empty, or contains an empty, `.` or `" +
+      "..` segment (encoded forms such as `%2E%" +
+      "2E` included), a control character or in" +
+      "valid percent-encoding; or a GET of `msg" +
+      "`, `msg/{msg_id}` or `endpoint/{endpoint" +
+      "_id}/msg` has a query string that cannot" +
+      " be parsed, such as one with invalid per" +
+      "cent-encoding or a `;` separator\202\265\030\021\n\rwe" +
+      "bhooks:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\322\001\022\036/ap" +
+      "i/v1/trigger-delivery/wb/**Z.\"\036/api/v1/t" +
+      "rigger-delivery/wb/**:\014request_bodyZ.\032\036/" +
       "api/v1/trigger-delivery/wb/**:\014request_b" +
-      "odyZ *\036/api/v1/trigger-delivery/wb/**\032U\222" +
-      "AR\n\010Triggers\022FSubscribe an agent to even" +
-      "ts from a connected third-party applicat" +
-      "ion.B\335\001\n&com.scalekit.grpc.scalekit.v1.t" +
-      "riggersB\rTriggersProtoP\001Z2github.com/sca" +
-      "lekit-inc/scalekit/pkg/grpc/triggers\242\002\003S" +
-      "VT\252\002\024Scalekit.V1.Triggers\312\002\024Scalekit\\V1\\" +
-      "Triggers\342\002 Scalekit\\V1\\Triggers\\GPBMetad" +
-      "ata\352\002\026Scalekit::V1::Triggersb\006proto3"
+      "odyZ.2\036/api/v1/trigger-delivery/wb/**:\014r" +
+      "equest_bodyZ *\036/api/v1/trigger-delivery/" +
+      "wb/**\032U\222AR\n\010Triggers\022FSubscribe an agent" +
+      " to events from a connected third-party " +
+      "application.B\335\001\n&com.scalekit.grpc.scale" +
+      "kit.v1.triggersB\rTriggersProtoP\001Z2github" +
+      ".com/scalekit-inc/scalekit/pkg/grpc/trig" +
+      "gers\242\002\003SVT\252\002\024Scalekit.V1.Triggers\312\002\024Scal" +
+      "ekit\\V1\\Triggers\342\002 Scalekit\\V1\\Triggers\\" +
+      "GPBMetadata\352\002\026Scalekit::V1::Triggersb\006pr" +
+      "oto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -2816,7 +3006,7 @@ public final class TriggersProto {
     internal_static_scalekit_v1_triggers_AvailableTrigger_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_triggers_AvailableTrigger_descriptor,
-        new java.lang.String[] { "Name", "DisplayName", "Description", "Provider", "Mode", "RequiredScopes", "MinIntervalSeconds", "DefaultIntervalSeconds", "ConfigFields", "Available", "Reason", "Remedy", "DeliveryScope", "PlatformCredentials", "RefusalCode", "RequiresSigningSecret", "RegisterHint", "SecretHint", "ProvidesBearerSecret", });
+        new java.lang.String[] { "Name", "DisplayName", "Description", "Provider", "Mode", "RequiredScopes", "MinIntervalSeconds", "DefaultIntervalSeconds", "ConfigFields", "Available", "Reason", "Remedy", "DeliveryScope", "PlatformCredentials", "RefusalCode", "RequiresSigningSecret", "RegisterHint", "SecretHint", "ProvidesBearerSecret", "IngressPerAccount", });
     internal_static_scalekit_v1_triggers_EligibleAccount_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_scalekit_v1_triggers_EligibleAccount_fieldAccessorTable = new
@@ -2996,37 +3186,37 @@ public final class TriggersProto {
     internal_static_scalekit_v1_triggers_TriggerIngressEndpoint_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_triggers_TriggerIngressEndpoint_descriptor,
-        new java.lang.String[] { "Id", "ConnectionId", "Url", "SigningSecretConfigured", "MaskedSigningSecret", "RotationInProgress", "PreviousSigningSecretExpiresAt", "SigningSecretRotationId", });
+        new java.lang.String[] { "Id", "ConnectionId", "Url", "SigningSecretConfigured", "MaskedSigningSecret", "RotationInProgress", "PreviousSigningSecretExpiresAt", "SigningSecretRotationId", "ConnectedAccountId", "Scope", });
     internal_static_scalekit_v1_triggers_GetTriggerIngressEndpointRequest_descriptor =
       getDescriptor().getMessageTypes().get(28);
     internal_static_scalekit_v1_triggers_GetTriggerIngressEndpointRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_triggers_GetTriggerIngressEndpointRequest_descriptor,
-        new java.lang.String[] { "ConnectionId", });
+        new java.lang.String[] { "ConnectionId", "ConnectedAccountId", });
     internal_static_scalekit_v1_triggers_CreateTriggerIngressEndpointRequest_descriptor =
       getDescriptor().getMessageTypes().get(29);
     internal_static_scalekit_v1_triggers_CreateTriggerIngressEndpointRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_triggers_CreateTriggerIngressEndpointRequest_descriptor,
-        new java.lang.String[] { "ConnectionId", });
+        new java.lang.String[] { "ConnectionId", "ConnectedAccountId", });
     internal_static_scalekit_v1_triggers_SetTriggerSigningSecretRequest_descriptor =
       getDescriptor().getMessageTypes().get(30);
     internal_static_scalekit_v1_triggers_SetTriggerSigningSecretRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_triggers_SetTriggerSigningSecretRequest_descriptor,
-        new java.lang.String[] { "ConnectionId", "SigningSecret", });
+        new java.lang.String[] { "ConnectionId", "SigningSecret", "ConnectedAccountId", });
     internal_static_scalekit_v1_triggers_ConfirmTriggerSigningSecretRotationRequest_descriptor =
       getDescriptor().getMessageTypes().get(31);
     internal_static_scalekit_v1_triggers_ConfirmTriggerSigningSecretRotationRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_triggers_ConfirmTriggerSigningSecretRotationRequest_descriptor,
-        new java.lang.String[] { "ConnectionId", "SigningSecretRotationId", });
+        new java.lang.String[] { "ConnectionId", "SigningSecretRotationId", "ConnectedAccountId", });
     internal_static_scalekit_v1_triggers_GenerateTriggerSigningSecretRequest_descriptor =
       getDescriptor().getMessageTypes().get(32);
     internal_static_scalekit_v1_triggers_GenerateTriggerSigningSecretRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_triggers_GenerateTriggerSigningSecretRequest_descriptor,
-        new java.lang.String[] { "ConnectionId", });
+        new java.lang.String[] { "ConnectionId", "ConnectedAccountId", });
     internal_static_scalekit_v1_triggers_GenerateTriggerSigningSecretResponse_descriptor =
       getDescriptor().getMessageTypes().get(33);
     internal_static_scalekit_v1_triggers_GenerateTriggerSigningSecretResponse_fieldAccessorTable = new

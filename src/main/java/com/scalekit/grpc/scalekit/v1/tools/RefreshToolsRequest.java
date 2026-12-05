@@ -29,6 +29,7 @@ private static final long serialVersionUID = 0L;
     connector_ = "";
     organizationId_ = "";
     userId_ = "";
+    definitionFormat_ = 0;
   }
 
   @java.lang.Override
@@ -287,6 +288,24 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int DEFINITION_FORMAT_FIELD_NUMBER = 6;
+  private int definitionFormat_ = 0;
+  /**
+   * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 6 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The enum numeric value on the wire for definitionFormat.
+   */
+  @java.lang.Override public int getDefinitionFormatValue() {
+    return definitionFormat_;
+  }
+  /**
+   * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 6 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The definitionFormat.
+   */
+  @java.lang.Override public com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat getDefinitionFormat() {
+    com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat result = com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat.forNumber(definitionFormat_);
+    return result == null ? com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat.UNRECOGNIZED : result;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -316,6 +335,9 @@ private static final long serialVersionUID = 0L;
     if (((bitField0_ & 0x00000010) != 0)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 5, userId_);
     }
+    if (definitionFormat_ != com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat.DEFINITION_FORMAT_UNSPECIFIED.getNumber()) {
+      output.writeEnum(6, definitionFormat_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -339,6 +361,10 @@ private static final long serialVersionUID = 0L;
     }
     if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, userId_);
+    }
+    if (definitionFormat_ != com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat.DEFINITION_FORMAT_UNSPECIFIED.getNumber()) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeEnumSize(6, definitionFormat_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -380,6 +406,7 @@ private static final long serialVersionUID = 0L;
       if (!getUserId()
           .equals(other.getUserId())) return false;
     }
+    if (definitionFormat_ != other.definitionFormat_) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -411,6 +438,8 @@ private static final long serialVersionUID = 0L;
       hash = (37 * hash) + USER_ID_FIELD_NUMBER;
       hash = (53 * hash) + getUserId().hashCode();
     }
+    hash = (37 * hash) + DEFINITION_FORMAT_FIELD_NUMBER;
+    hash = (53 * hash) + definitionFormat_;
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -554,6 +583,7 @@ private static final long serialVersionUID = 0L;
       connector_ = "";
       organizationId_ = "";
       userId_ = "";
+      definitionFormat_ = 0;
       return this;
     }
 
@@ -607,6 +637,9 @@ private static final long serialVersionUID = 0L;
       if (((from_bitField0_ & 0x00000010) != 0)) {
         result.userId_ = userId_;
         to_bitField0_ |= 0x00000010;
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.definitionFormat_ = definitionFormat_;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -680,6 +713,9 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000010;
         onChanged();
       }
+      if (other.definitionFormat_ != 0) {
+        setDefinitionFormatValue(other.getDefinitionFormatValue());
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -731,6 +767,11 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000010;
               break;
             } // case 42
+            case 48: {
+              definitionFormat_ = input.readEnum();
+              bitField0_ |= 0x00000020;
+              break;
+            } // case 48
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1139,6 +1180,59 @@ private static final long serialVersionUID = 0L;
       checkByteStringIsUtf8(value);
       userId_ = value;
       bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    private int definitionFormat_ = 0;
+    /**
+     * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 6 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The enum numeric value on the wire for definitionFormat.
+     */
+    @java.lang.Override public int getDefinitionFormatValue() {
+      return definitionFormat_;
+    }
+    /**
+     * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 6 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The enum numeric value on the wire for definitionFormat to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDefinitionFormatValue(int value) {
+      definitionFormat_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 6 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The definitionFormat.
+     */
+    @java.lang.Override
+    public com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat getDefinitionFormat() {
+      com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat result = com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat.forNumber(definitionFormat_);
+      return result == null ? com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat.UNRECOGNIZED : result;
+    }
+    /**
+     * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 6 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The definitionFormat to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDefinitionFormat(com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000020;
+      definitionFormat_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 6 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearDefinitionFormat() {
+      bitField0_ = (bitField0_ & ~0x00000020);
+      definitionFormat_ = 0;
       onChanged();
       return this;
     }

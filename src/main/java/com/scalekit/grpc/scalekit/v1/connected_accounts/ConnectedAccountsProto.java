@@ -854,7 +854,7 @@ public final class ConnectedAccountsProto {
       "ionToken\022}\n\006expiry\030\005 \001(\0132\032.google.protob" +
       "uf.TimestampBI\222AC2AWhen the federated cr" +
       "edentials expire. Present in responses o" +
-      "nly.\340A\003R\006expiry\"\334\005\n\nOauthToken\022\240\001\n\014acces" +
+      "nly.\340A\003R\006expiry\"\372\013\n\nOauthToken\022\240\001\n\014acces" +
       "s_token\030\001 \001(\tB}\222Az2bOAuth access token f" +
       "or API requests. Typically short-lived a" +
       "nd must be refreshed after expiration.J\024" +
@@ -872,449 +872,446 @@ public final class ConnectedAccountsProto {
       "\001\n\006domain\030\004 \001(\tB}\222Az2iAssociated domain " +
       "for workspace or organization-scoped OAu" +
       "th connections (e.g., Google Workspace d" +
-      "omain).J\r\"example.com\"R\006domain\"\364\001\n\nStati" +
-      "cAuth\022\345\001\n\007details\030\001 \001(\0132\027.google.protobu" +
-      "f.StructB\261\001\222A\255\0012zFlexible JSON structure" +
-      " containing static credentials. Format v" +
-      "aries by connector type (API key, userna" +
-      "me/password, etc.).J/{\"api_key\": \"sk_liv" +
-      "e_...\", \"api_secret\": \"...\"}R\007details\"\203\002" +
-      "\n\032GetConnectedAccountRequest\022\344\001\n\002id\030\001 \001(" +
-      "\tB\323\001\222A\306\0012\253\001Unique identifier for the con" +
-      "nected account. Always prefixed with \'ca" +
-      "_\'. If omitted (via the /this path), the" +
-      " connected account is resolved from the " +
-      "current token context.J\026\"ca_248344953920" +
-      "86178\"\272H\006r\004\020\000\030 R\002id\"\305\001\n\033GetConnectedAcco" +
-      "untResponse\022\245\001\n\021connected_account\030\001 \001(\0132" +
-      "0.scalekit.v1.connected_accounts.Connect" +
-      "edAccountBF\222AC2AThe connected account wi" +
-      "th its details and authentication status" +
-      ".R\020connectedAccount\"\262\001\n!DisconnectConnec" +
-      "tedAccountRequest\022\214\001\n\002id\030\001 \001(\tB|\222Ap2VUni" +
-      "que identifier for the connected account" +
-      " to disconnect. Always prefixed with \'ca" +
-      "_\'.J\026\"ca_24834495392086178\"\272H\006r\004\020\000\030 R\002id" +
-      "\"\306\001\n\"DisconnectConnectedAccountResponse\022" +
-      "\237\001\n\021connected_account\030\001 \001(\01320.scalekit.v" +
-      "1.connected_accounts.ConnectedAccountB@\222" +
-      "A=2;The connected account with its updat" +
-      "ed DISCONNECTED status.R\020connectedAccoun" +
-      "t\"\027\n\025GetRedirectUrlRequest\"\323\004\n\016ScopeSele" +
-      "ction\022\350\001\n\006scopes\030\001 \003(\tB\317\001\222A\313\0012\247\001Selected" +
-      " scopes from the connection\'s primary sc" +
-      "opes bucket. Send the full list to keep;" +
-      " a list that is omitted or empty keeps o" +
-      "nly the required scopes of this bucket.J" +
-      "\037[\"channels:read\", \"chat:write\"]R\006scopes" +
-      "\022\325\002\n\017optional_scopes\030\002 \003(\tB\253\002\222A\247\0022\223\002Sele" +
-      "cted scopes from the connection\'s option" +
-      "al_scopes bucket, for providers that sen" +
-      "d a second scope parameter (for example " +
-      "Slack user_scope or HubSpot optional_sco" +
-      "pe). Send the full list to keep; a list " +
-      "that is omitted or empty keeps only the " +
-      "required scopes of this bucket.J\017[\"searc" +
-      "h:read\"]R\016optionalScopes\"\255\002\n\030CreateRedir" +
-      "ectUrlRequest\022\220\002\n\017scope_selection\030\001 \001(\0132" +
-      "..scalekit.v1.connected_accounts.ScopeSe" +
-      "lectionB\266\001\222A\262\0012\257\001The end user\'s scope se" +
-      "lection. Omit it to request every config" +
-      "ured scope. When sent, both scopes and o" +
-      "ptional_scopes are read together: a buck" +
-      "et left out is treated as empty.R\016scopeS" +
-      "election\"\271\001\n\026GetRedirectUrlResponse\022\236\001\n\014" +
-      "redirect_url\030\001 \001(\tB{\222Ax2AThe URL to redi" +
-      "rect the user to in the connected accoun" +
-      "ts portal.J3\"https://app.example.com/por" +
-      "tal/connected-accounts\"R\013redirectUrl*\213\001\n" +
-      "\017ConnectorStatus\022!\n\035CONNECTION_STATUS_UN" +
-      "SPECIFIED\020\000\022\n\n\006ACTIVE\020\001\022\013\n\007EXPIRED\020\002\022\020\n\014" +
-      "PENDING_AUTH\020\003\022\030\n\024PENDING_VERIFICATION\020\004" +
-      "\022\020\n\014DISCONNECTED\020\005*\341\001\n\rConnectorType\022\037\n\033" +
-      "CONNECTION_TYPE_UNSPECIFIED\020\000\022\t\n\005OAUTH\020\001" +
-      "\022\013\n\007API_KEY\020\002\022\016\n\nBASIC_AUTH\020\003\022\020\n\014BEARER_" +
-      "TOKEN\020\004\022\n\n\006CUSTOM\020\005\022\t\n\005BASIC\020\006\022\r\n\tOAUTH_" +
-      "M2M\020\007\022\021\n\rTRELLO_OAUTH1\020\010\022\016\n\nGOOGLE_DWD\020\t" +
-      "\022\017\n\013TRUSTED_IDP\020\n\022\016\n\nSMART_FHIR\020\013\022\013\n\007NO_" +
-      "AUTH\020\0142\326\211\001\n\027ConnectedAccountService\022\367\006\n\025" +
-      "ListConnectedAccounts\022<.scalekit.v1.conn" +
-      "ected_accounts.ListConnectedAccountsRequ" +
-      "est\032=.scalekit.v1.connected_accounts.Lis" +
-      "tConnectedAccountsResponse\"\340\005\222A\233\005\n\022Conne" +
-      "cted Accounts\022\027List connected accounts\032\232" +
-      "\002Retrieves a paginated list of connected" +
-      " accounts for third-party integrations. " +
-      "Filter by organization, user, connector " +
-      "type, provider, or identifier. Returns O" +
-      "Auth tokens, API keys, and connection st" +
-      "atus for each account. Use pagination to" +
-      "kens to navigate through large result se" +
-      "ts.J\257\001\n\003200\022\247\001\nbSuccessfully retrieved t" +
-      "he list of connected accounts with their" +
-      " authentication details and status\022A\n?\032=" +
-      ".scalekit.v1.connected_accounts.ListConn" +
-      "ectedAccountsResponseJY\n\003400\022R\nPInvalid " +
-      "request - occurs when query parameters a" +
-      "re malformed or validation failsJB\n\003401\022" +
-      ";\n9Authentication required - missing or " +
-      "invalid access token\202\265\030\033\n\027connected_acco" +
-      "unts:read\030D\202\323\344\223\002\034\022\032/api/v1/connected_acc" +
-      "ounts\022\371\006\n\027SearchConnectedAccounts\022>.scal" +
-      "ekit.v1.connected_accounts.SearchConnect" +
-      "edAccountsRequest\032?.scalekit.v1.connecte" +
-      "d_accounts.SearchConnectedAccountsRespon" +
-      "se\"\334\005\222A\220\005\n\022Connected Accounts\022\031Search co" +
-      "nnected accounts\032\231\002Search for connected " +
-      "accounts in your environment using a tex" +
-      "t query that matches against identifiers" +
-      ", providers, or connectors. The search p" +
-      "erforms case-insensitive matching across" +
-      " account details. Returns paginated resu" +
-      "lts with account status and authenticati" +
-      "on type information.J\231\001\n\003200\022\221\001\nJSuccess" +
-      "fully retrieved matching connected accou" +
-      "nts with pagination support\022C\nA\032?.scalek" +
+      "omain).J\r\"example.com\"R\006domain\022\233\006\n\nexpir" +
+      "es_at\030\005 \001(\0132\032.google.protobuf.TimestampB" +
+      "\337\005\222A\333\0052\300\005When the supplied access_token " +
+      "expires. Optional; read only when import" +
+      "ing tokens obtained outside Scalekit, wh" +
+      "ere it schedules the refresh. Without it" +
+      ", the account has no token expiry and th" +
+      "e token is used until the provider rejec" +
+      "ts it. If a refresh_token was imported, " +
+      "tool execution then refreshes the token " +
+      "and retries, and proxy callers refresh i" +
+      "t with the refresh connected account tok" +
+      "ens endpoint; without a refresh_token no" +
+      "thing can be refreshed, and the account " +
+      "must be updated with new tokens or autho" +
+      "rized again. To change only the expiry o" +
+      "f the current token (for example to corr" +
+      "ect it), update the account with the sam" +
+      "e access_token and the new expires_at; t" +
+      "he account status is not changed.J\026\"2026" +
+      "-10-23T18:30:00Z\"R\texpiresAt\"\364\001\n\nStaticA" +
+      "uth\022\345\001\n\007details\030\001 \001(\0132\027.google.protobuf." +
+      "StructB\261\001\222A\255\0012zFlexible JSON structure c" +
+      "ontaining static credentials. Format var" +
+      "ies by connector type (API key, username" +
+      "/password, etc.).J/{\"api_key\": \"sk_live_" +
+      "...\", \"api_secret\": \"...\"}R\007details\"\203\002\n\032" +
+      "GetConnectedAccountRequest\022\344\001\n\002id\030\001 \001(\tB" +
+      "\323\001\222A\306\0012\253\001Unique identifier for the conne" +
+      "cted account. Always prefixed with \'ca_\'" +
+      ". If omitted (via the /this path), the c" +
+      "onnected account is resolved from the cu" +
+      "rrent token context.J\026\"ca_24834495392086" +
+      "178\"\272H\006r\004\020\000\030 R\002id\"\305\001\n\033GetConnectedAccoun" +
+      "tResponse\022\245\001\n\021connected_account\030\001 \001(\01320." +
+      "scalekit.v1.connected_accounts.Connected" +
+      "AccountBF\222AC2AThe connected account with" +
+      " its details and authentication status.R" +
+      "\020connectedAccount\"\262\001\n!DisconnectConnecte" +
+      "dAccountRequest\022\214\001\n\002id\030\001 \001(\tB|\222Ap2VUniqu" +
+      "e identifier for the connected account t" +
+      "o disconnect. Always prefixed with \'ca_\'" +
+      ".J\026\"ca_24834495392086178\"\272H\006r\004\020\000\030 R\002id\"\306" +
+      "\001\n\"DisconnectConnectedAccountResponse\022\237\001" +
+      "\n\021connected_account\030\001 \001(\01320.scalekit.v1." +
+      "connected_accounts.ConnectedAccountB@\222A=" +
+      "2;The connected account with its updated" +
+      " DISCONNECTED status.R\020connectedAccount\"" +
+      "\027\n\025GetRedirectUrlRequest\"\323\004\n\016ScopeSelect" +
+      "ion\022\350\001\n\006scopes\030\001 \003(\tB\317\001\222A\313\0012\247\001Selected s" +
+      "copes from the connection\'s primary scop" +
+      "es bucket. Send the full list to keep; a" +
+      " list that is omitted or empty keeps onl" +
+      "y the required scopes of this bucket.J\037[" +
+      "\"channels:read\", \"chat:write\"]R\006scopes\022\325" +
+      "\002\n\017optional_scopes\030\002 \003(\tB\253\002\222A\247\0022\223\002Select" +
+      "ed scopes from the connection\'s optional" +
+      "_scopes bucket, for providers that send " +
+      "a second scope parameter (for example Sl" +
+      "ack user_scope or HubSpot optional_scope" +
+      "). Send the full list to keep; a list th" +
+      "at is omitted or empty keeps only the re" +
+      "quired scopes of this bucket.J\017[\"search:" +
+      "read\"]R\016optionalScopes\"\255\002\n\030CreateRedirec" +
+      "tUrlRequest\022\220\002\n\017scope_selection\030\001 \001(\0132.." +
+      "scalekit.v1.connected_accounts.ScopeSele" +
+      "ctionB\266\001\222A\262\0012\257\001The end user\'s scope sele" +
+      "ction. Omit it to request every configur" +
+      "ed scope. When sent, both scopes and opt" +
+      "ional_scopes are read together: a bucket" +
+      " left out is treated as empty.R\016scopeSel" +
+      "ection\"\271\001\n\026GetRedirectUrlResponse\022\236\001\n\014re" +
+      "direct_url\030\001 \001(\tB{\222Ax2AThe URL to redire" +
+      "ct the user to in the connected accounts" +
+      " portal.J3\"https://app.example.com/porta" +
+      "l/connected-accounts\"R\013redirectUrl*\213\001\n\017C" +
+      "onnectorStatus\022!\n\035CONNECTION_STATUS_UNSP" +
+      "ECIFIED\020\000\022\n\n\006ACTIVE\020\001\022\013\n\007EXPIRED\020\002\022\020\n\014PE" +
+      "NDING_AUTH\020\003\022\030\n\024PENDING_VERIFICATION\020\004\022\020" +
+      "\n\014DISCONNECTED\020\005*\341\001\n\rConnectorType\022\037\n\033CO" +
+      "NNECTION_TYPE_UNSPECIFIED\020\000\022\t\n\005OAUTH\020\001\022\013" +
+      "\n\007API_KEY\020\002\022\016\n\nBASIC_AUTH\020\003\022\020\n\014BEARER_TO" +
+      "KEN\020\004\022\n\n\006CUSTOM\020\005\022\t\n\005BASIC\020\006\022\r\n\tOAUTH_M2" +
+      "M\020\007\022\021\n\rTRELLO_OAUTH1\020\010\022\016\n\nGOOGLE_DWD\020\t\022\017" +
+      "\n\013TRUSTED_IDP\020\n\022\016\n\nSMART_FHIR\020\013\022\013\n\007NO_AU" +
+      "TH\020\0142\326\211\001\n\027ConnectedAccountService\022\367\006\n\025Li" +
+      "stConnectedAccounts\022<.scalekit.v1.connec" +
+      "ted_accounts.ListConnectedAccountsReques" +
+      "t\032=.scalekit.v1.connected_accounts.ListC" +
+      "onnectedAccountsResponse\"\340\005\222A\233\005\n\022Connect" +
+      "ed Accounts\022\027List connected accounts\032\232\002R" +
+      "etrieves a paginated list of connected a" +
+      "ccounts for third-party integrations. Fi" +
+      "lter by organization, user, connector ty" +
+      "pe, provider, or identifier. Returns OAu" +
+      "th tokens, API keys, and connection stat" +
+      "us for each account. Use pagination toke" +
+      "ns to navigate through large result sets" +
+      ".J\257\001\n\003200\022\247\001\nbSuccessfully retrieved the" +
+      " list of connected accounts with their a" +
+      "uthentication details and status\022A\n?\032=.s" +
+      "calekit.v1.connected_accounts.ListConnec" +
+      "tedAccountsResponseJY\n\003400\022R\nPInvalid re" +
+      "quest - occurs when query parameters are" +
+      " malformed or validation failsJB\n\003401\022;\n" +
+      "9Authentication required - missing or in" +
+      "valid access token\202\265\030\033\n\027connected_accoun" +
+      "ts:read\030D\202\323\344\223\002\034\022\032/api/v1/connected_accou" +
+      "nts\022\371\006\n\027SearchConnectedAccounts\022>.scalek" +
       "it.v1.connected_accounts.SearchConnected" +
-      "AccountsResponseJc\n\003400\022\\\nZInvalid reque" +
-      "st - query parameter is too short (minim" +
-      "um 3 characters) or validation failedJB\n" +
-      "\003401\022;\n9Authentication required - missin" +
-      "g or invalid access token\202\265\030\033\n\027connected" +
-      "_accounts:read\030D\202\323\344\223\002#\022!/api/v1/connecte" +
-      "d_accounts:search\022\230\010\n\026CreateConnectedAcc" +
-      "ount\022=.scalekit.v1.connected_accounts.Cr" +
-      "eateConnectedAccountRequest\032>.scalekit.v" +
-      "1.connected_accounts.CreateConnectedAcco" +
-      "untResponse\"\376\006\222A\265\006\n\022Connected Accounts\022\032" +
-      "Create a connected account\032\337\002Creates a n" +
-      "ew connected account with OAuth tokens o" +
-      "r API credentials for third-party servic" +
-      "e integration. Supply authorization deta" +
-      "ils including access tokens, refresh tok" +
-      "ens, scopes, and optional API configurat" +
-      "ion. The account can be scoped to an org" +
-      "anization or user. Returns the created a" +
-      "ccount with its unique identifier and au" +
-      "thentication status.J\244\001\n\003201\022\234\001\nVConnect" +
-      "ed account created successfully with aut" +
-      "hentication credentials stored securely\022" +
-      "B\n@\032>.scalekit.v1.connected_accounts.Cre" +
-      "ateConnectedAccountResponseJg\n\003400\022`\n^In" +
-      "valid request - missing required fields," +
-      " invalid authorization details, or valid" +
-      "ation failedJB\n\003401\022;\n9Authentication re" +
-      "quired - missing or invalid access token" +
-      "JM\n\003409\022F\nDConflict - connected account " +
-      "with the same identifier already exists\202" +
-      "\265\030\034\n\030connected_accounts:write\030D\202\323\344\223\002\037\"\032/" +
-      "api/v1/connected_accounts:\001*\022\212\010\n\026UpdateC" +
-      "onnectedAccount\022=.scalekit.v1.connected_" +
-      "accounts.UpdateConnectedAccountRequest\032>" +
-      ".scalekit.v1.connected_accounts.UpdateCo" +
-      "nnectedAccountResponse\"\360\006\222A\246\006\n\022Connected" +
-      " Accounts\022$Update connected account cred" +
-      "entials\032\322\002Updates authentication credent" +
-      "ials and configuration for an existing c" +
-      "onnected account. Modify OAuth tokens, r" +
-      "efresh tokens, access scopes, or API con" +
-      "figuration settings. Specify the account" +
-      " by ID, or by combination of organizatio" +
-      "n/user, connector, and identifier. Retur" +
-      "ns the updated account with new token ex" +
-      "piry and status information.J\232\001\n\003200\022\222\001\n" +
-      "LConnected account updated successfully " +
-      "with new credentials or configuration\022B\n" +
-      "@\032>.scalekit.v1.connected_accounts.Updat" +
+      "AccountsRequest\032?.scalekit.v1.connected_" +
+      "accounts.SearchConnectedAccountsResponse" +
+      "\"\334\005\222A\220\005\n\022Connected Accounts\022\031Search conn" +
+      "ected accounts\032\231\002Search for connected ac" +
+      "counts in your environment using a text " +
+      "query that matches against identifiers, " +
+      "providers, or connectors. The search per" +
+      "forms case-insensitive matching across a" +
+      "ccount details. Returns paginated result" +
+      "s with account status and authentication" +
+      " type information.J\231\001\n\003200\022\221\001\nJSuccessfu" +
+      "lly retrieved matching connected account" +
+      "s with pagination support\022C\nA\032?.scalekit" +
+      ".v1.connected_accounts.SearchConnectedAc" +
+      "countsResponseJc\n\003400\022\\\nZInvalid request" +
+      " - query parameter is too short (minimum" +
+      " 3 characters) or validation failedJB\n\0034" +
+      "01\022;\n9Authentication required - missing " +
+      "or invalid access token\202\265\030\033\n\027connected_a" +
+      "ccounts:read\030D\202\323\344\223\002#\022!/api/v1/connected_" +
+      "accounts:search\022\230\010\n\026CreateConnectedAccou" +
+      "nt\022=.scalekit.v1.connected_accounts.Crea" +
+      "teConnectedAccountRequest\032>.scalekit.v1." +
+      "connected_accounts.CreateConnectedAccoun" +
+      "tResponse\"\376\006\222A\265\006\n\022Connected Accounts\022\032Cr" +
+      "eate a connected account\032\337\002Creates a new" +
+      " connected account with OAuth tokens or " +
+      "API credentials for third-party service " +
+      "integration. Supply authorization detail" +
+      "s including access tokens, refresh token" +
+      "s, scopes, and optional API configuratio" +
+      "n. The account can be scoped to an organ" +
+      "ization or user. Returns the created acc" +
+      "ount with its unique identifier and auth" +
+      "entication status.J\244\001\n\003201\022\234\001\nVConnected" +
+      " account created successfully with authe" +
+      "ntication credentials stored securely\022B\n" +
+      "@\032>.scalekit.v1.connected_accounts.Creat" +
       "eConnectedAccountResponseJg\n\003400\022`\n^Inva" +
       "lid request - missing required fields, i" +
       "nvalid authorization details, or validat" +
       "ion failedJB\n\003401\022;\n9Authentication requ" +
-      "ired - missing or invalid access tokenJK" +
-      "\n\003404\022D\nBConnected account not found - t" +
-      "he specified account does not exist\202\265\030\035\n" +
-      "\030connected_accounts:write\030\304\001\202\323\344\223\002\037\032\032/api" +
-      "/v1/connected_accounts:\001*\022\341\006\n\026DeleteConn" +
-      "ectedAccount\022=.scalekit.v1.connected_acc" +
-      "ounts.DeleteConnectedAccountRequest\032>.sc" +
-      "alekit.v1.connected_accounts.DeleteConne" +
-      "ctedAccountResponse\"\307\005\222A\366\004\n\022Connected Ac",
-      "counts\022\032Delete a connected account\032\237\002Per" +
-      "manently removes a connected account and" +
-      " revokes all associated authentication c" +
-      "redentials. Identify the account by ID, " +
-      "or by combination of organization/user, " +
-      "connector, and identifier. This action c" +
-      "annot be undone. All OAuth tokens and AP" +
-      "I keys for this account will be invalida" +
-      "ted.JK\n\003200\022D\nBConnected account deleted" +
-      " successfully and all credentials revoke" +
-      "dJD\n\003400\022=\n;Invalid request - malformed " +
-      "parameters or validation failedJB\n\003401\022;" +
-      "\n9Authentication required - missing or i" +
-      "nvalid access tokenJK\n\003404\022D\nBConnected " +
-      "account not found - the specified accoun" +
-      "t does not exist\202\265\030\035\n\031connected_accounts" +
-      ":revoke\030D\202\323\344\223\002&\"!/api/v1/connected_accou" +
-      "nts:delete:\001*\022\253\024\n\035RefreshConnectedAccoun" +
-      "tTokens\022D.scalekit.v1.connected_accounts" +
-      ".RefreshConnectedAccountTokensRequest\032E." +
-      "scalekit.v1.connected_accounts.RefreshCo" +
-      "nnectedAccountTokensResponse\"\374\022\222A\225\022\n\022Con" +
-      "nected Accounts\022 Refresh connected accou" +
-      "nt tokens\032\275\013Refreshes the tokens of a co" +
-      "nnected account right away, instead of w" +
-      "aiting for them to expire. Call it when " +
-      "a proxy API request to the provider fail" +
-      "s with an auth error, then retry the req" +
-      "uest. Send either connected_account_id, " +
-      "or connection_name together with identif" +
-      "ier. If you send connected_account_id, t" +
-      "he other two fields are ignored.\n\nIt wor" +
-      "ks for connected accounts that use OAuth" +
-      ", SMART on FHIR, OAuth client credential" +
-      "s, Google domain-wide delegation, or tru" +
-      "sted IdP authentication. API key, bearer" +
-      " token, basic auth and no-auth accounts " +
-      "return a 400 with the error code REFRESH" +
-      "_NOT_SUPPORTED_FOR_CONNECTOR. The accoun" +
-      "t must be ACTIVE. An EXPIRED account is " +
-      "not refreshed: the call returns a 400 an" +
-      "d the user has to authorize it again.\n\nI" +
-      "f it fails because the provider rejects " +
-      "it, or because no refresh token is store" +
-      "d, an ACTIVE account is marked EXPIRED a" +
-      "nd the user has to authorize it again. I" +
-      "f the provider cannot be reached or answ" +
-      "ers with a server error (5xx, 429 or a t" +
-      "imeout), the call returns a 500 and the " +
-      "status does not change, so you can retry" +
-      ". The same applies to any other internal" +
-      " error. If another request refreshed the" +
-      " account a moment ago, that refresh is r" +
-      "eused. Only one refresh runs per account" +
-      " at a time: if another request is alread" +
-      "y refreshing the account, the call retur" +
-      "ns a 409 and you can retry in a few seco" +
-      "nds.\n\nThe response has the account detai" +
-      "ls only, without tokens. To read the new" +
-      " tokens, call Get connected account auth" +
-      ".J\266\001\n\003200\022\256\001\naTokens refreshed. Returns " +
-      "the connected account with its status an" +
-      "d token expiry, without tokens.\022I\nG\032E.sc" +
-      "alekit.v1.connected_accounts.RefreshConn" +
-      "ectedAccountTokensResponseJ\333\001\n\003400\022\323\001\n\320\001" +
-      "Invalid request - the identifiers are mi" +
-      "ssing or incomplete, the connection type" +
-      " cannot be refreshed, the account is not" +
-      " ACTIVE, or the provider rejected the re" +
-      "fresh (an ACTIVE account is then marked " +
-      "EXPIRED)JB\n\003401\022;\n9Authentication requir" +
-      "ed - missing or invalid access tokenJS\n\003" +
-      "404\022L\nJConnected account not found - no " +
-      "account matches the specified identifier" +
-      "sJ\215\001\n\003409\022\205\001\n\202\001Refresh already in progre" +
-      "ss - another request is refreshing this " +
-      "account (error code REFRESH_IN_PROGRESS)" +
-      ". Retry in a few seconds.J]\n\003500\022V\nTThe " +
-      "refresh failed because of an internal er" +
-      "ror. The account status does not change." +
-      "\202\265\030\034\n\030connected_accounts:write\030D\372\322\344\223\002\t\022\007" +
-      "PREVIEW\202\323\344\223\002.\")/api/v1/connected_account" +
-      "s:refresh_tokens:\001*\022\235\010\n\037GetMagicLinkForC" +
-      "onnectedAccount\022F.scalekit.v1.connected_" +
-      "accounts.GetMagicLinkForConnectedAccount" +
-      "Request\032G.scalekit.v1.connected_accounts" +
-      ".GetMagicLinkForConnectedAccountResponse" +
-      "\"\350\006\222A\223\006\n\022Connected Accounts\022\"Generate au" +
-      "thentication magic link\032\242\002Creates a time" +
-      "-limited magic link for connecting or re" +
-      "-authorizing a third-party account. The " +
-      "link directs users to the OAuth authoriz" +
-      "ation flow for the specified connector. " +
-      "Returns the generated link URL and expir" +
-      "ation timestamp. Links typically expire " +
-      "after a short duration for security.J\237\001\n" +
-      "\003200\022\227\001\nHMagic link generated successful" +
-      "ly with authorization URL and expiry tim" +
-      "e\022K\nI\032G.scalekit.v1.connected_accounts.G" +
-      "etMagicLinkForConnectedAccountResponseJ[" +
-      "\n\003400\022T\nRInvalid request - missing requi" +
-      "red parameters, or a malformed connected" +
-      " account idJB\n\003401\022;\n9Authentication req" +
-      "uired - missing or invalid access tokenJ" +
-      "q\n\003404\022j\nhNot found - the connector name" +
-      "s no connection in this environment. Car" +
-      "ries error code RESOURCE_NOT_FOUND\202\265\030\035\n\031" +
-      "connected_accounts:access\030D\202\323\344\223\002*\"%/api/" +
-      "v1/connected_accounts/magic_link:\001*\022\220\014\n\032" +
-      "AuthorizeOrgWideCredential\022A.scalekit.v1" +
-      ".connected_accounts.AuthorizeOrgWideCred" +
-      "entialRequest\032B.scalekit.v1.connected_ac" +
-      "counts.AuthorizeOrgWideCredentialRespons" +
-      "e\"\352\n\222A\216\n\n\022Connected Accounts\022:Authorize " +
-      "the shared credential for an org-wide co" +
-      "nnection\032\232\007Provisions or refreshes the s" +
-      "ingle shared credential used by an ORG_W" +
-      "IDE connection. Use this when the connec" +
-      "tion\'s auth_mode is ORG_WIDE, instead of" +
-      " GetMagicLinkForConnectedAccount which a" +
-      "uthorizes a per-user credential. Creates" +
-      " the org-wide connected account row on f" +
-      "irst use, or reuses the existing one on " +
-      "re-authorize. For redirect-based connect" +
-      "ion_types (OAUTH, SMART_FHIR, TRELLO_OAU" +
-      "TH1) returns an authorization link, its " +
-      "expiry, and the connected account ID to " +
-      "poll for completion \342\200\224 mirroring GetMag" +
-      "icLinkForConnectedAccount\'s own dispatch" +
-      " by connection_type. For every other con" +
-      "nection_type (API_KEY, BASIC_AUTH, BEARE" +
-      "R, OAUTH_M2M, GOOGLE_DWD, TRUSTED_IDP, N" +
-      "O_AUTH), the caller supplies authorizati" +
-      "on_details directly in the request \342\200\224 t" +
-      "he same AuthorizationDetails oneof Creat" +
-      "eConnectedAccount accepts \342\200\224 and the cr" +
-      "edential is activated in this single cal" +
-      "l, same as CreateConnectedAccount\'s stat" +
-      "ic-auth path.Jz\n\003200\022s\n)Authorization li" +
-      "nk generated successfully\022F\nD\032B.scalekit" +
-      ".v1.connected_accounts.AuthorizeOrgWideC" +
-      "redentialResponseJZ\n\003400\022S\nQInvalid requ" +
-      "est - connection not found, or connectio" +
-      "n\'s auth_mode is not ORG_WIDEJG\n\003401\022@\n>" +
+      "ired - missing or invalid access tokenJM" +
+      "\n\003409\022F\nDConflict - connected account wi" +
+      "th the same identifier already exists\202\265\030" +
+      "\034\n\030connected_accounts:write\030D\202\323\344\223\002\037\"\032/ap" +
+      "i/v1/connected_accounts:\001*\022\212\010\n\026UpdateCon" +
+      "nectedAccount\022=.scalekit.v1.connected_ac" +
+      "counts.UpdateConnectedAccountRequest\032>.s" +
+      "calekit.v1.connected_accounts.UpdateConn" +
+      "ectedAccountResponse\"\360\006\222A\246\006\n\022Connected A" +
+      "ccounts\022$Update connected account creden" +
+      "tials\032\322\002Updates authentication credentia" +
+      "ls and configuration for an existing con" +
+      "nected account. Modify OAuth tokens, ref" +
+      "resh tokens, access scopes, or API confi" +
+      "guration settings. Specify the account b",
+      "y ID, or by combination of organization/" +
+      "user, connector, and identifier. Returns" +
+      " the updated account with new token expi" +
+      "ry and status information.J\232\001\n\003200\022\222\001\nLC" +
+      "onnected account updated successfully wi" +
+      "th new credentials or configuration\022B\n@\032" +
+      ">.scalekit.v1.connected_accounts.UpdateC" +
+      "onnectedAccountResponseJg\n\003400\022`\n^Invali" +
+      "d request - missing required fields, inv" +
+      "alid authorization details, or validatio" +
+      "n failedJB\n\003401\022;\n9Authentication requir" +
+      "ed - missing or invalid access tokenJK\n\003" +
+      "404\022D\nBConnected account not found - the" +
+      " specified account does not exist\202\265\030\035\n\030c" +
+      "onnected_accounts:write\030\304\001\202\323\344\223\002\037\032\032/api/v" +
+      "1/connected_accounts:\001*\022\341\006\n\026DeleteConnec" +
+      "tedAccount\022=.scalekit.v1.connected_accou" +
+      "nts.DeleteConnectedAccountRequest\032>.scal" +
+      "ekit.v1.connected_accounts.DeleteConnect" +
+      "edAccountResponse\"\307\005\222A\366\004\n\022Connected Acco" +
+      "unts\022\032Delete a connected account\032\237\002Perma" +
+      "nently removes a connected account and r" +
+      "evokes all associated authentication cre" +
+      "dentials. Identify the account by ID, or" +
+      " by combination of organization/user, co" +
+      "nnector, and identifier. This action can" +
+      "not be undone. All OAuth tokens and API " +
+      "keys for this account will be invalidate" +
+      "d.JK\n\003200\022D\nBConnected account deleted s" +
+      "uccessfully and all credentials revokedJ" +
+      "D\n\003400\022=\n;Invalid request - malformed pa" +
+      "rameters or validation failedJB\n\003401\022;\n9" +
       "Authentication required - missing or inv" +
-      "alid dashboard session\202\265\030\034\n\030connected_ac" +
-      "counts:write\030P\202\323\344\223\0022\"-/api/v1/connected_" +
-      "accounts/org_wide/authorize:\001*\022\236\006\n\023GetCo" +
-      "nnectedAccount\022:.scalekit.v1.connected_a" +
-      "ccounts.GetConnectedAccountRequest\032;.sca" +
-      "lekit.v1.connected_accounts.GetConnected" +
-      "AccountResponse\"\215\005\222A\220\004\n\022Connected Accoun" +
-      "ts\022\027Get a connected account\032\270\001Retrieves " +
-      "a connected account by its unique ID. Us" +
-      "e the path \'/this\' (e.g. /api/v1/connect" +
-      "ed_accounts/this) to retrieve the connec" +
-      "ted account associated with the current " +
-      "token context.Jv\n\003200\022o\n,Successfully re" +
-      "trieved the connected account\022?\n=\032;.scal" +
-      "ekit.v1.connected_accounts.GetConnectedA" +
-      "ccountResponseJD\n\003400\022=\n;Invalid request" +
-      " - missing or malformed connected accoun" +
-      "t IDJB\n\003401\022;\n9Authentication required -" +
-      " missing or invalid access tokenJ$\n\003404\022" +
-      "\035\n\033Connected account not found\202\265\030\034\n\027conn" +
-      "ected_accounts:read\030\304\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344" +
-      "\223\002D\022\037/api/v1/connected_accounts/thisZ!\022\037" +
-      "/api/v1/connected_accounts/{id}\022\336\t\n\032Disc" +
-      "onnectConnectedAccount\022A.scalekit.v1.con" +
-      "nected_accounts.DisconnectConnectedAccou" +
-      "ntRequest\032B.scalekit.v1.connected_accoun" +
-      "ts.DisconnectConnectedAccountResponse\"\270\010" +
-      "\222A\356\006\n\022Connected Accounts\022\036Disconnect a c" +
-      "onnected account\032\266\002Disconnects a connect" +
-      "ed account by setting its status to DISC" +
-      "ONNECTED. The account record is retained" +
-      " but marked as no longer active. Use the" +
-      " path \'/this:disconnect\' (e.g. /api/v1/c" +
-      "onnected_accounts/this:disconnect) to di" +
-      "sconnect the account associated with the" +
-      " current token context, without specifyi" +
-      "ng an ID.J\200\001\n\003200\022y\n/Successfully discon" +
-      "nected the connected account\022F\nD\032B.scale" +
-      "kit.v1.connected_accounts.DisconnectConn" +
-      "ectedAccountResponseJ\231\001\n\003400\022\221\001\n\216\001Invali" +
-      "d request - malformed connected account " +
-      "ID, or attempting to disconnect an accou" +
-      "nt other than the one bound to the curre" +
-      "nt token contextJB\n\003401\022;\n9Authenticatio" +
-      "n required - missing or invalid access t" +
-      "okenJv\n\003403\022o\nmForbidden - the token con" +
-      "text is bound to a different connected a" +
-      "ccount than the one specified in the req" +
-      "uestJ$\n\003404\022\035\n\033Connected account not fou" +
-      "nd\202\265\030\036\n\031connected_accounts:revoke\030\304\001\372\322\344\223" +
-      "\002\t\022\007PREVIEW\202\323\344\223\002\216\001\"*/api/v1/connected_ac" +
-      "counts/{id}:disconnect:\001*Z,\"\'/api/v1/con" +
-      "nected_accounts/-:disconnect:\001*Z/\"*/api/" +
-      "v1/connected_accounts/this:disconnect:\001*" +
-      "\022\302\004\n\016GetRedirectUrl\0225.scalekit.v1.connec" +
-      "ted_accounts.GetRedirectUrlRequest\0326.sca" +
+      "alid access tokenJK\n\003404\022D\nBConnected ac" +
+      "count not found - the specified account " +
+      "does not exist\202\265\030\035\n\031connected_accounts:r" +
+      "evoke\030D\202\323\344\223\002&\"!/api/v1/connected_account" +
+      "s:delete:\001*\022\253\024\n\035RefreshConnectedAccountT" +
+      "okens\022D.scalekit.v1.connected_accounts.R" +
+      "efreshConnectedAccountTokensRequest\032E.sc" +
+      "alekit.v1.connected_accounts.RefreshConn" +
+      "ectedAccountTokensResponse\"\374\022\222A\225\022\n\022Conne" +
+      "cted Accounts\022 Refresh connected account" +
+      " tokens\032\275\013Refreshes the tokens of a conn" +
+      "ected account right away, instead of wai" +
+      "ting for them to expire. Call it when a " +
+      "proxy API request to the provider fails " +
+      "with an auth error, then retry the reque" +
+      "st. Send either connected_account_id, or" +
+      " connection_name together with identifie" +
+      "r. If you send connected_account_id, the" +
+      " other two fields are ignored.\n\nIt works" +
+      " for connected accounts that use OAuth, " +
+      "SMART on FHIR, OAuth client credentials," +
+      " Google domain-wide delegation, or trust" +
+      "ed IdP authentication. API key, bearer t" +
+      "oken, basic auth and no-auth accounts re" +
+      "turn a 400 with the error code REFRESH_N" +
+      "OT_SUPPORTED_FOR_CONNECTOR. The account " +
+      "must be ACTIVE. An EXPIRED account is no" +
+      "t refreshed: the call returns a 400 and " +
+      "the user has to authorize it again.\n\nIf " +
+      "it fails because the provider rejects it" +
+      ", or because no refresh token is stored," +
+      " an ACTIVE account is marked EXPIRED and" +
+      " the user has to authorize it again. If " +
+      "the provider cannot be reached or answer" +
+      "s with a server error (5xx, 429 or a tim" +
+      "eout), the call returns a 500 and the st" +
+      "atus does not change, so you can retry. " +
+      "The same applies to any other internal e" +
+      "rror. If another request refreshed the a" +
+      "ccount a moment ago, that refresh is reu" +
+      "sed. Only one refresh runs per account a" +
+      "t a time: if another request is already " +
+      "refreshing the account, the call returns" +
+      " a 409 and you can retry in a few second" +
+      "s.\n\nThe response has the account details" +
+      " only, without tokens. To read the new t" +
+      "okens, call Get connected account auth.J" +
+      "\266\001\n\003200\022\256\001\naTokens refreshed. Returns th" +
+      "e connected account with its status and " +
+      "token expiry, without tokens.\022I\nG\032E.scal" +
+      "ekit.v1.connected_accounts.RefreshConnec" +
+      "tedAccountTokensResponseJ\333\001\n\003400\022\323\001\n\320\001In" +
+      "valid request - the identifiers are miss" +
+      "ing or incomplete, the connection type c" +
+      "annot be refreshed, the account is not A" +
+      "CTIVE, or the provider rejected the refr" +
+      "esh (an ACTIVE account is then marked EX" +
+      "PIRED)JB\n\003401\022;\n9Authentication required" +
+      " - missing or invalid access tokenJS\n\00340" +
+      "4\022L\nJConnected account not found - no ac" +
+      "count matches the specified identifiersJ" +
+      "\215\001\n\003409\022\205\001\n\202\001Refresh already in progress" +
+      " - another request is refreshing this ac" +
+      "count (error code REFRESH_IN_PROGRESS). " +
+      "Retry in a few seconds.J]\n\003500\022V\nTThe re" +
+      "fresh failed because of an internal erro" +
+      "r. The account status does not change.\202\265" +
+      "\030\034\n\030connected_accounts:write\030D\372\322\344\223\002\t\022\007PR" +
+      "EVIEW\202\323\344\223\002.\")/api/v1/connected_accounts:" +
+      "refresh_tokens:\001*\022\235\010\n\037GetMagicLinkForCon" +
+      "nectedAccount\022F.scalekit.v1.connected_ac" +
+      "counts.GetMagicLinkForConnectedAccountRe" +
+      "quest\032G.scalekit.v1.connected_accounts.G" +
+      "etMagicLinkForConnectedAccountResponse\"\350" +
+      "\006\222A\223\006\n\022Connected Accounts\022\"Generate auth" +
+      "entication magic link\032\242\002Creates a time-l" +
+      "imited magic link for connecting or re-a" +
+      "uthorizing a third-party account. The li" +
+      "nk directs users to the OAuth authorizat" +
+      "ion flow for the specified connector. Re" +
+      "turns the generated link URL and expirat" +
+      "ion timestamp. Links typically expire af" +
+      "ter a short duration for security.J\237\001\n\0032" +
+      "00\022\227\001\nHMagic link generated successfully" +
+      " with authorization URL and expiry time\022" +
+      "K\nI\032G.scalekit.v1.connected_accounts.Get" +
+      "MagicLinkForConnectedAccountResponseJ[\n\003" +
+      "400\022T\nRInvalid request - missing require" +
+      "d parameters, or a malformed connected a" +
+      "ccount idJB\n\003401\022;\n9Authentication requi" +
+      "red - missing or invalid access tokenJq\n" +
+      "\003404\022j\nhNot found - the connector names " +
+      "no connection in this environment. Carri" +
+      "es error code RESOURCE_NOT_FOUND\202\265\030\035\n\031co" +
+      "nnected_accounts:access\030D\202\323\344\223\002*\"%/api/v1" +
+      "/connected_accounts/magic_link:\001*\022\220\014\n\032Au" +
+      "thorizeOrgWideCredential\022A.scalekit.v1.c" +
+      "onnected_accounts.AuthorizeOrgWideCreden" +
+      "tialRequest\032B.scalekit.v1.connected_acco" +
+      "unts.AuthorizeOrgWideCredentialResponse\"" +
+      "\352\n\222A\216\n\n\022Connected Accounts\022:Authorize th" +
+      "e shared credential for an org-wide conn" +
+      "ection\032\232\007Provisions or refreshes the sin" +
+      "gle shared credential used by an ORG_WID" +
+      "E connection. Use this when the connecti" +
+      "on\'s auth_mode is ORG_WIDE, instead of G" +
+      "etMagicLinkForConnectedAccount which aut" +
+      "horizes a per-user credential. Creates t" +
+      "he org-wide connected account row on fir" +
+      "st use, or reuses the existing one on re" +
+      "-authorize. For redirect-based connectio" +
+      "n_types (OAUTH, SMART_FHIR, TRELLO_OAUTH" +
+      "1) returns an authorization link, its ex" +
+      "piry, and the connected account ID to po" +
+      "ll for completion \342\200\224 mirroring GetMagic" +
+      "LinkForConnectedAccount\'s own dispatch b" +
+      "y connection_type. For every other conne" +
+      "ction_type (API_KEY, BASIC_AUTH, BEARER," +
+      " OAUTH_M2M, GOOGLE_DWD, TRUSTED_IDP, NO_" +
+      "AUTH), the caller supplies authorization" +
+      "_details directly in the request \342\200\224 the" +
+      " same AuthorizationDetails oneof CreateC" +
+      "onnectedAccount accepts \342\200\224 and the cred" +
+      "ential is activated in this single call," +
+      " same as CreateConnectedAccount\'s static" +
+      "-auth path.Jz\n\003200\022s\n)Authorization link" +
+      " generated successfully\022F\nD\032B.scalekit.v" +
+      "1.connected_accounts.AuthorizeOrgWideCre" +
+      "dentialResponseJZ\n\003400\022S\nQInvalid reques" +
+      "t - connection not found, or connection\'" +
+      "s auth_mode is not ORG_WIDEJG\n\003401\022@\n>Au" +
+      "thentication required - missing or inval" +
+      "id dashboard session\202\265\030\034\n\030connected_acco" +
+      "unts:write\030P\202\323\344\223\0022\"-/api/v1/connected_ac" +
+      "counts/org_wide/authorize:\001*\022\236\006\n\023GetConn" +
+      "ectedAccount\022:.scalekit.v1.connected_acc" +
+      "ounts.GetConnectedAccountRequest\032;.scale" +
+      "kit.v1.connected_accounts.GetConnectedAc" +
+      "countResponse\"\215\005\222A\220\004\n\022Connected Accounts" +
+      "\022\027Get a connected account\032\270\001Retrieves a " +
+      "connected account by its unique ID. Use " +
+      "the path \'/this\' (e.g. /api/v1/connected" +
+      "_accounts/this) to retrieve the connecte" +
+      "d account associated with the current to" +
+      "ken context.Jv\n\003200\022o\n,Successfully retr" +
+      "ieved the connected account\022?\n=\032;.scalek" +
+      "it.v1.connected_accounts.GetConnectedAcc" +
+      "ountResponseJD\n\003400\022=\n;Invalid request -" +
+      " missing or malformed connected account " +
+      "IDJB\n\003401\022;\n9Authentication required - m" +
+      "issing or invalid access tokenJ$\n\003404\022\035\n" +
+      "\033Connected account not found\202\265\030\034\n\027connec" +
+      "ted_accounts:read\030\304\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002" +
+      "D\022\037/api/v1/connected_accounts/thisZ!\022\037/a" +
+      "pi/v1/connected_accounts/{id}\022\336\t\n\032Discon" +
+      "nectConnectedAccount\022A.scalekit.v1.conne" +
+      "cted_accounts.DisconnectConnectedAccount" +
+      "Request\032B.scalekit.v1.connected_accounts" +
+      ".DisconnectConnectedAccountResponse\"\270\010\222A" +
+      "\356\006\n\022Connected Accounts\022\036Disconnect a con" +
+      "nected account\032\266\002Disconnects a connected" +
+      " account by setting its status to DISCON" +
+      "NECTED. The account record is retained b" +
+      "ut marked as no longer active. Use the p" +
+      "ath \'/this:disconnect\' (e.g. /api/v1/con" +
+      "nected_accounts/this:disconnect) to disc" +
+      "onnect the account associated with the c" +
+      "urrent token context, without specifying" +
+      " an ID.J\200\001\n\003200\022y\n/Successfully disconne" +
+      "cted the connected account\022F\nD\032B.scaleki" +
+      "t.v1.connected_accounts.DisconnectConnec" +
+      "tedAccountResponseJ\231\001\n\003400\022\221\001\n\216\001Invalid " +
+      "request - malformed connected account ID" +
+      ", or attempting to disconnect an account" +
+      " other than the one bound to the current" +
+      " token contextJB\n\003401\022;\n9Authentication " +
+      "required - missing or invalid access tok" +
+      "enJv\n\003403\022o\nmForbidden - the token conte" +
+      "xt is bound to a different connected acc" +
+      "ount than the one specified in the reque" +
+      "stJ$\n\003404\022\035\n\033Connected account not found" +
+      "\202\265\030\036\n\031connected_accounts:revoke\030\304\001\372\322\344\223\002\t" +
+      "\022\007PREVIEW\202\323\344\223\002\216\001\"*/api/v1/connected_acco" +
+      "unts/{id}:disconnect:\001*Z,\"\'/api/v1/conne" +
+      "cted_accounts/-:disconnect:\001*Z/\"*/api/v1" +
+      "/connected_accounts/this:disconnect:\001*\022\302" +
+      "\004\n\016GetRedirectUrl\0225.scalekit.v1.connecte" +
+      "d_accounts.GetRedirectUrlRequest\0326.scale" +
+      "kit.v1.connected_accounts.GetRedirectUrl" +
+      "Response\"\300\003\222A\360\002\n\022Connected Accounts\022\027Get" +
+      " portal redirect URL\032\207\001Returns the redir" +
+      "ect URL for the connected accounts porta" +
+      "l. Used to redirect users to the appropr" +
+      "iate portal page after authentication.Js" +
+      "\n\003200\022l\n.Successfully retrieved the port" +
+      "al redirect URL\022:\n8\0326.scalekit.v1.connec" +
+      "ted_accounts.GetRedirectUrlResponseJB\n\0034" +
+      "01\022;\n9Authentication required - missing " +
+      "or invalid access token\202\265\030\003\030\200\001\372\322\344\223\002\t\022\007PR" +
+      "EVIEW\202\323\344\223\0020\022./api/v1/connected_accounts/" +
+      "portal/redirect_url\022\255\007\n\021CreateRedirectUr" +
+      "l\0228.scalekit.v1.connected_accounts.Creat" +
+      "eRedirectUrlRequest\0326.scalekit.v1.connec" +
+      "ted_accounts.GetRedirectUrlResponse\"\245\006\222A" +
+      "\322\005\n\022Connected Accounts\022&Create portal re" +
+      "direct URL with scopes\032\336\002Returns the aut" +
+      "horization redirect URL for the connecte" +
+      "d accounts portal, like the GET variant," +
+      " and optionally narrows the scopes reque" +
+      "sted from the provider to the end user\'s" +
+      " selection. The selection is honored onl" +
+      "y when the connection allows scope selec" +
+      "tion; required scopes are always added. " +
+      "Omit scope_selection to request every co" +
+      "nfigured scope.Jq\n\003200\022j\n,Successfully c" +
+      "reated the portal redirect URL\022:\n8\0326.sca" +
       "lekit.v1.connected_accounts.GetRedirectU" +
-      "rlResponse\"\300\003\222A\360\002\n\022Connected Accounts\022\027G" +
-      "et portal redirect URL\032\207\001Returns the red" +
-      "irect URL for the connected accounts por" +
-      "tal. Used to redirect users to the appro" +
-      "priate portal page after authentication." +
-      "Js\n\003200\022l\n.Successfully retrieved the po" +
-      "rtal redirect URL\022:\n8\0326.scalekit.v1.conn" +
-      "ected_accounts.GetRedirectUrlResponseJB\n" +
-      "\003401\022;\n9Authentication required - missin" +
-      "g or invalid access token\202\265\030\003\030\200\001\372\322\344\223\002\t\022\007" +
-      "PREVIEW\202\323\344\223\0020\022./api/v1/connected_account" +
-      "s/portal/redirect_url\022\255\007\n\021CreateRedirect" +
-      "Url\0228.scalekit.v1.connected_accounts.Cre" +
-      "ateRedirectUrlRequest\0326.scalekit.v1.conn" +
-      "ected_accounts.GetRedirectUrlResponse\"\245\006" +
-      "\222A\322\005\n\022Connected Accounts\022&Create portal " +
-      "redirect URL with scopes\032\336\002Returns the a" +
-      "uthorization redirect URL for the connec" +
-      "ted accounts portal, like the GET varian" +
-      "t, and optionally narrows the scopes req" +
-      "uested from the provider to the end user" +
-      "\'s selection. The selection is honored o" +
-      "nly when the connection allows scope sel" +
-      "ection; required scopes are always added" +
-      ". Omit scope_selection to request every " +
-      "configured scope.Jq\n\003200\022j\n,Successfully" +
-      " created the portal redirect URL\022:\n8\0326.s" +
-      "calekit.v1.connected_accounts.GetRedirec" +
-      "tUrlResponseJ|\n\003400\022u\nsInvalid scope sel" +
-      "ection - a selected scope is not configu" +
-      "red on the connection (error code INVALI" +
-      "D_SCOPE_SELECTION)JB\n\003401\022;\n9Authenticat" +
-      "ion required - missing or invalid access" +
-      " token\202\265\030\003\030\200\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\0023\"./api" +
-      "/v1/connected_accounts/portal/redirect_u" +
-      "rl:\001*\022\332\007\n\027GetConnectedAccountAuth\022F.scal" +
-      "ekit.v1.connected_accounts.GetConnectedA" +
-      "ccountByIdentifierRequest\032G.scalekit.v1." +
-      "connected_accounts.GetConnectedAccountBy" +
-      "IdentifierResponse\"\255\006\222A\341\005\n\022Connected Acc" +
-      "ounts\022&Get connected account auth creden" +
-      "tials\032\253\002Retrieves complete authenticatio" +
-      "n details for a connected account includ" +
-      "ing OAuth tokens, refresh tokens, scopes" +
-      ", and API configuration. Query by accoun" +
-      "t ID or by combination of organization/u" +
-      "ser, connector, and identifier. Returns " +
-      "sensitive credential information - use a" +
-      "ppropriate access controls.J\240\001\n\003200\022\230\001\nI" +
-      "Successfully retrieved connected account" +
-      " with full authentication details\022K\nI\032G." +
-      "scalekit.v1.connected_accounts.GetConnec" +
-      "tedAccountByIdentifierResponseJ<\n\003400\0225\n" +
-      "3Invalid request - missing required quer" +
-      "y parametersJB\n\003401\022;\n9Authentication re" +
-      "quired - missing or invalid access token" +
-      "JP\n\003404\022I\nGConnected account not found -" +
-      " no account matches the specified criter" +
-      "ia\202\265\030\035\n\031connected_accounts:access\030D\202\323\344\223\002" +
-      "!\022\037/api/v1/connected_accounts/auth\022\224\007\n\032G" +
-      "etConnectedAccountDetails\022F.scalekit.v1." +
-      "connected_accounts.GetConnectedAccountBy" +
-      "IdentifierRequest\032G.scalekit.v1.connecte" +
-      "d_accounts.GetConnectedAccountByIdentifi" +
-      "erResponse\"\344\005\222A\227\005\n\022Connected Accounts\022\036G" +
-      "et connected account metadata\032\203\002Returns " +
-      "metadata for a connected account includi" +
-      "ng status, connector type, provider, and" +
-      " configuration without exposing stored a" +
-      "uthorization credentials. Look up by acc" +
-      "ount ID, or by a combination of organiza" +
-      "tion (or user), connector, and external " +
-      "identifier.J\206\001\n\003200\022\177\n0Successfully retr" +
-      "ieved connected account details\022K\nI\032G.sc" +
+      "rlResponseJ|\n\003400\022u\nsInvalid scope selec" +
+      "tion - a selected scope is not configure" +
+      "d on the connection (error code INVALID_" +
+      "SCOPE_SELECTION)JB\n\003401\022;\n9Authenticatio" +
+      "n required - missing or invalid access t" +
+      "oken\202\265\030\003\030\200\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\0023\"./api/v" +
+      "1/connected_accounts/portal/redirect_url" +
+      ":\001*\022\332\007\n\027GetConnectedAccountAuth\022F.scalek" +
+      "it.v1.connected_accounts.GetConnectedAcc" +
+      "ountByIdentifierRequest\032G.scalekit.v1.co" +
+      "nnected_accounts.GetConnectedAccountById" +
+      "entifierResponse\"\255\006\222A\341\005\n\022Connected Accou" +
+      "nts\022&Get connected account auth credenti" +
+      "als\032\253\002Retrieves complete authentication " +
+      "details for a connected account includin" +
+      "g OAuth tokens, refresh tokens, scopes, " +
+      "and API configuration. Query by account " +
+      "ID or by combination of organization/use" +
+      "r, connector, and identifier. Returns se" +
+      "nsitive credential information - use app" +
+      "ropriate access controls.J\240\001\n\003200\022\230\001\nISu" +
+      "ccessfully retrieved connected account w" +
+      "ith full authentication details\022K\nI\032G.sc" +
       "alekit.v1.connected_accounts.GetConnecte" +
       "dAccountByIdentifierResponseJ<\n\003400\0225\n3I" +
       "nvalid request - missing required query " +
@@ -1322,75 +1319,98 @@ public final class ConnectedAccountsProto {
       "ired - missing or invalid access tokenJP" +
       "\n\003404\022I\nGConnected account not found - n" +
       "o account matches the specified criteria" +
-      "\202\265\030\033\n\027connected_accounts:read\030D\202\323\344\223\002$\022\"/" +
-      "api/v1/connected_accounts/details\022\273\007\n\032Ve" +
-      "rifyConnectedAccountUser\022A.scalekit.v1.c" +
-      "onnected_accounts.VerifyConnectedAccount" +
-      "UserRequest\032B.scalekit.v1.connected_acco" +
-      "unts.VerifyConnectedAccountUserResponse\"" +
-      "\225\006\222A\332\005\n\022Connected Accounts\022\035Verify conne" +
-      "cted account user\032\244\002Confirms the user as" +
-      "sertion and activates the connected acco" +
-      "unt after the user completes third-party" +
-      " OAuth. Called by the B2B app server wit" +
-      "h auth_request_id and identifier. Valida" +
-      "tes that the asserted identifier matches" +
-      " the one stored on the auth request and " +
-      "promotes pending tokens to live.J\212\001\n\003200" +
-      "\022\202\001\n8Verification successful; connected " +
-      "account is now ACTIVE\022F\nD\032B.scalekit.v1." +
-      "connected_accounts.VerifyConnectedAccoun" +
-      "tUserResponseJ6\n\003400\022/\n-Invalid request " +
-      "- missing or malformed fieldsJ7\n\003401\0220\n." +
-      "Unauthorized - invalid or missing access" +
-      " tokenJ(\n\003403\022!\n\037Forbidden - identifier " +
-      "mismatchJV\n\003404\022O\nMNot found - no pendin" +
-      "g flow for the given auth_request_id or " +
-      "already consumed\202\265\030\002\030D\202\323\344\223\002+\"&/api/v1/co" +
-      "nnected_accounts/user/verify:\001*\022\264\002\n\024List" +
-      "MyAppConnections\022;.scalekit.v1.connected" +
-      "_accounts.ListMyAppConnectionsRequest\032<." +
-      "scalekit.v1.connected_accounts.ListMyApp" +
-      "ConnectionsResponse\"\240\001\222Af\n\022Connected Acc" +
-      "ounts\022PList the env\'s app connections wi" +
-      "th the calling end-user\'s per-connection" +
-      " status\202\265\030\002\030\030\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\034\022\032/api" +
-      "/v1/my-app-connections\022\303\002\n\034DisconnectMyC" +
-      "onnectedAccount\022C.scalekit.v1.connected_" +
-      "accounts.DisconnectMyConnectedAccountReq" +
-      "uest\032B.scalekit.v1.connected_accounts.Di" +
-      "sconnectConnectedAccountResponse\"\231\001\222AI\n\022" +
-      "Connected Accounts\0223Disconnect the calli" +
-      "ng end-user\'s connected account\202\265\030\002\030\030\372\322\344" +
-      "\223\002\t\022\007PREVIEW\202\323\344\223\0022\"-/api/v1/my-connected" +
-      "-accounts/{id}:disconnect:\001*\022\313\002\n\030GetMyCo" +
-      "nnectionMagicLink\022?.scalekit.v1.connecte" +
-      "d_accounts.GetMyConnectionMagicLinkReque" +
-      "st\032@.scalekit.v1.connected_accounts.GetM" +
-      "yConnectionMagicLinkResponse\"\253\001\222AQ\n\022Conn" +
-      "ected Accounts\022;Get a magic link for the" +
-      " calling end-user to connect an app\202\265\030\002\030" +
-      "\030\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002<\"7/api/v1/my-app-c" +
-      "onnections/{connection_name}:magic-link:" +
-      "\001*\032\343\001\222A\337\001\n\022Connected Accounts\022\310\001Manage c" +
-      "onnected accounts for third-party integr" +
-      "ations and OAuth connections. Connected " +
-      "accounts represent authenticated access " +
-      "to external services like Google, Notion" +
-      ", Slack, and other applications.B\204\004\n0com" +
-      ".scalekit.grpc.scalekit.v1.connected_acc" +
-      "ountsB\026ConnectedAccountsProtoP\001Z<github." +
-      "com/scalekit-inc/scalekit/pkg/grpc/conne" +
-      "cted_accounts\242\002\003SVC\252\002\035Scalekit.V1.Connec" +
-      "tedAccounts\312\002\035Scalekit\\V1\\ConnectedAccou" +
-      "nts\342\002)Scalekit\\V1\\ConnectedAccounts\\GPBM" +
-      "etadata\352\002\037Scalekit::V1::ConnectedAccount" +
-      "s\222A\342\001j\337\001\n\022Connected Accounts\022\310\001Manage co" +
-      "nnected accounts for third-party integra" +
-      "tions and OAuth connections. Connected a" +
-      "ccounts represent authenticated access t" +
-      "o external services like Google, Notion," +
-      " Slack, and other applications.b\006proto3"
+      "\202\265\030\035\n\031connected_accounts:access\030D\202\323\344\223\002!\022" +
+      "\037/api/v1/connected_accounts/auth\022\224\007\n\032Get" +
+      "ConnectedAccountDetails\022F.scalekit.v1.co" +
+      "nnected_accounts.GetConnectedAccountById" +
+      "entifierRequest\032G.scalekit.v1.connected_" +
+      "accounts.GetConnectedAccountByIdentifier" +
+      "Response\"\344\005\222A\227\005\n\022Connected Accounts\022\036Get" +
+      " connected account metadata\032\203\002Returns me" +
+      "tadata for a connected account including" +
+      " status, connector type, provider, and c" +
+      "onfiguration without exposing stored aut" +
+      "horization credentials. Look up by accou" +
+      "nt ID, or by a combination of organizati" +
+      "on (or user), connector, and external id" +
+      "entifier.J\206\001\n\003200\022\177\n0Successfully retrie" +
+      "ved connected account details\022K\nI\032G.scal" +
+      "ekit.v1.connected_accounts.GetConnectedA" +
+      "ccountByIdentifierResponseJ<\n\003400\0225\n3Inv" +
+      "alid request - missing required query pa" +
+      "rametersJB\n\003401\022;\n9Authentication requir" +
+      "ed - missing or invalid access tokenJP\n\003" +
+      "404\022I\nGConnected account not found - no " +
+      "account matches the specified criteria\202\265" +
+      "\030\033\n\027connected_accounts:read\030D\202\323\344\223\002$\022\"/ap" +
+      "i/v1/connected_accounts/details\022\273\007\n\032Veri" +
+      "fyConnectedAccountUser\022A.scalekit.v1.con" +
+      "nected_accounts.VerifyConnectedAccountUs" +
+      "erRequest\032B.scalekit.v1.connected_accoun" +
+      "ts.VerifyConnectedAccountUserResponse\"\225\006" +
+      "\222A\332\005\n\022Connected Accounts\022\035Verify connect" +
+      "ed account user\032\244\002Confirms the user asse" +
+      "rtion and activates the connected accoun" +
+      "t after the user completes third-party O" +
+      "Auth. Called by the B2B app server with " +
+      "auth_request_id and identifier. Validate" +
+      "s that the asserted identifier matches t" +
+      "he one stored on the auth request and pr" +
+      "omotes pending tokens to live.J\212\001\n\003200\022\202" +
+      "\001\n8Verification successful; connected ac" +
+      "count is now ACTIVE\022F\nD\032B.scalekit.v1.co" +
+      "nnected_accounts.VerifyConnectedAccountU" +
+      "serResponseJ6\n\003400\022/\n-Invalid request - " +
+      "missing or malformed fieldsJ7\n\003401\0220\n.Un" +
+      "authorized - invalid or missing access t" +
+      "okenJ(\n\003403\022!\n\037Forbidden - identifier mi" +
+      "smatchJV\n\003404\022O\nMNot found - no pending " +
+      "flow for the given auth_request_id or al" +
+      "ready consumed\202\265\030\002\030D\202\323\344\223\002+\"&/api/v1/conn" +
+      "ected_accounts/user/verify:\001*\022\264\002\n\024ListMy" +
+      "AppConnections\022;.scalekit.v1.connected_a" +
+      "ccounts.ListMyAppConnectionsRequest\032<.sc" +
+      "alekit.v1.connected_accounts.ListMyAppCo" +
+      "nnectionsResponse\"\240\001\222Af\n\022Connected Accou" +
+      "nts\022PList the env\'s app connections with" +
+      " the calling end-user\'s per-connection s" +
+      "tatus\202\265\030\002\030\030\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\034\022\032/api/v" +
+      "1/my-app-connections\022\303\002\n\034DisconnectMyCon" +
+      "nectedAccount\022C.scalekit.v1.connected_ac" +
+      "counts.DisconnectMyConnectedAccountReque" +
+      "st\032B.scalekit.v1.connected_accounts.Disc" +
+      "onnectConnectedAccountResponse\"\231\001\222AI\n\022Co" +
+      "nnected Accounts\0223Disconnect the calling" +
+      " end-user\'s connected account\202\265\030\002\030\030\372\322\344\223\002" +
+      "\t\022\007PREVIEW\202\323\344\223\0022\"-/api/v1/my-connected-a" +
+      "ccounts/{id}:disconnect:\001*\022\313\002\n\030GetMyConn" +
+      "ectionMagicLink\022?.scalekit.v1.connected_" +
+      "accounts.GetMyConnectionMagicLinkRequest" +
+      "\032@.scalekit.v1.connected_accounts.GetMyC" +
+      "onnectionMagicLinkResponse\"\253\001\222AQ\n\022Connec" +
+      "ted Accounts\022;Get a magic link for the c" +
+      "alling end-user to connect an app\202\265\030\002\030\030\372" +
+      "\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002<\"7/api/v1/my-app-con" +
+      "nections/{connection_name}:magic-link:\001*" +
+      "\032\343\001\222A\337\001\n\022Connected Accounts\022\310\001Manage con" +
+      "nected accounts for third-party integrat" +
+      "ions and OAuth connections. Connected ac" +
+      "counts represent authenticated access to" +
+      " external services like Google, Notion, " +
+      "Slack, and other applications.B\204\004\n0com.s" +
+      "calekit.grpc.scalekit.v1.connected_accou" +
+      "ntsB\026ConnectedAccountsProtoP\001Z<github.co" +
+      "m/scalekit-inc/scalekit/pkg/grpc/connect" +
+      "ed_accounts\242\002\003SVC\252\002\035Scalekit.V1.Connecte" +
+      "dAccounts\312\002\035Scalekit\\V1\\ConnectedAccount" +
+      "s\342\002)Scalekit\\V1\\ConnectedAccounts\\GPBMet" +
+      "adata\352\002\037Scalekit::V1::ConnectedAccounts\222" +
+      "A\342\001j\337\001\n\022Connected Accounts\022\310\001Manage conn" +
+      "ected accounts for third-party integrati" +
+      "ons and OAuth connections. Connected acc" +
+      "ounts represent authenticated access to " +
+      "external services like Google, Notion, S" +
+      "lack, and other applications.b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -1607,7 +1627,7 @@ public final class ConnectedAccountsProto {
     internal_static_scalekit_v1_connected_accounts_OauthToken_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_connected_accounts_OauthToken_descriptor,
-        new java.lang.String[] { "AccessToken", "RefreshToken", "Scopes", "Domain", });
+        new java.lang.String[] { "AccessToken", "RefreshToken", "Scopes", "Domain", "ExpiresAt", });
     internal_static_scalekit_v1_connected_accounts_StaticAuth_descriptor =
       getDescriptor().getMessageTypes().get(34);
     internal_static_scalekit_v1_connected_accounts_StaticAuth_fieldAccessorTable = new

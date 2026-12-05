@@ -303,14 +303,14 @@ public interface OAuthConnectionConfigOrBuilder extends
   /**
    * <code>.google.protobuf.StringValue token_endpoint_auth_method = 25 [json_name = "tokenEndpointAuthMethod", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    * @deprecated scalekit.v1.connections.OAuthConnectionConfig.token_endpoint_auth_method is deprecated.
-   *     See scalekit/v1/connections/connections.proto;l=1822
+   *     See scalekit/v1/connections/connections.proto;l=1843
    * @return Whether the tokenEndpointAuthMethod field is set.
    */
   @java.lang.Deprecated boolean hasTokenEndpointAuthMethod();
   /**
    * <code>.google.protobuf.StringValue token_endpoint_auth_method = 25 [json_name = "tokenEndpointAuthMethod", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    * @deprecated scalekit.v1.connections.OAuthConnectionConfig.token_endpoint_auth_method is deprecated.
-   *     See scalekit/v1/connections/connections.proto;l=1822
+   *     See scalekit/v1/connections/connections.proto;l=1843
    * @return The tokenEndpointAuthMethod.
    */
   @java.lang.Deprecated com.google.protobuf.StringValue getTokenEndpointAuthMethod();
@@ -414,4 +414,60 @@ public interface OAuthConnectionConfigOrBuilder extends
    * @return The tokenEndpointAuthType.
    */
   com.scalekit.grpc.scalekit.v1.connections.TokenAuthType getTokenEndpointAuthType();
+
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return A list containing the scalekitCredsAllowedScopes.
+   */
+  java.util.List<java.lang.String>
+      getScalekitCredsAllowedScopesList();
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The count of scalekitCredsAllowedScopes.
+   */
+  int getScalekitCredsAllowedScopesCount();
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The scalekitCredsAllowedScopes at the given index.
+   */
+  java.lang.String getScalekitCredsAllowedScopes(int index);
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the scalekitCredsAllowedScopes at the given index.
+   */
+  com.google.protobuf.ByteString
+      getScalekitCredsAllowedScopesBytes(int index);
+
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return A list containing the scalekitCredsAllowedOptionalScopes.
+   */
+  java.util.List<java.lang.String>
+      getScalekitCredsAllowedOptionalScopesList();
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The count of scalekitCredsAllowedOptionalScopes.
+   */
+  int getScalekitCredsAllowedOptionalScopesCount();
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The scalekitCredsAllowedOptionalScopes at the given index.
+   */
+  java.lang.String getScalekitCredsAllowedOptionalScopes(int index);
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the scalekitCredsAllowedOptionalScopes at the given index.
+   */
+  com.google.protobuf.ByteString
+      getScalekitCredsAllowedOptionalScopesBytes(int index);
+
+  /**
+   * <code>bool scalekit_creds_scope_limited = 43 [json_name = "scalekitCredsScopeLimited", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The scalekitCredsScopeLimited.
+   */
+  boolean getScalekitCredsScopeLimited();
 }

@@ -225,4 +225,10 @@ public interface AvailableTriggerOrBuilder extends
    * @return The providesBearerSecret.
    */
   boolean getProvidesBearerSecret();
+
+  /**
+   * <code>bool ingress_per_account = 21 [json_name = "ingressPerAccount", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The ingressPerAccount.
+   */
+  boolean getIngressPerAccount();
 }

@@ -1,0 +1,17 @@
+kind: added
+body: |
+  The OAuth settings of an `OAUTH` connection returned by `client.connections().getConnectionById(connectionId, organizationId)` and `client.connections().createConnection(organizationId, connection)` (`Connection.getOauthConfig()`) now include the scope limits that apply while Scalekit credentials are in use. `getScalekitCredsScopeLimited()` is `true` when the connector has such limits, and `getScalekitCredsAllowedScopesList()` and `getScalekitCredsAllowedOptionalScopesList()` list the scopes and optional scopes allowed with Scalekit credentials. The server sets these read-only fields. [Reference](https://github.com/scalekit-inc/scalekit-sdk-java/blob/v2.7.0/REFERENCE.md#connections)
+
+  ```java
+  OAuthConnectionConfig oauth = client.connections()
+      .getConnectionById("conn_123", "org_123")
+      .getOauthConfig();
+  if (oauth.getScalekitCredsScopeLimited()) {
+      List<String> allowed = oauth.getScalekitCredsAllowedScopesList();
+  }
+  ```
+time: '2026-12-05T03:40:32.494891+00:00'
+custom:
+  Breaking: 'No'
+  Ticket: SK-3720
+  Migration: ''

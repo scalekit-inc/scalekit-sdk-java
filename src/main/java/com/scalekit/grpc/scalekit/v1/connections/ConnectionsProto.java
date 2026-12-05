@@ -597,7 +597,7 @@ public final class ConnectionsProto {
       "R\014staticConfigB\n\n\010settingsB\022\n\020_connectio" +
       "n_nameB\025\n\023_connection_mcp_urlB\032\n\030_provid" +
       "er_configurationsJ\004\010\005\020\006J\004\010\036\020\037R\007enabledR\022" +
-      "resolved_proxy_url\"\217;\n\016AppOAuthConfig\022\204\001" +
+      "resolved_proxy_url\"\243C\n\016AppOAuthConfig\022\204\001" +
       "\n\rauthorize_uri\030\003 \001(\0132\034.google.protobuf." +
       "StringValueBA\222A>2\rAuthorize URIJ-\"https:" +
       "//youridp.com/service/oauth/authorize\"R\014" +
@@ -776,1712 +776,1764 @@ public final class ConnectionsProto {
       "n-empty list replaces the stored one, an" +
       " empty list (`[]`) clears it, and a key " +
       "that is not sent keeps it.J\017[\"search:rea" +
-      "d\"]R\026requiredOptionalScopes\032G\n\031ExtraAuth" +
-      "orizeParamsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005va" +
-      "lue\030\002 \001(\tR\005value:\0028\001\"~\n\027TokenEndpointAut" +
-      "hMethod\022*\n&TOKEN_ENDPOINT_AUTH_METHOD_UN" +
-      "SPECIFIED\020\000\022\010\n\004NONE\020\001\022\016\n\nBASIC_AUTH\020\002\022\020\n" +
-      "\014REQUEST_BODY\020\003\022\013\n\007DEFAULT\020\004B\022\n\020_optiona" +
-      "l_scopesB\035\n\033_token_endpoint_auth_methodJ" +
-      "\004\010\022\020\023J\004\010\021\020\022J\004\010\024\020\025J\004\010\026\020\027J\004\010\030\020\031J\004\010\031\020\032J\004\010\032\020" +
-      "\033R\032sync_user_profile_on_loginR\021custom_sc" +
-      "ope_nameR\ttenant_idR\010app_nameR\nextension" +
-      "sR\031googleads_developer_token\"\366\025\n\031AppProv" +
-      "iderConfigurations\022\230\006\n\017provider_domain\030\001" +
-      " \001(\tB\351\005\222A\345\0052\313\005Domain of the provider\'s s" +
-      "erver that hosts your account, for conne" +
-      "ctors whose server host depends on the a" +
-      "ccount\'s data region, for example MIXPAN" +
-      "ELMCP. To get the value, call the list c" +
-      "onnectors API (`GET /api/v1/providers`, " +
-      "for example with `?identifier=MIXPANELMC" +
-      "P`), find the connector, and in its `aut" +
-      "h_patterns` read the field named `domain" +
-      "`. Its `options` list the domains the co" +
-      "nnector offers, each with a `value` such" +
-      " as `mcp-eu.mixpanel.com`. Pass one of t" +
-      "hose `value`s here. It is required for t" +
-      "hese connectors, and a value that is not" +
-      " in the list is rejected with a 400. Set" +
-      " when the connection is created and cann" +
-      "ot be changed afterwards: to use another" +
-      " domain, create a new connection. Never " +
-      "returned.J\025\"mcp-eu.mixpanel.com\"H\000R\016prov" +
-      "iderDomain\210\001\001\022\243\003\n\025slack_connection_type\030" +
-      "\002 \001(\tB\351\002\222A\325\0022\275\002Slack only. BOT: Slack is" +
-      " sent the connection\'s `scopes` as bot s" +
-      "copes. USER: Slack is sent `optional_sco" +
-      "pes.scopes` as user scopes, plus a minim" +
-      "al bot scope so the app installs. Both l" +
-      "ists are stored, so switching between th" +
-      "e two keeps each selection. Connected ac" +
-      "counts that already exist keep their cur" +
-      "rent tokens.J\006\"USER\"\362\002\003BOT\362\002\004USER\272H\rr\013R\003" +
-      "BOTR\004USERH\001R\023slackConnectionType\210\001\001\022\354\002\n\031" +
-      "googleads_developer_token\030\003 \001(\tB\252\002\222A\246\0022\211" +
-      "\002Google Ads only. API developer token, i" +
-      "ssued once per company from the Google A" +
-      "ds API Center. Scalekit stores it encryp" +
-      "ted; read responses return the value mas" +
-      "ked, showing only the last four characte" +
-      "rs. Once set it cannot be cleared, only " +
-      "replaced with a new token.J\030\"ABcDeFgHiJk" +
-      "LmNoPqRsTuV\"H\002R\027googleadsDeveloperToken\210" +
-      "\001\001\022\336\002\n\023microsoft_tenant_id\030\004 \001(\tB\250\002\222A\244\0022" +
-      "\371\001Microsoft connectors only (Microsoft 3" +
-      "65, Outlook, OneDrive, SharePoint, Teams" +
-      ", Word, Excel, OneNote). Microsoft Entra" +
-      " tenant ID. Required for a single-tenant" +
-      " or multi-tenant app registered in Micro" +
-      "soft Entra. Leave empty to use the commo",
-      "n endpoint.J&\"xxxxxxxx-xxxx-xxxx-xxxx-xx" +
-      "xxxxxxxxxx\"H\003R\021microsoftTenantId\210\001\001\022\214\001\n\017" +
-      "trello_app_name\030\007 \001(\tB_\222A\\2ITrello only." +
-      " Application name sent as the `app_name`" +
-      " authorize parameter.J\017\"My Trello App\"H\004" +
-      "R\rtrelloAppName\210\001\001\022\330\002\n\016smart_fhir_aud\030\010 " +
-      "\001(\tB\254\002\222A\250\0022\206\002SMART on FHIR connections o" +
-      "nly. FHIR resource server base URL, sent" +
-      " as the required `aud` authorization par" +
-      "ameter per the SMART App Launch specific" +
-      "ation. It binds the issued token to the " +
-      "intended FHIR server. A SMART on FHIR co" +
-      "nnection also needs PKCE turned on.J\035\"ht" +
-      "tps://fhir.example.com/r4\"H\005R\014smartFhirA" +
-      "ud\210\001\001\022\220\001\n\021smart_fhir_domain\030\t \001(\tB_\222A\\2F" +
-      "SMART on FHIR connections only. FHIR ser" +
-      "ver domain for the connection.J\022\"fhir.ex" +
-      "ample.com\"H\006R\017smartFhirDomain\210\001\001B\022\n\020_pro" +
-      "vider_domainB\030\n\026_slack_connection_typeB\034" +
-      "\n\032_googleads_developer_tokenB\026\n\024_microso" +
-      "ft_tenant_idB\022\n\020_trello_app_nameB\021\n\017_sma" +
-      "rt_fhir_audB\024\n\022_smart_fhir_domainJ\004\010\005\020\006J" +
-      "\004\010\006\020\007R\013access_typeR\021token_access_type\"\357\001" +
-      "\n\027GetAppConnectionRequest\022\323\001\n\025connection" +
-      "_identifier\030\001 \001(\tB\235\001\222A\217\0012\177Name of the ap" +
-      "p connection, or its connection ID (`con" +
-      "n_...`). A value shaped like a connectio" +
-      "n ID is looked up as an ID first.J\014\"gmai" +
-      "l-work\"\272H\007r\005\020\001\030\377\001R\024connectionIdentifier\"" +
-      "b\n\030GetAppConnectionResponse\022F\n\nconnectio" +
-      "n\030\001 \001(\0132&.scalekit.v1.connections.AppCon" +
-      "nectionR\nconnection\"\240\004\n\032UpdateAppConnect" +
-      "ionRequest\022\303\001\n\rconnection_id\030\001 \001(\tB\235\001\222A\220" +
-      "\0012vID of the app connection to update. U" +
-      "se the ID, not the connection name: the " +
-      "name can be edited, the ID never changes" +
-      ".J\026\"conn_121312434123312\"\272H\006r\004\020\001\030 R\014conn" +
-      "ectionId\022\376\001\n\nconnection\030\002 \001(\0132,.scalekit" +
-      ".v1.connections.AppConnectionUpdateB\257\001\222A" +
-      "\253\0012\250\001The settings to change. Only the ke" +
-      "ys present in the request body change. A" +
-      " list sent as an empty list (`[]`) is cl" +
-      "eared; a key that is not sent keeps its " +
-      "stored value.R\nconnection\022;\n\013update_mask" +
-      "\030c \001(\0132\032.google.protobuf.FieldMaskR\nupda" +
-      "teMask\"\262\r\n\023AppConnectionUpdate\022\311\003\n\014oauth" +
-      "_config\030\001 \001(\0132\'.scalekit.v1.connections." +
-      "AppOAuthConfigB\367\002\222A\363\0022\360\002OAuth settings t" +
-      "o change, for OAUTH, SMART_FHIR, TRELLO_" +
-      "OAUTH1, OAUTH_M2M and the other connecti" +
-      "on types that keep their settings in an " +
-      "OAuth config. Send only the settings you" +
-      " want to change; settings you leave out " +
-      "keep their stored value. redirect_uri an" +
-      "d is_cimd are read-only and ignored. A l" +
-      "ist that you send as an empty list (`[]`" +
-      "), such as `scopes`, is cleared.H\000R\013oaut" +
-      "hConfig\210\001\001\022\336\001\n\021google_dwd_config\030\002 \001(\0132(" +
-      ".scalekit.v1.connections.GoogleDWDConfig" +
-      "B\202\001\222A\1772}Google domain-wide delegation se" +
-      "ttings to change, for GOOGLE_DWD connect" +
-      "ions. Settings you leave out keep their " +
-      "stored value.H\001R\017googleDwdConfig\210\001\001\022\260\001\n\r" +
-      "static_config\030\003 \001(\0132).scalekit.v1.connec" +
-      "tions.StaticAuthConfigB[\222AX2VStatic conf" +
-      "iguration for custom connections, for BA" +
-      "SIC, BEARER or API_KEY connections.H\002R\014s" +
-      "taticConfig\210\001\001\022\302\002\n\027provider_configuratio" +
-      "ns\030\004 \001(\01322.scalekit.v1.connections.AppPr" +
-      "oviderConfigurationsB\317\001\222A\313\0012\310\001Connector-" +
-      "specific settings to change, for connect" +
-      "ions of an OAuth type. Send only the set" +
-      "tings you want to change; settings you l" +
-      "eave out keep their stored value. `provi" +
-      "der_domain` cannot be changed.H\003R\026provid" +
-      "erConfigurations\210\001\001\022\214\003\n\017connection_name\030" +
-      "\005 \001(\tB\335\002\222A\331\0022\310\002New name for the connecti" +
-      "on. 1 to 255 characters. Allowed charact" +
-      "ers a-z, A-Z, 0-9, and hyphen. It should" +
-      " be unique within the environment. It mu" +
-      "st not be a reserved connector name. Lea" +
-      "ding and trailing spaces are removed. Th" +
-      "e connection ID does not change, and the" +
-      " old name stops working. Leave it out to" +
-      " keep the current name.J\014\"gmail-work\"H\004R" +
-      "\016connectionName\210\001\001B\017\n\r_oauth_configB\024\n\022_" +
-      "google_dwd_configB\020\n\016_static_configB\032\n\030_" +
-      "provider_configurationsB\022\n\020_connection_n" +
-      "ame\"e\n\033UpdateAppConnectionResponse\022F\n\nco" +
-      "nnection\030\001 \001(\0132&.scalekit.v1.connections" +
-      ".AppConnectionR\nconnection\"\263\004\n!ListAppCo" +
-      "nnectionSummariesRequest\022\202\001\n\tpage_size\030\001" +
-      " \001(\rBe\222A[2UMaximum number of connections" +
-      " to return per page. Defaults to 10; the" +
-      " maximum is 100.J\00210\272H\004*\002\030dR\010pageSize\022j\n" +
-      "\npage_token\030\002 \001(\tBK\222AH2FToken from a pre" +
-      "vious response, to retrieve the next or " +
-      "previous page.R\tpageToken\022l\n\010provider\030\003 " +
-      "\001(\tBK\222AH2FOnly return connections of thi" +
-      "s connector. Matched case-insensitively." +
-      "H\000R\010provider\210\001\001\022\227\001\n\005query\030\004 \001(\tB|\222Ay2wSe" +
-      "arch text, at least 3 characters. Matche" +
-      "s the connection name, provider, or conn" +
-      "ector display name, case-insensitive.H\001R" +
-      "\005query\210\001\001B\013\n\t_providerB\010\n\006_query\"\236\002\n\"Lis" +
-      "tAppConnectionSummariesResponse\022O\n\013conne" +
-      "ctions\030\001 \003(\0132-.scalekit.v1.connections.A" +
-      "ppConnectionSummaryR\013connections\022&\n\017next" +
-      "_page_token\030\002 \001(\tR\rnextPageToken\022&\n\017prev" +
-      "_page_token\030\003 \001(\tR\rprevPageToken\022W\n\ntota" +
-      "l_size\030\004 \001(\rB8\222A523Total number of conne" +
-      "ctions that match the request.R\ttotalSiz" +
-      "e\"\336\005\n\024AppConnectionSummary\022R\n\002id\030\001 \001(\tBB" +
-      "\222A?2$Unique identifier of the connection" +
-      ".J\027\"conn_2123312131125533\"R\002id\022\212\001\n\017conne" +
-      "ction_name\030\002 \001(\tBa\222A^2\\Name of the conne" +
-      "ction. Tools and connected accounts refe" +
-      "rence the connection by this value.R\016con" +
-      "nectionName\022R\n\010provider\030\003 \001(\tB6\222A321Iden" +
-      "tifier of the connector this connection " +
-      "uses.R\010provider\022|\n\004type\030\004 \001(\0162\'.scalekit" +
-      ".v1.connections.ConnectionTypeB?\222A<2:Aut" +
-      "h type of the connection, for example OA" +
-      "UTH or API_KEY.R\004type\022\213\001\n\tauth_mode\030\005 \001(" +
-      "\0162+.scalekit.v1.connections.ConnectionAu" +
-      "thModeBA\222A>2<Credential-sharing mode, se" +
-      "t when the connection is created.R\010authM" +
-      "ode\022v\n\013create_time\030\007 \001(\0132\032.google.protob" +
-      "uf.TimestampB9\222A624When the connection w" +
-      "as created. RFC 3339 timestamp.R\ncreateT" +
-      "imeJ\004\010\006\020\007R\007enabled\"\344\002\n\027CreateConnectionR" +
-      "equest\022\232\001\n\017organization_id\030\001 \001(\tBq\222Ae2JU" +
-      "nique identifier of the organization for" +
-      " which the connection is created.J\027\"org_" +
-      "12362474900684814\"\272H\006r\004\020\001\030 R\016organizatio" +
-      "nId\022\245\001\n\nconnection\030\003 \001(\0132).scalekit.v1.c" +
-      "onnections.CreateConnectionBZ\272HW\272\001Q\0226OAU" +
-      "TH, PASSWORDLESS and WEBAUTHN are not su" +
-      "pported yet\032\027!(this.type in [4,5,9])\310\001\001R" +
-      "\nconnectionJ\004\010\002\020\003\"\360\r\n\020CreateConnection\022\313" +
-      "\001\n\010provider\030\001 \001(\0162+.scalekit.v1.connecti" +
-      "ons.ConnectionProviderB\201\001\222Av2lIdentity p" +
+      "d\"]R\026requiredOptionalScopes\022\266\002\n\035scalekit" +
+      "_creds_allowed_scopes\030) \003(\tB\362\001\222A\353\0012\307\001Sco" +
+      "pes allowed with Scalekit credentials, i" +
+      "ncluding the connector\'s required scopes" +
+      ". Set when `scalekit_creds_scope_limited" +
+      "` is true; other scopes are dropped when" +
+      " the connection is saved. Read-only.J\037[\"" +
+      "chat:write\", \"channels:read\"]\340A\003R\032scalek" +
+      "itCredsAllowedScopes\022\371\001\n&scalekit_creds_" +
+      "allowed_optional_scopes\030* \003(\tB\244\001\222A\235\0012\211\001O" +
+      "ptional scopes allowed with Scalekit cre" +
+      "dentials. Same rule as `scalekit_creds_a" +
+      "llowed_scopes`, for `optional_scopes.sco" +
+      "pes`. Read-only.J\017[\"search:read\"]\340A\003R\"sc" +
+      "alekitCredsAllowedOptionalScopes\022\334\003\n\034sca" +
+      "lekit_creds_scope_limited\030+ \001(\010B\232\003\222A\223\0032\212" +
+      "\003True when this connector has scope limi" +
+      "ts for Scalekit credentials. The limits " +
+      "take effect only while Scalekit credenti" +
+      "als are in use. An empty allowed list cl" +
+      "ears the saved scopes of that bucket onl" +
+      "y when the connection is saved. Signing " +
+      "a user in never clears a bucket: at auth" +
+      "orization a bucket stays unchanged if it" +
+      "s allowed list is empty or shares no sco" +
+      "pes with the saved ones. Read-only.J\004tru" +
+      "e\340A\003R\031scalekitCredsScopeLimited\032G\n\031Extra" +
+      "AuthorizeParamsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024" +
+      "\n\005value\030\002 \001(\tR\005value:\0028\001\"~\n\027TokenEndpoin" +
+      "tAuthMethod\022*\n&TOKEN_ENDPOINT_AUTH_METHO" +
+      "D_UNSPECIFIED\020\000\022\010\n\004NONE\020\001\022\016\n\nBASIC_AUTH\020" +
+      "\002\022\020\n\014REQUEST_BODY\020\003\022\013\n\007DEFAULT\020\004B\022\n\020_opt" +
+      "ional_scopesB\035\n\033_token_endpoint_auth_met" +
+      "hodJ\004\010\022\020\023J\004\010\021\020\022J\004\010\024\020\025J\004\010\026\020\027J\004\010\030\020\031J\004\010\031\020\032J" +
+      "\004\010\032\020\033R\032sync_user_profile_on_loginR\021custo" +
+      "m_scope_nameR\ttenant_idR\010app_nameR\nexten" +
+      "sionsR\031googleads_developer_token\"\366\025\n\031App" +
+      "ProviderConfigurations\022\230\006\n\017provider_doma" +
+      "in\030\001 \001(\tB\351\005\222A\345\0052\313\005Domain of the provider" +
+      "\'s server that hosts your account, for c" +
+      "onnectors whose server host depends on t" +
+      "he account\'s data region, for example MI" +
+      "XPANELMCP. To get the value, call the li" +
+      "st connectors API (`GET /api/v1/provider" +
+      "s`, for example with `?identifier=MIXPAN" +
+      "ELMCP`), find the connector, and in its " +
+      "`auth_patterns` read the field named `do" +
+      "main`. Its `options` list the domains th" +
+      "e connector offers, each with a `value` " +
+      "such as `mcp-eu.mixpanel.com`. Pass one " +
+      "of those `value`s here. It is required f" +
+      "or these connectors, and a value that is" +
+      " not in the list is rejected with a 400." +
+      " Set when the connection is created and " +
+      "cannot be changed afterwards: to use ano" +
+      "ther domain, create a new connection. Ne" +
+      "ver returned.J\025\"mcp-eu.mixpanel.com\"H\000R\016" +
+      "providerDomain\210\001\001\022\243\003\n\025slack_connection_t",
+      "ype\030\002 \001(\tB\351\002\222A\325\0022\275\002Slack only. BOT: Slac" +
+      "k is sent the connection\'s `scopes` as b" +
+      "ot scopes. USER: Slack is sent `optional" +
+      "_scopes.scopes` as user scopes, plus a m" +
+      "inimal bot scope so the app installs. Bo" +
+      "th lists are stored, so switching betwee" +
+      "n the two keeps each selection. Connecte" +
+      "d accounts that already exist keep their" +
+      " current tokens.J\006\"USER\"\362\002\003BOT\362\002\004USER\272H\r" +
+      "r\013R\003BOTR\004USERH\001R\023slackConnectionType\210\001\001\022" +
+      "\354\002\n\031googleads_developer_token\030\003 \001(\tB\252\002\222A" +
+      "\246\0022\211\002Google Ads only. API developer toke" +
+      "n, issued once per company from the Goog" +
+      "le Ads API Center. Scalekit stores it en" +
+      "crypted; read responses return the value" +
+      " masked, showing only the last four char" +
+      "acters. Once set it cannot be cleared, o" +
+      "nly replaced with a new token.J\030\"ABcDeFg" +
+      "HiJkLmNoPqRsTuV\"H\002R\027googleadsDeveloperTo" +
+      "ken\210\001\001\022\336\002\n\023microsoft_tenant_id\030\004 \001(\tB\250\002\222" +
+      "A\244\0022\371\001Microsoft connectors only (Microso" +
+      "ft 365, Outlook, OneDrive, SharePoint, T" +
+      "eams, Word, Excel, OneNote). Microsoft E" +
+      "ntra tenant ID. Required for a single-te" +
+      "nant or multi-tenant app registered in M" +
+      "icrosoft Entra. Leave empty to use the c" +
+      "ommon endpoint.J&\"xxxxxxxx-xxxx-xxxx-xxx" +
+      "x-xxxxxxxxxxxx\"H\003R\021microsoftTenantId\210\001\001\022" +
+      "\214\001\n\017trello_app_name\030\007 \001(\tB_\222A\\2ITrello o" +
+      "nly. Application name sent as the `app_n" +
+      "ame` authorize parameter.J\017\"My Trello Ap" +
+      "p\"H\004R\rtrelloAppName\210\001\001\022\330\002\n\016smart_fhir_au" +
+      "d\030\010 \001(\tB\254\002\222A\250\0022\206\002SMART on FHIR connectio" +
+      "ns only. FHIR resource server base URL, " +
+      "sent as the required `aud` authorization" +
+      " parameter per the SMART App Launch spec" +
+      "ification. It binds the issued token to " +
+      "the intended FHIR server. A SMART on FHI" +
+      "R connection also needs PKCE turned on.J" +
+      "\035\"https://fhir.example.com/r4\"H\005R\014smartF" +
+      "hirAud\210\001\001\022\220\001\n\021smart_fhir_domain\030\t \001(\tB_\222" +
+      "A\\2FSMART on FHIR connections only. FHIR" +
+      " server domain for the connection.J\022\"fhi" +
+      "r.example.com\"H\006R\017smartFhirDomain\210\001\001B\022\n\020" +
+      "_provider_domainB\030\n\026_slack_connection_ty" +
+      "peB\034\n\032_googleads_developer_tokenB\026\n\024_mic" +
+      "rosoft_tenant_idB\022\n\020_trello_app_nameB\021\n\017" +
+      "_smart_fhir_audB\024\n\022_smart_fhir_domainJ\004\010" +
+      "\005\020\006J\004\010\006\020\007R\013access_typeR\021token_access_typ" +
+      "e\"\357\001\n\027GetAppConnectionRequest\022\323\001\n\025connec" +
+      "tion_identifier\030\001 \001(\tB\235\001\222A\217\0012\177Name of th" +
+      "e app connection, or its connection ID (" +
+      "`conn_...`). A value shaped like a conne" +
+      "ction ID is looked up as an ID first.J\014\"" +
+      "gmail-work\"\272H\007r\005\020\001\030\377\001R\024connectionIdentif" +
+      "ier\"b\n\030GetAppConnectionResponse\022F\n\nconne" +
+      "ction\030\001 \001(\0132&.scalekit.v1.connections.Ap" +
+      "pConnectionR\nconnection\"\240\004\n\032UpdateAppCon" +
+      "nectionRequest\022\303\001\n\rconnection_id\030\001 \001(\tB\235" +
+      "\001\222A\220\0012vID of the app connection to updat" +
+      "e. Use the ID, not the connection name: " +
+      "the name can be edited, the ID never cha" +
+      "nges.J\026\"conn_121312434123312\"\272H\006r\004\020\001\030 R\014" +
+      "connectionId\022\376\001\n\nconnection\030\002 \001(\0132,.scal" +
+      "ekit.v1.connections.AppConnectionUpdateB" +
+      "\257\001\222A\253\0012\250\001The settings to change. Only th" +
+      "e keys present in the request body chang" +
+      "e. A list sent as an empty list (`[]`) i" +
+      "s cleared; a key that is not sent keeps " +
+      "its stored value.R\nconnection\022;\n\013update_" +
+      "mask\030c \001(\0132\032.google.protobuf.FieldMaskR\n" +
+      "updateMask\"\262\r\n\023AppConnectionUpdate\022\311\003\n\014o" +
+      "auth_config\030\001 \001(\0132\'.scalekit.v1.connecti" +
+      "ons.AppOAuthConfigB\367\002\222A\363\0022\360\002OAuth settin" +
+      "gs to change, for OAUTH, SMART_FHIR, TRE" +
+      "LLO_OAUTH1, OAUTH_M2M and the other conn" +
+      "ection types that keep their settings in" +
+      " an OAuth config. Send only the settings" +
+      " you want to change; settings you leave " +
+      "out keep their stored value. redirect_ur" +
+      "i and is_cimd are read-only and ignored." +
+      " A list that you send as an empty list (" +
+      "`[]`), such as `scopes`, is cleared.H\000R\013" +
+      "oauthConfig\210\001\001\022\336\001\n\021google_dwd_config\030\002 \001" +
+      "(\0132(.scalekit.v1.connections.GoogleDWDCo" +
+      "nfigB\202\001\222A\1772}Google domain-wide delegatio" +
+      "n settings to change, for GOOGLE_DWD con" +
+      "nections. Settings you leave out keep th" +
+      "eir stored value.H\001R\017googleDwdConfig\210\001\001\022" +
+      "\260\001\n\rstatic_config\030\003 \001(\0132).scalekit.v1.co" +
+      "nnections.StaticAuthConfigB[\222AX2VStatic " +
+      "configuration for custom connections, fo" +
+      "r BASIC, BEARER or API_KEY connections.H" +
+      "\002R\014staticConfig\210\001\001\022\302\002\n\027provider_configur" +
+      "ations\030\004 \001(\01322.scalekit.v1.connections.A" +
+      "ppProviderConfigurationsB\317\001\222A\313\0012\310\001Connec" +
+      "tor-specific settings to change, for con" +
+      "nections of an OAuth type. Send only the" +
+      " settings you want to change; settings y" +
+      "ou leave out keep their stored value. `p" +
+      "rovider_domain` cannot be changed.H\003R\026pr" +
+      "oviderConfigurations\210\001\001\022\214\003\n\017connection_n" +
+      "ame\030\005 \001(\tB\335\002\222A\331\0022\310\002New name for the conn" +
+      "ection. 1 to 255 characters. Allowed cha" +
+      "racters a-z, A-Z, 0-9, and hyphen. It sh" +
+      "ould be unique within the environment. I" +
+      "t must not be a reserved connector name." +
+      " Leading and trailing spaces are removed" +
+      ". The connection ID does not change, and" +
+      " the old name stops working. Leave it ou" +
+      "t to keep the current name.J\014\"gmail-work" +
+      "\"H\004R\016connectionName\210\001\001B\017\n\r_oauth_configB" +
+      "\024\n\022_google_dwd_configB\020\n\016_static_configB" +
+      "\032\n\030_provider_configurationsB\022\n\020_connecti" +
+      "on_name\"e\n\033UpdateAppConnectionResponse\022F" +
+      "\n\nconnection\030\001 \001(\0132&.scalekit.v1.connect" +
+      "ions.AppConnectionR\nconnection\"\263\004\n!ListA" +
+      "ppConnectionSummariesRequest\022\202\001\n\tpage_si" +
+      "ze\030\001 \001(\rBe\222A[2UMaximum number of connect" +
+      "ions to return per page. Defaults to 10;" +
+      " the maximum is 100.J\00210\272H\004*\002\030dR\010pageSiz" +
+      "e\022j\n\npage_token\030\002 \001(\tBK\222AH2FToken from a" +
+      " previous response, to retrieve the next" +
+      " or previous page.R\tpageToken\022l\n\010provide" +
+      "r\030\003 \001(\tBK\222AH2FOnly return connections of" +
+      " this connector. Matched case-insensitiv" +
+      "ely.H\000R\010provider\210\001\001\022\227\001\n\005query\030\004 \001(\tB|\222Ay" +
+      "2wSearch text, at least 3 characters. Ma" +
+      "tches the connection name, provider, or " +
+      "connector display name, case-insensitive" +
+      ".H\001R\005query\210\001\001B\013\n\t_providerB\010\n\006_query\"\236\002\n" +
+      "\"ListAppConnectionSummariesResponse\022O\n\013c" +
+      "onnections\030\001 \003(\0132-.scalekit.v1.connectio" +
+      "ns.AppConnectionSummaryR\013connections\022&\n\017" +
+      "next_page_token\030\002 \001(\tR\rnextPageToken\022&\n\017" +
+      "prev_page_token\030\003 \001(\tR\rprevPageToken\022W\n\n" +
+      "total_size\030\004 \001(\rB8\222A523Total number of c" +
+      "onnections that match the request.R\ttota" +
+      "lSize\"\336\005\n\024AppConnectionSummary\022R\n\002id\030\001 \001" +
+      "(\tBB\222A?2$Unique identifier of the connec" +
+      "tion.J\027\"conn_2123312131125533\"R\002id\022\212\001\n\017c" +
+      "onnection_name\030\002 \001(\tBa\222A^2\\Name of the c" +
+      "onnection. Tools and connected accounts " +
+      "reference the connection by this value.R" +
+      "\016connectionName\022R\n\010provider\030\003 \001(\tB6\222A321" +
+      "Identifier of the connector this connect" +
+      "ion uses.R\010provider\022|\n\004type\030\004 \001(\0162\'.scal" +
+      "ekit.v1.connections.ConnectionTypeB?\222A<2" +
+      ":Auth type of the connection, for exampl" +
+      "e OAUTH or API_KEY.R\004type\022\213\001\n\tauth_mode\030" +
+      "\005 \001(\0162+.scalekit.v1.connections.Connecti" +
+      "onAuthModeBA\222A>2<Credential-sharing mode" +
+      ", set when the connection is created.R\010a" +
+      "uthMode\022v\n\013create_time\030\007 \001(\0132\032.google.pr" +
+      "otobuf.TimestampB9\222A624When the connecti" +
+      "on was created. RFC 3339 timestamp.R\ncre" +
+      "ateTimeJ\004\010\006\020\007R\007enabled\"\344\002\n\027CreateConnect" +
+      "ionRequest\022\232\001\n\017organization_id\030\001 \001(\tBq\222A" +
+      "e2JUnique identifier of the organization" +
+      " for which the connection is created.J\027\"" +
+      "org_12362474900684814\"\272H\006r\004\020\001\030 R\016organiz" +
+      "ationId\022\245\001\n\nconnection\030\003 \001(\0132).scalekit." +
+      "v1.connections.CreateConnectionBZ\272HW\272\001Q\022" +
+      "6OAUTH, PASSWORDLESS and WEBAUTHN are no" +
+      "t supported yet\032\027!(this.type in [4,5,9])" +
+      "\310\001\001R\nconnectionJ\004\010\002\020\003\"\360\r\n\020CreateConnecti" +
+      "on\022\313\001\n\010provider\030\001 \001(\0162+.scalekit.v1.conn" +
+      "ections.ConnectionProviderB\201\001\222Av2lIdenti" +
+      "ty provider service that handles authent" +
+      "ication (such as OKTA, Google, Azure AD," +
+      " or a custom provider)J\006\"OKTA\"\272H\005\202\001\002\020\001R\010" +
+      "provider\022E\n\004type\030\002 \001(\0162\'.scalekit.v1.con" +
+      "nections.ConnectionTypeB\010\272H\005\202\001\002\020\001R\004type\022" +
+      "\230\001\n\014provider_key\030\003 \001(\tBu\222Ar2fKey ID of t" +
+      "he identity provider. This is used to id" +
+      "entify the specific configuration for th" +
+      "e provider.J\010\"google\"R\013providerKey\022\032\n\006ke" +
+      "y_id\030\004 \001(\tH\000R\005keyId\210\001\001\022\202\005\n\007context\030\005 \001(\013" +
+      "2\027.google.protobuf.StructB\316\004\222A\312\0042\251\004Optio" +
+      "nal structured configuration used only a" +
+      "t creation time to resolve a provider\'s " +
+      "templated proxy_url for a specific data " +
+      "region (for example, an MCP connector wi" +
+      "th region-specific endpoints). Not store" +
+      "d on the connection; the resolved URL is" +
+      " saved instead and used for all subseque" +
+      "nt requests. Only \"domain\" and \"version\"" +
+      " keys are recognized. \"domain\" is the ac" +
+      "tual hostname substituted into the provi" +
+      "der\'s proxy_url template \342\200\224 not a regio" +
+      "n code \342\200\224 and must match one of the val" +
+      "ues the provider declares for that field" +
+      "; any other key is rejected.J\034{\"domain\":" +
+      " \"eu.example.com\"}R\007context\022\361\002\n\tauth_mod" +
+      "e\030\006 \001(\0162+.scalekit.v1.connections.Connec" +
+      "tionAuthModeB\246\002\222A\232\0022\217\002Credential-sharing" +
+      " mode for this connection. USER (default" +
+      "): each end user authorizes their own cr" +
+      "edential. ORG_WIDE: one admin-authorized" +
+      " credential is shared across all users o" +
+      "f this connection; each user still grant" +
+      "s personal consent before it can act on " +
+      "their behalf.J\006\"USER\"\272H\005\202\001\002\020\001R\010authMode:" +
+      "\213\002\272H\207\002\032T\022$provider or provider_key is re" +
+      "quired\032,has(this.provider_key) || this.p" +
+      "rovider != 0\032`\022\036invalid value for provid" +
+      "er_key\032>this.provider == 15 ? this.provi" +
+      "der_key in [\'SCALEKIT\'] : true\032M\022\030invali" +
+      "d value for key_id\0321this.type == 9 ? thi" +
+      "s.key_id == \'WEBAUTHN\' : trueB\t\n\007_key_id" +
+      "\"\334*\n\nConnection\022\215\001\n\002id\030\001 \001(\tB}\222Az2_Uniqu" +
+      "e identifier for this connection. Used i" +
+      "n API calls to reference this specific c" +
+      "onnection.J\027\"conn_2123312131125533\"R\002id\022" +
+      "\302\001\n\010provider\030\002 \001(\0162+.scalekit.v1.connect" +
+      "ions.ConnectionProviderBy\222Av2lIdentity p" +
       "rovider service that handles authenticat" +
       "ion (such as OKTA, Google, Azure AD, or " +
-      "a custom provider)J\006\"OKTA\"\272H\005\202\001\002\020\001R\010prov" +
-      "ider\022E\n\004type\030\002 \001(\0162\'.scalekit.v1.connect" +
-      "ions.ConnectionTypeB\010\272H\005\202\001\002\020\001R\004type\022\230\001\n\014" +
-      "provider_key\030\003 \001(\tBu\222Ar2fKey ID of the i" +
-      "dentity provider. This is used to identi" +
-      "fy the specific configuration for the pr" +
-      "ovider.J\010\"google\"R\013providerKey\022\032\n\006key_id" +
-      "\030\004 \001(\tH\000R\005keyId\210\001\001\022\202\005\n\007context\030\005 \001(\0132\027.g" +
-      "oogle.protobuf.StructB\316\004\222A\312\0042\251\004Optional " +
-      "structured configuration used only at cr" +
-      "eation time to resolve a provider\'s temp" +
-      "lated proxy_url for a specific data regi" +
-      "on (for example, an MCP connector with r" +
-      "egion-specific endpoints). Not stored on" +
-      " the connection; the resolved URL is sav" +
-      "ed instead and used for all subsequent r" +
-      "equests. Only \"domain\" and \"version\" key" +
-      "s are recognized. \"domain\" is the actual" +
-      " hostname substituted into the provider\'" +
-      "s proxy_url template \342\200\224 not a region co" +
-      "de \342\200\224 and must match one of the values " +
-      "the provider declares for that field; an" +
-      "y other key is rejected.J\034{\"domain\": \"eu" +
-      ".example.com\"}R\007context\022\361\002\n\tauth_mode\030\006 " +
-      "\001(\0162+.scalekit.v1.connections.Connection" +
-      "AuthModeB\246\002\222A\232\0022\217\002Credential-sharing mod" +
-      "e for this connection. USER (default): e" +
-      "ach end user authorizes their own creden" +
-      "tial. ORG_WIDE: one admin-authorized cre" +
-      "dential is shared across all users of th" +
-      "is connection; each user still grants pe" +
-      "rsonal consent before it can act on thei" +
-      "r behalf.J\006\"USER\"\272H\005\202\001\002\020\001R\010authMode:\213\002\272H" +
-      "\207\002\032T\022$provider or provider_key is requir" +
-      "ed\032,has(this.provider_key) || this.provi" +
-      "der != 0\032`\022\036invalid value for provider_k" +
-      "ey\032>this.provider == 15 ? this.provider_" +
-      "key in [\'SCALEKIT\'] : true\032M\022\030invalid va" +
-      "lue for key_id\0321this.type == 9 ? this.ke" +
-      "y_id == \'WEBAUTHN\' : trueB\t\n\007_key_id\"\334*\n" +
-      "\nConnection\022\215\001\n\002id\030\001 \001(\tB}\222Az2_Unique id" +
-      "entifier for this connection. Used in AP" +
-      "I calls to reference this specific conne" +
-      "ction.J\027\"conn_2123312131125533\"R\002id\022\302\001\n\010" +
-      "provider\030\002 \001(\0162+.scalekit.v1.connections" +
-      ".ConnectionProviderBy\222Av2lIdentity provi" +
-      "der service that handles authentication " +
-      "(such as OKTA, Google, Azure AD, or a cu" +
-      "stom provider)J\006\"OKTA\"R\010provider\022\264\001\n\004typ" +
-      "e\030\003 \001(\0162\'.scalekit.v1.connections.Connec" +
-      "tionTypeBw\222At2jAuthentication protocol u" +
-      "sed by this connection. Can be OIDC (Ope" +
-      "nID Connect), SAML, OAUTH, or MAGIC_LINK" +
-      ".J\006\"OIDC\"R\004type\022\306\001\n\006status\030\004 \001(\0162).scale" +
-      "kit.v1.connections.ConnectionStatusB\202\001\222A" +
-      "|2kCurrent configuration status of the c" +
-      "onnection. Possible values include IN_PR" +
-      "OGRESS, CONFIGURED, and ERROR.J\r\"IN_PROG" +
-      "RESS\"\340A\003R\006status\022\253\001\n\007enabled\030\005 \001(\010B\220\001\222A\214" +
-      "\0012\202\001Controls whether users can sign in u" +
-      "sing this connection. When false, the co" +
-      "nnection exists but cannot be used for a" +
-      "uthentication.J\005falseR\007enabled\022\260\001\n\rdebug" +
-      "_enabled\030\006 \001(\010B\212\001\222A\206\0012~Enables testing m" +
-      "ode that allows non-HTTPS endpoints. Sho" +
-      "uld only be enabled in development envir" +
-      "onments, never in production.J\004trueR\014deb" +
-      "ugEnabled\022\301\001\n\017organization_id\030\007 \001(\tB\222\001\222A" +
-      "\216\0012tIdentifier of the organization that " +
-      "owns this connection. Connections are ty" +
-      "pically scoped to a single organization." +
-      "J\026\"org_2123312131125533\"H\001R\016organization" +
-      "Id\210\001\001\022\275\001\n\017ui_button_title\030\010 \001(\tB\224\001\222A\201\0012m" +
-      "Custom text shown on the login button in" +
-      " the user interface. Helps users identif" +
-      "y which SSO option to select.J\020\"Login wi" +
-      "th SSO\"\372\322\344\223\002\t\022\007PREVIEWR\ruiButtonTitle\022\325\001" +
-      "\n\022configuration_type\030\t \001(\0162*.scalekit.v1" +
-      ".connections.ConfigurationTypeBz\222Aw2kHow" +
-      " the connection was configured: DISCOVER" +
-      "Y (automatic configuration) or MANUAL (a" +
-      "dministrator configured)J\010\"MANUAL\"R\021conf" +
-      "igurationType\022\337\001\n\023test_connection_uri\030\014 " +
-      "\001(\tB\256\001\222A\252\0012fURI that can be used to test" +
-      " this connection. Visit this URL to veri" +
-      "fy the connection works correctly.J@\"htt" +
-      "ps://auth.example.com/test-connection/co" +
-      "nn_2123312131125533\"R\021testConnectionUri\022" +
-      "\201\002\n\021attribute_mapping\030\017 \003(\01329.scalekit.v" +
-      "1.connections.Connection.AttributeMappin" +
-      "gEntryB\230\001\222A|2zMaps identity provider att" +
-      "ributes to user profile fields. For exam" +
-      "ple, {\'email\': \'user.mail\', \'name\': \'use" +
-      "r.displayName\'}.\272H\026\232\001\023\020\036\"\006r\004\020\001\030d*\007r\005\020\001\030\200" +
-      "\002R\020attributeMapping\022\261\001\n\013create_time\030\020 \001(" +
-      "\0132\032.google.protobuf.TimestampBt\222A_2EWhen" +
-      " this connection was first created. Form" +
-      "at is RFC 3339 timestamp.J\026\"2023-01-15T1" +
-      "4:30:00Z\"\340A\003\372\322\344\223\002\t\022\007PREVIEWR\ncreateTime\022" +
-      "\261\001\n\013update_time\030\021 \001(\0132\032.google.protobuf." +
-      "TimestampBt\222A_2EWhen this connection was" +
-      " last modified. Format is RFC 3339 times" +
-      "tamp.J\026\"2023-02-20T09:15:30Z\"\340A\003\372\322\344\223\002\t\022\007" +
-      "PREVIEWR\nupdateTime\022\263\001\n\013oidc_config\030\022 \001(" +
-      "\0132-.scalekit.v1.connections.OIDCConnecti" +
-      "onConfigBa\222A^2\\Configuration details for" +
-      " OpenID Connect (OIDC) connections. Pres" +
-      "ent only when type is OIDC.H\000R\noidcConfi" +
-      "g\022\252\001\n\013saml_config\030\023 \001(\01325.scalekit.v1.co" +
-      "nnections.SAMLConnectionConfigResponseBP" +
-      "\222AM2KConfiguration details for SAML conn" +
-      "ections. Present only when type is SAML." +
-      "H\000R\nsamlConfig\022\247\001\n\014oauth_config\030\024 \001(\0132.." +
-      "scalekit.v1.connections.OAuthConnectionC" +
-      "onfigBR\222AO2MConfiguration details for OA" +
-      "uth connections. Present only when type " +
-      "is OAUTH.H\000R\013oauthConfig\022\277\001\n\023passwordles" +
-      "s_config\030\026 \001(\0132+.scalekit.v1.connections" +
-      ".PasswordLessConfigB_\222A\\2ZConfiguration " +
-      "details for Magic Link authentication. P" +
-      "resent only when type is MAGIC_LINK.H\000R\022" +
-      "passwordlessConfig\022\300\001\n\rstatic_config\030\032 \001" +
-      "(\0132).scalekit.v1.connections.StaticAuthC" +
-      "onfigBn\222Ak2iStatic configuration for cus" +
-      "tom connections. Present only when type " +
-      "is BASIC, BEARER, API_KEY, or custom.H\000R" +
-      "\014staticConfig\022\261\001\n\017webauthn_config\030\033 \001(\0132" +
-      "-.scalekit.v1.connections.WebAuthConfigu" +
-      "rationBW\222AT2RConfiguration details for W" +
-      "ebAuthn (passkeys). Present only when ty" +
-      "pe is WEBAUTHN.H\000R\016webauthnConfig\022\273\001\n\021go" +
-      "ogle_dwd_config\030\034 \001(\0132(.scalekit.v1.conn" +
-      "ections.GoogleDWDConfigBc\222A`2^Configurat" +
-      "ion details for Google Domain-Wide Deleg" +
-      "ation. Present only when type is GOOGLE_" +
-      "DWD.H\000R\017googleDwdConfig\022}\n\006key_id\030\031 \001(\tB" +
-      "a\222A^2\\Alternative identifier for this co" +
-      "nnection, typically used in frontend app" +
-      "lications or URLs.H\002R\005keyId\210\001\001\022u\n\014provid" +
-      "er_key\030\027 \001(\tBR\222AO2CKey ID of the identit" +
-      "y provider service that handles authenti" +
-      "cationJ\010\"google\"R\013providerKey\022\252\001\n\007domain" +
-      "s\030\030 \003(\0132\033.scalekit.v1.domains.DomainBs\222A" +
-      "p2SDomain associated with this connectio" +
-      "n, used for domain-based authentication " +
-      "flows.J\031[{\"name\": \"example.com\"}]R\007domai" +
-      "ns\022\224\003\n\016mcp_server_url\030\035 \001(\tB\350\002\222A\341\0022\237\002URL" +
-      " of the MCP server for this connection. " +
-      "Agents can point directly at this URL to" +
-      " access only the tools for this connecti" +
-      "on, without needing to call list_connect" +
-      "ions or execute_tool with a connection_n" +
-      "ame. Empty when the MCP virtual servers " +
-      "feature is not enabled for this environm" +
-      "ent.J=\"https://acmecorp.scalekit.dev/mcp" +
-      "/v3/connections/gmail_work\"\340A\003H\003R\014mcpSer" +
-      "verUrl\210\001\001\022\300\002\n\022resolved_proxy_url\030\036 \001(\tB\214" +
-      "\002\222A\205\0022\337\001The MCP provider\'s proxy_url wit" +
-      "h any template placeholders (for example" +
-      ", a data-region choice) resolved at conn" +
-      "ection-creation time. Empty if the provi" +
-      "der\'s proxy_url has no template, or the " +
-      "connection predates this field.J!\"https:" +
-      "//mcp-eu.mixpanel.com/mcp\"\340A\003H\004R\020resolve" +
-      "dProxyUrl\210\001\001\022\314\002\n\tauth_mode\030\037 \001(\0162+.scale" +
-      "kit.v1.connections.ConnectionAuthModeB\201\002" +
-      "\222A\375\0012\362\001Credential-sharing mode for this " +
-      "connection. USER: each end user authoriz" +
-      "es their own credential. ORG_WIDE: one a" +
-      "dmin-authorized credential is shared acr" +
-      "oss all users; each user still grants pe" +
-      "rsonal consent before it can act on thei" +
-      "r behalf.J\006\"USER\"R\010authMode\032C\n\025Attribute" +
-      "MappingEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030" +
-      "\002 \001(\tR\005value:\0028\001B\n\n\010settingsB\022\n\020_organiz" +
-      "ation_idB\t\n\007_key_idB\021\n\017_mcp_server_urlB\025" +
-      "\n\023_resolved_proxy_urlJ\004\010\r\020\017\"w\n\030CreateCon" +
-      "nectionResponse\022[\n\nconnection\030\001 \001(\0132#.sc" +
-      "alekit.v1.connections.ConnectionB\026\222A\0232\021C" +
-      "onnection DetailR\nconnection\"\250\002\n\"UpdateE" +
-      "nvironmentConnectionRequest\022~\n\rconnectio" +
-      "n_id\030\001 \001(\tBY\222AM2+Connection ID. Unique I" +
-      "D for the connectionJ\026\"conn_121312434123" +
-      "312\"\312>\005\372\002\002id\272H\006r\004\020\001\030 R\014connectionId\022\201\001\n\n" +
-      "connection\030\003 \001(\0132).scalekit.v1.connectio" +
-      "ns.UpdateConnectionB6\222A-2#Connection pro" +
-      "perties to be updated\312>\005\372\002\002id\272H\003\310\001\001R\ncon" +
-      "nection\"\316\003\n\027UpdateConnectionRequest\022q\n\017o" +
-      "rganization_id\030\001 \001(\tBH\222A<2#Organization " +
-      "ID for the Connection.J\025\"org_12131243412" +
-      "3312\"\272H\006r\004\020\001\030 R\016organizationId\022a\n\002id\030\003 \001" +
-      "(\tBQ\222AE2+Connection ID. Unique ID for th" +
-      "e connectionJ\026\"conn_121312434123312\"\272H\006r" +
-      "\004\020\001\030 R\002id\022\326\001\n\nconnection\030\004 \001(\0132).scaleki" +
-      "t.v1.connections.UpdateConnectionB\212\001\222A-2" +
-      "#Connection properties to be updated\312>\005\372" +
-      "\002\002id\272HW\272\001Q\0226OAUTH, PASSWORDLESS and WEBA" +
-      "UTHN are not supported yet\032\027!(this.type " +
-      "in [4,5,9])\310\001\001R\nconnectionJ\004\010\002\020\003\"\375\022\n\020Upd" +
-      "ateConnection\022w\n\010provider\030\002 \001(\0162+.scalek" +
-      "it.v1.connections.ConnectionProviderB.\222A" +
-      "#2\027SSO Connection ProviderJ\010\"CUSTOM\"\272H\005\202" +
-      "\001\002\020\001R\010provider\022r\n\004type\030\003 \001(\0162\'.scalekit." +
-      "v1.connections.ConnectionTypeB5\222A*2 Conn" +
-      "ection Protocol OIDC / SAML J\006\"OIDC\"\272H\005\202" +
-      "\001\002\020\001R\004type\022\256\001\n\rdebug_enabled\030\006 \001(\0132\032.goo" +
-      "gle.protobuf.BoolValueBm\222Aj2bDebug mode " +
-      "for the connection. Debug would allow no" +
-      "n HTTPS endpoint to be used with the con" +
-      "nectionJ\004trueR\014debugEnabled\022\215\001\n\017ui_butto" +
-      "n_title\030\010 \001(\0132\034.google.protobuf.StringVa" +
-      "lueBG\222A52!Display name for the Login But" +
-      "tonJ\020\"Login with SSO\"\372\322\344\223\002\t\022\007PREVIEWR\rui" +
-      "ButtonTitle\022~\n\022configuration_type\030\013 \001(\0162" +
-      "*.scalekit.v1.connections.ConfigurationT" +
-      "ypeB#\222A 2\024Configuration Type. J\010\"MANUAL\"" +
-      "R\021configurationType\022\235\001\n\021attribute_mappin" +
-      "g\030\017 \003(\0132?.scalekit.v1.connections.Update" +
-      "Connection.AttributeMappingEntryB/\222A\0232\021A" +
-      "ttribute Mapping\272H\026\232\001\023\020\036\"\006r\004\020\001\030d*\007r\005\020\001\030\200" +
-      "\002R\020attributeMapping\022\203\001\n\013oidc_config\030\020 \001(" +
-      "\0132-.scalekit.v1.connections.OIDCConnecti" +
-      "onConfigB1\222A.2,OIDC Configuration if Con" +
-      "nectionType == OIDCH\000R\noidcConfig\022\212\001\n\013sa" +
-      "ml_config\030\021 \001(\01324.scalekit.v1.connection" +
-      "s.SAMLConnectionConfigRequestB1\222A.2,SAML" +
-      " Configuration if ConnectionType == SAML" +
-      "H\000R\nsamlConfig\022\210\001\n\014oauth_config\030\022 \001(\0132.." +
-      "scalekit.v1.connections.OAuthConnectionC" +
-      "onfigB3\222A02.OAuth Configuration if Conne" +
-      "ctionType == OAUTHH\000R\013oauthConfig\022\235\001\n\023pa" +
-      "sswordless_config\030\024 \001(\0132+.scalekit.v1.co" +
-      "nnections.PasswordLessConfigB=\222A:28Magic" +
-      " Link Configuration if ConnectionType ==" +
-      " MAGIC_LINKH\000R\022passwordlessConfig\022P\n\rsta" +
-      "tic_config\030\027 \001(\0132).scalekit.v1.connectio" +
-      "ns.StaticAuthConfigH\000R\014staticConfig\022\261\001\n\017" +
-      "webauthn_config\030\030 \001(\0132-.scalekit.v1.conn" +
-      "ections.WebAuthConfigurationBW\222AT2RConfi" +
-      "guration details for WebAuthn (passkeys)" +
-      ". Present only when type is WEBAUTHN.H\000R" +
-      "\016webauthnConfig\022\257\001\n\021google_dwd_config\030\031 " +
-      "\001(\0132(.scalekit.v1.connections.GoogleDWDC" +
-      "onfigBW\222AT2RGoogle Domain-Wide Delegatio" +
-      "n configuration. Present only when type " +
-      "is GOOGLE_DWD.H\000R\017googleDwdConfig\022&\n\006key" +
-      "_id\030\026 \001(\tB\n\272H\007r\005\020\001\030\254\002H\001R\005keyId\210\001\001\022u\n\014pro" +
-      "vider_key\030\025 \001(\tBR\222AO2CKey ID of the iden" +
-      "tity provider service that handles authe" +
-      "nticationJ\010\"google\"R\013providerKey\032C\n\025Attr" +
-      "ibuteMappingEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005v" +
-      "alue\030\002 \001(\tR\005value:\0028\001:\213\002\272H\207\002\032T\022$provider" +
-      " or provider_key is required\032,has(this.p" +
-      "rovider_key) || this.provider != 0\032`\022\036in" +
-      "valid value for provider_key\032>this.provi" +
-      "der == 15 ? this.provider_key in [\'SCALE",
-      "KIT\'] : true\032M\022\030invalid value for key_id" +
-      "\0321this.type == 9 ? this.key_id == \'WEBAU" +
-      "THN\' : trueB\n\n\010settingsB\t\n\007_key_idJ\004\010\001\020\002" +
-      "J\004\010\004\020\005J\004\010\005\020\006J\004\010\t\020\013J\004\010\014\020\017\"\200\001\n\030UpdateConne" +
-      "ctionResponse\022d\n\nconnection\030\001 \001(\0132#.scal" +
-      "ekit.v1.connections.ConnectionB\037\222A\0342\032Upd" +
-      "ated Connection detailsR\nconnection\"\234\001\n\"" +
-      "DeleteEnvironmentConnectionRequest\022v\n\rco" +
-      "nnection_id\030\003 \001(\tBQ\222AE2+Connection ID. U" +
-      "nique ID for the connectionJ\026\"conn_12131" +
-      "2434123312\"\272H\006r\004\020\001\030 R\014connectionId\"\365\001\n\027D" +
-      "eleteConnectionRequest\022q\n\017organization_i" +
-      "d\030\001 \001(\tBH\222A<2#Organization ID for the Co" +
-      "nnection.J\025\"org_121312434123312\"\272H\006r\004\020\001\030" +
-      " R\016organizationId\022a\n\002id\030\003 \001(\tBQ\222AE2+Conn" +
-      "ection ID. Unique ID for the connectionJ" +
-      "\026\"conn_121312434123312\"\272H\006r\004\020\001\030 R\002idJ\004\010\002" +
-      "\020\003\"\222\001\n\037GetEnvironmentConnectionRequest\022o" +
-      "\n\rconnection_id\030\001 \001(\tBJ\222A>2$Unique ident" +
-      "ifier for the ConnectionJ\026\"conn_12131243" +
-      "4123312\"\272H\006r\004\020\001\030 R\014connectionId\"\374\002\n\024GetC" +
-      "onnectionRequest\022\272\001\n\017organization_id\030\001 \001" +
-      "(\tB\220\001\222A\203\0012jOrganization identifier (requ" +
-      "ired). Specifies which organization owns" +
-      " the connection you want to retrieve.J\025\"" +
-      "org_121312434123312\"\272H\006r\004\020\001\030 R\016organizat" +
-      "ionId\022\240\001\n\002id\030\003 \001(\tB\217\001\222A\202\0012hConnection id" +
-      "entifier (required). Specifies which spe" +
-      "cific connection to retrieve from the or" +
-      "ganization.J\026\"conn_121312434123312\"\272H\006r\004" +
-      "\020\001\030 R\002idJ\004\010\002\020\003\"\232\002\n\025GetConnectionResponse" +
-      "\022\200\002\n\nconnection\030\001 \001(\0132#.scalekit.v1.conn" +
-      "ections.ConnectionB\272\001\222A\266\0012\263\001Complete con" +
-      "nection details including provider confi" +
-      "guration, protocol settings, status, and" +
-      " all metadata. Contains everything neede" +
-      "d to understand the connection\'s current" +
-      " state.R\nconnection\"\226\004\n\026ListConnectionsR" +
-      "equest\022\200\001\n\017organization_id\030\001 \001(\tBR\222AF2-F" +
-      "ilter connections by organization identi" +
-      "fierJ\025\"org_121312434123312\"\272H\006r\004\020\001\030 H\000R\016" +
-      "organizationId\210\001\001\022\177\n\006domain\030\003 \001(\tBb\222AV2C" +
-      "Filter connections by email domain assoc" +
-      "iated with the organizationJ\017\"hero-saas." +
-      "app\"\272H\006r\004\020\001\030 H\001R\006domain\210\001\001\022\306\001\n\007include\030\004" +
-      " \001(\tB\246\001\222A\242\0012\237\001Filter connections by stat" +
-      "us. Use \'all\' to include all connections" +
-      " regardless of status. Default behavior " +
-      "shows only active (completed and enabled" +
-      ") connectionsH\002R\007include\210\001\001B\022\n\020_organiza" +
-      "tion_idB\t\n\007_domainB\n\n\010_includeJ\004\010\002\020\003\"\235\001\n" +
-      "\027ListConnectionsResponse\022\201\001\n\013connections" +
-      "\030\001 \003(\0132\'.scalekit.v1.connections.ListCon" +
-      "nectionB6\222A321List of connections matchi" +
-      "ng the request criteriaR\013connections\"\334\021\n" +
-      "\016ListConnection\022Q\n\002id\030\001 \001(\tBA\222A>2#Unique" +
-      " identifier of the connectionJ\027\"conn_212" +
-      "3312131125533\"R\002id\022\215\001\n\010provider\030\002 \001(\0162+." +
-      "scalekit.v1.connections.ConnectionProvid" +
-      "erBD\222AA25Identity provider type (e.g., O" +
-      "KTA, Google, Azure AD)J\010\"CUSTOM\"R\010provid" +
-      "er\022x\n\004type\030\003 \001(\0162\'.scalekit.v1.connectio" +
-      "ns.ConnectionTypeB;\222A82.Authentication p" +
-      "rotocol used by the connectionJ\006\"OIDC\"R\004" +
-      "type\022\210\001\n\006status\030\004 \001(\0162).scalekit.v1.conn" +
-      "ections.ConnectionStatusBE\222A?2.Current c" +
-      "onfiguration status of the connectionJ\r\"" +
-      "IN_PROGRESS\"\340A\003R\006status\022g\n\007enabled\030\005 \001(\010" +
-      "BM\222AJ2AWhether the connection is current" +
-      "ly active for organization usersJ\005falseR" +
-      "\007enabled\022\205\001\n\017organization_id\030\006 \001(\tB\\\222AY2" +
-      "?Unique identifier of the organization t" +
-      "hat owns this connectionJ\026\"org_212331213" +
-      "1125533\"R\016organizationId\022\210\001\n\017ui_button_t" +
-      "itle\030\007 \001(\tB`\222AN2:Text displayed on the S" +
-      "SO login button for this connectionJ\020\"Lo" +
-      "gin with SSO\"\372\322\344\223\002\t\022\007PREVIEWR\ruiButtonTi" +
-      "tle\022t\n\007domains\030\010 \003(\tBZ\222AW2/List of domai" +
-      "ns configured with this connectionJ$[\"yo" +
-      "urapp.com\", \"yourworkspace.com\"]R\007domain" +
-      "s\022q\n\021organization_name\030\t \001(\tBD\222AA2*Name " +
-      "of the organization of the connectionJ\023\"" +
-      "Your Organization\"R\020organizationName\022u\n\014" +
-      "provider_key\030\n \001(\tBR\222AO2CKey ID of the i" +
-      "dentity provider service that handles au" +
-      "thenticationJ\010\"google\"R\013providerKey\022\220\001\n\006" +
-      "key_id\030\013 \001(\tBy\222Av2[Alternative identifie" +
-      "r for this connection, typically used in" +
-      " frontend applications or URLsJ\027\"conn_21" +
-      "23312131125533\"R\005keyId\022\220\001\n\ncreated_at\030\014 " +
-      "\001(\0132\032.google.protobuf.TimestampBU\222A@2&Wh" +
-      "en this connection was first createdJ\026\"2" +
-      "023-01-15T14:30:00Z\"\340A\003\372\322\344\223\002\t\022\007PREVIEWR\t" +
-      "createdAt\022\220\003\n\016mcp_server_url\030\r \001(\tB\351\002\222A\342" +
-      "\0022\240\002MCP virtual server URL for this conn" +
-      "ection. Agents can point directly at thi" +
-      "s URL to access only the tools for this " +
-      "connection, without needing to call list" +
-      "_connections or execute_tool with a conn" +
-      "ection_name. Empty when the MCP virtual " +
-      "servers feature is not enabled for this " +
-      "environment.J=\"https://acmecorp.scalekit" +
-      ".dev/mcp/v3/connections/gmail_work\"\340A\003R\014" +
-      "mcpServerUrl\022\314\002\n\tauth_mode\030\016 \001(\0162+.scale" +
-      "kit.v1.connections.ConnectionAuthModeB\201\002" +
-      "\222A\375\0012\362\001Credential-sharing mode for this " +
-      "connection. USER: each end user authoriz" +
-      "es their own credential. ORG_WIDE: one a" +
-      "dmin-authorized credential is shared acr" +
-      "oss all users; each user still grants pe" +
-      "rsonal consent before it can act on thei" +
-      "r behalf.J\006\"USER\"R\010authMode\"\317\002\n\"ListOrga" +
-      "nizationConnectionsRequest\022\200\001\n\tpage_size" +
-      "\030\001 \001(\rBc\222AY2SMaximum number of organizat" +
-      "ions to return per page. Value must be b" +
-      "etween 1 and 30.J\00230\272H\004*\002\030\036R\010pageSize\022\245\001" +
-      "\n\npage_token\030\002 \001(\tB\205\001\222A\201\0012aToken from a " +
-      "previous response for pagination. Provid" +
-      "e this to retrieve the next page of resu" +
-      "lts.J\034eyJwYWdlIjoyLCJsaW1pdCI6MzB9R\tpage" +
-      "Token\"\227\002\n#ListOrganizationConnectionsRes" +
-      "ponse\022&\n\017next_page_token\030\001 \001(\tR\rnextPage" +
-      "Token\022\035\n\ntotal_size\030\002 \001(\rR\ttotalSize\022&\n\017" +
-      "prev_page_token\030\003 \001(\tR\rprevPageToken\022\200\001\n" +
-      "\013connections\030\004 \003(\0132\'.scalekit.v1.connect" +
-      "ions.ListConnectionB5\222A220List of connec" +
-      "tions matching the filter criteriaR\013conn" +
-      "ections\"\242\007\n$SearchOrganizationConnection" +
-      "sRequest\022l\n\005query\030\001 \001(\tBQ\222AG2-Search que" +
-      "ry Connection ID or Organization IDJ\026\"co" +
-      "nn_121312434123312\"\272H\004r\002\030dH\000R\005query\210\001\001\022@" +
-      "\n\010provider\030\002 \001(\tB\037\222A\0342\022Filter by provide" +
-      "rJ\006\"OKTA\"H\001R\010provider\210\001\001\022}\n\006status\030\003 \001(\016" +
-      "2).scalekit.v1.connections.ConnectionSta" +
-      "tusB5\222A*2\033Filter by connection statusJ\013\"" +
-      "COMPLETED\"\272H\005\202\001\002\020\001H\002R\006status\210\001\001\022\214\001\n\017conn" +
-      "ection_type\030\004 \001(\0162\'.scalekit.v1.connecti" +
-      "ons.ConnectionTypeB5\222A*2\033Filter by conne" +
-      "ction statusJ\013\"COMPLETED\"\272H\005\202\001\002\020\001H\003R\016con" +
-      "nectionType\210\001\001\022O\n\007enabled\030\007 \001(\010B0\222A-2#Fi" +
-      "lter by connection enabled statusJ\006\"true" +
-      "\"H\004R\007enabled\210\001\001\022\200\001\n\tpage_size\030\005 \001(\rBc\222AY" +
-      "2SMaximum number of organizations to ret" +
-      "urn per page. Value must be between 1 an" +
-      "d 30.J\00230\272H\004*\002\030\036R\010pageSize\022\245\001\n\npage_toke" +
-      "n\030\006 \001(\tB\205\001\222A\201\0012aToken from a previous re" +
-      "sponse for pagination. Provide this to r" +
-      "etrieve the next page of results.J\034eyJwY" +
-      "WdlIjoyLCJsaW1pdCI6MzB9R\tpageTokenB\010\n\006_q" +
-      "ueryB\013\n\t_providerB\t\n\007_statusB\022\n\020_connect" +
-      "ion_typeB\n\n\010_enabled\"\231\002\n%SearchOrganizat" +
-      "ionConnectionsResponse\022&\n\017next_page_toke" +
-      "n\030\001 \001(\tR\rnextPageToken\022\035\n\ntotal_size\030\002 \001" +
-      "(\rR\ttotalSize\022&\n\017prev_page_token\030\003 \001(\tR\r" +
-      "prevPageToken\022\200\001\n\013connections\030\004 \003(\0132\'.sc" +
-      "alekit.v1.connections.ListConnectionB5\222A" +
-      "220List of connections matching the filt" +
-      "er criteriaR\013connections\"\234\001\n\"ToggleEnvir" +
-      "onmentConnectionRequest\022v\n\rconnection_id" +
-      "\030\002 \001(\tBQ\222AE2+Connection ID. Unique ID fo" +
+      "a custom provider)J\006\"OKTA\"R\010provider\022\264\001\n" +
+      "\004type\030\003 \001(\0162\'.scalekit.v1.connections.Co" +
+      "nnectionTypeBw\222At2jAuthentication protoc" +
+      "ol used by this connection. Can be OIDC " +
+      "(OpenID Connect), SAML, OAUTH, or MAGIC_" +
+      "LINK.J\006\"OIDC\"R\004type\022\306\001\n\006status\030\004 \001(\0162).s" +
+      "calekit.v1.connections.ConnectionStatusB" +
+      "\202\001\222A|2kCurrent configuration status of t" +
+      "he connection. Possible values include I" +
+      "N_PROGRESS, CONFIGURED, and ERROR.J\r\"IN_" +
+      "PROGRESS\"\340A\003R\006status\022\253\001\n\007enabled\030\005 \001(\010B\220" +
+      "\001\222A\214\0012\202\001Controls whether users can sign " +
+      "in using this connection. When false, th" +
+      "e connection exists but cannot be used f" +
+      "or authentication.J\005falseR\007enabled\022\260\001\n\rd" +
+      "ebug_enabled\030\006 \001(\010B\212\001\222A\206\0012~Enables testi" +
+      "ng mode that allows non-HTTPS endpoints." +
+      " Should only be enabled in development e" +
+      "nvironments, never in production.J\004trueR" +
+      "\014debugEnabled\022\301\001\n\017organization_id\030\007 \001(\tB" +
+      "\222\001\222A\216\0012tIdentifier of the organization t" +
+      "hat owns this connection. Connections ar" +
+      "e typically scoped to a single organizat" +
+      "ion.J\026\"org_2123312131125533\"H\001R\016organiza" +
+      "tionId\210\001\001\022\275\001\n\017ui_button_title\030\010 \001(\tB\224\001\222A" +
+      "\201\0012mCustom text shown on the login butto" +
+      "n in the user interface. Helps users ide" +
+      "ntify which SSO option to select.J\020\"Logi" +
+      "n with SSO\"\372\322\344\223\002\t\022\007PREVIEWR\ruiButtonTitl" +
+      "e\022\325\001\n\022configuration_type\030\t \001(\0162*.scaleki" +
+      "t.v1.connections.ConfigurationTypeBz\222Aw2" +
+      "kHow the connection was configured: DISC" +
+      "OVERY (automatic configuration) or MANUA" +
+      "L (administrator configured)J\010\"MANUAL\"R\021" +
+      "configurationType\022\337\001\n\023test_connection_ur" +
+      "i\030\014 \001(\tB\256\001\222A\252\0012fURI that can be used to " +
+      "test this connection. Visit this URL to " +
+      "verify the connection works correctly.J@" +
+      "\"https://auth.example.com/test-connectio" +
+      "n/conn_2123312131125533\"R\021testConnection" +
+      "Uri\022\201\002\n\021attribute_mapping\030\017 \003(\01329.scalek" +
+      "it.v1.connections.Connection.AttributeMa" +
+      "ppingEntryB\230\001\222A|2zMaps identity provider" +
+      " attributes to user profile fields. For " +
+      "example, {\'email\': \'user.mail\', \'name\': " +
+      "\'user.displayName\'}.\272H\026\232\001\023\020\036\"\006r\004\020\001\030d*\007r\005" +
+      "\020\001\030\200\002R\020attributeMapping\022\261\001\n\013create_time\030" +
+      "\020 \001(\0132\032.google.protobuf.TimestampBt\222A_2E" +
+      "When this connection was first created. " +
+      "Format is RFC 3339 timestamp.J\026\"2023-01-" +
+      "15T14:30:00Z\"\340A\003\372\322\344\223\002\t\022\007PREVIEWR\ncreateT" +
+      "ime\022\261\001\n\013update_time\030\021 \001(\0132\032.google.proto" +
+      "buf.TimestampBt\222A_2EWhen this connection" +
+      " was last modified. Format is RFC 3339 t" +
+      "imestamp.J\026\"2023-02-20T09:15:30Z\"\340A\003\372\322\344\223" +
+      "\002\t\022\007PREVIEWR\nupdateTime\022\263\001\n\013oidc_config\030" +
+      "\022 \001(\0132-.scalekit.v1.connections.OIDCConn" +
+      "ectionConfigBa\222A^2\\Configuration details" +
+      " for OpenID Connect (OIDC) connections. " +
+      "Present only when type is OIDC.H\000R\noidcC" +
+      "onfig\022\252\001\n\013saml_config\030\023 \001(\01325.scalekit.v" +
+      "1.connections.SAMLConnectionConfigRespon" +
+      "seBP\222AM2KConfiguration details for SAML " +
+      "connections. Present only when type is S" +
+      "AML.H\000R\nsamlConfig\022\247\001\n\014oauth_config\030\024 \001(" +
+      "\0132..scalekit.v1.connections.OAuthConnect" +
+      "ionConfigBR\222AO2MConfiguration details fo" +
+      "r OAuth connections. Present only when t" +
+      "ype is OAUTH.H\000R\013oauthConfig\022\277\001\n\023passwor" +
+      "dless_config\030\026 \001(\0132+.scalekit.v1.connect" +
+      "ions.PasswordLessConfigB_\222A\\2ZConfigurat" +
+      "ion details for Magic Link authenticatio" +
+      "n. Present only when type is MAGIC_LINK." +
+      "H\000R\022passwordlessConfig\022\300\001\n\rstatic_config" +
+      "\030\032 \001(\0132).scalekit.v1.connections.StaticA" +
+      "uthConfigBn\222Ak2iStatic configuration for" +
+      " custom connections. Present only when t" +
+      "ype is BASIC, BEARER, API_KEY, or custom" +
+      ".H\000R\014staticConfig\022\261\001\n\017webauthn_config\030\033 " +
+      "\001(\0132-.scalekit.v1.connections.WebAuthCon" +
+      "figurationBW\222AT2RConfiguration details f" +
+      "or WebAuthn (passkeys). Present only whe" +
+      "n type is WEBAUTHN.H\000R\016webauthnConfig\022\273\001" +
+      "\n\021google_dwd_config\030\034 \001(\0132(.scalekit.v1." +
+      "connections.GoogleDWDConfigBc\222A`2^Config" +
+      "uration details for Google Domain-Wide D" +
+      "elegation. Present only when type is GOO" +
+      "GLE_DWD.H\000R\017googleDwdConfig\022}\n\006key_id\030\031 " +
+      "\001(\tBa\222A^2\\Alternative identifier for thi" +
+      "s connection, typically used in frontend" +
+      " applications or URLs.H\002R\005keyId\210\001\001\022u\n\014pr" +
+      "ovider_key\030\027 \001(\tBR\222AO2CKey ID of the ide" +
+      "ntity provider service that handles auth" +
+      "enticationJ\010\"google\"R\013providerKey\022\252\001\n\007do" +
+      "mains\030\030 \003(\0132\033.scalekit.v1.domains.Domain" +
+      "Bs\222Ap2SDomain associated with this conne" +
+      "ction, used for domain-based authenticat" +
+      "ion flows.J\031[{\"name\": \"example.com\"}]R\007d" +
+      "omains\022\224\003\n\016mcp_server_url\030\035 \001(\tB\350\002\222A\341\0022\237" +
+      "\002URL of the MCP server for this connecti" +
+      "on. Agents can point directly at this UR" +
+      "L to access only the tools for this conn" +
+      "ection, without needing to call list_con" +
+      "nections or execute_tool with a connecti" +
+      "on_name. Empty when the MCP virtual serv" +
+      "ers feature is not enabled for this envi" +
+      "ronment.J=\"https://acmecorp.scalekit.dev" +
+      "/mcp/v3/connections/gmail_work\"\340A\003H\003R\014mc" +
+      "pServerUrl\210\001\001\022\300\002\n\022resolved_proxy_url\030\036 \001" +
+      "(\tB\214\002\222A\205\0022\337\001The MCP provider\'s proxy_url" +
+      " with any template placeholders (for exa" +
+      "mple, a data-region choice) resolved at " +
+      "connection-creation time. Empty if the p" +
+      "rovider\'s proxy_url has no template, or " +
+      "the connection predates this field.J!\"ht" +
+      "tps://mcp-eu.mixpanel.com/mcp\"\340A\003H\004R\020res" +
+      "olvedProxyUrl\210\001\001\022\314\002\n\tauth_mode\030\037 \001(\0162+.s" +
+      "calekit.v1.connections.ConnectionAuthMod" +
+      "eB\201\002\222A\375\0012\362\001Credential-sharing mode for t" +
+      "his connection. USER: each end user auth" +
+      "orizes their own credential. ORG_WIDE: o" +
+      "ne admin-authorized credential is shared" +
+      " across all users; each user still grant" +
+      "s personal consent before it can act on " +
+      "their behalf.J\006\"USER\"R\010authMode\032C\n\025Attri" +
+      "buteMappingEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005va" +
+      "lue\030\002 \001(\tR\005value:\0028\001B\n\n\010settingsB\022\n\020_org" +
+      "anization_idB\t\n\007_key_idB\021\n\017_mcp_server_u" +
+      "rlB\025\n\023_resolved_proxy_urlJ\004\010\r\020\017\"w\n\030Creat" +
+      "eConnectionResponse\022[\n\nconnection\030\001 \001(\0132" +
+      "#.scalekit.v1.connections.ConnectionB\026\222A" +
+      "\0232\021Connection DetailR\nconnection\"\250\002\n\"Upd" +
+      "ateEnvironmentConnectionRequest\022~\n\rconne" +
+      "ction_id\030\001 \001(\tBY\222AM2+Connection ID. Uniq" +
+      "ue ID for the connectionJ\026\"conn_12131243" +
+      "4123312\"\312>\005\372\002\002id\272H\006r\004\020\001\030 R\014connectionId\022" +
+      "\201\001\n\nconnection\030\003 \001(\0132).scalekit.v1.conne" +
+      "ctions.UpdateConnectionB6\222A-2#Connection" +
+      " properties to be updated\312>\005\372\002\002id\272H\003\310\001\001R" +
+      "\nconnection\"\316\003\n\027UpdateConnectionRequest\022" +
+      "q\n\017organization_id\030\001 \001(\tBH\222A<2#Organizat" +
+      "ion ID for the Connection.J\025\"org_1213124" +
+      "34123312\"\272H\006r\004\020\001\030 R\016organizationId\022a\n\002id" +
+      "\030\003 \001(\tBQ\222AE2+Connection ID. Unique ID fo" +
       "r the connectionJ\026\"conn_121312434123312\"" +
-      "\272H\006r\004\020\001\030 R\014connectionId\"\236\002\n\027ToggleConnec" +
-      "tionRequest\022\222\001\n\017organization_id\030\001 \001(\tBi\222" +
-      "A]2DUnique identifier of the organizatio" +
-      "n associated with the connectionJ\025\"org_1" +
-      "21312434123312\"\272H\006r\004\020\001\030 R\016organizationId" +
-      "\022h\n\002id\030\003 \001(\tBX\222AL22Unique identifier for" +
-      " the connection to be toggledJ\026\"conn_121" +
-      "312434123312\"\272H\006r\004\020\001\030 R\002idJ\004\010\002\020\003\"\274\002\n\030Tog" +
-      "gleConnectionResponse\022\251\001\n\007enabled\030\001 \001(\010B" +
-      "\216\001\222A\212\0012\201\001Current state of the connection" +
-      " after the operation. True means the con" +
-      "nection is now enabled and can be used f" +
-      "or authentication.J\004trueR\007enabled\022b\n\rerr" +
-      "or_message\030\002 \001(\tB8\222A52$Error message if " +
-      "the operation failsJ\r\"placeholder\"H\000R\014er" +
-      "rorMessage\210\001\001B\020\n\016_error_message\"\240\022\n\024OIDC" +
-      "ConnectionConfig\022j\n\006issuer\030\001 \001(\0132\034.googl" +
-      "e.protobuf.StringValueB4\222A12\nIssuer URLJ" +
-      "#\"https://youridp.com/service/oauth\"R\006is" +
-      "suer\022\252\001\n\022discovery_endpoint\030\002 \001(\0132\034.goog" +
-      "le.protobuf.StringValueB]\222AZ2\022Discovery " +
-      "EndpointJD\"https://youridp.com/service/o" +
-      "auth/.well-known/openid-configuration\"R\021" +
-      "discoveryEndpoint\022\204\001\n\rauthorize_uri\030\003 \001(" +
-      "\0132\034.google.protobuf.StringValueBA\222A>2\rAu" +
-      "thorize URIJ-\"https://youridp.com/servic" +
-      "e/oauth/authorize\"R\014authorizeUri\022t\n\ttoke" +
-      "n_uri\030\004 \001(\0132\034.google.protobuf.StringValu" +
-      "eB9\222A62\tToken URIJ)\"https://youridp.com/" +
-      "service/oauth/token\"R\010tokenUri\022\202\001\n\ruser_" +
-      "info_uri\030\005 \001(\0132\034.google.protobuf.StringV" +
-      "alueB@\222A=2\rUser Info URIJ,\"https://youri" +
-      "dp.com/service/oauth/userinfo\"R\013userInfo" +
-      "Uri\022p\n\010jwks_uri\030\006 \001(\0132\034.google.protobuf." +
-      "StringValueB7\222A42\010JWKS URIJ(\"https://you" +
-      "ridp.com/service/oauth/jwks\"R\007jwksUri\022\\\n" +
-      "\tclient_id\030\010 \001(\0132\034.google.protobuf.Strin" +
-      "gValueB!\222A\0362\tClient IDJ\021\"oauth_client_id" +
-      "\"R\010clientId\022l\n\rclient_secret\030\t \001(\0132\034.goo" +
-      "gle.protobuf.StringValueB)\222A&2\rClient Se" +
-      "cretJ\025\"oauth_client_secret\"R\014clientSecre" +
-      "t\022c\n\006scopes\030\n \003(\0162\".scalekit.v1.connecti" +
-      "ons.OIDCScopeB\'\222A$2\013OIDC ScopesJ\025[\"openi" +
-      "d\", \"profile\"]R\006scopes\022r\n\017token_auth_typ" +
-      "e\030\013 \001(\0162&.scalekit.v1.connections.TokenA" +
-      "uthTypeB\"\222A\0372\017Token Auth TypeJ\014\"URL_PARA" +
-      "MS\"R\rtokenAuthType\022j\n\014redirect_uri\030\014 \001(\t" +
-      "BG\222AD2\014Redirect URIJ4\"https://yourapp.co" +
-      "m/sso/v1/oidc/conn_1234/callback\"R\013redir" +
-      "ectUri\022V\n\014pkce_enabled\030\r \001(\0132\032.google.pr" +
-      "otobuf.BoolValueB\027\222A\0242\014PKCE EnabledJ\004tru" +
-      "eR\013pkceEnabled\022h\n\023idp_logout_required\030\016 " +
-      "\001(\0132\032.google.protobuf.BoolValueB\034\222A\0312\021En" +
-      "able IDP logoutJ\004trueR\021idpLogoutRequired" +
-      "\022\264\001\n\030post_logout_redirect_uri\030\017 \001(\0132\034.go" +
-      "ogle.protobuf.StringValueB]\222AW2\030post log" +
-      "out redirect uriJ;\"https://yourapp.com/s" +
-      "so/v1/oidc/conn_1234/logout/callback\"\340A\003" +
-      "R\025postLogoutRedirectUri\022\352\001\n\037backchannel_" +
-      "logout_redirect_uri\030\020 \001(\0132\034.google.proto" +
-      "buf.StringValueB\204\001\222A~2<backchannel logou" +
-      "t redirect uri where idp sends logout_to" +
-      "kenJ>\"https://yourapp.com/sso/v1/oidc/co" +
-      "nn_1234/backchannel-logout\"\340A\003R\034backchan" +
-      "nelLogoutRedirectUri\022\306\001\n\032sync_user_profi" +
-      "le_on_login\030\021 \001(\0132\032.google.protobuf.Bool" +
-      "ValueBn\222Ak2cIndicates whether user profi" +
-      "les should be synchronized with the iden" +
-      "tity provider upon each log-in.J\004trueR\026s" +
-      "yncUserProfileOnLogin\022\272\001\n!jit_provisioni" +
-      "ng_with_sso_enabled\030\022 \001(\0132\032.google.proto" +
-      "buf.BoolValueBT\222AQ2IIndicates if Just In" +
-      " Time user provisioning is enabled for t" +
-      "he connectionJ\004trueR\035jitProvisioningWith" +
-      "SsoEnabled\"\3654\n\025OAuthConnectionConfig\022\204\001\n" +
-      "\rauthorize_uri\030\003 \001(\0132\034.google.protobuf.S" +
-      "tringValueBA\222A>2\rAuthorize URIJ-\"https:/" +
-      "/youridp.com/service/oauth/authorize\"R\014a" +
-      "uthorizeUri\022t\n\ttoken_uri\030\004 \001(\0132\034.google." +
-      "protobuf.StringValueB9\222A62\tToken URIJ)\"h" +
-      "ttps://youridp.com/service/oauth/token\"R" +
-      "\010tokenUri\022\202\001\n\ruser_info_uri\030\005 \001(\0132\034.goog" +
-      "le.protobuf.StringValueB@\222A=2\rUser Info " +
-      "URIJ,\"https://youridp.com/service/oauth/" +
-      "userinfo\"R\013userInfoUri\022\\\n\tclient_id\030\010 \001(" +
-      "\0132\034.google.protobuf.StringValueB!\222A\0362\tCl" +
-      "ient IDJ\021\"oauth_client_id\"R\010clientId\022l\n\r" +
-      "client_secret\030\t \001(\0132\034.google.protobuf.St" +
-      "ringValueB)\222A&2\rClient SecretJ\025\"oauth_cl" +
-      "ient_secret\"R\014clientSecret\022?\n\006scopes\030\n \003" +
-      "(\tB\'\222A$2\013OIDC ScopesJ\025[\"openid\", \"profil" +
-      "e\"]R\006scopes\022b\n\014redirect_uri\030\014 \001(\tB?\222A<2\014" +
-      "Redirect URIJ,\"https://yourapp.com/servi" +
-      "ce/oauth/redirect\"R\013redirectUri\022V\n\014pkce_" +
-      "enabled\030\r \001(\0132\032.google.protobuf.BoolValu" +
-      "eB\027\222A\0242\014PKCE EnabledJ\004trueR\013pkceEnabled\022" +
-      "V\n\006prompt\030\016 \001(\0132\034.google.protobuf.String" +
-      "ValueB \222A\0352\023Prompt for the userJ\006\"none\"R" +
-      "\006prompt\022m\n\022use_platform_creds\030\017 \001(\0132\032.go" +
-      "ogle.protobuf.BoolValueB#\222A 2\030Use Scalek" +
-      "it credentialsJ\004trueR\020usePlatformCreds\022Z" +
-      "\n\013access_type\030\020 \001(\0132\034.google.protobuf.St" +
-      "ringValueB\033\222A\0302\013Access TypeJ\t\"offline\"R\n" +
-      "accessType\022n\n\021custom_scope_name\030\021 \001(\0132\034." +
-      "google.protobuf.StringValueB$\222A!2\021Custom" +
-      " Scope NameJ\014\"user_scope\"R\017customScopeNa" +
-      "me\022\306\001\n\032sync_user_profile_on_login\030\022 \001(\0132" +
-      "\032.google.protobuf.BoolValueBn\222Ak2cIndica" +
-      "tes whether user profiles should be sync" +
-      "hronized with the identity provider upon" +
-      " each log-in.J\004trueR\026syncUserProfileOnLo" +
-      "gin\022k\n\021token_access_type\030\023 \001(\0132\034.google." +
-      "protobuf.StringValueB!\222A\0362\021Token Access " +
-      "TypeJ\t\"offline\"R\017tokenAccessType\022\204\002\n\tten" +
-      "ant_id\030\024 \001(\0132\034.google.protobuf.StringVal" +
-      "ueB\310\001\222A\304\0012\231\001Microsoft Entra tenant ID. R" +
-      "equired when using a single-tenant or mu" +
-      "lti-tenant app registered in Microsoft E" +
-      "ntra. Leave empty to use the common endp" +
-      "oint.J&\"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx" +
-      "xxxx\"R\010tenantId\022\307\001\n\007is_cimd\030\025 \001(\0132\032.goog" +
-      "le.protobuf.BoolValueB\221\001\222A\212\0012\201\001Indicates" +
-      " whether this connection was registered " +
-      "using Client ID Metadata Document (CIMD)" +
-      " instead of Dynamic Client Registration." +
-      "J\004true\340A\003R\006isCimd\022\276\001\n\010app_name\030\026 \001(\0132\034.g" +
-      "oogle.protobuf.StringValueB\204\001\222A\200\0012mAppli" +
-      "cation name used by providers that requi" +
-      "re it as an authorize query parameter (e" +
-      ".g., Trello\'s app_name).J\017\"My Trello App" +
-      "\"R\007appName\022\372\001\n\017optional_scopes\030\027 \001(\0132\'.s" +
-      "calekit.v1.connections.OptionalScopesB\242\001" +
-      "\222A\236\0012\233\001Optional scopes configuration for" +
-      " identity providers that support or requ" +
-      "ire additional scopes to be sent in a cu" +
-      "stom field during authentication request" +
-      "s.H\000R\016optionalScopes\210\001\001\022\217\002\n\nextensions\030\030" +
-      " \001(\0132(.scalekit.v1.connections.OauthExte" +
-      "nsionsB\277\001\222A\273\0012\270\001OAuth extension profiles" +
-      " for this connection, such as SMART on F" +
-      "HIR. Carries typed extension configurati" +
-      "on plus a generic escape hatch for provi" +
-      "der-specific authorize query parameters." +
-      "H\001R\nextensions\210\001\001\022\274\006\n\032token_endpoint_aut" +
-      "h_method\030\031 \001(\0132\034.google.protobuf.StringV" +
-      "alueB\340\005\030\001\222A\332\0052\300\005Deprecated: use token_en" +
-      "dpoint_auth_type instead. How client cre" +
-      "dentials are sent to the token endpoint " +
-      "during the authorization_code exchange. " +
-      "One of \"client_secret_basic\" (HTTP Basic" +
-      " Auth, required by some providers e.g. R" +
-      "eddit), \"client_secret_post\" (POST body " +
-      "params), or \"none\". Leave unset to keep " +
-      "the current default (POST body params). " +
-      "Also applies to MCP token refresh and OA" +
-      "UTH_M2M client_credentials on this conne" +
-      "ction; token refresh on a non-MCP OAuth " +
-      "connection always auto-detects and does " +
-      "not read this value. Unsupported values " +
-      "are rejected; if both this field and tok" +
-      "en_endpoint_auth_type are provided with " +
-      "different values, the request is rejecte" +
-      "d when neither matches the stored value." +
-      "J\025\"client_secret_basic\"R\027tokenEndpointAu" +
-      "thMethod\022\346\004\n\031googleads_developer_token\030\032" +
-      " \001(\0132\034.google.protobuf.StringValueB\213\004\222A\207" +
-      "\0042\352\003Google Ads API developer token, issu" +
-      "ed once per company from the Google Ads " +
-      "API Center. Applies only to the GOOGLEAD" +
-      "S provider, which requires this static a" +
-      "pplication-level credential on every RES" +
-      "T call alongside the user\'s OAuth access" +
-      " token. Configure it once per connection" +
-      "; Scalekit stores it encrypted and injec" +
-      "ts it as the developer-token header at t" +
-      "ool-call time, so individual tool calls " +
-      "never carry it. Read responses return th" +
-      "e value masked, showing only the last fo" +
-      "ur characters.J\030\"ABcDeFgHiJkLmNoPqRsTuV\"" +
-      "R\027googleadsDeveloperToken\022\262\004\n\027scope_sele" +
-      "ction_allowed\030\033 \001(\0132\032.google.protobuf.Bo" +
-      "olValueB\335\003\222A\331\0032\320\003Lets end users choose w" +
-      "hich of this connection\'s scopes to gran" +
-      "t when they connect an account through t" +
-      "he hosted connect widget. Scopes listed " +
-      "in required_scopes and required_optional" +
-      "_scopes, plus scopes the provider marks " +
-      "as required, are always requested. When " +
-      "false or unset, the widget requests ever" +
-      "y configured scope. When this field is p" +
-      "resent in an update request, required_sc" +
-      "opes and required_optional_scopes are re" +
-      "placed with the values sent alongside it" +
-      ".J\004trueR\025scopeSelectionAllowed\022\213\002\n\017requi" +
-      "red_scopes\030\034 \003(\tB\341\001\222A\335\0012\312\001Scopes from sc" +
-      "opes that end users cannot deselect in t" +
-      "he hosted connect widget. Must be a subs" +
-      "et of scopes. Scopes the provider marks " +
-      "as required are enforced automatically a" +
-      "nd do not need to be listed.J\016[\"chat:wri" +
-      "te\"]R\016requiredScopes\022\336\001\n\030required_option" +
-      "al_scopes\030\035 \003(\tB\243\001\222A\237\0012\213\001Scopes from opt" +
-      "ional_scopes.scopes that end users canno" +
-      "t deselect in the hosted connect widget." +
-      " Must be a subset of optional_scopes.sco" +
-      "pes.J\017[\"search:read\"]R\026requiredOptionalS" +
-      "copes\022\232\013\n\030token_endpoint_auth_type\030\036 \001(\016" +
-      "2&.scalekit.v1.connections.TokenAuthType" +
-      "B\263\n\222A\247\n2\226\nHow Scalekit sends client cred" +
-      "entials to the provider\'s token endpoint" +
-      ". Leave this unset unless the provider\'s" +
-      " documentation explicitly requires a spe" +
-      "cific method. Read the provider\'s token-" +
-      "endpoint documentation carefully before " +
-      "you set it. A wrong value makes token ex" +
-      "change or refresh fail, and every connec" +
-      "ted account on this connection then need" +
-      "s to re-authenticate.\n\nValues: BASIC_AUT" +
-      "H sends client_id and client_secret in a" +
-      "n HTTP Basic Authorization header (legac" +
-      "y wire value \"client_secret_basic\"). URL" +
-      "_PARAMS sends them as POST body paramete" +
-      "rs (legacy wire value \"client_secret_pos" +
-      "t\"). NONE sends only client_id and no se" +
-      "cret, for public/PKCE clients (legacy wi" +
-      "re value \"none\", OAuth-only \342\200\224 rejected" +
-      " on OIDC connections).\n\nApplies to the a" +
-      "uthorization_code exchange, MCP token re" +
-      "fresh, and OAUTH_M2M client_credentials " +
-      "on this connection. Token refresh on a n" +
-      "on-MCP OAuth connection always auto-dete" +
-      "cts and does not read this value.\n\nWhen " +
-      "unset (Default), Scalekit picks the meth" +
-      "od per request; a read returns no value " +
-      "for this field in that case. On update: " +
-      "omit the field to keep the current value" +
-      ". Send TOKEN_AUTH_TYPE_UNSPECIFIED expli" +
-      "citly to reset to Default. Replaces the " +
-      "deprecated token_endpoint_auth_method, w",
-      "hich maps onto the same stored value by " +
-      "legacy wire string, shown above.J\014\"BASIC" +
-      "_AUTH\"\272H\005\202\001\002\020\001H\002R\025tokenEndpointAuthType\210" +
-      "\001\001B\022\n\020_optional_scopesB\r\n\013_extensionsB\033\n" +
-      "\031_token_endpoint_auth_type\"\231\005\n\017OauthExte" +
-      "nsions\022\326\001\n\005smart\030\001 \001(\0132$.scalekit.v1.con" +
-      "nections.SmartConfigB\224\001\222A\220\0012\215\001SMART on F" +
-      "HIR (SMART App Launch) configuration. Se" +
-      "t this to issue a SMART-compliant standa" +
-      "lone launch authorization request to a F" +
-      "HIR server.H\000R\005smart\210\001\001\022\331\002\n\026extra_author" +
-      "ize_params\030\002 \003(\0132B.scalekit.v1.connectio" +
-      "ns.OauthExtensions.ExtraAuthorizeParamsE" +
-      "ntryB\336\001\222A\332\0012\275\001Provider-specific query pa" +
-      "rameters added to the authorization requ" +
-      "est. Reserved OAuth/OIDC parameters (cli" +
-      "ent_id, redirect_uri, scope, state, code" +
-      "_challenge, aud, and similar) are reject" +
-      "ed.J\030{\"custom_param\":\"value\"}R\024extraAuth" +
-      "orizeParams\032G\n\031ExtraAuthorizeParamsEntry" +
-      "\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value" +
-      ":\0028\001B\010\n\006_smart\"\257\003\n\013SmartConfig\022\346\001\n\003aud\030\001" +
-      " \001(\tB\323\001\222A\317\0012\255\001FHIR resource server base " +
-      "URL, sent as the required \'aud\' authoriz" +
-      "ation parameter per the SMART App Launch" +
-      " specification. Binds the issued token t" +
-      "o the intended FHIR server.J\035\"https://fh" +
-      "ir.example.com/r4\"R\003aud\022\266\001\n\006domain\030\002 \001(\t" +
-      "B\235\001\222A\231\0012\202\001FHIR server domain for the SMA" +
-      "RT on FHIR connection. Stored alongside " +
-      "the audience and editable through the co" +
-      "nnection update API.J\022\"fhir.example.com\"" +
-      "R\006domain\"\246\003\n\016OptionalScopes\022v\n\006scopes\030\001 " +
-      "\003(\tB^\222A[2CList of optional scopes that c" +
-      "an be requested during authenticationJ\024[" +
-      "\"scope1\", \"scope2\"]R\006scopes\022\233\002\n\nfield_na" +
-      "me\030\002 \001(\tB\373\001\222A\367\0012\325\001Name of the field in w" +
-      "hich scope should be sent in the authent" +
-      "ication request. This is required by som" +
-      "e identity providers that expect scopes " +
-      "to be sent in a custom field instead of " +
-      "the standard \'scope\' parameter.J\035\"option" +
-      "al_scope or bot_scope\"R\tfieldName\"\367\r\n\017Go" +
-      "ogleDWDConfig\022\301\007\n\024service_account_json\030\001" +
-      " \001(\0132\034.google.protobuf.StringValueB\360\006\222A\351" +
-      "\0062\273\004Google Cloud service account key, se" +
-      "nt as a JSON string: send the whole key " +
-      "file stringified, which means the text o" +
-      "f the key file with its quotes and line " +
-      "breaks escaped, and not as a JSON object" +
-      ". An object is rejected with a 400, and " +
-      "so is a string that is not valid JSON (f" +
-      "or example one with a real line break in" +
-      "side it). The key must have `type` set t" +
-      "o `service_account`, and a `client_email" +
-      "` and a `private_key`. Write-only: Scale" +
-      "kit stores it encrypted, and reads retur" +
-      "n a masked value, `********<client_email" +
-      ">`. Sending the masked value back keeps " +
-      "the stored key.J\250\002\"{\\\"type\\\":\\\"service_a" +
-      "ccount\\\",\\\"project_id\\\":\\\"my-project\\\",\\" +
-      "\"private_key_id\\\":\\\"0123456789abcdef\\\",\\" +
-      "\"private_key\\\":\\\"-----BEGIN PRIVATE KEY-" +
-      "----\\\\nMIIEvQ...\\\\n-----END PRIVATE KEY-" +
-      "----\\\\n\\\",\\\"client_email\\\":\\\"dwd-sa@my-p" +
-      "roject.iam.gserviceaccount.com\\\",\\\"clien" +
-      "t_id\\\":\\\"123456789012345678901\\\"}\"\340A\004R\022s" +
-      "erviceAccountJson\0229\n\006scopes\030\002 \003(\tB!\222A\0362\034" +
-      "OAuth 2.0 scopes to request.R\006scopes\022\207\001\n" +
-      "\ttoken_uri\030\003 \001(\0132\034.google.protobuf.Strin" +
-      "gValueBL\222AI2GGoogle token endpoint. Defa" +
-      "ults to https://oauth2.googleapis.com/to" +
-      "ken.R\010tokenUri\022\210\003\n\027scope_selection_allow" +
-      "ed\030\004 \001(\0132\032.google.protobuf.BoolValueB\263\002\222" +
-      "A\257\0022\246\002Lets end users choose which of thi" +
-      "s connection\'s scopes to grant when they" +
-      " connect an account through the hosted c" +
-      "onnect widget. Scopes listed in required" +
-      "_scopes are always requested. When this " +
-      "field is present in an update request, r" +
-      "equired_scopes is replaced with the valu" +
-      "e sent alongside it.J\004trueR\025scopeSelecti" +
-      "onAllowed\022\317\001\n\017required_scopes\030\005 \003(\tB\245\001\222A" +
-      "\241\0012kScopes from scopes that end users ca" +
-      "nnot deselect in the hosted connect widg" +
-      "et. Must be a subset of scopes.J2[\"https" +
-      "://www.googleapis.com/auth/gmail.readonl" +
-      "y\"]R\016requiredScopes\"\364\007\n\022PasswordLessConf" +
-      "ig\022]\n\004type\030\001 \001(\0162).scalekit.v1.connectio" +
-      "ns.PasswordlessTypeB\036\222A\0332\021Passwordless T" +
-      "ypeJ\006\"LINK\"R\004type\022W\n\tfrequency\030\002 \001(\0132\034.g" +
-      "oogle.protobuf.UInt32ValueB\026\222A\0232\016Link Fr" +
-      "equencyJ\0011H\000R\tfrequency\210\001\001\022a\n\010validity\030\003" +
-      " \001(\0132\034.google.protobuf.UInt32ValueB\"\222A\0372" +
-      "\030Link Validity in SecondsJ\003600H\001R\010validi" +
-      "ty\210\001\001\022\206\001\n\033enforce_same_browser_origin\030\004 " +
-      "\001(\0132\032.google.protobuf.BoolValueB&\222A#2\033En" +
-      "force Same Browser OriginJ\004trueH\002R\030enfor" +
-      "ceSameBrowserOrigin\210\001\001\022t\n\025code_challenge" +
-      "_length\030\005 \001(\0132\034.google.protobuf.UInt32Va" +
-      "lueB\035\222A\0322\025Code Challenge LengthJ\0016H\003R\023co" +
-      "deChallengeLength\210\001\001\022\204\001\n\023code_challenge_" +
-      "type\030\006 \001(\0162*.scalekit.v1.connections.Cod" +
-      "eChallengeTypeB#\222A 2\023Code Challenge Type" +
-      "J\t\"NUMERIC\"H\004R\021codeChallengeType\210\001\001\022\235\001\n-" +
-      "regenerate_passwordless_credentials_on_r" +
-      "esend\030\007 \001(\0132\032.google.protobuf.BoolValueB" +
-      "\032\222A\0272\017Regenerate the J\004trueH\005R)regenerat" +
-      "ePasswordlessCredentialsOnResend\210\001\001B\014\n\n_" +
-      "frequencyB\013\n\t_validityB\036\n\034_enforce_same_" +
-      "browser_originB\030\n\026_code_challenge_length" +
-      "B\026\n\024_code_challenge_typeB0\n._regenerate_" +
-      "passwordless_credentials_on_resend\"P\n\020St" +
-      "aticAuthConfig\022<\n\rstatic_config\030\001 \001(\0132\027." +
-      "google.protobuf.StructR\014staticConfig\"\304\"\n" +
-      "\024WebAuthConfiguration\022@\n\002rp\030\001 \001(\01320.scal" +
-      "ekit.v1.connections.WebAuthConfiguration" +
-      ".RpR\002rp\022[\n\013attestation\030\002 \001(\01329.scalekit." +
-      "v1.connections.WebAuthConfiguration.Atte" +
-      "stationR\013attestation\022d\n\016authenticators\030\003" +
-      " \001(\0132<.scalekit.v1.connections.WebAuthCo" +
-      "nfiguration.AuthenticatorsR\016authenticato" +
-      "rs\022}\n\027authenticator_selection\030\004 \001(\0132D.sc" +
-      "alekit.v1.connections.WebAuthConfigurati" +
-      "on.AuthenticatorSelectionR\026authenticator" +
-      "Selection\022O\n\007timeout\030\005 \001(\01325.scalekit.v1" +
-      ".connections.WebAuthConfiguration.Timeou" +
-      "tR\007timeout\022d\n\030enable_auto_registration\030\006" +
-      " \001(\010B*\222A\'2%Enable auto registration for " +
-      "WebAuthnR\026enableAutoRegistration\022X\n\023show" +
-      "_passkey_button\030\007 \001(\010B(\222A%2#Show passkey" +
-      " button on login screenR\021showPasskeyButt" +
-      "on\022g\n\030enable_conditional_login\030\010 \001(\010B-\222A" +
-      "*2(Allow autofill of passkeys in login p" +
-      "ageR\026enableConditionalLogin\032H\n\002Rp\022\034\n\003ids" +
-      "\030\001 \003(\tB\n\272H\007\222\001\004\010\001\020\nR\003ids\022$\n\007origins\030\002 \003(\t" +
-      "B\n\272H\007\222\001\004\010\001\020\nR\007origins\032\301\001\n\013Attestation\022p\n" +
-      "\025conveyance_preference\030\001 \001(\0132\034.google.pr" +
-      "otobuf.StringValueB\035\272H\032r\030R\004noneR\010indirec" +
-      "tR\006directR\024conveyancePreference\022@\n\027enter" +
-      "prise_approved_ids\030\002 \003(\tB\010\272H\005\222\001\002\0202R\025ente" +
-      "rpriseApprovedIds\032\360\023\n\016Authenticators\022\333\002\n" +
-      "\016validate_entry\030\001 \001(\0132\032.google.protobuf." +
-      "BoolValueB\227\002\222A\223\002\032\032.google.protobuf.BoolV" +
-      "alue2\364\001requires that the provided metada" +
-      "ta has an entry for the given authentica" +
-      "tor to be considered valid. By default a" +
-      "n AAGUID which has a zero value should f" +
-      "ail validation if validate_entry_permit_" +
-      "zero_aaguid is not provided with the val" +
-      "ue of true.R\rvalidateEntry\022\217\002\n!validate_" +
-      "entry_permit_zero_aaguid\030\002 \001(\0132\032.google." +
-      "protobuf.BoolValueB\250\001\222A\244\0012\241\001is an option" +
-      " that permits a zero\'d AAGUID from an at" +
-      "testation statement to automatically pas" +
-      "s metadata validations. Generally helpfu" +
-      "l to use with validate_entry.R\035validateE" +
-      "ntryPermitZeroAaguid\022\306\001\n\020validate_anchor" +
-      "s\030\003 \001(\0132\032.google.protobuf.BoolValueB\177\222A|" +
-      "2zwhen set to true enables the validatio" +
-      "n of the attestation statement against t" +
-      "he trust anchor from the metadata statem" +
-      "ent.R\017validateAnchors\022\276\001\n\017validate_statu" +
-      "s\030\004 \001(\0132\032.google.protobuf.BoolValueBy\222Av" +
-      "2twhen set to true enables the validatio" +
-      "n of the attestation statements AAGUID a" +
-      "gainst the desired and undesired listsR\016" +
-      "validateStatus\022\341\001\n\031validate_attestation_" +
-      "type\030\005 \001(\0132\032.google.protobuf.BoolValueB\210" +
-      "\001\222A\204\0012\201\001when set to true enables the val" +
-      "idation of the attestation statements ty" +
-      "pe against the known types the authentic" +
-      "ator can produce.R\027validateAttestationTy" +
-      "pe\022\273\004\n\034desired_authenticator_status\030\006 \003(" +
-      "\tB\370\003\222A\235\0012\226\001provides the list of statuses" +
-      " which are considered undesirable for st" +
-      "atus report validation purposes. Should " +
-      "be used with validate_status set to true" +
-      ".:\002[]\272H\323\002\222\001\317\002\020\n\"\312\002r\307\002R\022NOT_FIDO_CERTIFIE" +
-      "DR\016FIDO_CERTIFIEDR\030USER_VERIFICATION_BYP" +
-      "ASSR\032ATTESTATION_KEY_COMPROMISER\032USER_KE" +
-      "Y_REMOTE_COMPROMISER\034USER_KEY_PHYSICAL_C" +
-      "OMPROMISER\020UPDATE_AVAILABLER\007REVOKEDR\030SE" +
-      "LF_ASSERTION_SUBMITTEDR\021FIDO_CERTIFIED_L" +
-      "1R\025FIDO_CERTIFIED_L1plusR\021FIDO_CERTIFIED" +
-      "_L2R\025FIDO_CERTIFIED_L2plusR\021FIDO_CERTIFI" +
-      "ED_L3R\025FIDO_CERTIFIED_L3plusR\032desiredAut" +
-      "henticatorStatus\022\301\005\n\036undesired_authentic" +
-      "ator_status\030\007 \003(\tB\372\004\222A\237\0022\226\001provides the " +
-      "list of statuses which are considered un" +
-      "desirable for status report validation p" +
-      "urposes. Should be used with validate_st" +
-      "atus set to true.:\203\001[\'ATTESTATION_KEY_CO" +
-      "MPROMISE\', \'USER_VERIFICATION_BYPASS\', \'" +
-      "USER_KEY_REMOTE_COMPROMISE\', \'USER_KEY_P" +
-      "HYSICAL_COMPROMISE\', \'REVOKED\']\272H\323\002\222\001\317\002\020" +
-      "\n\"\312\002r\307\002R\022NOT_FIDO_CERTIFIEDR\016FIDO_CERTIF" +
-      "IEDR\030USER_VERIFICATION_BYPASSR\032ATTESTATI" +
-      "ON_KEY_COMPROMISER\032USER_KEY_REMOTE_COMPR" +
-      "OMISER\034USER_KEY_PHYSICAL_COMPROMISER\020UPD" +
-      "ATE_AVAILABLER\007REVOKEDR\030SELF_ASSERTION_S" +
-      "UBMITTEDR\021FIDO_CERTIFIED_L1R\025FIDO_CERTIF" +
-      "IED_L1plusR\021FIDO_CERTIFIED_L2R\025FIDO_CERT" +
-      "IFIED_L2plusR\021FIDO_CERTIFIED_L3R\025FIDO_CE" +
-      "RTIFIED_L3plusR\034undesiredAuthenticatorSt" +
-      "atus\032\206\002\n\026AuthenticatorSelection\022r\n\021user_" +
-      "verification\030\001 \001(\0132\034.google.protobuf.Str" +
-      "ingValueB\'\272H$r\"R\010requiredR\tpreferredR\013di" +
-      "scouragedR\020userVerification\022x\n\030authentic" +
-      "ator_attachment\030\002 \001(\0132\034.google.protobuf." +
-      "StringValueB\037\272H\034r\032R\010platformR\016cross-plat" +
-      "formR\027authenticatorAttachment\032\243\004\n\007Timeou" +
-      "t\022x\n\014registration\030\001 \001(\0132\031.google.protobu" +
-      "f.DurationB9\222A\'2\035Registration timeout du" +
-      "ration:\006\"300s\"\272H\014\252\001\t\"\003\010\210\0162\002\010xR\014registrat" +
-      "ion\022\245\001\n\020registration_uvd\030\002 \001(\0132\031.google." +
-      "protobuf.DurationB_\222AM2CRegistration tim" +
-      "eout duration when user verification is " +
-      "discouraged:\006\"300s\"\272H\014\252\001\t\"\003\010\210\0162\002\010xR\017regi" +
-      "strationUvd\022c\n\005login\030\003 \001(\0132\031.google.prot" +
-      "obuf.DurationB2\222A 2\026Login timeout durati" +
-      "on:\006\"300s\"\272H\014\252\001\t\"\003\010\210\0162\002\010xR\005login\022\220\001\n\tlog" +
-      "in_uvd\030\004 \001(\0132\031.google.protobuf.DurationB" +
-      "X\222AF2<Login timeout duration when user v" +
-      "erification is discouraged:\006\"300s\"\272H\014\252\001\t" +
-      "\"\003\010\210\0162\002\010xR\010loginUvd\"\367\025\n\033SAMLConnectionCo" +
-      "nfigRequest\022\212\001\n\020idp_metadata_url\030\001 \001(\0132\034" +
-      ".google.protobuf.StringValueBB\222A?2\020IDP M" +
-      "etadata URLJ+\"https://youridp.com/servic" +
-      "e/saml/metadata\"R\016idpMetadataUrl\022x\n\ridp_" +
-      "entity_id\030\002 \001(\0132\034.google.protobuf.String" +
-      "ValueB6\222A32\rIDP Entity IDJ\"\"https://your" +
-      "idp.com/service/saml\"R\013idpEntityId\022v\n\013id" +
-      "p_sso_url\030\003 \001(\0132\034.google.protobuf.String" +
-      "ValueB8\222A52\013IDP SSO URLJ&\"https://yourid" +
-      "p.com/service/saml/sso\"R\tidpSsoUrl\022[\n\017id" +
-      "p_certificate\030\004 \001(\0132\034.google.protobuf.St" +
-      "ringValueB\024\222A\0212\017IDP CertificateR\016idpCert" +
-      "ificate\022v\n\013idp_slo_url\030\005 \001(\0132\034.google.pr" +
-      "otobuf.StringValueB8\222A52\013IDP SLO URLJ&\"h" +
-      "ttps://youridp.com/service/saml/slo\"R\tid" +
-      "pSloUrl\022l\n\017ui_button_title\030\006 \001(\0132\034.googl" +
-      "e.protobuf.StringValueB&\222A#2\017UI Button T" +
-      "itleJ\020\"Login with SSO\"R\ruiButtonTitle\022t\n" +
-      "\022idp_name_id_format\030\007 \001(\0162%.scalekit.v1." +
-      "connections.NameIdFormatB \222A\0352\022IDP Name " +
-      "ID FormatJ\007\"EMAIL\"R\017idpNameIdFormat\022\211\001\n\027" +
-      "idp_sso_request_binding\030\010 \001(\0162\'.scalekit" +
+      "\272H\006r\004\020\001\030 R\002id\022\326\001\n\nconnection\030\004 \001(\0132).sca" +
+      "lekit.v1.connections.UpdateConnectionB\212\001" +
+      "\222A-2#Connection properties to be updated" +
+      "\312>\005\372\002\002id\272HW\272\001Q\0226OAUTH, PASSWORDLESS and " +
+      "WEBAUTHN are not supported yet\032\027!(this.t" +
+      "ype in [4,5,9])\310\001\001R\nconnectionJ\004\010\002\020\003\"\375\022\n" +
+      "\020UpdateConnection\022w\n\010provider\030\002 \001(\0162+.sc" +
+      "alekit.v1.connections.ConnectionProvider" +
+      "B.\222A#2\027SSO Connection ProviderJ\010\"CUSTOM\"" +
+      "\272H\005\202\001\002\020\001R\010provider\022r\n\004type\030\003 \001(\0162\'.scale" +
+      "kit.v1.connections.ConnectionTypeB5\222A*2 " +
+      "Connection Protocol OIDC / SAML J\006\"OIDC\"" +
+      "\272H\005\202\001\002\020\001R\004type\022\256\001\n\rdebug_enabled\030\006 \001(\0132\032" +
+      ".google.protobuf.BoolValueBm\222Aj2bDebug m" +
+      "ode for the connection. Debug would allo" +
+      "w non HTTPS endpoint to be used with the" +
+      " connectionJ\004trueR\014debugEnabled\022\215\001\n\017ui_b" +
+      "utton_title\030\010 \001(\0132\034.google.protobuf.Stri" +
+      "ngValueBG\222A52!Display name for the Login" +
+      " ButtonJ\020\"Login with SSO\"\372\322\344\223\002\t\022\007PREVIEW" +
+      "R\ruiButtonTitle\022~\n\022configuration_type\030\013 " +
+      "\001(\0162*.scalekit.v1.connections.Configurat" +
+      "ionTypeB#\222A 2\024Configuration Type. J\010\"MAN" +
+      "UAL\"R\021configurationType\022\235\001\n\021attribute_ma" +
+      "pping\030\017 \003(\0132?.scalekit.v1.connections.Up" +
+      "dateConnection.AttributeMappingEntryB/\222A" +
+      "\0232\021Attribute Mapping\272H\026\232\001\023\020\036\"\006r\004\020\001\030d*\007r\005" +
+      "\020\001\030\200\002R\020attributeMapping\022\203\001\n\013oidc_config\030" +
+      "\020 \001(\0132-.scalekit.v1.connections.OIDCConn" +
+      "ectionConfigB1\222A.2,OIDC Configuration if" +
+      " ConnectionType == OIDCH\000R\noidcConfig\022\212\001" +
+      "\n\013saml_config\030\021 \001(\01324.scalekit.v1.connec" +
+      "tions.SAMLConnectionConfigRequestB1\222A.2," +
+      "SAML Configuration if ConnectionType == " +
+      "SAMLH\000R\nsamlConfig\022\210\001\n\014oauth_config\030\022 \001(" +
+      "\0132..scalekit.v1.connections.OAuthConnect" +
+      "ionConfigB3\222A02.OAuth Configuration if C",
+      "onnectionType == OAUTHH\000R\013oauthConfig\022\235\001" +
+      "\n\023passwordless_config\030\024 \001(\0132+.scalekit.v" +
+      "1.connections.PasswordLessConfigB=\222A:28M" +
+      "agic Link Configuration if ConnectionTyp" +
+      "e == MAGIC_LINKH\000R\022passwordlessConfig\022P\n" +
+      "\rstatic_config\030\027 \001(\0132).scalekit.v1.conne" +
+      "ctions.StaticAuthConfigH\000R\014staticConfig\022" +
+      "\261\001\n\017webauthn_config\030\030 \001(\0132-.scalekit.v1." +
+      "connections.WebAuthConfigurationBW\222AT2RC" +
+      "onfiguration details for WebAuthn (passk" +
+      "eys). Present only when type is WEBAUTHN" +
+      ".H\000R\016webauthnConfig\022\257\001\n\021google_dwd_confi" +
+      "g\030\031 \001(\0132(.scalekit.v1.connections.Google" +
+      "DWDConfigBW\222AT2RGoogle Domain-Wide Deleg" +
+      "ation configuration. Present only when t" +
+      "ype is GOOGLE_DWD.H\000R\017googleDwdConfig\022&\n" +
+      "\006key_id\030\026 \001(\tB\n\272H\007r\005\020\001\030\254\002H\001R\005keyId\210\001\001\022u\n" +
+      "\014provider_key\030\025 \001(\tBR\222AO2CKey ID of the " +
+      "identity provider service that handles a" +
+      "uthenticationJ\010\"google\"R\013providerKey\032C\n\025" +
+      "AttributeMappingEntry\022\020\n\003key\030\001 \001(\tR\003key\022" +
+      "\024\n\005value\030\002 \001(\tR\005value:\0028\001:\213\002\272H\207\002\032T\022$prov" +
+      "ider or provider_key is required\032,has(th" +
+      "is.provider_key) || this.provider != 0\032`" +
+      "\022\036invalid value for provider_key\032>this.p" +
+      "rovider == 15 ? this.provider_key in [\'S" +
+      "CALEKIT\'] : true\032M\022\030invalid value for ke" +
+      "y_id\0321this.type == 9 ? this.key_id == \'W" +
+      "EBAUTHN\' : trueB\n\n\010settingsB\t\n\007_key_idJ\004" +
+      "\010\001\020\002J\004\010\004\020\005J\004\010\005\020\006J\004\010\t\020\013J\004\010\014\020\017\"\200\001\n\030UpdateC" +
+      "onnectionResponse\022d\n\nconnection\030\001 \001(\0132#." +
+      "scalekit.v1.connections.ConnectionB\037\222A\0342" +
+      "\032Updated Connection detailsR\nconnection\"" +
+      "\234\001\n\"DeleteEnvironmentConnectionRequest\022v" +
+      "\n\rconnection_id\030\003 \001(\tBQ\222AE2+Connection I" +
+      "D. Unique ID for the connectionJ\026\"conn_1" +
+      "21312434123312\"\272H\006r\004\020\001\030 R\014connectionId\"\365" +
+      "\001\n\027DeleteConnectionRequest\022q\n\017organizati" +
+      "on_id\030\001 \001(\tBH\222A<2#Organization ID for th" +
+      "e Connection.J\025\"org_121312434123312\"\272H\006r" +
+      "\004\020\001\030 R\016organizationId\022a\n\002id\030\003 \001(\tBQ\222AE2+" +
+      "Connection ID. Unique ID for the connect" +
+      "ionJ\026\"conn_121312434123312\"\272H\006r\004\020\001\030 R\002id" +
+      "J\004\010\002\020\003\"\222\001\n\037GetEnvironmentConnectionReque" +
+      "st\022o\n\rconnection_id\030\001 \001(\tBJ\222A>2$Unique i" +
+      "dentifier for the ConnectionJ\026\"conn_1213" +
+      "12434123312\"\272H\006r\004\020\001\030 R\014connectionId\"\374\002\n\024" +
+      "GetConnectionRequest\022\272\001\n\017organization_id" +
+      "\030\001 \001(\tB\220\001\222A\203\0012jOrganization identifier (" +
+      "required). Specifies which organization " +
+      "owns the connection you want to retrieve" +
+      ".J\025\"org_121312434123312\"\272H\006r\004\020\001\030 R\016organ" +
+      "izationId\022\240\001\n\002id\030\003 \001(\tB\217\001\222A\202\0012hConnectio" +
+      "n identifier (required). Specifies which" +
+      " specific connection to retrieve from th" +
+      "e organization.J\026\"conn_121312434123312\"\272" +
+      "H\006r\004\020\001\030 R\002idJ\004\010\002\020\003\"\232\002\n\025GetConnectionResp" +
+      "onse\022\200\002\n\nconnection\030\001 \001(\0132#.scalekit.v1." +
+      "connections.ConnectionB\272\001\222A\266\0012\263\001Complete" +
+      " connection details including provider c" +
+      "onfiguration, protocol settings, status," +
+      " and all metadata. Contains everything n" +
+      "eeded to understand the connection\'s cur" +
+      "rent state.R\nconnection\"\226\004\n\026ListConnecti" +
+      "onsRequest\022\200\001\n\017organization_id\030\001 \001(\tBR\222A" +
+      "F2-Filter connections by organization id" +
+      "entifierJ\025\"org_121312434123312\"\272H\006r\004\020\001\030 " +
+      "H\000R\016organizationId\210\001\001\022\177\n\006domain\030\003 \001(\tBb\222" +
+      "AV2CFilter connections by email domain a" +
+      "ssociated with the organizationJ\017\"hero-s" +
+      "aas.app\"\272H\006r\004\020\001\030 H\001R\006domain\210\001\001\022\306\001\n\007inclu" +
+      "de\030\004 \001(\tB\246\001\222A\242\0012\237\001Filter connections by " +
+      "status. Use \'all\' to include all connect" +
+      "ions regardless of status. Default behav" +
+      "ior shows only active (completed and ena" +
+      "bled) connectionsH\002R\007include\210\001\001B\022\n\020_orga" +
+      "nization_idB\t\n\007_domainB\n\n\010_includeJ\004\010\002\020\003" +
+      "\"\235\001\n\027ListConnectionsResponse\022\201\001\n\013connect" +
+      "ions\030\001 \003(\0132\'.scalekit.v1.connections.Lis" +
+      "tConnectionB6\222A321List of connections ma" +
+      "tching the request criteriaR\013connections" +
+      "\"\334\021\n\016ListConnection\022Q\n\002id\030\001 \001(\tBA\222A>2#Un" +
+      "ique identifier of the connectionJ\027\"conn" +
+      "_2123312131125533\"R\002id\022\215\001\n\010provider\030\002 \001(" +
+      "\0162+.scalekit.v1.connections.ConnectionPr" +
+      "oviderBD\222AA25Identity provider type (e.g" +
+      "., OKTA, Google, Azure AD)J\010\"CUSTOM\"R\010pr" +
+      "ovider\022x\n\004type\030\003 \001(\0162\'.scalekit.v1.conne" +
+      "ctions.ConnectionTypeB;\222A82.Authenticati" +
+      "on protocol used by the connectionJ\006\"OID" +
+      "C\"R\004type\022\210\001\n\006status\030\004 \001(\0162).scalekit.v1." +
+      "connections.ConnectionStatusBE\222A?2.Curre" +
+      "nt configuration status of the connectio" +
+      "nJ\r\"IN_PROGRESS\"\340A\003R\006status\022g\n\007enabled\030\005" +
+      " \001(\010BM\222AJ2AWhether the connection is cur" +
+      "rently active for organization usersJ\005fa" +
+      "lseR\007enabled\022\205\001\n\017organization_id\030\006 \001(\tB\\" +
+      "\222AY2?Unique identifier of the organizati" +
+      "on that owns this connectionJ\026\"org_21233" +
+      "12131125533\"R\016organizationId\022\210\001\n\017ui_butt" +
+      "on_title\030\007 \001(\tB`\222AN2:Text displayed on t" +
+      "he SSO login button for this connectionJ" +
+      "\020\"Login with SSO\"\372\322\344\223\002\t\022\007PREVIEWR\ruiButt" +
+      "onTitle\022t\n\007domains\030\010 \003(\tBZ\222AW2/List of d" +
+      "omains configured with this connectionJ$" +
+      "[\"yourapp.com\", \"yourworkspace.com\"]R\007do" +
+      "mains\022q\n\021organization_name\030\t \001(\tBD\222AA2*N" +
+      "ame of the organization of the connectio" +
+      "nJ\023\"Your Organization\"R\020organizationName" +
+      "\022u\n\014provider_key\030\n \001(\tBR\222AO2CKey ID of t" +
+      "he identity provider service that handle" +
+      "s authenticationJ\010\"google\"R\013providerKey\022" +
+      "\220\001\n\006key_id\030\013 \001(\tBy\222Av2[Alternative ident" +
+      "ifier for this connection, typically use" +
+      "d in frontend applications or URLsJ\027\"con" +
+      "n_2123312131125533\"R\005keyId\022\220\001\n\ncreated_a" +
+      "t\030\014 \001(\0132\032.google.protobuf.TimestampBU\222A@" +
+      "2&When this connection was first created" +
+      "J\026\"2023-01-15T14:30:00Z\"\340A\003\372\322\344\223\002\t\022\007PREVI" +
+      "EWR\tcreatedAt\022\220\003\n\016mcp_server_url\030\r \001(\tB\351" +
+      "\002\222A\342\0022\240\002MCP virtual server URL for this " +
+      "connection. Agents can point directly at" +
+      " this URL to access only the tools for t" +
+      "his connection, without needing to call " +
+      "list_connections or execute_tool with a " +
+      "connection_name. Empty when the MCP virt" +
+      "ual servers feature is not enabled for t" +
+      "his environment.J=\"https://acmecorp.scal" +
+      "ekit.dev/mcp/v3/connections/gmail_work\"\340" +
+      "A\003R\014mcpServerUrl\022\314\002\n\tauth_mode\030\016 \001(\0162+.s" +
+      "calekit.v1.connections.ConnectionAuthMod" +
+      "eB\201\002\222A\375\0012\362\001Credential-sharing mode for t" +
+      "his connection. USER: each end user auth" +
+      "orizes their own credential. ORG_WIDE: o" +
+      "ne admin-authorized credential is shared" +
+      " across all users; each user still grant" +
+      "s personal consent before it can act on " +
+      "their behalf.J\006\"USER\"R\010authMode\"\317\002\n\"List" +
+      "OrganizationConnectionsRequest\022\200\001\n\tpage_" +
+      "size\030\001 \001(\rBc\222AY2SMaximum number of organ" +
+      "izations to return per page. Value must " +
+      "be between 1 and 30.J\00230\272H\004*\002\030\036R\010pageSiz" +
+      "e\022\245\001\n\npage_token\030\002 \001(\tB\205\001\222A\201\0012aToken fro" +
+      "m a previous response for pagination. Pr" +
+      "ovide this to retrieve the next page of " +
+      "results.J\034eyJwYWdlIjoyLCJsaW1pdCI6MzB9R\t" +
+      "pageToken\"\227\002\n#ListOrganizationConnection" +
+      "sResponse\022&\n\017next_page_token\030\001 \001(\tR\rnext" +
+      "PageToken\022\035\n\ntotal_size\030\002 \001(\rR\ttotalSize" +
+      "\022&\n\017prev_page_token\030\003 \001(\tR\rprevPageToken" +
+      "\022\200\001\n\013connections\030\004 \003(\0132\'.scalekit.v1.con" +
+      "nections.ListConnectionB5\222A220List of co" +
+      "nnections matching the filter criteriaR\013" +
+      "connections\"\242\007\n$SearchOrganizationConnec" +
+      "tionsRequest\022l\n\005query\030\001 \001(\tBQ\222AG2-Search" +
+      " query Connection ID or Organization IDJ" +
+      "\026\"conn_121312434123312\"\272H\004r\002\030dH\000R\005query\210" +
+      "\001\001\022@\n\010provider\030\002 \001(\tB\037\222A\0342\022Filter by pro" +
+      "viderJ\006\"OKTA\"H\001R\010provider\210\001\001\022}\n\006status\030\003" +
+      " \001(\0162).scalekit.v1.connections.Connectio" +
+      "nStatusB5\222A*2\033Filter by connection statu" +
+      "sJ\013\"COMPLETED\"\272H\005\202\001\002\020\001H\002R\006status\210\001\001\022\214\001\n\017" +
+      "connection_type\030\004 \001(\0162\'.scalekit.v1.conn" +
+      "ections.ConnectionTypeB5\222A*2\033Filter by c" +
+      "onnection statusJ\013\"COMPLETED\"\272H\005\202\001\002\020\001H\003R" +
+      "\016connectionType\210\001\001\022O\n\007enabled\030\007 \001(\010B0\222A-" +
+      "2#Filter by connection enabled statusJ\006\"" +
+      "true\"H\004R\007enabled\210\001\001\022\200\001\n\tpage_size\030\005 \001(\rB" +
+      "c\222AY2SMaximum number of organizations to" +
+      " return per page. Value must be between " +
+      "1 and 30.J\00230\272H\004*\002\030\036R\010pageSize\022\245\001\n\npage_" +
+      "token\030\006 \001(\tB\205\001\222A\201\0012aToken from a previou" +
+      "s response for pagination. Provide this " +
+      "to retrieve the next page of results.J\034e" +
+      "yJwYWdlIjoyLCJsaW1pdCI6MzB9R\tpageTokenB\010" +
+      "\n\006_queryB\013\n\t_providerB\t\n\007_statusB\022\n\020_con" +
+      "nection_typeB\n\n\010_enabled\"\231\002\n%SearchOrgan" +
+      "izationConnectionsResponse\022&\n\017next_page_" +
+      "token\030\001 \001(\tR\rnextPageToken\022\035\n\ntotal_size" +
+      "\030\002 \001(\rR\ttotalSize\022&\n\017prev_page_token\030\003 \001" +
+      "(\tR\rprevPageToken\022\200\001\n\013connections\030\004 \003(\0132" +
+      "\'.scalekit.v1.connections.ListConnection" +
+      "B5\222A220List of connections matching the " +
+      "filter criteriaR\013connections\"\234\001\n\"ToggleE" +
+      "nvironmentConnectionRequest\022v\n\rconnectio" +
+      "n_id\030\002 \001(\tBQ\222AE2+Connection ID. Unique I" +
+      "D for the connectionJ\026\"conn_121312434123" +
+      "312\"\272H\006r\004\020\001\030 R\014connectionId\"\236\002\n\027ToggleCo" +
+      "nnectionRequest\022\222\001\n\017organization_id\030\001 \001(" +
+      "\tBi\222A]2DUnique identifier of the organiz" +
+      "ation associated with the connectionJ\025\"o" +
+      "rg_121312434123312\"\272H\006r\004\020\001\030 R\016organizati" +
+      "onId\022h\n\002id\030\003 \001(\tBX\222AL22Unique identifier" +
+      " for the connection to be toggledJ\026\"conn" +
+      "_121312434123312\"\272H\006r\004\020\001\030 R\002idJ\004\010\002\020\003\"\274\002\n" +
+      "\030ToggleConnectionResponse\022\251\001\n\007enabled\030\001 " +
+      "\001(\010B\216\001\222A\212\0012\201\001Current state of the connec" +
+      "tion after the operation. True means the" +
+      " connection is now enabled and can be us" +
+      "ed for authentication.J\004trueR\007enabled\022b\n" +
+      "\rerror_message\030\002 \001(\tB8\222A52$Error message" +
+      " if the operation failsJ\r\"placeholder\"H\000" +
+      "R\014errorMessage\210\001\001B\020\n\016_error_message\"\240\022\n\024" +
+      "OIDCConnectionConfig\022j\n\006issuer\030\001 \001(\0132\034.g" +
+      "oogle.protobuf.StringValueB4\222A12\nIssuer " +
+      "URLJ#\"https://youridp.com/service/oauth\"" +
+      "R\006issuer\022\252\001\n\022discovery_endpoint\030\002 \001(\0132\034." +
+      "google.protobuf.StringValueB]\222AZ2\022Discov" +
+      "ery EndpointJD\"https://youridp.com/servi" +
+      "ce/oauth/.well-known/openid-configuratio" +
+      "n\"R\021discoveryEndpoint\022\204\001\n\rauthorize_uri\030" +
+      "\003 \001(\0132\034.google.protobuf.StringValueBA\222A>" +
+      "2\rAuthorize URIJ-\"https://youridp.com/se" +
+      "rvice/oauth/authorize\"R\014authorizeUri\022t\n\t" +
+      "token_uri\030\004 \001(\0132\034.google.protobuf.String" +
+      "ValueB9\222A62\tToken URIJ)\"https://youridp." +
+      "com/service/oauth/token\"R\010tokenUri\022\202\001\n\ru" +
+      "ser_info_uri\030\005 \001(\0132\034.google.protobuf.Str" +
+      "ingValueB@\222A=2\rUser Info URIJ,\"https://y" +
+      "ouridp.com/service/oauth/userinfo\"R\013user" +
+      "InfoUri\022p\n\010jwks_uri\030\006 \001(\0132\034.google.proto" +
+      "buf.StringValueB7\222A42\010JWKS URIJ(\"https:/" +
+      "/youridp.com/service/oauth/jwks\"R\007jwksUr" +
+      "i\022\\\n\tclient_id\030\010 \001(\0132\034.google.protobuf.S" +
+      "tringValueB!\222A\0362\tClient IDJ\021\"oauth_clien" +
+      "t_id\"R\010clientId\022l\n\rclient_secret\030\t \001(\0132\034" +
+      ".google.protobuf.StringValueB)\222A&2\rClien" +
+      "t SecretJ\025\"oauth_client_secret\"R\014clientS" +
+      "ecret\022c\n\006scopes\030\n \003(\0162\".scalekit.v1.conn" +
+      "ections.OIDCScopeB\'\222A$2\013OIDC ScopesJ\025[\"o" +
+      "penid\", \"profile\"]R\006scopes\022r\n\017token_auth" +
+      "_type\030\013 \001(\0162&.scalekit.v1.connections.To" +
+      "kenAuthTypeB\"\222A\0372\017Token Auth TypeJ\014\"URL_" +
+      "PARAMS\"R\rtokenAuthType\022j\n\014redirect_uri\030\014" +
+      " \001(\tBG\222AD2\014Redirect URIJ4\"https://yourap" +
+      "p.com/sso/v1/oidc/conn_1234/callback\"R\013r" +
+      "edirectUri\022V\n\014pkce_enabled\030\r \001(\0132\032.googl" +
+      "e.protobuf.BoolValueB\027\222A\0242\014PKCE EnabledJ" +
+      "\004trueR\013pkceEnabled\022h\n\023idp_logout_require" +
+      "d\030\016 \001(\0132\032.google.protobuf.BoolValueB\034\222A\031" +
+      "2\021Enable IDP logoutJ\004trueR\021idpLogoutRequ" +
+      "ired\022\264\001\n\030post_logout_redirect_uri\030\017 \001(\0132" +
+      "\034.google.protobuf.StringValueB]\222AW2\030post" +
+      " logout redirect uriJ;\"https://yourapp.c" +
+      "om/sso/v1/oidc/conn_1234/logout/callback" +
+      "\"\340A\003R\025postLogoutRedirectUri\022\352\001\n\037backchan" +
+      "nel_logout_redirect_uri\030\020 \001(\0132\034.google.p" +
+      "rotobuf.StringValueB\204\001\222A~2<backchannel l" +
+      "ogout redirect uri where idp sends logou" +
+      "t_tokenJ>\"https://yourapp.com/sso/v1/oid" +
+      "c/conn_1234/backchannel-logout\"\340A\003R\034back" +
+      "channelLogoutRedirectUri\022\306\001\n\032sync_user_p" +
+      "rofile_on_login\030\021 \001(\0132\032.google.protobuf." +
+      "BoolValueBn\222Ak2cIndicates whether user p" +
+      "rofiles should be synchronized with the " +
+      "identity provider upon each log-in.J\004tru" +
+      "eR\026syncUserProfileOnLogin\022\272\001\n!jit_provis" +
+      "ioning_with_sso_enabled\030\022 \001(\0132\032.google.p" +
+      "rotobuf.BoolValueBT\222AQ2IIndicates if Jus" +
+      "t In Time user provisioning is enabled f" +
+      "or the connectionJ\004trueR\035jitProvisioning" +
+      "WithSsoEnabled\"\211=\n\025OAuthConnectionConfig" +
+      "\022\204\001\n\rauthorize_uri\030\003 \001(\0132\034.google.protob" +
+      "uf.StringValueBA\222A>2\rAuthorize URIJ-\"htt" +
+      "ps://youridp.com/service/oauth/authorize" +
+      "\"R\014authorizeUri\022t\n\ttoken_uri\030\004 \001(\0132\034.goo" +
+      "gle.protobuf.StringValueB9\222A62\tToken URI" +
+      "J)\"https://youridp.com/service/oauth/tok" +
+      "en\"R\010tokenUri\022\202\001\n\ruser_info_uri\030\005 \001(\0132\034." +
+      "google.protobuf.StringValueB@\222A=2\rUser I" +
+      "nfo URIJ,\"https://youridp.com/service/oa" +
+      "uth/userinfo\"R\013userInfoUri\022\\\n\tclient_id\030" +
+      "\010 \001(\0132\034.google.protobuf.StringValueB!\222A\036" +
+      "2\tClient IDJ\021\"oauth_client_id\"R\010clientId" +
+      "\022l\n\rclient_secret\030\t \001(\0132\034.google.protobu" +
+      "f.StringValueB)\222A&2\rClient SecretJ\025\"oaut" +
+      "h_client_secret\"R\014clientSecret\022?\n\006scopes" +
+      "\030\n \003(\tB\'\222A$2\013OIDC ScopesJ\025[\"openid\", \"pr" +
+      "ofile\"]R\006scopes\022b\n\014redirect_uri\030\014 \001(\tB?\222" +
+      "A<2\014Redirect URIJ,\"https://yourapp.com/s" +
+      "ervice/oauth/redirect\"R\013redirectUri\022V\n\014p" +
+      "kce_enabled\030\r \001(\0132\032.google.protobuf.Bool" +
+      "ValueB\027\222A\0242\014PKCE EnabledJ\004trueR\013pkceEnab" +
+      "led\022V\n\006prompt\030\016 \001(\0132\034.google.protobuf.St" +
+      "ringValueB \222A\0352\023Prompt for the userJ\006\"no" +
+      "ne\"R\006prompt\022m\n\022use_platform_creds\030\017 \001(\0132" +
+      "\032.google.protobuf.BoolValueB#\222A 2\030Use Sc" +
+      "alekit credentialsJ\004trueR\020usePlatformCre" +
+      "ds\022Z\n\013access_type\030\020 \001(\0132\034.google.protobu" +
+      "f.StringValueB\033\222A\0302\013Access TypeJ\t\"offlin" +
+      "e\"R\naccessType\022n\n\021custom_scope_name\030\021 \001(" +
+      "\0132\034.google.protobuf.StringValueB$\222A!2\021Cu" +
+      "stom Scope NameJ\014\"user_scope\"R\017customSco" +
+      "peName\022\306\001\n\032sync_user_profile_on_login\030\022 " +
+      "\001(\0132\032.google.protobuf.BoolValueBn\222Ak2cIn" +
+      "dicates whether user profiles should be " +
+      "synchronized with the identity provider " +
+      "upon each log-in.J\004trueR\026syncUserProfile" +
+      "OnLogin\022k\n\021token_access_type\030\023 \001(\0132\034.goo" +
+      "gle.protobuf.StringValueB!\222A\0362\021Token Acc" +
+      "ess TypeJ\t\"offline\"R\017tokenAccessType\022\204\002\n" +
+      "\ttenant_id\030\024 \001(\0132\034.google.protobuf.Strin" +
+      "gValueB\310\001\222A\304\0012\231\001Microsoft Entra tenant I" +
+      "D. Required when using a single-tenant o" +
+      "r multi-tenant app registered in Microso" +
+      "ft Entra. Leave empty to use the common " +
+      "endpoint.J&\"xxxxxxxx-xxxx-xxxx-xxxx-xxxx" +
+      "xxxxxxxx\"R\010tenantId\022\307\001\n\007is_cimd\030\025 \001(\0132\032." +
+      "google.protobuf.BoolValueB\221\001\222A\212\0012\201\001Indic" +
+      "ates whether this connection was registe" +
+      "red using Client ID Metadata Document (C" +
+      "IMD) instead of Dynamic Client Registrat" +
+      "ion.J\004true\340A\003R\006isCimd\022\276\001\n\010app_name\030\026 \001(\013" +
+      "2\034.google.protobuf.StringValueB\204\001\222A\200\0012mA" +
+      "pplication name used by providers that r" +
+      "equire it as an authorize query paramete" +
+      "r (e.g., Trello\'s app_name).J\017\"My Trello" +
+      " App\"R\007appName\022\372\001\n\017optional_scopes\030\027 \001(\013" +
+      "2\'.scalekit.v1.connections.OptionalScope" +
+      "sB\242\001\222A\236\0012\233\001Optional scopes configuration" +
+      " for identity providers that support or " +
+      "require additional scopes to be sent in " +
+      "a custom field during authentication req" +
+      "uests.H\000R\016optionalScopes\210\001\001\022\217\002\n\nextensio" +
+      "ns\030\030 \001(\0132(.scalekit.v1.connections.Oauth" +
+      "ExtensionsB\277\001\222A\273\0012\270\001OAuth extension prof" +
+      "iles for this connection, such as SMART " +
+      "on FHIR. Carries typed extension configu" +
+      "ration plus a generic escape hatch for p" +
+      "rovider-specific authorize query paramet" +
+      "ers.H\001R\nextensions\210\001\001\022\274\006\n\032token_endpoint" +
+      "_auth_method\030\031 \001(\0132\034.google.protobuf.Str" +
+      "ingValueB\340\005\030\001\222A\332\0052\300\005Deprecated: use toke" +
+      "n_endpoint_auth_type instead. How client" +
+      " credentials are sent to the token endpo" +
+      "int during the authorization_code exchan" +
+      "ge. One of \"client_secret_basic\" (HTTP B" +
+      "asic Auth, required by some providers e." +
+      "g. Reddit), \"client_secret_post\" (POST b" +
+      "ody params), or \"none\". Leave unset to k" +
+      "eep the current default (POST body param" +
+      "s). Also applies to MCP token refresh an" +
+      "d OAUTH_M2M client_credentials on this c" +
+      "onnection; token refresh on a non-MCP OA" +
+      "uth connection always auto-detects and d" +
+      "oes not read this value. Unsupported val" +
+      "ues are rejected; if both this field and" +
+      " token_endpoint_auth_type are provided w" +
+      "ith different values, the request is rej" +
+      "ected when neither matches the stored va" +
+      "lue.J\025\"client_secret_basic\"R\027tokenEndpoi" +
+      "ntAuthMethod\022\346\004\n\031googleads_developer_tok" +
+      "en\030\032 \001(\0132\034.google.protobuf.StringValueB\213" +
+      "\004\222A\207\0042\352\003Google Ads API developer token, " +
+      "issued once per company from the Google " +
+      "Ads API Center. Applies only to the GOOG" +
+      "LEADS provider, which requires this stat" +
+      "ic application-level credential on every" +
+      " REST call alongside the user\'s OAuth ac" +
+      "cess token. Configure it once per connec" +
+      "tion; Scalekit stores it encrypted and i" +
+      "njects it as the developer-token header " +
+      "at tool-call time, so individual tool ca" +
+      "lls never carry it. Read responses retur" +
+      "n the value masked, showing only the las" +
+      "t four characters.J\030\"ABcDeFgHiJkLmNoPqRs" +
+      "TuV\"R\027googleadsDeveloperToken\022\262\004\n\027scope_" +
+      "selection_allowed\030\033 \001(\0132\032.google.protobu" +
+      "f.BoolValueB\335\003\222A\331\0032\320\003Lets end users choo" +
+      "se which of this connection\'s scopes to " +
+      "grant when they connect an account throu" +
+      "gh the hosted connect widget. Scopes lis" +
+      "ted in required_scopes and required_opti" +
+      "onal_scopes, plus scopes the provider ma" +
+      "rks as required, are always requested. W" +
+      "hen false or unset, the widget requests " +
+      "every configured scope. When this field " +
+      "is present in an update request, require" +
+      "d_scopes and required_optional_scopes ar" +
+      "e replaced with the values sent alongsid" +
+      "e it.J\004trueR\025scopeSelectionAllowed\022\213\002\n\017r" +
+      "equired_scopes\030\034 \003(\tB\341\001\222A\335\0012\312\001Scopes fro" +
+      "m scopes that end users cannot deselect " +
+      "in the hosted connect widget. Must be a " +
+      "subset of scopes. Scopes the provider ma" +
+      "rks as required are enforced automatical" +
+      "ly and do not need to be listed.J\016[\"chat" +
+      ":write\"]R\016requiredScopes\022\336\001\n\030required_op" +
+      "tional_scopes\030\035 \003(\tB\243\001\222A\237\0012\213\001Scopes from" +
+      " optional_scopes.scopes that end users c" +
+      "annot deselect in the hosted connect wid" +
+      "get. Must be a subset of optional_scopes" +
+      ".scopes.J\017[\"search:read\"]R\026requiredOptio" +
+      "nalScopes\022\232\013\n\030token_endpoint_auth_type\030\036" +
+      " \001(\0162&.scalekit.v1.connections.TokenAuth" +
+      "TypeB\263\n\222A\247\n2\226\nHow Scalekit sends client " +
+      "credentials to the provider\'s token endp" +
+      "oint. Leave this unset unless the provid" +
+      "er\'s documentation explicitly requires a" +
+      " specific method. Read the provider\'s to",
+      "ken-endpoint documentation carefully bef" +
+      "ore you set it. A wrong value makes toke" +
+      "n exchange or refresh fail, and every co" +
+      "nnected account on this connection then " +
+      "needs to re-authenticate.\n\nValues: BASIC" +
+      "_AUTH sends client_id and client_secret " +
+      "in an HTTP Basic Authorization header (l" +
+      "egacy wire value \"client_secret_basic\")." +
+      " URL_PARAMS sends them as POST body para" +
+      "meters (legacy wire value \"client_secret" +
+      "_post\"). NONE sends only client_id and n" +
+      "o secret, for public/PKCE clients (legac" +
+      "y wire value \"none\", OAuth-only \342\200\224 reje" +
+      "cted on OIDC connections).\n\nApplies to t" +
+      "he authorization_code exchange, MCP toke" +
+      "n refresh, and OAUTH_M2M client_credenti" +
+      "als on this connection. Token refresh on" +
+      " a non-MCP OAuth connection always auto-" +
+      "detects and does not read this value.\n\nW" +
+      "hen unset (Default), Scalekit picks the " +
+      "method per request; a read returns no va" +
+      "lue for this field in that case. On upda" +
+      "te: omit the field to keep the current v" +
+      "alue. Send TOKEN_AUTH_TYPE_UNSPECIFIED e" +
+      "xplicitly to reset to Default. Replaces " +
+      "the deprecated token_endpoint_auth_metho" +
+      "d, which maps onto the same stored value" +
+      " by legacy wire string, shown above.J\014\"B" +
+      "ASIC_AUTH\"\272H\005\202\001\002\020\001H\002R\025tokenEndpointAuthT" +
+      "ype\210\001\001\022\266\002\n\035scalekit_creds_allowed_scopes" +
+      "\030) \003(\tB\362\001\222A\353\0012\307\001Scopes allowed with Scal" +
+      "ekit credentials, including the connecto" +
+      "r\'s required scopes. Set when `scalekit_" +
+      "creds_scope_limited` is true; other scop" +
+      "es are dropped when the connection is sa" +
+      "ved. Read-only.J\037[\"chat:write\", \"channel" +
+      "s:read\"]\340A\003R\032scalekitCredsAllowedScopes\022" +
+      "\371\001\n&scalekit_creds_allowed_optional_scop" +
+      "es\030* \003(\tB\244\001\222A\235\0012\211\001Optional scopes allowe" +
+      "d with Scalekit credentials. Same rule a" +
+      "s `scalekit_creds_allowed_scopes`, for `" +
+      "optional_scopes.scopes`. Read-only.J\017[\"s" +
+      "earch:read\"]\340A\003R\"scalekitCredsAllowedOpt" +
+      "ionalScopes\022\334\003\n\034scalekit_creds_scope_lim" +
+      "ited\030+ \001(\010B\232\003\222A\223\0032\212\003True when this conne" +
+      "ctor has scope limits for Scalekit crede" +
+      "ntials. The limits take effect only whil" +
+      "e Scalekit credentials are in use. An em" +
+      "pty allowed list clears the saved scopes" +
+      " of that bucket only when the connection" +
+      " is saved. Signing a user in never clear" +
+      "s a bucket: at authorization a bucket st" +
+      "ays unchanged if its allowed list is emp" +
+      "ty or shares no scopes with the saved on" +
+      "es. Read-only.J\004true\340A\003R\031scalekitCredsSc" +
+      "opeLimitedB\022\n\020_optional_scopesB\r\n\013_exten" +
+      "sionsB\033\n\031_token_endpoint_auth_type\"\231\005\n\017O" +
+      "authExtensions\022\326\001\n\005smart\030\001 \001(\0132$.scaleki" +
+      "t.v1.connections.SmartConfigB\224\001\222A\220\0012\215\001SM" +
+      "ART on FHIR (SMART App Launch) configura" +
+      "tion. Set this to issue a SMART-complian" +
+      "t standalone launch authorization reques" +
+      "t to a FHIR server.H\000R\005smart\210\001\001\022\331\002\n\026extr" +
+      "a_authorize_params\030\002 \003(\0132B.scalekit.v1.c" +
+      "onnections.OauthExtensions.ExtraAuthoriz" +
+      "eParamsEntryB\336\001\222A\332\0012\275\001Provider-specific " +
+      "query parameters added to the authorizat" +
+      "ion request. Reserved OAuth/OIDC paramet" +
+      "ers (client_id, redirect_uri, scope, sta" +
+      "te, code_challenge, aud, and similar) ar" +
+      "e rejected.J\030{\"custom_param\":\"value\"}R\024e" +
+      "xtraAuthorizeParams\032G\n\031ExtraAuthorizePar" +
+      "amsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(" +
+      "\tR\005value:\0028\001B\010\n\006_smart\"\257\003\n\013SmartConfig\022\346" +
+      "\001\n\003aud\030\001 \001(\tB\323\001\222A\317\0012\255\001FHIR resource serv" +
+      "er base URL, sent as the required \'aud\' " +
+      "authorization parameter per the SMART Ap" +
+      "p Launch specification. Binds the issued" +
+      " token to the intended FHIR server.J\035\"ht" +
+      "tps://fhir.example.com/r4\"R\003aud\022\266\001\n\006doma" +
+      "in\030\002 \001(\tB\235\001\222A\231\0012\202\001FHIR server domain for" +
+      " the SMART on FHIR connection. Stored al" +
+      "ongside the audience and editable throug" +
+      "h the connection update API.J\022\"fhir.exam" +
+      "ple.com\"R\006domain\"\246\003\n\016OptionalScopes\022v\n\006s" +
+      "copes\030\001 \003(\tB^\222A[2CList of optional scope" +
+      "s that can be requested during authentic" +
+      "ationJ\024[\"scope1\", \"scope2\"]R\006scopes\022\233\002\n\n" +
+      "field_name\030\002 \001(\tB\373\001\222A\367\0012\325\001Name of the fi" +
+      "eld in which scope should be sent in the" +
+      " authentication request. This is require" +
+      "d by some identity providers that expect" +
+      " scopes to be sent in a custom field ins" +
+      "tead of the standard \'scope\' parameter.J" +
+      "\035\"optional_scope or bot_scope\"R\tfieldNam" +
+      "e\"\367\r\n\017GoogleDWDConfig\022\301\007\n\024service_accoun" +
+      "t_json\030\001 \001(\0132\034.google.protobuf.StringVal" +
+      "ueB\360\006\222A\351\0062\273\004Google Cloud service account" +
+      " key, sent as a JSON string: send the wh" +
+      "ole key file stringified, which means th" +
+      "e text of the key file with its quotes a" +
+      "nd line breaks escaped, and not as a JSO" +
+      "N object. An object is rejected with a 4" +
+      "00, and so is a string that is not valid" +
+      " JSON (for example one with a real line " +
+      "break inside it). The key must have `typ" +
+      "e` set to `service_account`, and a `clie" +
+      "nt_email` and a `private_key`. Write-onl" +
+      "y: Scalekit stores it encrypted, and rea" +
+      "ds return a masked value, `********<clie" +
+      "nt_email>`. Sending the masked value bac" +
+      "k keeps the stored key.J\250\002\"{\\\"type\\\":\\\"s" +
+      "ervice_account\\\",\\\"project_id\\\":\\\"my-pro" +
+      "ject\\\",\\\"private_key_id\\\":\\\"0123456789ab" +
+      "cdef\\\",\\\"private_key\\\":\\\"-----BEGIN PRIV" +
+      "ATE KEY-----\\\\nMIIEvQ...\\\\n-----END PRIV" +
+      "ATE KEY-----\\\\n\\\",\\\"client_email\\\":\\\"dwd" +
+      "-sa@my-project.iam.gserviceaccount.com\\\"" +
+      ",\\\"client_id\\\":\\\"123456789012345678901\\\"" +
+      "}\"\340A\004R\022serviceAccountJson\0229\n\006scopes\030\002 \003(" +
+      "\tB!\222A\0362\034OAuth 2.0 scopes to request.R\006sc" +
+      "opes\022\207\001\n\ttoken_uri\030\003 \001(\0132\034.google.protob" +
+      "uf.StringValueBL\222AI2GGoogle token endpoi" +
+      "nt. Defaults to https://oauth2.googleapi" +
+      "s.com/token.R\010tokenUri\022\210\003\n\027scope_selecti" +
+      "on_allowed\030\004 \001(\0132\032.google.protobuf.BoolV" +
+      "alueB\263\002\222A\257\0022\246\002Lets end users choose whic" +
+      "h of this connection\'s scopes to grant w" +
+      "hen they connect an account through the " +
+      "hosted connect widget. Scopes listed in " +
+      "required_scopes are always requested. Wh" +
+      "en this field is present in an update re" +
+      "quest, required_scopes is replaced with " +
+      "the value sent alongside it.J\004trueR\025scop" +
+      "eSelectionAllowed\022\317\001\n\017required_scopes\030\005 " +
+      "\003(\tB\245\001\222A\241\0012kScopes from scopes that end " +
+      "users cannot deselect in the hosted conn" +
+      "ect widget. Must be a subset of scopes.J" +
+      "2[\"https://www.googleapis.com/auth/gmail" +
+      ".readonly\"]R\016requiredScopes\"\364\007\n\022Password" +
+      "LessConfig\022]\n\004type\030\001 \001(\0162).scalekit.v1.c" +
+      "onnections.PasswordlessTypeB\036\222A\0332\021Passwo" +
+      "rdless TypeJ\006\"LINK\"R\004type\022W\n\tfrequency\030\002" +
+      " \001(\0132\034.google.protobuf.UInt32ValueB\026\222A\0232" +
+      "\016Link FrequencyJ\0011H\000R\tfrequency\210\001\001\022a\n\010va" +
+      "lidity\030\003 \001(\0132\034.google.protobuf.UInt32Val" +
+      "ueB\"\222A\0372\030Link Validity in SecondsJ\003600H\001" +
+      "R\010validity\210\001\001\022\206\001\n\033enforce_same_browser_o" +
+      "rigin\030\004 \001(\0132\032.google.protobuf.BoolValueB" +
+      "&\222A#2\033Enforce Same Browser OriginJ\004trueH" +
+      "\002R\030enforceSameBrowserOrigin\210\001\001\022t\n\025code_c" +
+      "hallenge_length\030\005 \001(\0132\034.google.protobuf." +
+      "UInt32ValueB\035\222A\0322\025Code Challenge LengthJ" +
+      "\0016H\003R\023codeChallengeLength\210\001\001\022\204\001\n\023code_ch" +
+      "allenge_type\030\006 \001(\0162*.scalekit.v1.connect" +
+      "ions.CodeChallengeTypeB#\222A 2\023Code Challe" +
+      "nge TypeJ\t\"NUMERIC\"H\004R\021codeChallengeType" +
+      "\210\001\001\022\235\001\n-regenerate_passwordless_credenti" +
+      "als_on_resend\030\007 \001(\0132\032.google.protobuf.Bo" +
+      "olValueB\032\222A\0272\017Regenerate the J\004trueH\005R)r" +
+      "egeneratePasswordlessCredentialsOnResend" +
+      "\210\001\001B\014\n\n_frequencyB\013\n\t_validityB\036\n\034_enfor" +
+      "ce_same_browser_originB\030\n\026_code_challeng" +
+      "e_lengthB\026\n\024_code_challenge_typeB0\n._reg" +
+      "enerate_passwordless_credentials_on_rese" +
+      "nd\"P\n\020StaticAuthConfig\022<\n\rstatic_config\030" +
+      "\001 \001(\0132\027.google.protobuf.StructR\014staticCo" +
+      "nfig\"\304\"\n\024WebAuthConfiguration\022@\n\002rp\030\001 \001(" +
+      "\01320.scalekit.v1.connections.WebAuthConfi" +
+      "guration.RpR\002rp\022[\n\013attestation\030\002 \001(\01329.s" +
+      "calekit.v1.connections.WebAuthConfigurat" +
+      "ion.AttestationR\013attestation\022d\n\016authenti" +
+      "cators\030\003 \001(\0132<.scalekit.v1.connections.W" +
+      "ebAuthConfiguration.AuthenticatorsR\016auth" +
+      "enticators\022}\n\027authenticator_selection\030\004 " +
+      "\001(\0132D.scalekit.v1.connections.WebAuthCon" +
+      "figuration.AuthenticatorSelectionR\026authe" +
+      "nticatorSelection\022O\n\007timeout\030\005 \001(\01325.sca" +
+      "lekit.v1.connections.WebAuthConfiguratio" +
+      "n.TimeoutR\007timeout\022d\n\030enable_auto_regist" +
+      "ration\030\006 \001(\010B*\222A\'2%Enable auto registrat" +
+      "ion for WebAuthnR\026enableAutoRegistration" +
+      "\022X\n\023show_passkey_button\030\007 \001(\010B(\222A%2#Show" +
+      " passkey button on login screenR\021showPas" +
+      "skeyButton\022g\n\030enable_conditional_login\030\010" +
+      " \001(\010B-\222A*2(Allow autofill of passkeys in" +
+      " login pageR\026enableConditionalLogin\032H\n\002R" +
+      "p\022\034\n\003ids\030\001 \003(\tB\n\272H\007\222\001\004\010\001\020\nR\003ids\022$\n\007origi" +
+      "ns\030\002 \003(\tB\n\272H\007\222\001\004\010\001\020\nR\007origins\032\301\001\n\013Attest" +
+      "ation\022p\n\025conveyance_preference\030\001 \001(\0132\034.g" +
+      "oogle.protobuf.StringValueB\035\272H\032r\030R\004noneR" +
+      "\010indirectR\006directR\024conveyancePreference\022" +
+      "@\n\027enterprise_approved_ids\030\002 \003(\tB\010\272H\005\222\001\002" +
+      "\0202R\025enterpriseApprovedIds\032\360\023\n\016Authentica" +
+      "tors\022\333\002\n\016validate_entry\030\001 \001(\0132\032.google.p" +
+      "rotobuf.BoolValueB\227\002\222A\223\002\032\032.google.protob" +
+      "uf.BoolValue2\364\001requires that the provide" +
+      "d metadata has an entry for the given au" +
+      "thenticator to be considered valid. By d" +
+      "efault an AAGUID which has a zero value " +
+      "should fail validation if validate_entry" +
+      "_permit_zero_aaguid is not provided with" +
+      " the value of true.R\rvalidateEntry\022\217\002\n!v" +
+      "alidate_entry_permit_zero_aaguid\030\002 \001(\0132\032" +
+      ".google.protobuf.BoolValueB\250\001\222A\244\0012\241\001is a" +
+      "n option that permits a zero\'d AAGUID fr" +
+      "om an attestation statement to automatic" +
+      "ally pass metadata validations. Generall" +
+      "y helpful to use with validate_entry.R\035v" +
+      "alidateEntryPermitZeroAaguid\022\306\001\n\020validat" +
+      "e_anchors\030\003 \001(\0132\032.google.protobuf.BoolVa" +
+      "lueB\177\222A|2zwhen set to true enables the v" +
+      "alidation of the attestation statement a" +
+      "gainst the trust anchor from the metadat" +
+      "a statement.R\017validateAnchors\022\276\001\n\017valida" +
+      "te_status\030\004 \001(\0132\032.google.protobuf.BoolVa" +
+      "lueBy\222Av2twhen set to true enables the v" +
+      "alidation of the attestation statements " +
+      "AAGUID against the desired and undesired" +
+      " listsR\016validateStatus\022\341\001\n\031validate_atte" +
+      "station_type\030\005 \001(\0132\032.google.protobuf.Boo" +
+      "lValueB\210\001\222A\204\0012\201\001when set to true enables" +
+      " the validation of the attestation state" +
+      "ments type against the known types the a" +
+      "uthenticator can produce.R\027validateAttes" +
+      "tationType\022\273\004\n\034desired_authenticator_sta" +
+      "tus\030\006 \003(\tB\370\003\222A\235\0012\226\001provides the list of " +
+      "statuses which are considered undesirabl" +
+      "e for status report validation purposes." +
+      " Should be used with validate_status set" +
+      " to true.:\002[]\272H\323\002\222\001\317\002\020\n\"\312\002r\307\002R\022NOT_FIDO_" +
+      "CERTIFIEDR\016FIDO_CERTIFIEDR\030USER_VERIFICA" +
+      "TION_BYPASSR\032ATTESTATION_KEY_COMPROMISER" +
+      "\032USER_KEY_REMOTE_COMPROMISER\034USER_KEY_PH" +
+      "YSICAL_COMPROMISER\020UPDATE_AVAILABLER\007REV" +
+      "OKEDR\030SELF_ASSERTION_SUBMITTEDR\021FIDO_CER" +
+      "TIFIED_L1R\025FIDO_CERTIFIED_L1plusR\021FIDO_C" +
+      "ERTIFIED_L2R\025FIDO_CERTIFIED_L2plusR\021FIDO" +
+      "_CERTIFIED_L3R\025FIDO_CERTIFIED_L3plusR\032de" +
+      "siredAuthenticatorStatus\022\301\005\n\036undesired_a" +
+      "uthenticator_status\030\007 \003(\tB\372\004\222A\237\0022\226\001provi" +
+      "des the list of statuses which are consi" +
+      "dered undesirable for status report vali" +
+      "dation purposes. Should be used with val" +
+      "idate_status set to true.:\203\001[\'ATTESTATIO" +
+      "N_KEY_COMPROMISE\', \'USER_VERIFICATION_BY" +
+      "PASS\', \'USER_KEY_REMOTE_COMPROMISE\', \'US" +
+      "ER_KEY_PHYSICAL_COMPROMISE\', \'REVOKED\']\272" +
+      "H\323\002\222\001\317\002\020\n\"\312\002r\307\002R\022NOT_FIDO_CERTIFIEDR\016FID" +
+      "O_CERTIFIEDR\030USER_VERIFICATION_BYPASSR\032A" +
+      "TTESTATION_KEY_COMPROMISER\032USER_KEY_REMO" +
+      "TE_COMPROMISER\034USER_KEY_PHYSICAL_COMPROM" +
+      "ISER\020UPDATE_AVAILABLER\007REVOKEDR\030SELF_ASS" +
+      "ERTION_SUBMITTEDR\021FIDO_CERTIFIED_L1R\025FID" +
+      "O_CERTIFIED_L1plusR\021FIDO_CERTIFIED_L2R\025F" +
+      "IDO_CERTIFIED_L2plusR\021FIDO_CERTIFIED_L3R" +
+      "\025FIDO_CERTIFIED_L3plusR\034undesiredAuthent" +
+      "icatorStatus\032\206\002\n\026AuthenticatorSelection\022" +
+      "r\n\021user_verification\030\001 \001(\0132\034.google.prot" +
+      "obuf.StringValueB\'\272H$r\"R\010requiredR\tprefe" +
+      "rredR\013discouragedR\020userVerification\022x\n\030a" +
+      "uthenticator_attachment\030\002 \001(\0132\034.google.p" +
+      "rotobuf.StringValueB\037\272H\034r\032R\010platformR\016cr" +
+      "oss-platformR\027authenticatorAttachment\032\243\004" +
+      "\n\007Timeout\022x\n\014registration\030\001 \001(\0132\031.google" +
+      ".protobuf.DurationB9\222A\'2\035Registration ti" +
+      "meout duration:\006\"300s\"\272H\014\252\001\t\"\003\010\210\0162\002\010xR\014r" +
+      "egistration\022\245\001\n\020registration_uvd\030\002 \001(\0132\031" +
+      ".google.protobuf.DurationB_\222AM2CRegistra" +
+      "tion timeout duration when user verifica" +
+      "tion is discouraged:\006\"300s\"\272H\014\252\001\t\"\003\010\210\0162\002" +
+      "\010xR\017registrationUvd\022c\n\005login\030\003 \001(\0132\031.goo" +
+      "gle.protobuf.DurationB2\222A 2\026Login timeou" +
+      "t duration:\006\"300s\"\272H\014\252\001\t\"\003\010\210\0162\002\010xR\005login" +
+      "\022\220\001\n\tlogin_uvd\030\004 \001(\0132\031.google.protobuf.D" +
+      "urationBX\222AF2<Login timeout duration whe" +
+      "n user verification is discouraged:\006\"300" +
+      "s\"\272H\014\252\001\t\"\003\010\210\0162\002\010xR\010loginUvd\"\367\025\n\033SAMLConn" +
+      "ectionConfigRequest\022\212\001\n\020idp_metadata_url" +
+      "\030\001 \001(\0132\034.google.protobuf.StringValueBB\222A" +
+      "?2\020IDP Metadata URLJ+\"https://youridp.co" +
+      "m/service/saml/metadata\"R\016idpMetadataUrl" +
+      "\022x\n\ridp_entity_id\030\002 \001(\0132\034.google.protobu" +
+      "f.StringValueB6\222A32\rIDP Entity IDJ\"\"http" +
+      "s://youridp.com/service/saml\"R\013idpEntity" +
+      "Id\022v\n\013idp_sso_url\030\003 \001(\0132\034.google.protobu" +
+      "f.StringValueB8\222A52\013IDP SSO URLJ&\"https:" +
+      "//youridp.com/service/saml/sso\"R\tidpSsoU" +
+      "rl\022[\n\017idp_certificate\030\004 \001(\0132\034.google.pro" +
+      "tobuf.StringValueB\024\222A\0212\017IDP CertificateR" +
+      "\016idpCertificate\022v\n\013idp_slo_url\030\005 \001(\0132\034.g" +
+      "oogle.protobuf.StringValueB8\222A52\013IDP SLO" +
+      " URLJ&\"https://youridp.com/service/saml/" +
+      "slo\"R\tidpSloUrl\022l\n\017ui_button_title\030\006 \001(\013" +
+      "2\034.google.protobuf.StringValueB&\222A#2\017UI " +
+      "Button TitleJ\020\"Login with SSO\"R\ruiButton" +
+      "Title\022t\n\022idp_name_id_format\030\007 \001(\0162%.scal" +
+      "ekit.v1.connections.NameIdFormatB \222A\0352\022I" +
+      "DP Name ID FormatJ\007\"EMAIL\"R\017idpNameIdFor" +
+      "mat\022\211\001\n\027idp_sso_request_binding\030\010 \001(\0162\'." +
+      "scalekit.v1.connections.RequestBindingB)" +
+      "\222A&2\027IDP SSO Request BindingJ\013\"HTTP_POST" +
+      "\"R\024idpSsoRequestBinding\022\215\001\n\027idp_slo_requ" +
+      "est_binding\030\t \001(\0162\'.scalekit.v1.connecti" +
+      "ons.RequestBindingB-\222A*2\027IDP SLO Request" +
+      " BindingJ\017\"HTTP_REDIRECT\"R\024idpSloRequest" +
+      "Binding\022\223\001\n\023saml_signing_option\030\n \001(\0162+." +
+      "scalekit.v1.connections.SAMLSigningOptio" +
+      "nsB6\222A32\023SAML Signing OptionJ\034\"SAML_ONLY" +
+      "_RESPONSE_SIGNING\"R\021samlSigningOption\022S\n" +
+      "\013force_authn\030\016 \001(\0132\032.google.protobuf.Boo" +
+      "lValueB\026\222A\0232\013Force AuthnJ\004trueR\nforceAut" +
+      "hn\022\226\001\n\024default_redirect_uri\030\017 \001(\0132\034.goog" +
+      "le.protobuf.StringValueBF\222AC2\024Default Re" +
+      "direct URIJ+\"https://yourapp.com/service" +
+      "/saml/redirect\"R\022defaultRedirectUri\022k\n\023a" +
+      "ssertion_encrypted\030\020 \001(\0132\032.google.protob" +
+      "uf.BoolValueB\036\222A\0332\023Assertion EncryptedJ\004" +
+      "trueR\022assertionEncrypted\022j\n\023want_request" +
+      "_signed\030\021 \001(\0132\032.google.protobuf.BoolValu" +
+      "eB\036\222A\0332\023Want Request SignedJ\004trueR\021wantR" +
+      "equestSigned\022q\n\016certificate_id\030\022 \001(\0132\034.g" +
+      "oogle.protobuf.StringValueB,\222A)2\016Certifi" +
+      "cate IDJ\027\"cer_35585423166144613\"R\rcertif" +
+      "icateId\022b\n\020idp_slo_required\030\023 \001(\0132\032.goog" +
+      "le.protobuf.BoolValueB\034\222A\0312\021Enable IDP l" +
+      "ogoutJ\004trueR\016idpSloRequired\022\220\001\n\014sp_entit" +
+      "y_id\030\024 \001(\0132\034.google.protobuf.StringValue" +
+      "BP\222AM2\032Service Provider Entity IDJ/\"http" +
+      "s://env.scalekit.com/sso/v1/saml/conn_12" +
+      "3\"R\nspEntityId\022\237\001\n\020sp_assertion_url\030\025 \001(" +
+      "\0132\034.google.protobuf.StringValueBW\222AT2\030Se" +
+      "rvice Provider SSO URLJ8\"https://env.sca" +
+      "lekit.com/sso/v1/saml/conn_123/callback\"" +
+      "R\016spAssertionUrl\022\216\001\n\nsp_slo_url\030\026 \001(\0132\034." +
+      "google.protobuf.StringValueBR\222AO2\030Servic" +
+      "e Provider SLO URLJ3\"https://env.scaleki" +
+      "t.com/sso/v1/saml/conn_123/slo\"R\010spSloUr" +
+      "l\022\306\001\n\032sync_user_profile_on_login\030\027 \001(\0132\032" +
+      ".google.protobuf.BoolValueBn\222Ak2cIndicat" +
+      "es whether user profiles should be synch" +
+      "ronized with the identity provider upon " +
+      "each log-in.J\004trueR\026syncUserProfileOnLog" +
+      "in\022\272\001\n!jit_provisioning_with_sso_enabled" +
+      "\030\030 \001(\0132\032.google.protobuf.BoolValueBT\222AQ2" +
+      "IIndicates if Just In Time user provisio" +
+      "ning is enabled for the connectionJ\004true" +
+      "R\035jitProvisioningWithSsoEnabledJ\004\010\013\020\014\"\377\026" +
+      "\n\034SAMLConnectionConfigResponse\022W\n\014sp_ent" +
+      "ity_id\030\001 \001(\tB5\222A22\014SP Entity IDJ\"\"https:" +
+      "//yourapp.com/service/saml\"R\nspEntityId\022" +
+      "m\n\020sp_assertion_url\030\002 \001(\tBC\222A@2\020SP Asser" +
+      "tion URLJ,\"https://youridp.com/service/s" +
+      "aml/assertion\"R\016spAssertionUrl\022i\n\017sp_met" +
+      "adata_url\030\003 \001(\tBA\222A>2\017SP Metadata URLJ+\"" +
+      "https://youridp.com/service/saml/metadat" +
+      "a\"R\rspMetadataUrl\022\212\001\n\020idp_metadata_url\030\004" +
+      " \001(\0132\034.google.protobuf.StringValueBB\222A?2" +
+      "\020IDP Metadata URLJ+\"https://youridp.com/" +
+      "service/saml/metadata\"R\016idpMetadataUrl\022x" +
+      "\n\ridp_entity_id\030\005 \001(\0132\034.google.protobuf." +
+      "StringValueB6\222A32\rIDP Entity IDJ\"\"https:" +
+      "//youridp.com/service/saml\"R\013idpEntityId" +
+      "\022v\n\013idp_sso_url\030\006 \001(\0132\034.google.protobuf." +
+      "StringValueB8\222A52\013IDP SSO URLJ&\"https://" +
+      "youridp.com/service/saml/sso\"R\tidpSsoUrl" +
+      "\022i\n\020idp_certificates\030\007 \003(\0132\'.scalekit.v1" +
+      ".connections.IDPCertificateB\025\222A\0222\020IDP Ce" +
+      "rtificatesR\017idpCertificates\022v\n\013idp_slo_u" +
+      "rl\030\010 \001(\0132\034.google.protobuf.StringValueB8" +
+      "\222A52\013IDP SLO URLJ&\"https://youridp.com/s" +
+      "ervice/saml/slo\"R\tidpSloUrl\022l\n\017ui_button" +
+      "_title\030\t \001(\0132\034.google.protobuf.StringVal" +
+      "ueB&\222A#2\017UI Button TitleJ\020\"Login with SS" +
+      "O\"R\ruiButtonTitle\022t\n\022idp_name_id_format\030" +
+      "\n \001(\0162%.scalekit.v1.connections.NameIdFo" +
+      "rmatB \222A\0352\022IDP Name ID FormatJ\007\"EMAIL\"R\017" +
+      "idpNameIdFormat\022\211\001\n\027idp_sso_request_bind" +
+      "ing\030\013 \001(\0162\'.scalekit.v1.connections.Requ" +
+      "estBindingB)\222A&2\027IDP SSO Request Binding" +
+      "J\013\"HTTP_POST\"R\024idpSsoRequestBinding\022\211\001\n\027" +
+      "idp_slo_request_binding\030\014 \001(\0162\'.scalekit" +
       ".v1.connections.RequestBindingB)\222A&2\027IDP" +
-      " SSO Request BindingJ\013\"HTTP_POST\"R\024idpSs" +
-      "oRequestBinding\022\215\001\n\027idp_slo_request_bind" +
-      "ing\030\t \001(\0162\'.scalekit.v1.connections.Requ" +
-      "estBindingB-\222A*2\027IDP SLO Request Binding" +
-      "J\017\"HTTP_REDIRECT\"R\024idpSloRequestBinding\022" +
-      "\223\001\n\023saml_signing_option\030\n \001(\0162+.scalekit" +
-      ".v1.connections.SAMLSigningOptionsB6\222A32" +
-      "\023SAML Signing OptionJ\034\"SAML_ONLY_RESPONS" +
-      "E_SIGNING\"R\021samlSigningOption\022S\n\013force_a" +
-      "uthn\030\016 \001(\0132\032.google.protobuf.BoolValueB\026" +
-      "\222A\0232\013Force AuthnJ\004trueR\nforceAuthn\022\226\001\n\024d" +
-      "efault_redirect_uri\030\017 \001(\0132\034.google.proto" +
-      "buf.StringValueBF\222AC2\024Default Redirect U" +
-      "RIJ+\"https://yourapp.com/service/saml/re" +
-      "direct\"R\022defaultRedirectUri\022k\n\023assertion" +
-      "_encrypted\030\020 \001(\0132\032.google.protobuf.BoolV" +
-      "alueB\036\222A\0332\023Assertion EncryptedJ\004trueR\022as" +
-      "sertionEncrypted\022j\n\023want_request_signed\030" +
-      "\021 \001(\0132\032.google.protobuf.BoolValueB\036\222A\0332\023" +
-      "Want Request SignedJ\004trueR\021wantRequestSi" +
-      "gned\022q\n\016certificate_id\030\022 \001(\0132\034.google.pr" +
-      "otobuf.StringValueB,\222A)2\016Certificate IDJ" +
-      "\027\"cer_35585423166144613\"R\rcertificateId\022" +
-      "b\n\020idp_slo_required\030\023 \001(\0132\032.google.proto" +
-      "buf.BoolValueB\034\222A\0312\021Enable IDP logoutJ\004t" +
-      "rueR\016idpSloRequired\022\220\001\n\014sp_entity_id\030\024 \001" +
-      "(\0132\034.google.protobuf.StringValueBP\222AM2\032S" +
-      "ervice Provider Entity IDJ/\"https://env." +
-      "scalekit.com/sso/v1/saml/conn_123\"R\nspEn" +
-      "tityId\022\237\001\n\020sp_assertion_url\030\025 \001(\0132\034.goog" +
-      "le.protobuf.StringValueBW\222AT2\030Service Pr" +
-      "ovider SSO URLJ8\"https://env.scalekit.co" +
-      "m/sso/v1/saml/conn_123/callback\"R\016spAsse" +
-      "rtionUrl\022\216\001\n\nsp_slo_url\030\026 \001(\0132\034.google.p" +
-      "rotobuf.StringValueBR\222AO2\030Service Provid" +
-      "er SLO URLJ3\"https://env.scalekit.com/ss" +
-      "o/v1/saml/conn_123/slo\"R\010spSloUrl\022\306\001\n\032sy" +
-      "nc_user_profile_on_login\030\027 \001(\0132\032.google." +
+      " SLO Request BindingJ\013\"HTTP_POST\"R\024idpSl" +
+      "oRequestBinding\022\223\001\n\023saml_signing_option\030" +
+      "\r \001(\0162+.scalekit.v1.connections.SAMLSign" +
+      "ingOptionsB6\222A32\023SAML Signing OptionJ\034\"S" +
+      "AML_ONLY_RESPONSE_SIGNING\"R\021samlSigningO" +
+      "ption\022{\n\031allow_idp_initiated_login\030\016 \001(\013" +
+      "2\032.google.protobuf.BoolValueB$\222A!2\031Allow" +
+      " IDP Initiated LoginJ\004trueR\026allowIdpInit" +
+      "iatedLogin\022S\n\013force_authn\030\017 \001(\0132\032.google" +
+      ".protobuf.BoolValueB\026\222A\0232\013Force AuthnJ\004t" +
+      "rueR\nforceAuthn\022\226\001\n\024default_redirect_uri" +
+      "\030\020 \001(\0132\034.google.protobuf.StringValueBF\222A" +
+      "C2\024Default Redirect URIJ+\"https://yourap" +
+      "p.com/service/saml/redirect\"R\022defaultRed" +
+      "irectUri\022k\n\023assertion_encrypted\030\021 \001(\0132\032." +
+      "google.protobuf.BoolValueB\036\222A\0332\023Assertio" +
+      "n EncryptedJ\004trueR\022assertionEncrypted\022j\n",
+      "\023want_request_signed\030\022 \001(\0132\032.google.prot" +
+      "obuf.BoolValueB\036\222A\0332\023Want Request Signed" +
+      "J\004trueR\021wantRequestSigned\022q\n\016certificate" +
+      "_id\030\023 \001(\0132\034.google.protobuf.StringValueB" +
+      ",\222A)2\016Certificate IDJ\027\"cer_3558542316614" +
+      "4613\"R\rcertificateId\022b\n\020idp_slo_required" +
+      "\030\024 \001(\0132\032.google.protobuf.BoolValueB\034\222A\0312" +
+      "\021Enable IDP logoutJ\004trueR\016idpSloRequired" +
+      "\022\226\001\n\nsp_slo_url\030\025 \001(\0132\034.google.protobuf." +
+      "StringValueBZ\222AT2\030Service Provider SLO u" +
+      "rlJ8\"https://yourapp.com/sso/v1/saml/con" +
+      "n_1234/slo/callback\"\340A\003R\010spSloUrl\022\306\001\n\032sy" +
+      "nc_user_profile_on_login\030\026 \001(\0132\032.google." +
       "protobuf.BoolValueBn\222Ak2cIndicates wheth" +
       "er user profiles should be synchronized " +
       "with the identity provider upon each log" +
       "-in.J\004trueR\026syncUserProfileOnLogin\022\272\001\n!j" +
-      "it_provisioning_with_sso_enabled\030\030 \001(\0132\032" +
+      "it_provisioning_with_sso_enabled\030\027 \001(\0132\032" +
       ".google.protobuf.BoolValueBT\222AQ2IIndicat" +
       "es if Just In Time user provisioning is " +
       "enabled for the connectionJ\004trueR\035jitPro" +
-      "visioningWithSsoEnabledJ\004\010\013\020\014\"\377\026\n\034SAMLCo" +
-      "nnectionConfigResponse\022W\n\014sp_entity_id\030\001" +
-      " \001(\tB5\222A22\014SP Entity IDJ\"\"https://yourap" +
-      "p.com/service/saml\"R\nspEntityId\022m\n\020sp_as" +
-      "sertion_url\030\002 \001(\tBC\222A@2\020SP Assertion URL" +
-      "J,\"https://youridp.com/service/saml/asse" +
-      "rtion\"R\016spAssertionUrl\022i\n\017sp_metadata_ur" +
-      "l\030\003 \001(\tBA\222A>2\017SP Metadata URLJ+\"https://" +
-      "youridp.com/service/saml/metadata\"R\rspMe" +
-      "tadataUrl\022\212\001\n\020idp_metadata_url\030\004 \001(\0132\034.g" +
-      "oogle.protobuf.StringValueBB\222A?2\020IDP Met" +
-      "adata URLJ+\"https://youridp.com/service/" +
-      "saml/metadata\"R\016idpMetadataUrl\022x\n\ridp_en" +
-      "tity_id\030\005 \001(\0132\034.google.protobuf.StringVa" +
-      "lueB6\222A32\rIDP Entity IDJ\"\"https://yourid" +
-      "p.com/service/saml\"R\013idpEntityId\022v\n\013idp_" +
-      "sso_url\030\006 \001(\0132\034.google.protobuf.StringVa" +
-      "lueB8\222A52\013IDP SSO URLJ&\"https://youridp." +
-      "com/service/saml/sso\"R\tidpSsoUrl\022i\n\020idp_" +
-      "certificates\030\007 \003(\0132\'.scalekit.v1.connect" +
-      "ions.IDPCertificateB\025\222A\0222\020IDP Certificat" +
-      "esR\017idpCertificates\022v\n\013idp_slo_url\030\010 \001(\013" +
-      "2\034.google.protobuf.StringValueB8\222A52\013IDP" +
-      " SLO URLJ&\"https://youridp.com/service/s" +
-      "aml/slo\"R\tidpSloUrl\022l\n\017ui_button_title\030\t" +
-      " \001(\0132\034.google.protobuf.StringValueB&\222A#2" +
-      "\017UI Button TitleJ\020\"Login with SSO\"R\ruiBu" +
-      "ttonTitle\022t\n\022idp_name_id_format\030\n \001(\0162%." +
-      "scalekit.v1.connections.NameIdFormatB \222A" +
-      "\0352\022IDP Name ID FormatJ\007\"EMAIL\"R\017idpNameI" +
-      "dFormat\022\211\001\n\027idp_sso_request_binding\030\013 \001(" +
-      "\0162\'.scalekit.v1.connections.RequestBindi" +
-      "ngB)\222A&2\027IDP SSO Request BindingJ\013\"HTTP_" +
-      "POST\"R\024idpSsoRequestBinding\022\211\001\n\027idp_slo_" +
-      "request_binding\030\014 \001(\0162\'.scalekit.v1.conn" +
-      "ections.RequestBindingB)\222A&2\027IDP SLO Req" +
-      "uest BindingJ\013\"HTTP_POST\"R\024idpSloRequest" +
-      "Binding\022\223\001\n\023saml_signing_option\030\r \001(\0162+." +
-      "scalekit.v1.connections.SAMLSigningOptio" +
-      "nsB6\222A32\023SAML Signing OptionJ\034\"SAML_ONLY" +
-      "_RESPONSE_SIGNING\"R\021samlSigningOption\022{\n" +
-      "\031allow_idp_initiated_login\030\016 \001(\0132\032.googl" +
-      "e.protobuf.BoolValueB$\222A!2\031Allow IDP Ini" +
-      "tiated LoginJ\004trueR\026allowIdpInitiatedLog" +
-      "in\022S\n\013force_authn\030\017 \001(\0132\032.google.protobu" +
-      "f.BoolValueB\026\222A\0232\013Force AuthnJ\004trueR\nfor" +
-      "ceAuthn\022\226\001\n\024default_redirect_uri\030\020 \001(\0132\034" +
-      ".google.protobuf.StringValueBF\222AC2\024Defau" +
-      "lt Redirect URIJ+\"https://yourapp.com/se" +
-      "rvice/saml/redirect\"R\022defaultRedirectUri" +
-      "\022k\n\023assertion_encrypted\030\021 \001(\0132\032.google.p" +
-      "rotobuf.BoolValueB\036\222A\0332\023Assertion Encryp" +
-      "tedJ\004trueR\022assertionEncrypted\022j\n\023want_re" +
-      "quest_signed\030\022 \001(\0132\032.google.protobuf.Boo" +
-      "lValueB\036\222A\0332\023Want Request SignedJ\004trueR\021" +
-      "wantRequestSigned\022q\n\016certificate_id\030\023 \001(" +
-      "\0132\034.google.protobuf.StringValueB,\222A)2\016Ce" +
-      "rtificate IDJ\027\"cer_35585423166144613\"R\rc" +
-      "ertificateId\022b\n\020idp_slo_required\030\024 \001(\0132\032" +
-      ".google.protobuf.BoolValueB\034\222A\0312\021Enable " +
-      "IDP logoutJ\004trueR\016idpSloRequired\022\226\001\n\nsp_" +
-      "slo_url\030\025 \001(\0132\034.google.protobuf.StringVa" +
-      "lueBZ\222AT2\030Service Provider SLO urlJ8\"htt" +
-      "ps://yourapp.com/sso/v1/saml/conn_1234/s" +
-      "lo/callback\"\340A\003R\010spSloUrl\022\306\001\n\032sync_user_" +
-      "profile_on_login\030\026 \001(\0132\032.google.protobuf" +
-      ".BoolValueBn\222Ak2cIndicates whether user " +
-      "profiles should be synchronized with the" +
-      " identity provider upon each log-in.J\004tr" +
-      "ueR\026syncUserProfileOnLogin\022\272\001\n!jit_provi" +
-      "sioning_with_sso_enabled\030\027 \001(\0132\032.google." +
-      "protobuf.BoolValueBT\222AQ2IIndicates if Ju" +
-      "st In Time user provisioning is enabled " +
-      "for the connectionJ\004trueR\035jitProvisionin" +
-      "gWithSsoEnabled\"\277\003\n\016IDPCertificate\0226\n\013ce" +
-      "rtificate\030\001 \001(\tB\024\222A\0212\017IDP CertificateR\013c" +
-      "ertificate\022s\n\013create_time\030\002 \001(\0132\032.google" +
-      ".protobuf.TimestampB6\222A32\031Certificate Cr" +
-      "eation TimeJ\026\"2021-09-01T00:00:00Z\"R\ncre" +
-      "ateTime\022q\n\013expiry_time\030\003 \001(\0132\032.google.pr" +
-      "otobuf.TimestampB4\222A12\027Certificate Expir" +
-      "y TimeJ\026\"2021-09-01T00:00:00Z\"R\nexpiryTi" +
-      "me\0228\n\002id\030\004 \001(\tB(\222A%2\016Certificate IDJ\023\"ce" +
-      "rt_123123123123\"R\002id\022S\n\006issuer\030\005 \001(\tB;\222A" +
-      "82\022Certificate IssuerJ\"\"https://youridp." +
-      "com/service/saml\"R\006issuer\"b\n\026GetOIDCMeta" +
-      "dataRequest\022H\n\010metadata\030\001 \001(\0132,.scalekit" +
-      ".v1.connections.OIDCMetadataRequestR\010met" +
-      "adata\"9\n\023OIDCMetadataRequest\022\"\n\006issuer\030\001" +
-      " \001(\tB\n\272H\007r\005\020\001\030\310\001R\006issuer\"\327\001\n\027GetOIDCMeta" +
-      "dataResponse\022\026\n\006issuer\030\001 \001(\tR\006issuer\0225\n\026" +
-      "authorization_endpoint\030\002 \001(\tR\025authorizat" +
-      "ionEndpoint\022%\n\016token_endpoint\030\003 \001(\tR\rtok" +
-      "enEndpoint\022+\n\021userinfo_endpoint\030\004 \001(\tR\020u" +
-      "serinfoEndpoint\022\031\n\010jwks_uri\030\005 \001(\tR\007jwksU" +
-      "ri\"b\n\026GetSAMLMetadataRequest\022H\n\010metadata" +
-      "\030\001 \001(\0132,.scalekit.v1.connections.SAMLMet" +
-      "adataRequestR\010metadata\"D\n\023SAMLMetadataRe" +
-      "quest\022-\n\014metadata_url\030\001 \001(\tB\n\272H\007r\005\020\001\030\310\001R" +
-      "\013metadataUrl\"\264\002\n\027GetSAMLMetadataResponse" +
-      "\022\"\n\ridp_entity_id\030\001 \001(\tR\013idpEntityId\022\036\n\013" +
-      "idp_sso_url\030\002 \001(\tR\tidpSsoUrl\022\036\n\013idp_slo_" +
-      "url\030\003 \001(\tR\tidpSloUrl\022)\n\020idp_certificates" +
-      "\030\004 \003(\tR\017idpCertificates\022+\n\022idp_name_id_f" +
-      "ormat\030\005 \001(\tR\017idpNameIdFormat\022\'\n\017request_",
-      "binding\030\006 \001(\tR\016requestBinding\0224\n\026want_as" +
-      "sertions_signed\030\007 \001(\010R\024wantAssertionsSig" +
-      "ned\"u\n GetSAMLCertificateDetailsRequest\022" +
-      "Q\n\013certificate\030\001 \001(\0132/.scalekit.v1.conne" +
-      "ctions.SAMLCertificateRequestR\013certifica" +
-      "te\"5\n\026SAMLCertificateRequest\022\033\n\004text\030\001 \001" +
-      "(\tB\007\272H\004r\002\020\001R\004text\"\245\001\n!GetSAMLCertificate" +
-      "DetailsResponse\022\022\n\004text\030\001 \001(\tR\004text\022\033\n\tn" +
-      "ot_after\030\002 \001(\003R\010notAfter\022\035\n\nnot_before\030\003" +
-      " \001(\003R\tnotBefore\022\030\n\007subject\030\004 \001(\tR\007subjec" +
-      "t\022\026\n\006issuer\030\005 \001(\tR\006issuer\"\206\001\n\036GetConnect" +
-      "ionTestResultRequest\022,\n\rconnection_id\030\001 " +
-      "\001(\tB\007\272H\004r\002\020\001R\014connectionId\0226\n\017test_reque" +
-      "st_id\030\002 \001(\tB\016\272H\013r\t\020\001:\005test_R\rtestRequest" +
-      "Id\"\275\002\n\037GetConnectionTestResultResponse\022A" +
-      "\n\006status\030\001 \001(\0162).scalekit.v1.connections" +
-      ".TestResultStatusR\006status\022 \n\tuser_info\030\002" +
-      " \001(\tH\000R\010userInfo\210\001\001\022\031\n\005error\030\003 \001(\tH\001R\005er" +
-      "ror\210\001\001\0220\n\021error_description\030\004 \001(\tH\002R\020err" +
-      "orDescription\210\001\001\022(\n\rerror_details\030\005 \001(\tH" +
-      "\003R\014errorDetails\210\001\001B\014\n\n_user_infoB\010\n\006_err" +
-      "orB\024\n\022_error_descriptionB\020\n\016_error_detai" +
-      "ls\"\032\n\030PasswordConnectionConfig\"9\n\005Flags\022" +
-      "\031\n\010is_login\030\001 \001(\010R\007isLogin\022\025\n\006is_app\030\002 \001" +
-      "(\010R\005isApp\"\321\004\n\031ListAppConnectionsRequest\022" +
-      "\200\001\n\tpage_size\030\001 \001(\rBc\222AY2SMaximum number" +
-      " of organizations to return per page. Va" +
-      "lue must be between 1 and 30.J\00230\272H\004*\002\030\036" +
-      "R\010pageSize\022\245\001\n\npage_token\030\002 \001(\tB\205\001\222A\201\0012a" +
-      "Token from a previous response for pagin" +
-      "ation. Provide this to retrieve the next" +
-      " page of results.J\034eyJwYWdlIjoyLCJsaW1pd" +
-      "CI6MzB9R\tpageToken\022U\n\010provider\030\003 \001(\tB4\222A" +
-      "(2\036Filter connections by providerJ\006\"OKTA" +
-      "\"\272H\006r\004\020\001\0302H\000R\010provider\210\001\001\022\232\001\n\005query\030\004 \001(" +
-      "\tB\177\222As2hFree-text search that matches co" +
-      "nnections by connection name (key ID) or" +
-      " provider. Minimum 3 characters.J\007\"slack" +
-      "\"\272H\006r\004\020\003\030dH\001R\005query\210\001\001B\013\n\t_providerB\010\n\006_" +
-      "query\"\352\003\n\032ListAppConnectionsResponse\022\201\001\n" +
-      "\013connections\030\001 \003(\0132\'.scalekit.v1.connect" +
-      "ions.ListConnectionB6\222A321List of connec" +
-      "tions matching the request criteriaR\013con" +
-      "nections\022o\n\017next_page_token\030\002 \001(\tBG\222AD2\"" +
-      "Token for the next page of resultsJ\036\"eyJ" +
-      "wYWdlIjoyLCJsaW1pdCI6MzB9\"R\rnextPageToke" +
-      "n\022s\n\017prev_page_token\030\003 \001(\tBK\222AH2&Token f" +
-      "or the previous page of resultsJ\036\"eyJwYW" +
-      "dlIjoyLCJsaW1pdCI6MzB9\"R\rprevPageToken\022b" +
-      "\n\ntotal_size\030\004 \001(\rBC\222A@29Total number of" +
-      " connections matching the request criter" +
-      "iaJ\003100R\ttotalSize\"\213\001\n\033GetConnectionCont" +
-      "extRequest\0228\n\rconnection_id\030\001 \001(\tB\023\272H\020r\013" +
-      "\020\001\030 :\005conn_\310\001\001R\014connectionId\0222\n\017organiza" +
-      "tion_id\030\002 \001(\tB\t\272H\006r\004\020\000\030 R\016organizationId" +
-      "\"Q\n\034GetConnectionContextResponse\0221\n\007cont" +
-      "ext\030\001 \001(\0132\027.google.protobuf.StructR\007cont" +
-      "ext\"\301\001\n\036UpdateConnectionContextRequest\0228" +
-      "\n\rconnection_id\030\001 \001(\tB\023\272H\020r\013\020\001\030 :\005conn_\310" +
-      "\001\001R\014connectionId\0222\n\017organization_id\030\002 \001(" +
-      "\tB\t\272H\006r\004\020\000\030 R\016organizationId\0221\n\007context\030" +
-      "\003 \001(\0132\027.google.protobuf.StructR\007context*" +
-      "W\n\021CodeChallengeType\022#\n\037CODE_CHALLENGE_T" +
-      "YPE_UNSPECIFIED\020\000\022\013\n\007NUMERIC\020\001\022\020\n\014ALPHAN" +
-      "UMERIC\020\002*R\n\021ConfigurationType\022\"\n\036CONFIGU" +
-      "RATION_TYPE_UNSPECIFIED\020\000\022\r\n\tDISCOVERY\020\001" +
-      "\022\n\n\006MANUAL\020\002*a\n\014NameIdFormat\022\026\n\022NAME_ID_" +
-      "FORMAT_NIL\020\000\022\017\n\013UNSPECIFIED\020\001\022\t\n\005EMAIL\020\002" +
-      "\022\r\n\tTRANSIENT\020\003\022\016\n\nPERSISTENT\020\004*U\n\020Passw" +
-      "ordlessType\022 \n\034PasswordlessType_UNSPECIF" +
-      "IED\020\000\022\010\n\004LINK\020\001\022\007\n\003OTP\020\002\022\014\n\010LINK_OTP\020\003*9" +
-      "\n\020TestResultStatus\022\013\n\007PENDING\020\000\022\013\n\007SUCCE" +
-      "SS\020\001\022\013\n\007FAILURE\020\002*\330\001\n\022SAMLSigningOptions" +
-      "\022$\n SAML_SIGNING_OPTIONS_UNSPECIFIED\020\000\022\016" +
-      "\n\nNO_SIGNING\020\001\022\036\n\032SAML_ONLY_RESPONSE_SIG" +
-      "NING\020\002\022\037\n\033SAML_ONLY_ASSERTION_SIGNING\020\003\022" +
-      "#\n\037SAML_RESPONSE_ASSERTION_SIGNING\020\004\022&\n\"" +
-      "SAML_RESPONSE_OR_ASSERTION_SIGNING\020\005*S\n\016" +
-      "RequestBinding\022\037\n\033REQUEST_BINDING_UNSPEC" +
-      "IFIED\020\000\022\r\n\tHTTP_POST\020\001\022\021\n\rHTTP_REDIRECT\020" +
-      "\002*Z\n\rTokenAuthType\022\037\n\033TOKEN_AUTH_TYPE_UN" +
-      "SPECIFIED\020\000\022\016\n\nURL_PARAMS\020\001\022\016\n\nBASIC_AUT" +
-      "H\020\002\022\010\n\004NONE\020\003*c\n\tOIDCScope\022\032\n\026OIDC_SCOPE" +
-      "_UNSPECIFIED\020\000\022\n\n\006openid\020\001\022\013\n\007profile\020\002\022" +
-      "\t\n\005email\020\003\022\013\n\007address\020\004\022\t\n\005phone\020\005*\356\001\n\016C" +
-      "onnectionType\022\013\n\007INVALID\020\000\022\010\n\004OIDC\020\001\022\010\n\004" +
-      "SAML\020\002\022\014\n\010PASSWORD\020\003\022\t\n\005OAUTH\020\004\022\020\n\014PASSW" +
-      "ORDLESS\020\005\022\t\n\005BASIC\020\006\022\n\n\006BEARER\020\007\022\013\n\007API_" +
-      "KEY\020\010\022\014\n\010WEBAUTHN\020\t\022\r\n\tOAUTH_M2M\020\n\022\021\n\rTR" +
-      "ELLO_OAUTH1\020\013\022\016\n\nGOOGLE_DWD\020\014\022\017\n\013TRUSTED" +
-      "_IDP\020\r\022\016\n\nSMART_FHIR\020\016\022\013\n\007NO_AUTH\020\017*`\n\020C" +
-      "onnectionStatus\022!\n\035CONNECTION_STATUS_UNS" +
-      "PECIFIED\020\000\022\t\n\005DRAFT\020\001\022\017\n\013IN_PROGRESS\020\002\022\r" +
-      "\n\tCOMPLETED\020\003*R\n\022ConnectionAuthMode\022$\n C" +
-      "ONNECTION_AUTH_MODE_UNSPECIFIED\020\000\022\010\n\004USE" +
-      "R\020\001\022\014\n\010ORG_WIDE\020\002*\246\002\n\022ConnectionProvider" +
-      "\022#\n\037CONNECTION_PROVIDER_UNSPECIFIED\020\000\022\010\n" +
-      "\004OKTA\020\001\022\n\n\006GOOGLE\020\002\022\020\n\014MICROSOFT_AD\020\003\022\t\n" +
-      "\005AUTH0\020\004\022\014\n\010ONELOGIN\020\005\022\021\n\rPING_IDENTITY\020" +
-      "\006\022\r\n\tJUMPCLOUD\020\007\022\n\n\006CUSTOM\020\010\022\n\n\006GITHUB\020\t" +
-      "\022\n\n\006GITLAB\020\n\022\014\n\010LINKEDIN\020\013\022\016\n\nSALESFORCE" +
-      "\020\014\022\r\n\tMICROSOFT\020\r\022\021\n\rIDP_SIMULATOR\020\016\022\014\n\010" +
-      "SCALEKIT\020\017\022\010\n\004ADFS\020\020\022\014\n\010FACEBOOK\020\0212\337i\n\021C" +
-      "onnectionService\022\234\003\n\033CreateEnvironmentCo" +
-      "nnection\022;.scalekit.v1.connections.Creat" +
-      "eEnvironmentConnectionRequest\0321.scalekit" +
-      ".v1.connections.CreateConnectionResponse" +
-      "\"\214\002\222A\301\001\n\013Connections\022\027Create a new conne" +
-      "ction\0328Establish a new connection for th" +
-      "e specified environmentJ_\n\003201\022X\n\037Connec" +
-      "tion created successfully\0225\n3\0321.scalekit" +
-      ".v1.connections.CreateConnectionResponse" +
-      "\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002!\"\023" +
-      "/api/v1/connections:\nconnection\022\276\003\n\020Crea" +
-      "teConnection\0220.scalekit.v1.connections.C" +
-      "reateConnectionRequest\0321.scalekit.v1.con" +
-      "nections.CreateConnectionResponse\"\304\002\222A\306\001" +
-      "\n\013Connections\022\027Create a new connection\032=" +
-      "Establish a new SSO connection for the s" +
-      "pecified organizationJ_\n\003201\022X\n\037Connecti" +
-      "on created successfully\0225\n3\0321.scalekit.v" +
-      "1.connections.CreateConnectionResponse\202\265" +
-      "\030 \n\021connections_write\n\tsso:write\030t\372\322\344\223\002\t" +
-      "\022\007PREVIEW\202\323\344\223\002A\"3/api/v1/organizations/{" +
-      "organization_id}/connections:\nconnection" +
-      "\022\330\004\n\031AssignDomainsToConnection\0229.scaleki" +
-      "t.v1.connections.AssignDomainsToConnecti" +
-      "onRequest\032:.scalekit.v1.connections.Assi" +
-      "gnDomainsToConnectionResponse\"\303\003\222A\266\002\n\013Co" +
-      "nnections\022\036Assign domains to a connectio" +
-      "n\032\236\001Assigns one or more domains to a spe" +
-      "cific connection within an organization." +
-      " This allows the connection to be used f" +
-      "or authentication on the specified domai" +
-      "nsJf\n\003200\022_\n\035Domains assigned successful" +
-      "ly\022>\n<\032:.scalekit.v1.connections.AssignD" +
-      "omainsToConnectionResponse\202\265\030 \n\021connecti" +
-      "ons_write\n\tsso:write\030t\372\322\344\223\002\t\022\007PREVIEW\202\323\344" +
-      "\223\002P\032K/api/v1/organizations/{organization" +
-      "_id}/connections/{connection_id}/domains" +
-      ":\001*\022\275\003\n\030GetEnvironmentConnection\0228.scale" +
-      "kit.v1.connections.GetEnvironmentConnect" +
-      "ionRequest\032..scalekit.v1.connections.Get" +
-      "ConnectionResponse\"\266\002\222A\347\001\n\013Connections\022\033" +
-      "Retrieve connection details\032SObtain deta" +
-      "iled information about a specific connec" +
-      "tion using its unique identifierJf\n\003200\022" +
-      "_\n)Successfully retrieved connection det" +
-      "ails\0222\n0\032..scalekit.v1.connections.GetCo" +
-      "nnectionResponse\202\265\030\r\n\010sso:read\030\304\001\372\322\344\223\002\t\022" +
-      "\007PREVIEW\202\323\344\223\002%\022#/api/v1/connections/{con" +
-      "nection_id}\022\331\004\n\rGetConnection\022-.scalekit" +
-      ".v1.connections.GetConnectionRequest\032..s" +
+      "visioningWithSsoEnabled\"\277\003\n\016IDPCertifica" +
+      "te\0226\n\013certificate\030\001 \001(\tB\024\222A\0212\017IDP Certif" +
+      "icateR\013certificate\022s\n\013create_time\030\002 \001(\0132" +
+      "\032.google.protobuf.TimestampB6\222A32\031Certif" +
+      "icate Creation TimeJ\026\"2021-09-01T00:00:0" +
+      "0Z\"R\ncreateTime\022q\n\013expiry_time\030\003 \001(\0132\032.g" +
+      "oogle.protobuf.TimestampB4\222A12\027Certifica" +
+      "te Expiry TimeJ\026\"2021-09-01T00:00:00Z\"R\n" +
+      "expiryTime\0228\n\002id\030\004 \001(\tB(\222A%2\016Certificate" +
+      " IDJ\023\"cert_123123123123\"R\002id\022S\n\006issuer\030\005" +
+      " \001(\tB;\222A82\022Certificate IssuerJ\"\"https://" +
+      "youridp.com/service/saml\"R\006issuer\"b\n\026Get" +
+      "OIDCMetadataRequest\022H\n\010metadata\030\001 \001(\0132,." +
+      "scalekit.v1.connections.OIDCMetadataRequ" +
+      "estR\010metadata\"9\n\023OIDCMetadataRequest\022\"\n\006" +
+      "issuer\030\001 \001(\tB\n\272H\007r\005\020\001\030\310\001R\006issuer\"\327\001\n\027Get" +
+      "OIDCMetadataResponse\022\026\n\006issuer\030\001 \001(\tR\006is" +
+      "suer\0225\n\026authorization_endpoint\030\002 \001(\tR\025au" +
+      "thorizationEndpoint\022%\n\016token_endpoint\030\003 " +
+      "\001(\tR\rtokenEndpoint\022+\n\021userinfo_endpoint\030" +
+      "\004 \001(\tR\020userinfoEndpoint\022\031\n\010jwks_uri\030\005 \001(" +
+      "\tR\007jwksUri\"b\n\026GetSAMLMetadataRequest\022H\n\010" +
+      "metadata\030\001 \001(\0132,.scalekit.v1.connections" +
+      ".SAMLMetadataRequestR\010metadata\"D\n\023SAMLMe" +
+      "tadataRequest\022-\n\014metadata_url\030\001 \001(\tB\n\272H\007" +
+      "r\005\020\001\030\310\001R\013metadataUrl\"\264\002\n\027GetSAMLMetadata" +
+      "Response\022\"\n\ridp_entity_id\030\001 \001(\tR\013idpEnti" +
+      "tyId\022\036\n\013idp_sso_url\030\002 \001(\tR\tidpSsoUrl\022\036\n\013" +
+      "idp_slo_url\030\003 \001(\tR\tidpSloUrl\022)\n\020idp_cert" +
+      "ificates\030\004 \003(\tR\017idpCertificates\022+\n\022idp_n" +
+      "ame_id_format\030\005 \001(\tR\017idpNameIdFormat\022\'\n\017" +
+      "request_binding\030\006 \001(\tR\016requestBinding\0224\n" +
+      "\026want_assertions_signed\030\007 \001(\010R\024wantAsser" +
+      "tionsSigned\"u\n GetSAMLCertificateDetails" +
+      "Request\022Q\n\013certificate\030\001 \001(\0132/.scalekit." +
+      "v1.connections.SAMLCertificateRequestR\013c" +
+      "ertificate\"5\n\026SAMLCertificateRequest\022\033\n\004" +
+      "text\030\001 \001(\tB\007\272H\004r\002\020\001R\004text\"\245\001\n!GetSAMLCer" +
+      "tificateDetailsResponse\022\022\n\004text\030\001 \001(\tR\004t" +
+      "ext\022\033\n\tnot_after\030\002 \001(\003R\010notAfter\022\035\n\nnot_" +
+      "before\030\003 \001(\003R\tnotBefore\022\030\n\007subject\030\004 \001(\t" +
+      "R\007subject\022\026\n\006issuer\030\005 \001(\tR\006issuer\"\206\001\n\036Ge" +
+      "tConnectionTestResultRequest\022,\n\rconnecti" +
+      "on_id\030\001 \001(\tB\007\272H\004r\002\020\001R\014connectionId\0226\n\017te" +
+      "st_request_id\030\002 \001(\tB\016\272H\013r\t\020\001:\005test_R\rtes" +
+      "tRequestId\"\275\002\n\037GetConnectionTestResultRe" +
+      "sponse\022A\n\006status\030\001 \001(\0162).scalekit.v1.con" +
+      "nections.TestResultStatusR\006status\022 \n\tuse" +
+      "r_info\030\002 \001(\tH\000R\010userInfo\210\001\001\022\031\n\005error\030\003 \001" +
+      "(\tH\001R\005error\210\001\001\0220\n\021error_description\030\004 \001(" +
+      "\tH\002R\020errorDescription\210\001\001\022(\n\rerror_detail" +
+      "s\030\005 \001(\tH\003R\014errorDetails\210\001\001B\014\n\n_user_info" +
+      "B\010\n\006_errorB\024\n\022_error_descriptionB\020\n\016_err" +
+      "or_details\"\032\n\030PasswordConnectionConfig\"9" +
+      "\n\005Flags\022\031\n\010is_login\030\001 \001(\010R\007isLogin\022\025\n\006is" +
+      "_app\030\002 \001(\010R\005isApp\"\321\004\n\031ListAppConnections" +
+      "Request\022\200\001\n\tpage_size\030\001 \001(\rBc\222AY2SMaximu" +
+      "m number of organizations to return per " +
+      "page. Value must be between 1 and 30.J\0023" +
+      "0\272H\004*\002\030\036R\010pageSize\022\245\001\n\npage_token\030\002 \001(\tB" +
+      "\205\001\222A\201\0012aToken from a previous response f" +
+      "or pagination. Provide this to retrieve " +
+      "the next page of results.J\034eyJwYWdlIjoyL" +
+      "CJsaW1pdCI6MzB9R\tpageToken\022U\n\010provider\030\003" +
+      " \001(\tB4\222A(2\036Filter connections by provide" +
+      "rJ\006\"OKTA\"\272H\006r\004\020\001\0302H\000R\010provider\210\001\001\022\232\001\n\005qu" +
+      "ery\030\004 \001(\tB\177\222As2hFree-text search that ma" +
+      "tches connections by connection name (ke" +
+      "y ID) or provider. Minimum 3 characters." +
+      "J\007\"slack\"\272H\006r\004\020\003\030dH\001R\005query\210\001\001B\013\n\t_provi" +
+      "derB\010\n\006_query\"\352\003\n\032ListAppConnectionsResp" +
+      "onse\022\201\001\n\013connections\030\001 \003(\0132\'.scalekit.v1" +
+      ".connections.ListConnectionB6\222A321List o" +
+      "f connections matching the request crite" +
+      "riaR\013connections\022o\n\017next_page_token\030\002 \001(" +
+      "\tBG\222AD2\"Token for the next page of resul" +
+      "tsJ\036\"eyJwYWdlIjoyLCJsaW1pdCI6MzB9\"R\rnext" +
+      "PageToken\022s\n\017prev_page_token\030\003 \001(\tBK\222AH2" +
+      "&Token for the previous page of resultsJ" +
+      "\036\"eyJwYWdlIjoyLCJsaW1pdCI6MzB9\"R\rprevPag" +
+      "eToken\022b\n\ntotal_size\030\004 \001(\rBC\222A@29Total n" +
+      "umber of connections matching the reques" +
+      "t criteriaJ\003100R\ttotalSize\"\213\001\n\033GetConnec" +
+      "tionContextRequest\0228\n\rconnection_id\030\001 \001(" +
+      "\tB\023\272H\020r\013\020\001\030 :\005conn_\310\001\001R\014connectionId\0222\n\017" +
+      "organization_id\030\002 \001(\tB\t\272H\006r\004\020\000\030 R\016organi" +
+      "zationId\"Q\n\034GetConnectionContextResponse" +
+      "\0221\n\007context\030\001 \001(\0132\027.google.protobuf.Stru" +
+      "ctR\007context\"\301\001\n\036UpdateConnectionContextR" +
+      "equest\0228\n\rconnection_id\030\001 \001(\tB\023\272H\020r\013\020\001\030 " +
+      ":\005conn_\310\001\001R\014connectionId\0222\n\017organization" +
+      "_id\030\002 \001(\tB\t\272H\006r\004\020\000\030 R\016organizationId\0221\n\007" +
+      "context\030\003 \001(\0132\027.google.protobuf.StructR\007" +
+      "context*W\n\021CodeChallengeType\022#\n\037CODE_CHA" +
+      "LLENGE_TYPE_UNSPECIFIED\020\000\022\013\n\007NUMERIC\020\001\022\020" +
+      "\n\014ALPHANUMERIC\020\002*R\n\021ConfigurationType\022\"\n" +
+      "\036CONFIGURATION_TYPE_UNSPECIFIED\020\000\022\r\n\tDIS" +
+      "COVERY\020\001\022\n\n\006MANUAL\020\002*a\n\014NameIdFormat\022\026\n\022" +
+      "NAME_ID_FORMAT_NIL\020\000\022\017\n\013UNSPECIFIED\020\001\022\t\n" +
+      "\005EMAIL\020\002\022\r\n\tTRANSIENT\020\003\022\016\n\nPERSISTENT\020\004*" +
+      "U\n\020PasswordlessType\022 \n\034PasswordlessType_" +
+      "UNSPECIFIED\020\000\022\010\n\004LINK\020\001\022\007\n\003OTP\020\002\022\014\n\010LINK" +
+      "_OTP\020\003*9\n\020TestResultStatus\022\013\n\007PENDING\020\000\022" +
+      "\013\n\007SUCCESS\020\001\022\013\n\007FAILURE\020\002*\330\001\n\022SAMLSignin" +
+      "gOptions\022$\n SAML_SIGNING_OPTIONS_UNSPECI" +
+      "FIED\020\000\022\016\n\nNO_SIGNING\020\001\022\036\n\032SAML_ONLY_RESP" +
+      "ONSE_SIGNING\020\002\022\037\n\033SAML_ONLY_ASSERTION_SI" +
+      "GNING\020\003\022#\n\037SAML_RESPONSE_ASSERTION_SIGNI" +
+      "NG\020\004\022&\n\"SAML_RESPONSE_OR_ASSERTION_SIGNI" +
+      "NG\020\005*S\n\016RequestBinding\022\037\n\033REQUEST_BINDIN" +
+      "G_UNSPECIFIED\020\000\022\r\n\tHTTP_POST\020\001\022\021\n\rHTTP_R" +
+      "EDIRECT\020\002*Z\n\rTokenAuthType\022\037\n\033TOKEN_AUTH" +
+      "_TYPE_UNSPECIFIED\020\000\022\016\n\nURL_PARAMS\020\001\022\016\n\nB" +
+      "ASIC_AUTH\020\002\022\010\n\004NONE\020\003*c\n\tOIDCScope\022\032\n\026OI" +
+      "DC_SCOPE_UNSPECIFIED\020\000\022\n\n\006openid\020\001\022\013\n\007pr" +
+      "ofile\020\002\022\t\n\005email\020\003\022\013\n\007address\020\004\022\t\n\005phone" +
+      "\020\005*\356\001\n\016ConnectionType\022\013\n\007INVALID\020\000\022\010\n\004OI" +
+      "DC\020\001\022\010\n\004SAML\020\002\022\014\n\010PASSWORD\020\003\022\t\n\005OAUTH\020\004\022" +
+      "\020\n\014PASSWORDLESS\020\005\022\t\n\005BASIC\020\006\022\n\n\006BEARER\020\007" +
+      "\022\013\n\007API_KEY\020\010\022\014\n\010WEBAUTHN\020\t\022\r\n\tOAUTH_M2M" +
+      "\020\n\022\021\n\rTRELLO_OAUTH1\020\013\022\016\n\nGOOGLE_DWD\020\014\022\017\n" +
+      "\013TRUSTED_IDP\020\r\022\016\n\nSMART_FHIR\020\016\022\013\n\007NO_AUT" +
+      "H\020\017*`\n\020ConnectionStatus\022!\n\035CONNECTION_ST" +
+      "ATUS_UNSPECIFIED\020\000\022\t\n\005DRAFT\020\001\022\017\n\013IN_PROG" +
+      "RESS\020\002\022\r\n\tCOMPLETED\020\003*R\n\022ConnectionAuthM" +
+      "ode\022$\n CONNECTION_AUTH_MODE_UNSPECIFIED\020" +
+      "\000\022\010\n\004USER\020\001\022\014\n\010ORG_WIDE\020\002*\246\002\n\022Connection" +
+      "Provider\022#\n\037CONNECTION_PROVIDER_UNSPECIF" +
+      "IED\020\000\022\010\n\004OKTA\020\001\022\n\n\006GOOGLE\020\002\022\020\n\014MICROSOFT" +
+      "_AD\020\003\022\t\n\005AUTH0\020\004\022\014\n\010ONELOGIN\020\005\022\021\n\rPING_I" +
+      "DENTITY\020\006\022\r\n\tJUMPCLOUD\020\007\022\n\n\006CUSTOM\020\010\022\n\n\006" +
+      "GITHUB\020\t\022\n\n\006GITLAB\020\n\022\014\n\010LINKEDIN\020\013\022\016\n\nSA" +
+      "LESFORCE\020\014\022\r\n\tMICROSOFT\020\r\022\021\n\rIDP_SIMULAT" +
+      "OR\020\016\022\014\n\010SCALEKIT\020\017\022\010\n\004ADFS\020\020\022\014\n\010FACEBOOK" +
+      "\020\0212\337i\n\021ConnectionService\022\234\003\n\033CreateEnvir" +
+      "onmentConnection\022;.scalekit.v1.connectio" +
+      "ns.CreateEnvironmentConnectionRequest\0321." +
+      "scalekit.v1.connections.CreateConnection" +
+      "Response\"\214\002\222A\301\001\n\013Connections\022\027Create a n" +
+      "ew connection\0328Establish a new connectio" +
+      "n for the specified environmentJ_\n\003201\022X" +
+      "\n\037Connection created successfully\0225\n3\0321." +
+      "scalekit.v1.connections.CreateConnection" +
+      "Response\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PREVIEW" +
+      "\202\323\344\223\002!\"\023/api/v1/connections:\nconnection\022" +
+      "\276\003\n\020CreateConnection\0220.scalekit.v1.conne" +
+      "ctions.CreateConnectionRequest\0321.scaleki" +
+      "t.v1.connections.CreateConnectionRespons" +
+      "e\"\304\002\222A\306\001\n\013Connections\022\027Create a new conn" +
+      "ection\032=Establish a new SSO connection f" +
+      "or the specified organizationJ_\n\003201\022X\n\037" +
+      "Connection created successfully\0225\n3\0321.sc" +
+      "alekit.v1.connections.CreateConnectionRe" +
+      "sponse\202\265\030 \n\021connections_write\n\tsso:write" +
+      "\030t\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002A\"3/api/v1/organiz" +
+      "ations/{organization_id}/connections:\nco" +
+      "nnection\022\330\004\n\031AssignDomainsToConnection\0229" +
+      ".scalekit.v1.connections.AssignDomainsTo" +
+      "ConnectionRequest\032:.scalekit.v1.connecti" +
+      "ons.AssignDomainsToConnectionResponse\"\303\003" +
+      "\222A\266\002\n\013Connections\022\036Assign domains to a c" +
+      "onnection\032\236\001Assigns one or more domains " +
+      "to a specific connection within an organ" +
+      "ization. This allows the connection to b" +
+      "e used for authentication on the specifi" +
+      "ed domainsJf\n\003200\022_\n\035Domains assigned su" +
+      "ccessfully\022>\n<\032:.scalekit.v1.connections" +
+      ".AssignDomainsToConnectionResponse\202\265\030 \n\021" +
+      "connections_write\n\tsso:write\030t\372\322\344\223\002\t\022\007PR" +
+      "EVIEW\202\323\344\223\002P\032K/api/v1/organizations/{orga" +
+      "nization_id}/connections/{connection_id}" +
+      "/domains:\001*\022\275\003\n\030GetEnvironmentConnection" +
+      "\0228.scalekit.v1.connections.GetEnvironmen" +
+      "tConnectionRequest\032..scalekit.v1.connect" +
+      "ions.GetConnectionResponse\"\266\002\222A\347\001\n\013Conne" +
+      "ctions\022\033Retrieve connection details\032SObt" +
+      "ain detailed information about a specifi" +
+      "c connection using its unique identifier" +
+      "Jf\n\003200\022_\n)Successfully retrieved connec" +
+      "tion details\0222\n0\032..scalekit.v1.connectio" +
+      "ns.GetConnectionResponse\202\265\030\r\n\010sso:read\030\304" +
+      "\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002%\022#/api/v1/connecti" +
+      "ons/{connection_id}\022\331\004\n\rGetConnection\022-." +
+      "scalekit.v1.connections.GetConnectionReq" +
+      "uest\032..scalekit.v1.connections.GetConnec" +
+      "tionResponse\"\350\003\222A\201\003\n\013Connections\022\026Get co" +
+      "nnection details\032\321\001Retrieves the complet" +
+      "e configuration and status details for a" +
+      " specific connection by its ID within an" +
+      " organization. Returns all connection pr" +
+      "operties including provider settings, pr" +
+      "otocols, and current status.J\205\001\n\003200\022~\nH" +
+      "Successfully retrieved connection detail" +
+      "s for the specified organization\0222\n0\032..s" +
       "calekit.v1.connections.GetConnectionResp" +
-      "onse\"\350\003\222A\201\003\n\013Connections\022\026Get connection" +
-      " details\032\321\001Retrieves the complete config" +
-      "uration and status details for a specifi" +
-      "c connection by its ID within an organiz" +
-      "ation. Returns all connection properties" +
-      " including provider settings, protocols," +
-      " and current status.J\205\001\n\003200\022~\nHSuccessf" +
-      "ully retrieved connection details for th" +
-      "e specified organization\0222\n0\032..scalekit." +
-      "v1.connections.GetConnectionResponse\202\265\030\037" +
-      "\n\020connections_read\n\010sso:read\030\364\001\202\323\344\223\002:\0228/" +
-      "api/v1/organizations/{organization_id}/c" +
-      "onnections/{id}\022\356\002\n\017ListConnections\022/.sc" +
-      "alekit.v1.connections.ListConnectionsReq" +
-      "uest\0320.scalekit.v1.connections.ListConne" +
-      "ctionsResponse\"\367\001\222A\266\001\n\013Connections\022\020List" +
-      " connections\0322Retrieves a list of connec" +
-      "tions in the environmentJa\n\003200\022Z\n\"Succe" +
-      "ssfully retrieved connections\0224\n2\0320.scal" +
-      "ekit.v1.connections.ListConnectionsRespo" +
-      "nse\202\265\030\036\n\020connections_read\n\010sso:read\030t\202\323\344" +
-      "\223\002\025\022\023/api/v1/connections\022\277\003\n\033ListOrganiz" +
-      "ationConnections\022;.scalekit.v1.connectio" +
-      "ns.ListOrganizationConnectionsRequest\032<." +
-      "scalekit.v1.connections.ListOrganization" +
-      "ConnectionsResponse\"\244\002\222A\326\001\n\013Connections\022" +
-      "\035List organization connections\0329Retrieve" +
-      "s a list of connections for all the orga" +
-      "nizationsJm\n\003200\022f\n\"Successfully retriev" +
-      "ed connections\022@\n>\032<.scalekit.v1.connect" +
-      "ions.ListOrganizationConnectionsResponse" +
-      "\202\265\030\014\n\010sso:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002%\022#/" +
-      "api/v1/organizations/-/connections\022\327\003\n\035S" +
-      "earchOrganizationConnections\022=.scalekit." +
-      "v1.connections.SearchOrganizationConnect" +
-      "ionsRequest\032>.scalekit.v1.connections.Se" +
-      "archOrganizationConnectionsResponse\"\266\002\222A" +
-      "\341\001\n\013Connections\022\037Search organization con" +
-      "nections\032DSearch with query or filters p" +
-      "rovided and return list of connectionsJk" +
-      "\n\003200\022d\n\036Successfully found connections\022" +
-      "B\n@\032>.scalekit.v1.connections.SearchOrga" +
-      "nizationConnectionsResponse\202\265\030\014\n\010sso:rea" +
-      "d\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002,\022*/api/v1/organi" +
-      "zations/-/connections:search\022\374\002\n\033UpdateE" +
-      "nvironmentConnection\022;.scalekit.v1.conne" +
-      "ctions.UpdateEnvironmentConnectionReques" +
-      "t\0321.scalekit.v1.connections.UpdateConnec" +
-      "tionResponse\"\354\001\222A\221\001\n\013Connections\022\023Update" +
-      " a connection\032\027Update a SSO ConnectionJT" +
-      "\n\003200\022M\n\024Updated Successfully\0225\n3\0321.scal" +
-      "ekit.v1.connections.UpdateConnectionResp" +
-      "onse\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223" +
-      "\00212#/api/v1/connections/{connection_id}:" +
-      "\nconnection\022\237\003\n\020UpdateConnection\0220.scale" +
-      "kit.v1.connections.UpdateConnectionReque" +
-      "st\0321.scalekit.v1.connections.UpdateConne" +
-      "ctionResponse\"\245\002\222A\242\001\n\013Connections\022$Updat" +
-      "e a connection for organization\032\027Update " +
-      "a SSO ConnectionJT\n\003200\022M\n\024Updated Succe" +
-      "ssfully\0225\n3\0321.scalekit.v1.connections.Up" +
-      "dateConnectionResponse\202\265\030 \n\021connections_" +
-      "write\n\tsso:write\030t\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002F2" +
-      "8/api/v1/organizations/{organization_id}" +
-      "/connections/{id}:\nconnection\022\235\002\n\033Delete" +
-      "EnvironmentConnection\022;.scalekit.v1.conn" +
-      "ections.DeleteEnvironmentConnectionReque" +
-      "st\032\026.google.protobuf.Empty\"\250\001\222AZ\n\013Connec" +
-      "tions\022\023Delete a connection\032\027Delete a SSO" +
-      " ConnectionJ\035\n\003200\022\026\n\024Deleted Successful" +
-      "ly\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002%" +
-      "*#/api/v1/connections/{connection_id}\022\202\004" +
-      "\n\020DeleteConnection\0220.scalekit.v1.connect" +
-      "ions.DeleteConnectionRequest\032\026.google.pr" +
-      "otobuf.Empty\"\243\003\222A\316\002\n\013Connections\022\025Delete" +
-      " SSO connection\032\371\001Deletes an SSO connect" +
-      "ion from the specified organization by c" +
-      "onnection ID. Use this endpoint when an " +
-      "identity provider integration is no long" +
-      "er needed for the organization. Returns " +
-      "an empty response after the SSO connecti" +
-      "on is deleted successfully.J,\n\003200\022%\n#SS" +
-      "O connection deleted successfully\202\265\030\r\n\ts" +
-      "so:write\030d\202\323\344\223\002:*8/api/v1/organizations/" +
-      "{organization_id}/connections/{id}\022\352\002\n\033E" +
-      "nableEnvironmentConnection\022;.scalekit.v1" +
-      ".connections.ToggleEnvironmentConnection" +
-      "Request\0321.scalekit.v1.connections.Toggle" +
-      "ConnectionResponse\"\332\001\222A\204\001\n\013Connections\022\023" +
-      "Enable a connection\032\027Enable a SSO Connec" +
-      "tionJG\n\003200\022@\n\007Success\0225\n3\0321.scalekit.v1" +
-      ".connections.ToggleConnectionResponse\202\265\030" +
-      "\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002,2*/ap" +
-      "i/v1/connections/{connection_id}:enable\022" +
-      "\337\004\n\020EnableConnection\0220.scalekit.v1.conne" +
-      "ctions.ToggleConnectionRequest\0321.scaleki" +
-      "t.v1.connections.ToggleConnectionRespons" +
-      "e\"\345\003\222A\366\002\n\013Connections\022\025Enable SSO connec" +
-      "tion\032\356\001Activate an existing connection f" +
-      "or the specified organization. When enab" +
-      "led, users can authenticate using this c" +
-      "onnection. This endpoint changes the con" +
-      "nection state from disabled to enabled w" +
-      "ithout modifying other configuration set" +
-      "tingsJ_\n\003200\022X\n\037Connection enabled succe" +
-      "ssfully\0225\n3\0321.scalekit.v1.connections.To" +
-      "ggleConnectionResponse\202\265\030 \n\021connections_" +
-      "write\n\tsso:write\030t\202\323\344\223\002A2?/api/v1/organi" +
+      "onse\202\265\030\037\n\020connections_read\n\010sso:read\030\364\001\202" +
+      "\323\344\223\002:\0228/api/v1/organizations/{organizati" +
+      "on_id}/connections/{id}\022\356\002\n\017ListConnecti" +
+      "ons\022/.scalekit.v1.connections.ListConnec" +
+      "tionsRequest\0320.scalekit.v1.connections.L" +
+      "istConnectionsResponse\"\367\001\222A\266\001\n\013Connectio" +
+      "ns\022\020List connections\0322Retrieves a list o" +
+      "f connections in the environmentJa\n\003200\022" +
+      "Z\n\"Successfully retrieved connections\0224\n" +
+      "2\0320.scalekit.v1.connections.ListConnecti" +
+      "onsResponse\202\265\030\036\n\020connections_read\n\010sso:r" +
+      "ead\030t\202\323\344\223\002\025\022\023/api/v1/connections\022\277\003\n\033Lis" +
+      "tOrganizationConnections\022;.scalekit.v1.c" +
+      "onnections.ListOrganizationConnectionsRe" +
+      "quest\032<.scalekit.v1.connections.ListOrga" +
+      "nizationConnectionsResponse\"\244\002\222A\326\001\n\013Conn" +
+      "ections\022\035List organization connections\0329" +
+      "Retrieves a list of connections for all " +
+      "the organizationsJm\n\003200\022f\n\"Successfully" +
+      " retrieved connections\022@\n>\032<.scalekit.v1" +
+      ".connections.ListOrganizationConnections" +
+      "Response\202\265\030\014\n\010sso:read\030D\372\322\344\223\002\t\022\007PREVIEW\202" +
+      "\323\344\223\002%\022#/api/v1/organizations/-/connectio" +
+      "ns\022\327\003\n\035SearchOrganizationConnections\022=.s" +
+      "calekit.v1.connections.SearchOrganizatio" +
+      "nConnectionsRequest\032>.scalekit.v1.connec" +
+      "tions.SearchOrganizationConnectionsRespo" +
+      "nse\"\266\002\222A\341\001\n\013Connections\022\037Search organiza" +
+      "tion connections\032DSearch with query or f" +
+      "ilters provided and return list of conne" +
+      "ctionsJk\n\003200\022d\n\036Successfully found conn" +
+      "ections\022B\n@\032>.scalekit.v1.connections.Se" +
+      "archOrganizationConnectionsResponse\202\265\030\014\n" +
+      "\010sso:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002,\022*/api/v" +
+      "1/organizations/-/connections:search\022\374\002\n" +
+      "\033UpdateEnvironmentConnection\022;.scalekit." +
+      "v1.connections.UpdateEnvironmentConnecti" +
+      "onRequest\0321.scalekit.v1.connections.Upda" +
+      "teConnectionResponse\"\354\001\222A\221\001\n\013Connections" +
+      "\022\023Update a connection\032\027Update a SSO Conn" +
+      "ectionJT\n\003200\022M\n\024Updated Successfully\0225\n" +
+      "3\0321.scalekit.v1.connections.UpdateConnec" +
+      "tionResponse\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PRE" +
+      "VIEW\202\323\344\223\00212#/api/v1/connections/{connect" +
+      "ion_id}:\nconnection\022\237\003\n\020UpdateConnection" +
+      "\0220.scalekit.v1.connections.UpdateConnect" +
+      "ionRequest\0321.scalekit.v1.connections.Upd" +
+      "ateConnectionResponse\"\245\002\222A\242\001\n\013Connection" +
+      "s\022$Update a connection for organization\032" +
+      "\027Update a SSO ConnectionJT\n\003200\022M\n\024Updat" +
+      "ed Successfully\0225\n3\0321.scalekit.v1.connec" +
+      "tions.UpdateConnectionResponse\202\265\030 \n\021conn" +
+      "ections_write\n\tsso:write\030t\372\322\344\223\002\t\022\007PREVIE" +
+      "W\202\323\344\223\002F28/api/v1/organizations/{organiza" +
+      "tion_id}/connections/{id}:\nconnection\022\235\002" +
+      "\n\033DeleteEnvironmentConnection\022;.scalekit" +
+      ".v1.connections.DeleteEnvironmentConnect" +
+      "ionRequest\032\026.google.protobuf.Empty\"\250\001\222AZ" +
+      "\n\013Connections\022\023Delete a connection\032\027Dele" +
+      "te a SSO ConnectionJ\035\n\003200\022\026\n\024Deleted Su" +
+      "ccessfully\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PREVI" +
+      "EW\202\323\344\223\002%*#/api/v1/connections/{connectio" +
+      "n_id}\022\202\004\n\020DeleteConnection\0220.scalekit.v1" +
+      ".connections.DeleteConnectionRequest\032\026.g" +
+      "oogle.protobuf.Empty\"\243\003\222A\316\002\n\013Connections" +
+      "\022\025Delete SSO connection\032\371\001Deletes an SSO" +
+      " connection from the specified organizat" +
+      "ion by connection ID. Use this endpoint " +
+      "when an identity provider integration is" +
+      " no longer needed for the organization. " +
+      "Returns an empty response after the SSO " +
+      "connection is deleted successfully.J,\n\0032" +
+      "00\022%\n#SSO connection deleted successfull" +
+      "y\202\265\030\r\n\tsso:write\030d\202\323\344\223\002:*8/api/v1/organi" +
       "zations/{organization_id}/connections/{i" +
-      "d}:enable\022\356\002\n\034DisableEnvironmentConnecti" +
-      "on\022;.scalekit.v1.connections.ToggleEnvir" +
-      "onmentConnectionRequest\0321.scalekit.v1.co" +
-      "nnections.ToggleConnectionResponse\"\335\001\222A\206" +
-      "\001\n\013Connections\022\024Disable a connection\032\030Di" +
-      "sable a SSO ConnectionJG\n\003200\022@\n\007Success" +
-      "\0225\n3\0321.scalekit.v1.connections.ToggleCon" +
-      "nectionResponse\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007" +
-      "PREVIEW\202\323\344\223\002-2+/api/v1/connections/{conn" +
-      "ection_id}:disable\022\351\004\n\021DisableConnection" +
-      "\0220.scalekit.v1.connections.ToggleConnect" +
-      "ionRequest\0321.scalekit.v1.connections.Tog" +
-      "gleConnectionResponse\"\356\003\222A\376\002\n\013Connection" +
-      "s\022\026Disable SSO connection\032\364\001Deactivate a" +
-      "n existing connection for the specified " +
-      "organization. When disabled, users canno" +
-      "t authenticate using this connection. Th" +
-      "is endpoint changes the connection state" +
-      " from enabled to disabled without modify" +
-      "ing other configuration settingsJ`\n\003200\022" +
-      "Y\n Connection disabled successfully\0225\n3\032" +
-      "1.scalekit.v1.connections.ToggleConnecti" +
-      "onResponse\202\265\030 \n\021connections_write\n\tsso:w" +
-      "rite\030t\202\323\344\223\002B2@/api/v1/organizations/{org" +
-      "anization_id}/connections/{id}:disable\022\212" +
-      "\003\n\027GetConnectionTestResult\0227.scalekit.v1" +
-      ".connections.GetConnectionTestResultRequ" +
-      "est\0328.scalekit.v1.connections.GetConnect" +
-      "ionTestResultResponse\"\373\001\222A\215\001\n\013Connection" +
-      "s\022\026Test connection result\032\026Connection te" +
-      "st resultJN\n\003200\022G\n\007Success\022<\n:\0328.scalek" +
-      "it.v1.connections.GetConnectionTestResul" +
-      "tResponse\202\265\030\014\n\010sso:read\030t\372\322\344\223\002\t\022\007PREVIEW" +
-      "\202\323\344\223\002E\022C/api/v1/connections/{connection_" +
-      "id}/test-requests/{test_request_id}\022\215\003\n\022" +
-      "ListAppConnections\0222.scalekit.v1.connect" +
-      "ions.ListAppConnectionsRequest\0323.scaleki" +
-      "t.v1.connections.ListAppConnectionsRespo" +
-      "nse\"\215\002\222A\276\001\n\013Connections\022\024List App connec" +
-      "tions\0326Retrieves a list of app connectio" +
-      "ns in the environmentJa\n\003200\022Z\n\"Successf" +
-      "ully retrieved connections\0224\n2\0320.scaleki" +
-      "t.v1.connections.ListConnectionsResponse" +
-      "\202\265\030\031\n\025agent_connectors:read\030d\372\322\344\223\002\t\022\007PRE" +
-      "VIEW\202\323\344\223\002\031\022\027/api/v1/connections/app\022\333\003\n\024" +
-      "GetConnectionContext\0224.scalekit.v1.conne" +
-      "ctions.GetConnectionContextRequest\0325.sca" +
-      "lekit.v1.connections.GetConnectionContex" +
-      "tResponse\"\325\002\222A\255\001\n\013Connections\022\026Get conne" +
-      "ction context\032<Retrieves the custom cont" +
-      "ext data for a specific connection.J(\n\0032" +
-      "00\022!\n\037Returns the connection context.J\036\n" +
-      "\003404\022\027\n\025Connection not found.\202\265\030\r\n\010sso:r" +
-      "ead\030\360\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002~\022L/api/v1/org" +
-      "anizations/{organization_id}/connections" +
-      "/{connection_id}/contextsZ.\022,/api/v1/con" +
-      "nections/{connection_id}/contexts\022\357\003\n\027Up" +
-      "dateConnectionContext\0227.scalekit.v1.conn" +
-      "ections.UpdateConnectionContextRequest\032\026" +
-      ".google.protobuf.Empty\"\202\003\222A\307\001\n\013Connectio" +
-      "ns\022\031Update connection context\032:Updates t" +
-      "he custom context data for a specific co" +
-      "nnection.J&\n\003200\022\037\n\035Context updated succ" +
-      "essfully.J\031\n\003400\022\022\n\020Invalid request.J\036\n\003" +
-      "404\022\027\n\025Connection not found.\202\265\030\r\n\tsso:wr" +
-      "ite\030p\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\220\001\032L/api/v1/org" +
-      "anizations/{organization_id}/connections" +
-      "/{connection_id}/contexts:\007contextZ7\032,/a" +
-      "pi/v1/connections/{connection_id}/contex" +
-      "ts:\007context\022\211\010\n\023CreateAppConnection\0223.sc" +
-      "alekit.v1.connections.CreateAppConnectio" +
-      "nRequest\0324.scalekit.v1.connections.Creat" +
-      "eAppConnectionResponse\"\206\007\222A\265\006\n\013Connectio" +
-      "ns\022\030Create an app connection\032\355\003Creates a" +
-      "n AgentKit app connection in the environ" +
-      "ment. Agents use an app connection to ac" +
-      "t in a third-party app on behalf of each" +
-      " user, through that user\'s connected acc" +
-      "ount. Set `provider` to the connector id" +
-      "entifier returned by the list providers " +
-      "endpoint. `connection_name` is the name " +
-      "of connection you would reference in you" +
-      "r code; when omitted, Scalekit generates" +
-      " one. It must be unique in the environme" +
-      "nt and must not be a reserved connector " +
-      "name. Returns the created connection obj" +
-      "ect.J\253\001\n\003200\022\243\001\ngApp connection created;" +
-      " includes the connection ID, connection " +
-      "name, provider, type, and OAuth settings" +
-      "\0228\n6\0324.scalekit.v1.connections.CreateApp" +
-      "ConnectionResponseJn\n\003400\022g\neInvalid req" +
-      "uest - provider missing, connector not f" +
-      "ound, or connection_name already exist o" +
-      "r reserved\202\265\030\032\n\026agent_connectors:write\030D" +
-      "\202\323\344\223\002)\"\033/api/v1/agentkit/connection:\ncon" +
-      "nection\022\217\005\n\020GetAppConnection\0220.scalekit." +
-      "v1.connections.GetAppConnectionRequest\0321" +
-      ".scalekit.v1.connections.GetAppConnectio" +
-      "nResponse\"\225\004\222A\270\003\n\013Connections\022\025Get an ap" +
-      "p connection\032\213\002Retrieves an AgentKit app" +
-      " connection by its connection name or it" +
-      "s connection ID (`conn_...`). Use this e" +
-      "ndpoint to read a connection\'s settings," +
-      " for example to check its scopes or whet" +
-      "her it uses Scalekit-managed credentials" +
-      ". Client Secret is masked in the respons" +
-      "e.Je\n\003200\022^\n%Successfully retrieved the " +
-      "connection\0225\n3\0321.scalekit.v1.connections" +
-      ".GetAppConnectionResponseJ\035\n\003404\022\026\n\024Conn" +
-      "ection not found\202\265\030\032\n\025agent_connectors:r" +
-      "ead\030\304\001\202\323\344\223\0025\0223/api/v1/agentkit/connectio" +
-      "n/{connection_identifier}\022\337\n\n\023UpdateAppC" +
-      "onnection\0223.scalekit.v1.connections.Upda" +
-      "teAppConnectionRequest\0324.scalekit.v1.con" +
-      "nections.UpdateAppConnectionResponse\"\334\t\222" +
-      "A\373\010\n\013Connections\022\030Update an app connecti" +
-      "on\032\301\005Updates the AgentKit app connection" +
-      " identified by its connection ID. Send o" +
-      "nly the settings you want to change in `" +
-      "oauth_config` (OAUTH, SMART_FHIR, TRELLO" +
-      "_OAUTH1, OAUTH_M2M and the other connect" +
-      "ion types that keep their settings in an" +
-      " OAuth config), `google_dwd_config` (GOO" +
-      "GLE_DWD connections), or `static_config`" +
-      "; everything else keeps its stored value" +
-      ", including the stored secret. Send `con" +
-      "nection_name` to rename the connection. " +
-      "Sending your own `client_id` or `client_" +
-      "secret` turns off Scalekit-managed crede" +
-      "ntials unless you set `use_scalekit_cred" +
-      "s` explicitly. A setting you leave out k" +
-      "eeps its stored value. To clear a list o" +
-      "r a map, send it empty (`[]` or `{}`). R" +
-      "eturns the updated connection.JW\n\003200\022P\n" +
-      "\024Updated successfully\0228\n6\0324.scalekit.v1." +
-      "connections.UpdateAppConnectionResponseJ" +
-      "\225\002\n\003400\022\215\002\n\212\002Invalid request - nothing t",
-      "o update or multiple auth config or sett" +
-      "ings that do not match the connection\'s " +
-      "type or required scopes that are not a s" +
-      "ubset of the configured scopes or Scalek" +
-      "it-managed credentials requested where t" +
-      "hey are not enabled or invalid settingsJ" +
-      "\035\n\003404\022\026\n\024Connection not found\202\265\030\032\n\026agen" +
-      "t_connectors:write\030D\202\323\344\223\00292+/api/v1/agen" +
-      "tkit/connection/{connection_id}:\nconnect" +
-      "ion\022\351\010\n\032ListAppConnectionSummaries\022:.sca" +
-      "lekit.v1.connections.ListAppConnectionSu" +
-      "mmariesRequest\032;.scalekit.v1.connections" +
-      ".ListAppConnectionSummariesResponse\"\321\007\222A" +
-      "\215\007\n\013Connections\022\035List app connection sum" +
-      "maries\032\225\005Retrieves a paginated list of t" +
-      "he environment\'s AgentKit app connection" +
-      "s as short summaries. Use this endpoint " +
-      "to find a connection\'s name or to check " +
-      "which connectors already have a connecti" +
-      "on; use the get app connection endpoint " +
-      "to read one connection\'s settings. Filte" +
-      "r by connector with `provider`, or searc" +
-      "h with `query`, which matches the connec" +
-      "tion name, provider, or connector displa" +
-      "y name (minimum 3 characters). Results a" +
-      "re ordered newest first; `page_size` def" +
-      "aults to 10 and accepts up to 100. Retur" +
-      "ns each connection\'s `id`, `connection_n" +
-      "ame`, `provider`, `type`, `auth_mode`, a" +
-      "nd creation time, together with paginati" +
-      "on tokens and the total count.Jl\n\003200\022e\n" +
-      "\"Successfully retrieved connections\022?\n=\032" +
-      ";.scalekit.v1.connections.ListAppConnect" +
-      "ionSummariesResponseJY\n\003400\022R\nPInvalid r" +
-      "equest - page_size greater than 100, or " +
-      "query shorter than 3 characters\202\265\030\031\n\025age" +
-      "nt_connectors:read\030d\202\323\344\223\002\035\022\033/api/v1/agen" +
-      "tkit/connection\032\232\001\222A\226\001\n\013Connections\022\206\001Ma" +
-      "nage enterprise connections for your Sca" +
-      "lekit environment. This service provides" +
-      " endpoints for retrieving, and updating " +
-      "connections.B\362\001\n)com.scalekit.grpc.scale" +
-      "kit.v1.connectionsB\020ConnectionsProtoP\001Z5" +
-      "github.com/scalekit-inc/scalekit/pkg/grp" +
-      "c/connections\242\002\003SVC\252\002\027Scalekit.V1.Connec" +
-      "tions\312\002\027Scalekit\\V1\\Connections\342\002#Scalek" +
-      "it\\V1\\Connections\\GPBMetadata\352\002\031Scalekit" +
-      "::V1::Connectionsb\006proto3"
+      "d}\022\352\002\n\033EnableEnvironmentConnection\022;.sca" +
+      "lekit.v1.connections.ToggleEnvironmentCo" +
+      "nnectionRequest\0321.scalekit.v1.connection" +
+      "s.ToggleConnectionResponse\"\332\001\222A\204\001\n\013Conne" +
+      "ctions\022\023Enable a connection\032\027Enable a SS" +
+      "O ConnectionJG\n\003200\022@\n\007Success\0225\n3\0321.sca" +
+      "lekit.v1.connections.ToggleConnectionRes" +
+      "ponse\202\265\030\r\n\tsso:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344" +
+      "\223\002,2*/api/v1/connections/{connection_id}" +
+      ":enable\022\337\004\n\020EnableConnection\0220.scalekit." +
+      "v1.connections.ToggleConnectionRequest\0321" +
+      ".scalekit.v1.connections.ToggleConnectio" +
+      "nResponse\"\345\003\222A\366\002\n\013Connections\022\025Enable SS" +
+      "O connection\032\356\001Activate an existing conn" +
+      "ection for the specified organization. W" +
+      "hen enabled, users can authenticate usin" +
+      "g this connection. This endpoint changes" +
+      " the connection state from disabled to e" +
+      "nabled without modifying other configura" +
+      "tion settingsJ_\n\003200\022X\n\037Connection enabl" +
+      "ed successfully\0225\n3\0321.scalekit.v1.connec" +
+      "tions.ToggleConnectionResponse\202\265\030 \n\021conn" +
+      "ections_write\n\tsso:write\030t\202\323\344\223\002A2?/api/v" +
+      "1/organizations/{organization_id}/connec" +
+      "tions/{id}:enable\022\356\002\n\034DisableEnvironment" +
+      "Connection\022;.scalekit.v1.connections.Tog" +
+      "gleEnvironmentConnectionRequest\0321.scalek" +
+      "it.v1.connections.ToggleConnectionRespon" +
+      "se\"\335\001\222A\206\001\n\013Connections\022\024Disable a connec" +
+      "tion\032\030Disable a SSO ConnectionJG\n\003200\022@\n" +
+      "\007Success\0225\n3\0321.scalekit.v1.connections.T" +
+      "oggleConnectionResponse\202\265\030\r\n\tsso:write\030D" +
+      "\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002-2+/api/v1/connectio" +
+      "ns/{connection_id}:disable\022\351\004\n\021DisableCo" +
+      "nnection\0220.scalekit.v1.connections.Toggl" +
+      "eConnectionRequest\0321.scalekit.v1.connect" +
+      "ions.ToggleConnectionResponse\"\356\003\222A\376\002\n\013Co" +
+      "nnections\022\026Disable SSO connection\032\364\001Deac" +
+      "tivate an existing connection for the sp" +
+      "ecified organization. When disabled, use" +
+      "rs cannot authenticate using this connec" +
+      "tion. This endpoint changes the connecti" +
+      "on state from enabled to disabled withou" +
+      "t modifying other configuration settings" +
+      "J`\n\003200\022Y\n Connection disabled successfu" +
+      "lly\0225\n3\0321.scalekit.v1.connections.Toggle" +
+      "ConnectionResponse\202\265\030 \n\021connections_writ" +
+      "e\n\tsso:write\030t\202\323\344\223\002B2@/api/v1/organizati" +
+      "ons/{organization_id}/connections/{id}:d" +
+      "isable\022\212\003\n\027GetConnectionTestResult\0227.sca" +
+      "lekit.v1.connections.GetConnectionTestRe" +
+      "sultRequest\0328.scalekit.v1.connections.Ge" +
+      "tConnectionTestResultResponse\"\373\001\222A\215\001\n\013Co" +
+      "nnections\022\026Test connection result\032\026Conne" +
+      "ction test resultJN\n\003200\022G\n\007Success\022<\n:\032" +
+      "8.scalekit.v1.connections.GetConnectionT" +
+      "estResultResponse\202\265\030\014\n\010sso:read\030t\372\322\344\223\002\t\022" +
+      "\007PREVIEW\202\323\344\223\002E\022C/api/v1/connections/{con" +
+      "nection_id}/test-requests/{test_request_" +
+      "id}\022\215\003\n\022ListAppConnections\0222.scalekit.v1" +
+      ".connections.ListAppConnectionsRequest\0323" +
+      ".scalekit.v1.connections.ListAppConnecti" +
+      "onsResponse\"\215\002\222A\276\001\n\013Connections\022\024List Ap" +
+      "p connections\0326Retrieves a list of app c" +
+      "onnections in the environmentJa\n\003200\022Z\n\"" +
+      "Successfully retrieved connections\0224\n2\0320" +
+      ".scalekit.v1.connections.ListConnections" +
+      "Response\202\265\030\031\n\025agent_connectors:read\030d\372\322\344" +
+      "\223\002\t\022\007PREVIEW\202\323\344\223\002\031\022\027/api/v1/connections/" +
+      "app\022\333\003\n\024GetConnectionContext\0224.scalekit." +
+      "v1.connections.GetConnectionContextReque" +
+      "st\0325.scalekit.v1.connections.GetConnecti" +
+      "onContextResponse\"\325\002\222A\255\001\n\013Connections\022\026G" +
+      "et connection context\032<Retrieves the cus" +
+      "tom context data for a specific connecti" +
+      "on.J(\n\003200\022!\n\037Returns the connection con" +
+      "text.J\036\n\003404\022\027\n\025Connection not found.\202\265\030" +
+      "\r\n\010sso:read\030\360\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002~\022L/ap" +
+      "i/v1/organizations/{organization_id}/con" +
+      "nections/{connection_id}/contextsZ.\022,/ap" +
+      "i/v1/connections/{connection_id}/context" +
+      "s\022\357\003\n\027UpdateConnectionContext\0227.scalekit" +
+      ".v1.connections.UpdateConnectionContextR" +
+      "equest\032\026.google.protobuf.Empty\"\202\003\222A\307\001\n\013C" +
+      "onnections\022\031Update connection context\032:U" +
+      "pdates the custom context data for a spe" +
+      "cific connection.J&\n\003200\022\037\n\035Context upda" +
+      "ted successfully.J\031\n\003400\022\022\n\020Invalid requ" +
+      "est.J\036\n\003404\022\027\n\025Connection not found.\202\265\030\r" +
+      "\n\tsso:write\030p\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\220\001\032L/ap" +
+      "i/v1/organizations/{organization_id}/con" +
+      "nections/{connection_id}/contexts:\007conte" +
+      "xtZ7\032,/api/v1/connections/{connection_id" +
+      "}/contexts:\007context\022\211\010\n\023CreateAppConnect" +
+      "ion\0223.scalekit.v1.connections.CreateAppC" +
+      "onnectionRequest\0324.scalekit.v1.connectio" +
+      "ns.CreateAppConnectionResponse\"\206\007\222A\265\006\n\013C" +
+      "onnections\022\030Create an app connection\032\355\003C" +
+      "reates an AgentKit app connection in the" +
+      " environment. Agents use an app connecti" +
+      "on to act in a third-party app on behalf" +
+      " of each user, through that user\'s conne" +
+      "cted account. Set `provider` to the conn" +
+      "ector identifier returned by the list pr" +
+      "oviders endpoint. `connection_name` is t" +
+      "he name of connection you would referenc" +
+      "e in your code; when omitted, Scalekit g" +
+      "enerates one. It must be unique in the e" +
+      "nvironment and must not be a reserved co",
+      "nnector name. Returns the created connec" +
+      "tion object.J\253\001\n\003200\022\243\001\ngApp connection " +
+      "created; includes the connection ID, con" +
+      "nection name, provider, type, and OAuth " +
+      "settings\0228\n6\0324.scalekit.v1.connections.C" +
+      "reateAppConnectionResponseJn\n\003400\022g\neInv" +
+      "alid request - provider missing, connect" +
+      "or not found, or connection_name already" +
+      " exist or reserved\202\265\030\032\n\026agent_connectors" +
+      ":write\030D\202\323\344\223\002)\"\033/api/v1/agentkit/connect" +
+      "ion:\nconnection\022\217\005\n\020GetAppConnection\0220.s" +
+      "calekit.v1.connections.GetAppConnectionR" +
+      "equest\0321.scalekit.v1.connections.GetAppC" +
+      "onnectionResponse\"\225\004\222A\270\003\n\013Connections\022\025G" +
+      "et an app connection\032\213\002Retrieves an Agen" +
+      "tKit app connection by its connection na" +
+      "me or its connection ID (`conn_...`). Us" +
+      "e this endpoint to read a connection\'s s" +
+      "ettings, for example to check its scopes" +
+      " or whether it uses Scalekit-managed cre" +
+      "dentials. Client Secret is masked in the" +
+      " response.Je\n\003200\022^\n%Successfully retrie" +
+      "ved the connection\0225\n3\0321.scalekit.v1.con" +
+      "nections.GetAppConnectionResponseJ\035\n\003404" +
+      "\022\026\n\024Connection not found\202\265\030\032\n\025agent_conn" +
+      "ectors:read\030\304\001\202\323\344\223\0025\0223/api/v1/agentkit/c" +
+      "onnection/{connection_identifier}\022\337\n\n\023Up" +
+      "dateAppConnection\0223.scalekit.v1.connecti" +
+      "ons.UpdateAppConnectionRequest\0324.scaleki" +
+      "t.v1.connections.UpdateAppConnectionResp" +
+      "onse\"\334\t\222A\373\010\n\013Connections\022\030Update an app " +
+      "connection\032\301\005Updates the AgentKit app co" +
+      "nnection identified by its connection ID" +
+      ". Send only the settings you want to cha" +
+      "nge in `oauth_config` (OAUTH, SMART_FHIR" +
+      ", TRELLO_OAUTH1, OAUTH_M2M and the other" +
+      " connection types that keep their settin" +
+      "gs in an OAuth config), `google_dwd_conf" +
+      "ig` (GOOGLE_DWD connections), or `static" +
+      "_config`; everything else keeps its stor" +
+      "ed value, including the stored secret. S" +
+      "end `connection_name` to rename the conn" +
+      "ection. Sending your own `client_id` or " +
+      "`client_secret` turns off Scalekit-manag" +
+      "ed credentials unless you set `use_scale" +
+      "kit_creds` explicitly. A setting you lea" +
+      "ve out keeps its stored value. To clear " +
+      "a list or a map, send it empty (`[]` or " +
+      "`{}`). Returns the updated connection.JW" +
+      "\n\003200\022P\n\024Updated successfully\0228\n6\0324.scal" +
+      "ekit.v1.connections.UpdateAppConnectionR" +
+      "esponseJ\225\002\n\003400\022\215\002\n\212\002Invalid request - n" +
+      "othing to update or multiple auth config" +
+      " or settings that do not match the conne" +
+      "ction\'s type or required scopes that are" +
+      " not a subset of the configured scopes o" +
+      "r Scalekit-managed credentials requested" +
+      " where they are not enabled or invalid s" +
+      "ettingsJ\035\n\003404\022\026\n\024Connection not found\202\265" +
+      "\030\032\n\026agent_connectors:write\030D\202\323\344\223\00292+/api" +
+      "/v1/agentkit/connection/{connection_id}:" +
+      "\nconnection\022\351\010\n\032ListAppConnectionSummari" +
+      "es\022:.scalekit.v1.connections.ListAppConn" +
+      "ectionSummariesRequest\032;.scalekit.v1.con" +
+      "nections.ListAppConnectionSummariesRespo" +
+      "nse\"\321\007\222A\215\007\n\013Connections\022\035List app connec" +
+      "tion summaries\032\225\005Retrieves a paginated l" +
+      "ist of the environment\'s AgentKit app co" +
+      "nnections as short summaries. Use this e" +
+      "ndpoint to find a connection\'s name or t" +
+      "o check which connectors already have a " +
+      "connection; use the get app connection e" +
+      "ndpoint to read one connection\'s setting" +
+      "s. Filter by connector with `provider`, " +
+      "or search with `query`, which matches th" +
+      "e connection name, provider, or connecto" +
+      "r display name (minimum 3 characters). R" +
+      "esults are ordered newest first; `page_s" +
+      "ize` defaults to 10 and accepts up to 10" +
+      "0. Returns each connection\'s `id`, `conn" +
+      "ection_name`, `provider`, `type`, `auth_" +
+      "mode`, and creation time, together with " +
+      "pagination tokens and the total count.Jl" +
+      "\n\003200\022e\n\"Successfully retrieved connecti" +
+      "ons\022?\n=\032;.scalekit.v1.connections.ListAp" +
+      "pConnectionSummariesResponseJY\n\003400\022R\nPI" +
+      "nvalid request - page_size greater than " +
+      "100, or query shorter than 3 characters\202" +
+      "\265\030\031\n\025agent_connectors:read\030d\202\323\344\223\002\035\022\033/api" +
+      "/v1/agentkit/connection\032\232\001\222A\226\001\n\013Connecti" +
+      "ons\022\206\001Manage enterprise connections for " +
+      "your Scalekit environment. This service " +
+      "provides endpoints for retrieving, and u" +
+      "pdating connections.B\362\001\n)com.scalekit.gr" +
+      "pc.scalekit.v1.connectionsB\020ConnectionsP" +
+      "rotoP\001Z5github.com/scalekit-inc/scalekit" +
+      "/pkg/grpc/connections\242\002\003SVC\252\002\027Scalekit.V" +
+      "1.Connections\312\002\027Scalekit\\V1\\Connections\342" +
+      "\002#Scalekit\\V1\\Connections\\GPBMetadata\352\002\031" +
+      "Scalekit::V1::Connectionsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -2567,7 +2619,7 @@ public final class ConnectionsProto {
     internal_static_scalekit_v1_connections_AppOAuthConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_connections_AppOAuthConfig_descriptor,
-        new java.lang.String[] { "AuthorizeUri", "TokenUri", "UserInfoUri", "ClientId", "ClientSecret", "Scopes", "RedirectUri", "PkceEnabled", "Prompt", "UseScalekitCreds", "AccessType", "TokenAccessType", "IsCimd", "OptionalScopes", "ExtraAuthorizeParams", "TokenEndpointAuthMethod", "ScopeSelectionAllowed", "RequiredScopes", "RequiredOptionalScopes", });
+        new java.lang.String[] { "AuthorizeUri", "TokenUri", "UserInfoUri", "ClientId", "ClientSecret", "Scopes", "RedirectUri", "PkceEnabled", "Prompt", "UseScalekitCreds", "AccessType", "TokenAccessType", "IsCimd", "OptionalScopes", "ExtraAuthorizeParams", "TokenEndpointAuthMethod", "ScopeSelectionAllowed", "RequiredScopes", "RequiredOptionalScopes", "ScalekitCredsAllowedScopes", "ScalekitCredsAllowedOptionalScopes", "ScalekitCredsScopeLimited", });
     internal_static_scalekit_v1_connections_AppOAuthConfig_ExtraAuthorizeParamsEntry_descriptor =
       internal_static_scalekit_v1_connections_AppOAuthConfig_descriptor.getNestedTypes().get(0);
     internal_static_scalekit_v1_connections_AppOAuthConfig_ExtraAuthorizeParamsEntry_fieldAccessorTable = new
@@ -2789,7 +2841,7 @@ public final class ConnectionsProto {
     internal_static_scalekit_v1_connections_OAuthConnectionConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_connections_OAuthConnectionConfig_descriptor,
-        new java.lang.String[] { "AuthorizeUri", "TokenUri", "UserInfoUri", "ClientId", "ClientSecret", "Scopes", "RedirectUri", "PkceEnabled", "Prompt", "UsePlatformCreds", "AccessType", "CustomScopeName", "SyncUserProfileOnLogin", "TokenAccessType", "TenantId", "IsCimd", "AppName", "OptionalScopes", "Extensions", "TokenEndpointAuthMethod", "GoogleadsDeveloperToken", "ScopeSelectionAllowed", "RequiredScopes", "RequiredOptionalScopes", "TokenEndpointAuthType", });
+        new java.lang.String[] { "AuthorizeUri", "TokenUri", "UserInfoUri", "ClientId", "ClientSecret", "Scopes", "RedirectUri", "PkceEnabled", "Prompt", "UsePlatformCreds", "AccessType", "CustomScopeName", "SyncUserProfileOnLogin", "TokenAccessType", "TenantId", "IsCimd", "AppName", "OptionalScopes", "Extensions", "TokenEndpointAuthMethod", "GoogleadsDeveloperToken", "ScopeSelectionAllowed", "RequiredScopes", "RequiredOptionalScopes", "TokenEndpointAuthType", "ScalekitCredsAllowedScopes", "ScalekitCredsAllowedOptionalScopes", "ScalekitCredsScopeLimited", });
     internal_static_scalekit_v1_connections_OauthExtensions_descriptor =
       getDescriptor().getMessageTypes().get(45);
     internal_static_scalekit_v1_connections_OauthExtensions_fieldAccessorTable = new

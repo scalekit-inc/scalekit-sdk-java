@@ -195,4 +195,29 @@ java.lang.String defaultValue);
    */
   com.google.protobuf.ByteString
       getOpenapiSpecUrlBytes();
+
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return A list containing the allowedHosts.
+   */
+  java.util.List<java.lang.String>
+      getAllowedHostsList();
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The count of allowedHosts.
+   */
+  int getAllowedHostsCount();
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The allowedHosts at the given index.
+   */
+  java.lang.String getAllowedHosts(int index);
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the allowedHosts at the given index.
+   */
+  com.google.protobuf.ByteString
+      getAllowedHostsBytes(int index);
 }

@@ -260,6 +260,41 @@ public final class BillingProto {
   static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_scalekit_v1_billing_UpdateSupportWorkspaceBillingAccountResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_billing_EntitlementValue_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_billing_EntitlementValue_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_billing_ListSupportContractTermsRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_billing_ListSupportContractTermsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_billing_ListSupportContractTermsResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_billing_ListSupportContractTermsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_billing_SupportContractTerms_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_billing_SupportContractTerms_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_billing_EntitlementChange_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_billing_EntitlementChange_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -271,772 +306,979 @@ public final class BillingProto {
     java.lang.String[] descriptorData = {
       "\n!scalekit/v1/billing/billing.proto\022\023sca" +
       "lekit.v1.billing\032\034google/api/annotations" +
-      ".proto\032\033google/api/visibility.proto\032.pro" +
-      "toc-gen-openapiv2/options/annotations.pr" +
-      "oto\032!scalekit/v1/options/options.proto\"\234" +
-      "\001\n\030GetBillingCatalogRequest\022t\n\007version\030\001" +
-      " \001(\005BU\222AR2MCatalog version to return. Om" +
-      "it to get the version this workspace sho" +
-      "uld see.J\0011H\000R\007version\210\001\001B\n\n\010_version\"\321\002" +
-      "\n\031GetBillingCatalogResponse\022L\n\007version\030\001" +
-      " \001(\005B2\222A/2*The catalog version these pla" +
-      "ns come from.J\0011R\007version\022X\n\006pinned\030\002 \001(" +
-      "\010B@\222A=2;Whether this version is the one " +
-      "the workspace is pinned to.R\006pinned\022T\n\010c" +
-      "urrency\030\003 \001(\tB8\222A52,ISO currency of ever" +
-      "y price in this catalog.J\005\"usd\"R\010currenc" +
-      "y\0226\n\005lines\030\004 \003(\0132 .scalekit.v1.billing.P" +
-      "roductLineR\005lines\"s\n\013ProductLine\022\020\n\003key\030" +
-      "\001 \001(\tR\003key\022!\n\014display_name\030\002 \001(\tR\013displa" +
-      "yName\022/\n\005plans\030\003 \003(\0132\031.scalekit.v1.billi" +
-      "ng.PlanR\005plans\"\311\001\n\004Plan\022\022\n\004tier\030\001 \001(\tR\004t" +
-      "ier\022:\n\010base_fee\030\002 \001(\0132\032.scalekit.v1.bill" +
-      "ing.MoneyH\000R\007baseFee\210\001\001\022\036\n\nnegotiated\030\003 " +
-      "\001(\010R\nnegotiated\022D\n\014entitlements\030\004 \003(\0132 ." +
-      "scalekit.v1.billing.EntitlementR\014entitle" +
-      "mentsB\013\n\t_base_fee\"\246\004\n\013Entitlement\022\020\n\003ke" +
-      "y\030\001 \001(\tR\003key\022!\n\014display_name\030\002 \001(\tR\013disp" +
-      "layName\0228\n\004kind\030\003 \001(\0162$.scalekit.v1.bill" +
-      "ing.EntitlementKindR\004kind\022A\n\tallowance\030\004" +
-      " \001(\0132\036.scalekit.v1.billing.AllowanceH\000R\t" +
-      "allowance\210\001\001\0225\n\005price\030\005 \001(\0132\032.scalekit.v" +
-      "1.billing.MoneyH\001R\005price\210\001\001\0220\n\005grant\030\006 \001" +
-      "(\0162\032.scalekit.v1.billing.GrantR\005grant\022\031\n" +
-      "\005value\030\007 \001(\tH\002R\005value\210\001\001\022[\n\thighlight\030\010 " +
-      "\001(\010B=\222A:28Whether to show this entitleme" +
-      "nt on a compact plan card.R\thighlight\022b\n" +
-      "\rdisplay_order\030\t \001(\005B=\222A:28Sort order am" +
-      "ong highlighted entitlements, lowest fir" +
-      "st.R\014displayOrderB\014\n\n_allowanceB\010\n\006_pric" +
-      "eB\010\n\006_value\"\374\001\n\tAllowance\022\037\n\010included\030\001 " +
-      "\001(\003H\000R\010included\210\001\001\022\034\n\tunlimited\030\002 \001(\010R\tu" +
-      "nlimited\022\036\n\nnegotiated\030\003 \001(\010R\nnegotiated" +
-      "\022\022\n\004unit\030\004 \001(\tR\004unit\022:\n\ton_exceed\030\005 \001(\0162" +
-      "\035.scalekit.v1.billing.OnExceedR\010onExceed" +
-      "\0223\n\007overage\030\006 \003(\0132\031.scalekit.v1.billing." +
-      "TierR\007overageB\013\n\t_included\"Z\n\004Tier\022\027\n\004si" +
-      "ze\030\001 \001(\003H\000R\004size\210\001\001\0220\n\005price\030\002 \001(\0132\032.sca" +
-      "lekit.v1.billing.MoneyR\005priceB\007\n\005_size\"\204" +
-      "\001\n\005Money\022{\n\006amount\030\001 \001(\tBc\222A`2UDecimal a" +
-      "mount in the catalog currency. A string " +
-      "because unit prices can be sub-cent.J\007\"9" +
-      "9.00\"R\006amount\"\032\n\030GetBillingAccountReques" +
-      "t\"\261\010\n\031GetBillingAccountResponse\022A\n\006statu" +
-      "s\030\001 \001(\0162).scalekit.v1.billing.BillingAcc" +
-      "ountStatusR\006status\022@\n\013card_status\030\002 \001(\0162" +
-      "\037.scalekit.v1.billing.CardStatusR\ncardSt" +
-      "atus\022I\n\016payment_status\030\003 \001(\0162\".scalekit." +
-      "v1.billing.PaymentStatusR\rpaymentStatus\022" +
-      "\'\n\017catalog_version\030\004 \001(\005R\016catalogVersion" +
-      "\022/\n\023production_unlocked\030\005 \001(\010R\022productio" +
-      "nUnlocked\022C\n\014billing_mode\030\006 \001(\0162 .scalek" +
-      "it.v1.billing.BillingModeR\013billingMode\022\236" +
-      "\001\n\022stripe_customer_id\030\007 \001(\tBp\222Am2UThe wo" +
-      "rkspace\'s Stripe customer. Empty when no" +
-      " payment identity has been created yet.J" +
-      "\024\"cus_Rt8jXaP2mN4qLw\"R\020stripeCustomerId\022" +
-      "\361\001\n\025metronome_customer_id\030\010 \001(\tB\274\001\222A\270\0012\215" +
-      "\001The workspace\'s Metronome customer. Emp" +
-      "ty until the first production environmen" +
-      "t is provisioned, and always empty on th" +
-      "e STRIPE billing mode.J&\"7c8e6f2a-1b3d-4" +
-      "e5f-9a0b-2c4d6e8f0a1b\"R\023metronomeCustome" +
-      "rId\022\217\002\n\027billing_subscription_id\030\t \001(\tB\326\001" +
-      "\222A\322\0012\265\001The workspace\'s legacy billing su" +
-      "bscription record, when one exists. Empt" +
-      "y for workspaces that never had one. The" +
-      " raw Stripe subscription identifier live" +
-      "s on the workspace resource.J\030\"bsub_5829" +
-      "1046142935041\"R\025billingSubscriptionId\"\031\n" +
-      "\027GetBillingConfigRequest\"\265\001\n\030GetBillingC" +
-      "onfigResponse\022\230\001\n\017publishable_key\030\001 \001(\tB" +
-      "o\222Al2LStripe publishable key. Not a secr" +
-      "et \342\200\224 safe to expose to client-side cod" +
-      "e.J\034\"pk_live_51AbCdEfGhIjKlMnOp\"R\016publis" +
-      "hableKey\"\265\001\n\027AddPaymentMethodRequest\022\211\001\n" +
-      "\005force\030\002 \001(\010Bn\222Ak2bStart a new Checkout " +
-      "session even when a payment method is al" +
-      "ready on file. Use to replace a card.J\005f" +
-      "alseH\000R\005force\210\001\001B\010\n\006_forceJ\004\010\001\020\002\"\326\006\n\030Add" +
-      "PaymentMethodResponse\022\267\001\n\014checkout_url\030\001" +
-      " \001(\tB\223\001\030\001\222A\215\0012\212\001Deprecated and always em" +
-      "pty: Checkout runs in embedded mode, for" +
-      " which Stripe issues no URL. Mount the s" +
-      "ession with client_secret instead.R\013chec" +
-      "koutUrl\022\372\001\n\006status\030\002 \001(\0162).scalekit.v1.b" +
-      "illing.BillingAccountStatusB\266\001\222A\262\0012\257\001Bil" +
-      "ling account status \342\200\224 PENDING until th" +
-      "e card is verified, then ACTIVE. UNSPECI" +
-      "FIED for a workspace on the legacy Strip" +
-      "e-only rail, which has no Metronome bill" +
-      "ing account.R\006status\022\257\001\n\026payment_method_" +
-      "on_file\030\003 \001(\010Bz\222Aw2uWhether the workspac" +
-      "e already has a payment method. When tru" +
-      "e and no client_secret is returned, noth" +
-      "ing needed doing.R\023paymentMethodOnFile\022\320" +
-      "\001\n\rclient_secret\030\004 \001(\tB\252\001\222A\246\0012\203\001Client s" +
-      "ecret for mounting Stripe Checkout in-pa" +
-      "ge with Stripe.js EmbeddedCheckout. Empt" +
-      "y when a payment method is already on fi" +
-      "le.J\036\"cs_test_a1b2c3_secret_d4e5f6\"R\014cli" +
-      "entSecret\"\033\n\031ListPaymentMethodsRequest\"\231" +
-      "\001\n\032ListPaymentMethodsResponse\022{\n\017payment" +
-      "_methods\030\001 \003(\0132\'.scalekit.v1.billing.Sav" +
-      "edPaymentMethodB)\222A&2$Saved payment meth" +
-      "ods, newest first.R\016paymentMethods\"\313\007\n\022S" +
-      "avedPaymentMethod\022y\n\002id\030\001 \001(\tBi\222Af2MStri" +
-      "pe payment method identifier, used to se" +
-      "t it as the default or remove it.J\025\"pm_1" +
-      "QbCdEfGhIjKlMnO\"R\002id\022H\n\004type\030\002 \001(\tB4\222A12" +
-      "\'Payment method type as Stripe names it." +
-      "J\006\"card\"R\004type\022]\n\005brand\030\003 \001(\tBG\222AD2:Card" +
-      " brand as Stripe names it. Empty for non" +
-      "-card methods.J\006\"visa\"R\005brand\022R\n\005last4\030\004" +
-      " \001(\tB<\222A92/Last four digits of the card " +
-      "or account number.J\006\"4242\"R\005last4\022Y\n\texp" +
-      "_month\030\005 \001(\005B<\222A923Card expiry month, 1-" +
-      "12. Zero for non-card methods.J\00212R\010expM" +
-      "onth\022_\n\010exp_year\030\006 \001(\005BD\222AA29Card expiry" +
-      " year, four digits. Zero for non-card me" +
-      "thods.J\0042027R\007expYear\022\201\001\n\nis_default\030\007 \001" +
-      "(\010Bb\222A_2]Whether invoices and paid plan " +
-      "changes charge this method. At most one " +
-      "method is the default.R\tisDefault\022\260\001\n\006us" +
-      "able\030\010 \001(\010B\227\001\222A\223\0012\220\001Whether the method c" +
-      "an still be charged: not expired and pas" +
-      "sed the bank\'s checks when it was saved." +
-      " Only usable methods can become the defa" +
-      "ult.R\006usable\022J\n\007expired\030\t \001(\010B0\222A-2+Whet" +
-      "her the card\'s expiry month has passed.R" +
-      "\007expired\"\274\001\n\036SetDefaultPaymentMethodRequ" +
-      "est\022\231\001\n\021payment_method_id\030\001 \001(\tBm\222Aj2QId" +
-      "entifier of a payment method saved for t" +
-      "his workspace, from ListPaymentMethods.J" +
-      "\025\"pm_1QbCdEfGhIjKlMnO\"R\017paymentMethodId\"" +
-      "!\n\037SetDefaultPaymentMethodResponse\"\323\001\n\032R" +
-      "emovePaymentMethodRequest\022\264\001\n\021payment_me" +
-      "thod_id\030\001 \001(\tB\207\001\222A\203\0012jIdentifier of a pa" +
-      "yment method saved for this workspace, f" +
-      "rom ListPaymentMethods. Must not be the " +
-      "default.J\025\"pm_1QbCdEfGhIjKlMnO\"R\017payment" +
-      "MethodId\"\035\n\033RemovePaymentMethodResponse\"" +
-      "\037\n\035ListEnvironmentBillingRequest\"m\n\036List" +
-      "EnvironmentBillingResponse\022K\n\014environmen" +
-      "ts\030\001 \003(\0132\'.scalekit.v1.billing.Environme" +
-      "ntBillingR\014environments\"\353\006\n\022EnvironmentB" +
-      "illing\022%\n\016environment_id\030\001 \001(\tR\renvironm" +
-      "entId\022)\n\020environment_name\030\002 \001(\tR\017environ" +
-      "mentName\0223\n\005plans\030\003 \003(\0132\035.scalekit.v1.bi" +
-      "lling.LinePlanR\005plans\022\'\n\017catalog_version" +
-      "\030\004 \001(\005R\016catalogVersion\022L\n\017contract_statu" +
-      "s\030\005 \001(\0162#.scalekit.v1.billing.ContractSt" +
-      "atusR\016contractStatus\022t\n\007add_ons\030\006 \003(\tB[\222" +
-      "AX2VEntitlement keys this environment cu" +
-      "rrently pays for standalone, independent" +
-      " of plans.R\006addOns\022~\n\023purchasable_add_on" +
-      "s\030\007 \003(\tBN\222AK2IEntitlement keys this envi" +
-      "ronment can still buy, given its current" +
-      " plans.R\021purchasableAddOns\022e\n\017full_stack" +
-      "_auth\030\010 \001(\010B=\222A:28Whether Full Stack Aut" +
-      "h is enabled for this environment.R\rfull" +
-      "StackAuth\022\177\n\014period_start\030\t \001(\tB\\\222AY2?Bi" +
-      "lling period start for this environment\'" +
-      "s contract, RFC 3339.J\026\"2024-01-01T00:00" +
-      ":00Z\"R\013periodStart\022y\n\nperiod_end\030\n \001(\tBZ" +
-      "\222AW2=Billing period end for this environ" +
-      "ment\'s contract, RFC 3339.J\026\"2024-02-01T" +
-      "00:00:00Z\"R\tperiodEnd\"2\n\010LinePlan\022\022\n\004lin" +
-      "e\030\001 \001(\tR\004line\022\022\n\004tier\030\002 \001(\tR\004tier\"\277\004\n\030Up" +
-      "dateBillingPlanRequest\0223\n\005plans\030\002 \003(\0132\035." +
-      "scalekit.v1.billing.LinePlanR\005plans\022\351\001\n\007" +
-      "add_ons\030\003 \003(\tB\317\001\222A\313\0012\310\001Complete set of s" +
-      "tandalone add-ons this environment shoul" +
-      "d have after the call. Not a delta. Omit" +
-      " or send empty to cancel every add-on. T" +
-      "o leave add-ons unchanged, resubmit Envi" +
-      "ronmentBilling.add_ons.R\006addOns\022\336\001\n\030paym" +
-      "ent_authorization_id\030\004 \001(\tB\236\001\222A\232\0012\227\001Set " +
-      "when retrying after completing the payme" +
-      "nt_action a previous call returned. The " +
-      "authorization must belong to this enviro" +
-      "nment and cover the change.H\000R\026paymentAu" +
-      "thorizationId\210\001\001B\033\n\031_payment_authorizati" +
-      "on_idJ\004\010\001\020\002\"\232\001\n\rPaymentAction\022#\n\rclient_" +
-      "secret\030\001 \001(\tR\014clientSecret\0228\n\030payment_au" +
-      "thorization_id\030\002 \001(\tR\026paymentAuthorizati" +
-      "onId\022*\n\021payment_method_id\030\003 \001(\tR\017payment" +
-      "MethodId\"\241\004\n\031UpdateBillingPlanResponse\0223" +
-      "\n\005plans\030\001 \003(\0132\035.scalekit.v1.billing.Line" +
-      "PlanR\005plans\022\027\n\007add_ons\030\003 \003(\tR\006addOns\022\277\001\n" +
-      "\010exceeded\030\002 \003(\0132&.scalekit.v1.billing.Ex" +
-      "ceededAllowanceB{\222Ax2vReserved: not popu" +
-      "lated yet. Will list allowances the new " +
-      "plan sets below current usage once usage" +
-      " counters are wired.R\010exceeded\022\363\001\n\016payme" +
-      "nt_action\030\004 \001(\0132\".scalekit.v1.billing.Pa" +
-      "ymentActionB\247\001\222A\243\0012\240\001Set when the change" +
-      " was not applied because the bank requir" +
-      "es authentication. Complete it with Stri" +
-      "pe.js, then resend the request with paym" +
-      "ent_authorization_id.R\rpaymentAction\"\310\001\n" +
-      "\021ExceededAllowance\022 \n\013entitlement\030\001 \001(\tR" +
-      "\013entitlement\022\022\n\004line\030\002 \001(\tR\004line\022\034\n\tallo" +
-      "wance\030\003 \001(\003R\tallowance\022#\n\rcurrent_usage\030" +
-      "\004 \001(\003R\014currentUsage\022:\n\ton_exceed\030\005 \001(\0162\035" +
-      ".scalekit.v1.billing.OnExceedR\010onExceed\"" +
-      "\036\n\026GetBillingUsageRequestJ\004\010\001\020\002\"\245\002\n\027GetB" +
-      "illingUsageResponse\022:\n\007metrics\030\001 \003(\0132 .s" +
-      "calekit.v1.billing.MetricUsageR\007metrics\022" +
-      "i\n\014period_start\030\002 \001(\tBF\222AC2)Billing peri" +
-      "od start, RFC 3339 timestamp.J\026\"2024-01-" +
-      "01T00:00:00Z\"R\013periodStart\022c\n\nperiod_end" +
-      "\030\003 \001(\tBD\222AA2\'Billing period end, RFC 333" +
-      "9 timestamp.J\026\"2024-02-01T00:00:00Z\"R\tpe" +
-      "riodEnd\"\311\001\n\013MetricUsage\022 \n\013entitlement\030\001" +
-      " \001(\tR\013entitlement\022\022\n\004line\030\002 \001(\tR\004line\022<\n" +
-      "\tallowance\030\003 \001(\0132\036.scalekit.v1.billing.A" +
-      "llowanceR\tallowance\022#\n\rcurrent_usage\030\004 \001" +
-      "(\001R\014currentUsage\022!\n\014display_name\030\005 \001(\tR\013" +
-      "displayName\")\n!GetBillingConnectionCount" +
-      "sRequestJ\004\010\001\020\002\"x\n\"GetBillingConnectionCo" +
-      "untsResponse\022\'\n\017sso_connections\030\001 \001(\003R\016s" +
-      "soConnections\022)\n\020scim_connections\030\002 \001(\003R" +
-      "\017scimConnections\"&\n\036GetInvoicesDashboard" +
-      "UrlRequestJ\004\010\001\020\002\"3\n\037GetInvoicesDashboard" +
-      "UrlResponse\022\020\n\003url\030\001 \001(\tR\003url\"\354\001\n!GetSup" +
-      "portWorkspaceBillingRequest\022U\n\014workspace" +
-      "_id\030\001 \001(\tB2\222A/2\033Customer workspace to re" +
-      "ad.J\020\"wks_1234567890\"R\013workspaceId\022p\n\014in" +
-      "clude_live\030\002 \001(\010BM\222AJ2HAlso read each co" +
-      "ntract live from the billing provider an" +
-      "d report drift.R\013includeLive\"\276\001\n\"GetSupp" +
-      "ortWorkspaceBillingResponse\022D\n\007account\030\001" +
-      " \001(\0132*.scalekit.v1.billing.SupportBillin" +
-      "gAccountR\007account\022R\n\014environments\030\002 \003(\0132" +
-      "..scalekit.v1.billing.SupportEnvironment" +
-      "BillingR\014environments\"\317\004\n\025SupportBilling" +
-      "Account\022!\n\014workspace_id\030\001 \001(\tR\013workspace" +
-      "Id\022C\n\014billing_mode\030\002 \001(\0162 .scalekit.v1.b" +
-      "illing.BillingModeR\013billingMode\022A\n\006statu" +
-      "s\030\003 \001(\0162).scalekit.v1.billing.BillingAcc" +
-      "ountStatusR\006status\022\'\n\017catalog_version\030\004 " +
-      "\001(\005R\016catalogVersion\022@\n\013card_status\030\005 \001(\016" +
-      "2\037.scalekit.v1.billing.CardStatusR\ncardS" +
-      "tatus\0224\n\026production_card_exempt\030\006 \001(\010R\024p" +
-      "roductionCardExempt\022I\n\016payment_status\030\007 " +
-      "\001(\0162\".scalekit.v1.billing.PaymentStatusR" +
-      "\rpaymentStatus\022\026\n\006region\030\010 \001(\tR\006region\022%" +
-      "\n\016test_workspace\030\t \001(\010R\rtestWorkspace\022,\n" +
-      "\022stripe_customer_id\030\n \001(\tR\020stripeCustome" +
-      "rId\0222\n\025metronome_customer_id\030\013 \001(\tR\023metr" +
-      "onomeCustomerId\"\306\003\n\031SupportEnvironmentBi" +
-      "lling\022%\n\016environment_id\030\001 \001(\tR\renvironme" +
-      "ntId\022)\n\020environment_name\030\002 \001(\tR\017environm" +
-      "entName\022\037\n\013contract_id\030\003 \001(\tR\ncontractId" +
-      "\022L\n\017contract_status\030\004 \001(\0162#.scalekit.v1." +
-      "billing.ContractStatusR\016contractStatus\022!" +
-      "\n\014period_start\030\005 \001(\tR\013periodStart\022\035\n\nper" +
-      "iod_end\030\006 \001(\tR\tperiodEnd\022>\n\005state\030\007 \001(\0132" +
-      "(.scalekit.v1.billing.SupportBillingStat" +
-      "eR\005state\022\022\n\004etag\030\010 \001(\tR\004etag\022<\n\004live\030\t \001" +
-      "(\0132(.scalekit.v1.billing.SupportBillingS" +
-      "tateR\004live\022\024\n\005drift\030\n \003(\tR\005drift\"\241\001\n\023Sup" +
-      "portBillingState\0223\n\005plans\030\001 \003(\0132\035.scalek" +
-      "it.v1.billing.LinePlanR\005plans\022\027\n\007add_ons" +
-      "\030\002 \003(\tR\006addOns\022<\n\006grants\030\003 \003(\0132$.scaleki" +
-      "t.v1.billing.NegotiatedGrantR\006grants\"\271\001\n" +
-      "\017NegotiatedGrant\022\'\n\017entitlement_key\030\001 \001(" +
-      "\tR\016entitlementKey\022\034\n\010included\030\002 \001(\003H\000R\010i" +
-      "ncluded\022\036\n\tunlimited\030\003 \001(\010H\000R\tunlimited\022" +
-      "\034\n\010entitled\030\004 \001(\010H\000R\010entitled\022\030\n\006scalar\030" +
-      "\005 \001(\tH\000R\006scalarB\007\n\005value\"\314\005\n&UpdateSuppo" +
-      "rtEnvironmentBillingRequest\022h\n\016environme" +
-      "nt_id\030\001 \001(\tBA\222A>2*Customer production en" +
-      "vironment to change.J\020\"env_1234567890\"R\r" +
-      "environmentId\022\204\001\n\noperations\030\002 \003(\0132,.sca" +
-      "lekit.v1.billing.SupportBillingOperation" +
-      "B6\222A321Ordered operations, 1-50, applied" +
-      " all or nothing.R\noperations\022P\n\004etag\030\003 \001" +
-      "(\tB<\222A927The environment\'s etag from Get" +
-      "SupportWorkspaceBilling.R\004etag\022\215\001\n\014effec" +
-      "tive_at\030\004 \001(\tBj\222Ag2MWhen the change take" +
-      "s effect, RFC 3339. Defaults to the star" +
-      "t of today (UTC).J\026\"2026-10-01T00:00:00Z" +
-      "\"R\013effectiveAt\022w\n\006reason\030\005 \001(\tB_\222A\\2,Dea" +
-      "l or ticket reference, 10-500 characters" +
-      ".J,\"SK-1234: enterprise deal signed 2026" +
-      "-09-30\"R\006reason\022V\n\007dry_run\030\006 \001(\010B=\222A:28V" +
-      "alidate and return the result without wr" +
-      "iting anything.R\006dryRun\"\213\002\n\027SupportBilli" +
-      "ngOperation\022:\n\010set_plan\030\001 \001(\0132\035.scalekit" +
-      ".v1.billing.LinePlanH\000R\007setPlan\022\036\n\nadd_a" +
-      "dd_on\030\002 \001(\tH\000R\010addAddOn\022$\n\rremove_add_on" +
-      "\030\003 \001(\tH\000R\013removeAddOn\022C\n\tset_grant\030\004 \001(\013" +
-      "2$.scalekit.v1.billing.NegotiatedGrantH\000" +
-      "R\010setGrant\022#\n\014remove_grant\030\005 \001(\tH\000R\013remo" +
-      "veGrantB\004\n\002op\"\343\002\n\'UpdateSupportEnvironme" +
-      "ntBillingResponse\022%\n\016environment_id\030\001 \001(" +
-      "\tR\renvironmentId\022!\n\014workspace_id\030\002 \001(\tR\013" +
-      "workspaceId\022\027\n\007dry_run\030\003 \001(\010R\006dryRun\022>\n\005" +
-      "state\030\004 \001(\0132(.scalekit.v1.billing.Suppor" +
-      "tBillingStateR\005state\022B\n\006change\030\005 \001(\0132*.s" +
-      "calekit.v1.billing.SupportContractChange" +
-      "R\006change\022!\n\014effective_at\030\006 \001(\tR\013effectiv" +
-      "eAt\022\022\n\004etag\030\007 \001(\tR\004etag\022\032\n\010warnings\030\010 \003(" +
-      "\tR\010warnings\"\363\002\n\025SupportContractChange\022/\n" +
-      "\023subscriptions_added\030\001 \003(\tR\022subscription" +
-      "sAdded\022/\n\023subscriptions_ended\030\002 \003(\tR\022sub" +
-      "scriptionsEnded\022\'\n\017overrides_added\030\003 \003(\t" +
-      "R\016overridesAdded\022+\n\021overrides_removed\030\004 " +
-      "\003(\tR\020overridesRemoved\022a\n\rcustom_fields\030\005" +
-      " \003(\0132<.scalekit.v1.billing.SupportContra" +
-      "ctChange.CustomFieldsEntryR\014customFields" +
-      "\032?\n\021CustomFieldsEntry\022\020\n\003key\030\001 \001(\tR\003key\022" +
-      "\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\364\002\n+UpdateSupp" +
-      "ortWorkspaceBillingAccountRequest\022W\n\014wor" +
-      "kspace_id\030\001 \001(\tB4\222A12\035Customer workspace" +
-      " to change.J\020\"wks_1234567890\"R\013workspace" +
-      "Id\022C\n\035set_production_card_exemption\030\002 \001(" +
-      "\010H\000R\032setProductionCardExemption\022I\n\006reaso" +
-      "n\030\003 \001(\tB1\222A.2,Deal or ticket reference, " +
-      "10-500 characters.R\006reason\022V\n\007dry_run\030\004 " +
-      "\001(\010B=\222A:28Validate and return the result" +
-      " without writing anything.R\006dryRunB\004\n\002op" +
-      "\"\251\001\n,UpdateSupportWorkspaceBillingAccoun" +
-      "tResponse\022D\n\007account\030\001 \001(\0132*.scalekit.v1" +
-      ".billing.SupportBillingAccountR\007account\022" +
-      "\027\n\007dry_run\030\002 \001(\010R\006dryRun\022\032\n\010warnings\030\003 \003" +
-      "(\tR\010warnings*b\n\017EntitlementKind\022 \n\034ENTIT" +
-      "LEMENT_KIND_UNSPECIFIED\020\000\022\n\n\006VOLUME\020\001\022\010\n" +
-      "\004FLAT\020\002\022\013\n\007BOOLEAN\020\003\022\n\n\006SCALAR\020\004*I\n\005Gran" +
-      "t\022\025\n\021GRANT_UNSPECIFIED\020\000\022\014\n\010INCLUDED\020\001\022\017" +
-      "\n\013PURCHASABLE\020\002\022\n\n\006ABSENT\020\003*G\n\010OnExceed\022" +
-      "\031\n\025ON_EXCEED_UNSPECIFIED\020\000\022\010\n\004BILL\020\001\022\t\n\005" +
-      "BLOCK\020\002\022\013\n\007UPGRADE\020\003*b\n\013BillingMode\022\034\n\030B" +
-      "ILLING_MODE_UNSPECIFIED\020\000\022\n\n\006STRIPE\020\001\022\r\n" +
-      "\tMETRONOME\020\003\"\004\010\002\020\002*\024STRIPE_AND_METRONOME" +
-      "*f\n\024BillingAccountStatus\022&\n\"BILLING_ACCO" +
-      "UNT_STATUS_UNSPECIFIED\020\000\022\013\n\007PENDING\020\001\022\n\n" +
-      "\006ACTIVE\020\002\022\r\n\tSUSPENDED\020\003*S\n\nCardStatus\022\033" +
-      "\n\027CARD_STATUS_UNSPECIFIED\020\000\022\010\n\004NONE\020\001\022\020\n" +
-      "\014CARD_PENDING\020\002\022\014\n\010VERIFIED\020\003*J\n\rPayment" +
-      "Status\022\036\n\032PAYMENT_STATUS_UNSPECIFIED\020\000\022\013" +
-      "\n\007CURRENT\020\001\022\014\n\010PAST_DUE\020\002*x\n\016ContractSta" +
-      "tus\022\037\n\033CONTRACT_STATUS_UNSPECIFIED\020\000\022\023\n\017" +
-      "CONTRACT_ACTIVE\020\001\022\025\n\021CONTRACT_ARCHIVED\020\002" +
-      "\022\031\n\025CONTRACT_PROVISIONING\020\0032\224}\n\016BillingS" +
-      "ervice\022\364\004\n\020GetBillingConfig\022,.scalekit.v" +
-      "1.billing.GetBillingConfigRequest\032-.scal" +
-      "ekit.v1.billing.GetBillingConfigResponse" +
-      "\"\202\004\222A\313\003\n\007Billing\022\031Get billing configurat" +
-      "ion\032\321\002Returns configuration needed to bo" +
-      "otstrap client-side billing integrations" +
-      ", such as the Stripe publishable key use" +
-      "d to initialize Stripe.js before mountin" +
-      "g an embedded Checkout session. This is " +
-      "a single deployment-wide value, not scop" +
-      "ed to the workspace\'s enrolment state, s" +
-      "o it is available even before AddPayment" +
-      "Method has been called.JQ\n\003200\022J\n\025Billin" +
-      "g configuration\0221\n/\032-.scalekit.v1.billin" +
-      "g.GetBillingConfigResponse\202\265\030\002\030D\372\322\344\223\002\t\022\007" +
-      "PREVIEW\202\323\344\223\002\030\022\026/api/v1/billing:config\022\334\005" +
-      "\n\021GetBillingCatalog\022-.scalekit.v1.billin" +
-      "g.GetBillingCatalogRequest\032..scalekit.v1" +
-      ".billing.GetBillingCatalogResponse\"\347\004\222A\241" +
-      "\004\n\007Billing\022\027Get the billing catalog\032\342\002Re" +
-      "turns the product lines, plans and price" +
-      "s to render a pricing or plan page. Reso" +
-      "lves the catalog version the caller shou" +
-      "ld see: an explicitly requested version," +
-      " else the version this workspace is pinn" +
-      "ed to, else the region\'s current version" +
-      ". A workspace keeps seeing its own pinne" +
-      "d version\'s allowances after new custome" +
-      "rs have moved on to a later one.Ja\n\003200\022" +
-      "Z\n$The catalog for the resolved version\022" +
-      "2\n0\032..scalekit.v1.billing.GetBillingCata" +
-      "logResponseJ5\n\003404\022.\n,The requested cata" +
-      "log version does not exist\202\265\030\020\n\014billing:" +
-      "read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\031\022\027/api/v1/bil" +
-      "ling/catalog\022\364\006\n\021GetBillingAccount\022-.sca" +
-      "lekit.v1.billing.GetBillingAccountReques" +
-      "t\032..scalekit.v1.billing.GetBillingAccoun" +
-      "tResponse\"\377\005\222A\271\005\n\007Billing\022!Get the works" +
-      "pace billing account\032\256\004Returns the works" +
-      "pace\'s billing state regardless of billi" +
-      "ng generation: lifecycle status, whether" +
-      " a payment method has been captured, pay" +
-      "ment health, billing identifiers, and th" +
-      "e pinned catalog version. A workspace wi",
-      "th no billing artifacts yet reports a pe" +
-      "nding account with no card \342\200\224 that is d" +
-      "ata, not an error. Card capture is async" +
-      "hronous \342\200\224 AddPaymentMethod returns a C" +
-      "heckout session for the client to mount," +
-      " and the card is only verified when Stri" +
-      "pe reports the session complete \342\200\224 so p" +
-      "oll this to know when production environ" +
-      "ments can be created.JZ\n\003200\022S\n\035The work" +
-      "space\'s billing state\0222\n0\032..scalekit.v1." +
-      "billing.GetBillingAccountResponse\202\265\030\020\n\014b" +
-      "illing:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\031\022\027/api" +
-      "/v1/billing/account\022\363\010\n\020AddPaymentMethod" +
-      "\022,.scalekit.v1.billing.AddPaymentMethodR" +
-      "equest\032-.scalekit.v1.billing.AddPaymentM" +
-      "ethodResponse\"\201\010\222A\254\007\n\007Billing\022\024Add a pay" +
-      "ment method\032\274\005Starts Stripe Checkout in " +
-      "setup mode to capture a payment method, " +
-      "enrolling the workspace in billing when " +
-      "it is not already. No charge is made \342\200\224" +
-      " setup mode stores a card for later use." +
-      " Use this before creating a production e" +
-      "nvironment, which requires a verified pa" +
-      "yment method. The session is always embe" +
-      "dded: mount it in your own page with Str" +
-      "ipe.js EmbeddedCheckout using the return" +
-      "ed client_secret and the publishable key" +
-      " from GetBillingConfig. The account beco" +
-      "mes active once the card is verified via" +
-      " the checkout completion webhook, so pol" +
-      "l GetBillingAccount to learn when that h" +
-      "as happened. Idempotent \342\200\224 a workspace " +
-      "that already has a payment method gets n" +
-      "o new session unless force is set.J\226\001\n\0032" +
-      "00\022\216\001\nYIncludes the client secret for mo" +
-      "unting embedded Checkout, and the billin" +
-      "g account status\0221\n/\032-.scalekit.v1.billi" +
-      "ng.AddPaymentMethodResponseJ3\n\003400\022,\n*Bi" +
-      "lling is not enabled for this deployment" +
-      "\202\265\030\021\n\rbilling:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223" +
-      "\002\'\"\"/api/v1/billing:add-payment-method:\001" +
-      "*\022\245\010\n\022ListPaymentMethods\022..scalekit.v1.b" +
-      "illing.ListPaymentMethodsRequest\032/.scale" +
-      "kit.v1.billing.ListPaymentMethodsRespons" +
-      "e\"\255\007\222A\337\006\n\007Billing\022$List the workspace\'s " +
-      "payment methods\032\213\004Lists the payment meth" +
-      "ods saved for the workspace, newest firs" +
-      "t, with the card brand, last four digits" +
-      " and expiry, never the full card number." +
-      " The method invoices and paid plan chang" +
-      "es charge is marked as the default; when" +
-      " none is set, the newest usable card is " +
-      "made the default first. Each method repo" +
-      "rts whether it can still be charged, so " +
-      "a client knows which ones may become the" +
-      " default. Use AddPaymentMethod with forc" +
-      "e to add a card, SetDefaultPaymentMethod" +
-      " to switch the default and RemovePayment" +
-      "Method to delete one.Jw\n\003200\022p\n9The work" +
-      "space\'s payment methods; empty when none" +
-      " is saved\0223\n1\032/.scalekit.v1.billing.List" +
-      "PaymentMethodsResponseJ\246\001\n\003400\022\236\001\n\233\001Bill" +
-      "ing is not enabled for this deployment, " +
-      "or the workspace is not billed through M" +
-      "etronome (legacy workspaces manage cards" +
-      " in the Stripe customer portal)\202\265\030\020\n\014bil" +
-      "ling:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002!\022\037/api/v" +
-      "1/billing/payment-methods\022\377\007\n\027SetDefault" +
-      "PaymentMethod\0223.scalekit.v1.billing.SetD" +
-      "efaultPaymentMethodRequest\0324.scalekit.v1" +
-      ".billing.SetDefaultPaymentMethodResponse" +
-      "\"\370\006\222A\206\006\n\007Billing\022\036Set the default paymen" +
-      "t method\032\212\003Makes a saved payment method " +
-      "the one future invoices and paid plan ch" +
-      "anges charge. Use this to switch back to" +
-      " a card added earlier without entering i" +
-      "t again. Only a method saved for this wo" +
-      "rkspace is accepted, and only one that c" +
-      "an still be charged: an expired card, or" +
-      " one that failed the bank\'s checks when " +
-      "it was saved, is refused. Setting the cu" +
-      "rrent default again succeeds without cha" +
-      "nges.Jh\n\003200\022a\n%The payment method is no" +
-      "w the default\0228\n6\0324.scalekit.v1.billing." +
-      "SetDefaultPaymentMethodResponseJ\237\001\n\003400\022" +
-      "\227\001\n\224\001The payment method cannot be charge" +
-      "d (expired or failed the bank\'s checks)," +
-      " billing is not enabled, or the workspac" +
-      "e is not billed through MetronomeJB\n\003404" +
-      "\022;\n9No payment method with this id is sa" +
-      "ved for the workspace\202\265\030\021\n\rbilling:write" +
-      "\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002D\"?/api/v1/billing" +
-      "/payment-methods/{payment_method_id}:set" +
-      "-default:\001*\022\270\006\n\023RemovePaymentMethod\022/.sc" +
-      "alekit.v1.billing.RemovePaymentMethodReq" +
-      "uest\0320.scalekit.v1.billing.RemovePayment" +
-      "MethodResponse\"\275\005\222A\332\004\n\007Billing\022\027Remove a" +
-      " payment method\032\234\002Deletes a saved paymen" +
-      "t method from the workspace for good; it" +
-      " cannot be charged again and must be ent" +
-      "ered again to be reused. The default pay" +
-      "ment method cannot be removed, so invoic" +
-      "es always have a method to charge: make " +
-      "another method the default with SetDefau" +
-      "ltPaymentMethod first.J]\n\003200\022V\n\036The pay" +
-      "ment method was removed\0224\n2\0320.scalekit.v" +
-      "1.billing.RemovePaymentMethodResponseJt\n" +
-      "\003400\022m\nkThe payment method is the defaul" +
-      "t, billing is not enabled, or the worksp" +
-      "ace is not billed through MetronomeJB\n\0034" +
-      "04\022;\n9No payment method with this id is " +
-      "saved for the workspace\202\265\030\021\n\rbilling:wri" +
-      "te\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\0025*3/api/v1/billi" +
-      "ng/payment-methods/{payment_method_id}\022\372" +
-      "\004\n\026ListEnvironmentBilling\0222.scalekit.v1." +
-      "billing.ListEnvironmentBillingRequest\0323." +
+      ".proto\032\033google/api/visibility.proto\032\034goo" +
+      "gle/protobuf/struct.proto\032.protoc-gen-op" +
+      "enapiv2/options/annotations.proto\032!scale" +
+      "kit/v1/options/options.proto\"\234\001\n\030GetBill" +
+      "ingCatalogRequest\022t\n\007version\030\001 \001(\005BU\222AR2" +
+      "MCatalog version to return. Omit to get " +
+      "the version this workspace should see.J\001" +
+      "1H\000R\007version\210\001\001B\n\n\010_version\"\321\002\n\031GetBilli" +
+      "ngCatalogResponse\022L\n\007version\030\001 \001(\005B2\222A/2" +
+      "*The catalog version these plans come fr" +
+      "om.J\0011R\007version\022X\n\006pinned\030\002 \001(\010B@\222A=2;Wh" +
+      "ether this version is the one the worksp" +
+      "ace is pinned to.R\006pinned\022T\n\010currency\030\003 " +
+      "\001(\tB8\222A52,ISO currency of every price in" +
+      " this catalog.J\005\"usd\"R\010currency\0226\n\005lines" +
+      "\030\004 \003(\0132 .scalekit.v1.billing.ProductLine" +
+      "R\005lines\"s\n\013ProductLine\022\020\n\003key\030\001 \001(\tR\003key" +
+      "\022!\n\014display_name\030\002 \001(\tR\013displayName\022/\n\005p" +
+      "lans\030\003 \003(\0132\031.scalekit.v1.billing.PlanR\005p" +
+      "lans\"\311\001\n\004Plan\022\022\n\004tier\030\001 \001(\tR\004tier\022:\n\010bas" +
+      "e_fee\030\002 \001(\0132\032.scalekit.v1.billing.MoneyH" +
+      "\000R\007baseFee\210\001\001\022\036\n\nnegotiated\030\003 \001(\010R\nnegot" +
+      "iated\022D\n\014entitlements\030\004 \003(\0132 .scalekit.v" +
+      "1.billing.EntitlementR\014entitlementsB\013\n\t_" +
+      "base_fee\"\246\004\n\013Entitlement\022\020\n\003key\030\001 \001(\tR\003k" +
+      "ey\022!\n\014display_name\030\002 \001(\tR\013displayName\0228\n" +
+      "\004kind\030\003 \001(\0162$.scalekit.v1.billing.Entitl" +
+      "ementKindR\004kind\022A\n\tallowance\030\004 \001(\0132\036.sca" +
+      "lekit.v1.billing.AllowanceH\000R\tallowance\210" +
+      "\001\001\0225\n\005price\030\005 \001(\0132\032.scalekit.v1.billing." +
+      "MoneyH\001R\005price\210\001\001\0220\n\005grant\030\006 \001(\0162\032.scale" +
+      "kit.v1.billing.GrantR\005grant\022\031\n\005value\030\007 \001" +
+      "(\tH\002R\005value\210\001\001\022[\n\thighlight\030\010 \001(\010B=\222A:28" +
+      "Whether to show this entitlement on a co" +
+      "mpact plan card.R\thighlight\022b\n\rdisplay_o" +
+      "rder\030\t \001(\005B=\222A:28Sort order among highli" +
+      "ghted entitlements, lowest first.R\014displ" +
+      "ayOrderB\014\n\n_allowanceB\010\n\006_priceB\010\n\006_valu" +
+      "e\"\374\001\n\tAllowance\022\037\n\010included\030\001 \001(\003H\000R\010inc" +
+      "luded\210\001\001\022\034\n\tunlimited\030\002 \001(\010R\tunlimited\022\036" +
+      "\n\nnegotiated\030\003 \001(\010R\nnegotiated\022\022\n\004unit\030\004" +
+      " \001(\tR\004unit\022:\n\ton_exceed\030\005 \001(\0162\035.scalekit" +
+      ".v1.billing.OnExceedR\010onExceed\0223\n\007overag" +
+      "e\030\006 \003(\0132\031.scalekit.v1.billing.TierR\007over" +
+      "ageB\013\n\t_included\"Z\n\004Tier\022\027\n\004size\030\001 \001(\003H\000" +
+      "R\004size\210\001\001\0220\n\005price\030\002 \001(\0132\032.scalekit.v1.b" +
+      "illing.MoneyR\005priceB\007\n\005_size\"\204\001\n\005Money\022{" +
+      "\n\006amount\030\001 \001(\tBc\222A`2UDecimal amount in t" +
+      "he catalog currency. A string because un" +
+      "it prices can be sub-cent.J\007\"99.00\"R\006amo" +
+      "unt\"\032\n\030GetBillingAccountRequest\"\261\010\n\031GetB" +
+      "illingAccountResponse\022A\n\006status\030\001 \001(\0162)." +
+      "scalekit.v1.billing.BillingAccountStatus" +
+      "R\006status\022@\n\013card_status\030\002 \001(\0162\037.scalekit" +
+      ".v1.billing.CardStatusR\ncardStatus\022I\n\016pa" +
+      "yment_status\030\003 \001(\0162\".scalekit.v1.billing" +
+      ".PaymentStatusR\rpaymentStatus\022\'\n\017catalog" +
+      "_version\030\004 \001(\005R\016catalogVersion\022/\n\023produc" +
+      "tion_unlocked\030\005 \001(\010R\022productionUnlocked\022" +
+      "C\n\014billing_mode\030\006 \001(\0162 .scalekit.v1.bill" +
+      "ing.BillingModeR\013billingMode\022\236\001\n\022stripe_" +
+      "customer_id\030\007 \001(\tBp\222Am2UThe workspace\'s " +
+      "Stripe customer. Empty when no payment i" +
+      "dentity has been created yet.J\024\"cus_Rt8j" +
+      "XaP2mN4qLw\"R\020stripeCustomerId\022\361\001\n\025metron" +
+      "ome_customer_id\030\010 \001(\tB\274\001\222A\270\0012\215\001The works" +
+      "pace\'s Metronome customer. Empty until t" +
+      "he first production environment is provi" +
+      "sioned, and always empty on the STRIPE b" +
+      "illing mode.J&\"7c8e6f2a-1b3d-4e5f-9a0b-2" +
+      "c4d6e8f0a1b\"R\023metronomeCustomerId\022\217\002\n\027bi" +
+      "lling_subscription_id\030\t \001(\tB\326\001\222A\322\0012\265\001The" +
+      " workspace\'s legacy billing subscription" +
+      " record, when one exists. Empty for work" +
+      "spaces that never had one. The raw Strip" +
+      "e subscription identifier lives on the w" +
+      "orkspace resource.J\030\"bsub_58291046142935" +
+      "041\"R\025billingSubscriptionId\"\031\n\027GetBillin" +
+      "gConfigRequest\"\265\001\n\030GetBillingConfigRespo" +
+      "nse\022\230\001\n\017publishable_key\030\001 \001(\tBo\222Al2LStri" +
+      "pe publishable key. Not a secret \342\200\224 saf" +
+      "e to expose to client-side code.J\034\"pk_li" +
+      "ve_51AbCdEfGhIjKlMnOp\"R\016publishableKey\"\265" +
+      "\001\n\027AddPaymentMethodRequest\022\211\001\n\005force\030\002 \001" +
+      "(\010Bn\222Ak2bStart a new Checkout session ev" +
+      "en when a payment method is already on f" +
+      "ile. Use to replace a card.J\005falseH\000R\005fo" +
+      "rce\210\001\001B\010\n\006_forceJ\004\010\001\020\002\"\326\006\n\030AddPaymentMet" +
+      "hodResponse\022\267\001\n\014checkout_url\030\001 \001(\tB\223\001\030\001\222" +
+      "A\215\0012\212\001Deprecated and always empty: Check" +
+      "out runs in embedded mode, for which Str" +
+      "ipe issues no URL. Mount the session wit" +
+      "h client_secret instead.R\013checkoutUrl\022\372\001" +
+      "\n\006status\030\002 \001(\0162).scalekit.v1.billing.Bil" +
+      "lingAccountStatusB\266\001\222A\262\0012\257\001Billing accou" +
+      "nt status \342\200\224 PENDING until the card is " +
+      "verified, then ACTIVE. UNSPECIFIED for a" +
+      " workspace on the legacy Stripe-only rai" +
+      "l, which has no Metronome billing accoun" +
+      "t.R\006status\022\257\001\n\026payment_method_on_file\030\003 " +
+      "\001(\010Bz\222Aw2uWhether the workspace already " +
+      "has a payment method. When true and no c" +
+      "lient_secret is returned, nothing needed" +
+      " doing.R\023paymentMethodOnFile\022\320\001\n\rclient_" +
+      "secret\030\004 \001(\tB\252\001\222A\246\0012\203\001Client secret for " +
+      "mounting Stripe Checkout in-page with St" +
+      "ripe.js EmbeddedCheckout. Empty when a p" +
+      "ayment method is already on file.J\036\"cs_t" +
+      "est_a1b2c3_secret_d4e5f6\"R\014clientSecret\"" +
+      "\033\n\031ListPaymentMethodsRequest\"\231\001\n\032ListPay" +
+      "mentMethodsResponse\022{\n\017payment_methods\030\001" +
+      " \003(\0132\'.scalekit.v1.billing.SavedPaymentM" +
+      "ethodB)\222A&2$Saved payment methods, newes" +
+      "t first.R\016paymentMethods\"\313\007\n\022SavedPaymen" +
+      "tMethod\022y\n\002id\030\001 \001(\tBi\222Af2MStripe payment" +
+      " method identifier, used to set it as th" +
+      "e default or remove it.J\025\"pm_1QbCdEfGhIj" +
+      "KlMnO\"R\002id\022H\n\004type\030\002 \001(\tB4\222A12\'Payment m" +
+      "ethod type as Stripe names it.J\006\"card\"R\004" +
+      "type\022]\n\005brand\030\003 \001(\tBG\222AD2:Card brand as " +
+      "Stripe names it. Empty for non-card meth" +
+      "ods.J\006\"visa\"R\005brand\022R\n\005last4\030\004 \001(\tB<\222A92" +
+      "/Last four digits of the card or account" +
+      " number.J\006\"4242\"R\005last4\022Y\n\texp_month\030\005 \001" +
+      "(\005B<\222A923Card expiry month, 1-12. Zero f" +
+      "or non-card methods.J\00212R\010expMonth\022_\n\010ex" +
+      "p_year\030\006 \001(\005BD\222AA29Card expiry year, fou" +
+      "r digits. Zero for non-card methods.J\00420" +
+      "27R\007expYear\022\201\001\n\nis_default\030\007 \001(\010Bb\222A_2]W" +
+      "hether invoices and paid plan changes ch" +
+      "arge this method. At most one method is " +
+      "the default.R\tisDefault\022\260\001\n\006usable\030\010 \001(\010" +
+      "B\227\001\222A\223\0012\220\001Whether the method can still b" +
+      "e charged: not expired and passed the ba" +
+      "nk\'s checks when it was saved. Only usab" +
+      "le methods can become the default.R\006usab" +
+      "le\022J\n\007expired\030\t \001(\010B0\222A-2+Whether the ca" +
+      "rd\'s expiry month has passed.R\007expired\"\274" +
+      "\001\n\036SetDefaultPaymentMethodRequest\022\231\001\n\021pa" +
+      "yment_method_id\030\001 \001(\tBm\222Aj2QIdentifier o" +
+      "f a payment method saved for this worksp" +
+      "ace, from ListPaymentMethods.J\025\"pm_1QbCd" +
+      "EfGhIjKlMnO\"R\017paymentMethodId\"!\n\037SetDefa" +
+      "ultPaymentMethodResponse\"\323\001\n\032RemovePayme" +
+      "ntMethodRequest\022\264\001\n\021payment_method_id\030\001 " +
+      "\001(\tB\207\001\222A\203\0012jIdentifier of a payment meth" +
+      "od saved for this workspace, from ListPa" +
+      "ymentMethods. Must not be the default.J\025" +
+      "\"pm_1QbCdEfGhIjKlMnO\"R\017paymentMethodId\"\035" +
+      "\n\033RemovePaymentMethodResponse\"\037\n\035ListEnv" +
+      "ironmentBillingRequest\"m\n\036ListEnvironmen" +
+      "tBillingResponse\022K\n\014environments\030\001 \003(\0132\'" +
+      ".scalekit.v1.billing.EnvironmentBillingR" +
+      "\014environments\"\353\006\n\022EnvironmentBilling\022%\n\016" +
+      "environment_id\030\001 \001(\tR\renvironmentId\022)\n\020e" +
+      "nvironment_name\030\002 \001(\tR\017environmentName\0223" +
+      "\n\005plans\030\003 \003(\0132\035.scalekit.v1.billing.Line" +
+      "PlanR\005plans\022\'\n\017catalog_version\030\004 \001(\005R\016ca" +
+      "talogVersion\022L\n\017contract_status\030\005 \001(\0162#." +
+      "scalekit.v1.billing.ContractStatusR\016cont" +
+      "ractStatus\022t\n\007add_ons\030\006 \003(\tB[\222AX2VEntitl" +
+      "ement keys this environment currently pa" +
+      "ys for standalone, independent of plans." +
+      "R\006addOns\022~\n\023purchasable_add_ons\030\007 \003(\tBN\222" +
+      "AK2IEntitlement keys this environment ca" +
+      "n still buy, given its current plans.R\021p" +
+      "urchasableAddOns\022e\n\017full_stack_auth\030\010 \001(" +
+      "\010B=\222A:28Whether Full Stack Auth is enabl" +
+      "ed for this environment.R\rfullStackAuth\022" +
+      "\177\n\014period_start\030\t \001(\tB\\\222AY2?Billing peri" +
+      "od start for this environment\'s contract" +
+      ", RFC 3339.J\026\"2024-01-01T00:00:00Z\"R\013per" +
+      "iodStart\022y\n\nperiod_end\030\n \001(\tBZ\222AW2=Billi" +
+      "ng period end for this environment\'s con" +
+      "tract, RFC 3339.J\026\"2024-02-01T00:00:00Z\"" +
+      "R\tperiodEnd\"2\n\010LinePlan\022\022\n\004line\030\001 \001(\tR\004l" +
+      "ine\022\022\n\004tier\030\002 \001(\tR\004tier\"\277\004\n\030UpdateBillin" +
+      "gPlanRequest\0223\n\005plans\030\002 \003(\0132\035.scalekit.v" +
+      "1.billing.LinePlanR\005plans\022\351\001\n\007add_ons\030\003 " +
+      "\003(\tB\317\001\222A\313\0012\310\001Complete set of standalone " +
+      "add-ons this environment should have aft" +
+      "er the call. Not a delta. Omit or send e" +
+      "mpty to cancel every add-on. To leave ad" +
+      "d-ons unchanged, resubmit EnvironmentBil" +
+      "ling.add_ons.R\006addOns\022\336\001\n\030payment_author" +
+      "ization_id\030\004 \001(\tB\236\001\222A\232\0012\227\001Set when retry" +
+      "ing after completing the payment_action " +
+      "a previous call returned. The authorizat" +
+      "ion must belong to this environment and " +
+      "cover the change.H\000R\026paymentAuthorizatio" +
+      "nId\210\001\001B\033\n\031_payment_authorization_idJ\004\010\001\020" +
+      "\002\"\232\001\n\rPaymentAction\022#\n\rclient_secret\030\001 \001" +
+      "(\tR\014clientSecret\0228\n\030payment_authorizatio" +
+      "n_id\030\002 \001(\tR\026paymentAuthorizationId\022*\n\021pa" +
+      "yment_method_id\030\003 \001(\tR\017paymentMethodId\"\241" +
+      "\004\n\031UpdateBillingPlanResponse\0223\n\005plans\030\001 " +
+      "\003(\0132\035.scalekit.v1.billing.LinePlanR\005plan" +
+      "s\022\027\n\007add_ons\030\003 \003(\tR\006addOns\022\277\001\n\010exceeded\030" +
+      "\002 \003(\0132&.scalekit.v1.billing.ExceededAllo" +
+      "wanceB{\222Ax2vReserved: not populated yet." +
+      " Will list allowances the new plan sets " +
+      "below current usage once usage counters " +
+      "are wired.R\010exceeded\022\363\001\n\016payment_action\030" +
+      "\004 \001(\0132\".scalekit.v1.billing.PaymentActio" +
+      "nB\247\001\222A\243\0012\240\001Set when the change was not a" +
+      "pplied because the bank requires authent" +
+      "ication. Complete it with Stripe.js, the" +
+      "n resend the request with payment_author" +
+      "ization_id.R\rpaymentAction\"\310\001\n\021ExceededA" +
+      "llowance\022 \n\013entitlement\030\001 \001(\tR\013entitleme" +
+      "nt\022\022\n\004line\030\002 \001(\tR\004line\022\034\n\tallowance\030\003 \001(" +
+      "\003R\tallowance\022#\n\rcurrent_usage\030\004 \001(\003R\014cur" +
+      "rentUsage\022:\n\ton_exceed\030\005 \001(\0162\035.scalekit." +
+      "v1.billing.OnExceedR\010onExceed\"\036\n\026GetBill" +
+      "ingUsageRequestJ\004\010\001\020\002\"\245\002\n\027GetBillingUsag" +
+      "eResponse\022:\n\007metrics\030\001 \003(\0132 .scalekit.v1" +
+      ".billing.MetricUsageR\007metrics\022i\n\014period_" +
+      "start\030\002 \001(\tBF\222AC2)Billing period start, " +
+      "RFC 3339 timestamp.J\026\"2024-01-01T00:00:0" +
+      "0Z\"R\013periodStart\022c\n\nperiod_end\030\003 \001(\tBD\222A" +
+      "A2\'Billing period end, RFC 3339 timestam" +
+      "p.J\026\"2024-02-01T00:00:00Z\"R\tperiodEnd\"\311\001" +
+      "\n\013MetricUsage\022 \n\013entitlement\030\001 \001(\tR\013enti" +
+      "tlement\022\022\n\004line\030\002 \001(\tR\004line\022<\n\tallowance" +
+      "\030\003 \001(\0132\036.scalekit.v1.billing.AllowanceR\t" +
+      "allowance\022#\n\rcurrent_usage\030\004 \001(\001R\014curren" +
+      "tUsage\022!\n\014display_name\030\005 \001(\tR\013displayNam" +
+      "e\")\n!GetBillingConnectionCountsRequestJ\004" +
+      "\010\001\020\002\"x\n\"GetBillingConnectionCountsRespon" +
+      "se\022\'\n\017sso_connections\030\001 \001(\003R\016ssoConnecti" +
+      "ons\022)\n\020scim_connections\030\002 \001(\003R\017scimConne" +
+      "ctions\"&\n\036GetInvoicesDashboardUrlRequest" +
+      "J\004\010\001\020\002\"3\n\037GetInvoicesDashboardUrlRespons" +
+      "e\022\020\n\003url\030\001 \001(\tR\003url\"\354\001\n!GetSupportWorksp" +
+      "aceBillingRequest\022U\n\014workspace_id\030\001 \001(\tB" +
+      "2\222A/2\033Customer workspace to read.J\020\"wks_" +
+      "1234567890\"R\013workspaceId\022p\n\014include_live" +
+      "\030\002 \001(\010BM\222AJ2HAlso read each contract liv" +
+      "e from the billing provider and report d" +
+      "rift.R\013includeLive\"\276\001\n\"GetSupportWorkspa" +
+      "ceBillingResponse\022D\n\007account\030\001 \001(\0132*.sca" +
+      "lekit.v1.billing.SupportBillingAccountR\007" +
+      "account\022R\n\014environments\030\002 \003(\0132..scalekit" +
+      ".v1.billing.SupportEnvironmentBillingR\014e" +
+      "nvironments\"\317\004\n\025SupportBillingAccount\022!\n" +
+      "\014workspace_id\030\001 \001(\tR\013workspaceId\022C\n\014bill" +
+      "ing_mode\030\002 \001(\0162 .scalekit.v1.billing.Bil" +
+      "lingModeR\013billingMode\022A\n\006status\030\003 \001(\0162)." +
+      "scalekit.v1.billing.BillingAccountStatus" +
+      "R\006status\022\'\n\017catalog_version\030\004 \001(\005R\016catal" +
+      "ogVersion\022@\n\013card_status\030\005 \001(\0162\037.scaleki" +
+      "t.v1.billing.CardStatusR\ncardStatus\0224\n\026p" +
+      "roduction_card_exempt\030\006 \001(\010R\024productionC" +
+      "ardExempt\022I\n\016payment_status\030\007 \001(\0162\".scal" +
+      "ekit.v1.billing.PaymentStatusR\rpaymentSt" +
+      "atus\022\026\n\006region\030\010 \001(\tR\006region\022%\n\016test_wor" +
+      "kspace\030\t \001(\010R\rtestWorkspace\022,\n\022stripe_cu" +
+      "stomer_id\030\n \001(\tR\020stripeCustomerId\0222\n\025met" +
+      "ronome_customer_id\030\013 \001(\tR\023metronomeCusto" +
+      "merId\"\306\003\n\031SupportEnvironmentBilling\022%\n\016e" +
+      "nvironment_id\030\001 \001(\tR\renvironmentId\022)\n\020en" +
+      "vironment_name\030\002 \001(\tR\017environmentName\022\037\n" +
+      "\013contract_id\030\003 \001(\tR\ncontractId\022L\n\017contra" +
+      "ct_status\030\004 \001(\0162#.scalekit.v1.billing.Co" +
+      "ntractStatusR\016contractStatus\022!\n\014period_s" +
+      "tart\030\005 \001(\tR\013periodStart\022\035\n\nperiod_end\030\006 " +
+      "\001(\tR\tperiodEnd\022>\n\005state\030\007 \001(\0132(.scalekit" +
+      ".v1.billing.SupportBillingStateR\005state\022\022" +
+      "\n\004etag\030\010 \001(\tR\004etag\022<\n\004live\030\t \001(\0132(.scale" +
+      "kit.v1.billing.SupportBillingStateR\004live" +
+      "\022\024\n\005drift\030\n \003(\tR\005drift\"\241\001\n\023SupportBillin" +
+      "gState\0223\n\005plans\030\001 \003(\0132\035.scalekit.v1.bill" +
+      "ing.LinePlanR\005plans\022\027\n\007add_ons\030\002 \003(\tR\006ad" +
+      "dOns\022<\n\006grants\030\003 \003(\0132$.scalekit.v1.billi" +
+      "ng.NegotiatedGrantR\006grants\"\271\001\n\017Negotiate" +
+      "dGrant\022\'\n\017entitlement_key\030\001 \001(\tR\016entitle" +
+      "mentKey\022\034\n\010included\030\002 \001(\003H\000R\010included\022\036\n" +
+      "\tunlimited\030\003 \001(\010H\000R\tunlimited\022\034\n\010entitle" +
+      "d\030\004 \001(\010H\000R\010entitled\022\030\n\006scalar\030\005 \001(\tH\000R\006s" +
+      "calarB\007\n\005value\"\314\005\n&UpdateSupportEnvironm" +
+      "entBillingRequest\022h\n\016environment_id\030\001 \001(" +
+      "\tBA\222A>2*Customer production environment " +
+      "to change.J\020\"env_1234567890\"R\renvironmen" +
+      "tId\022\204\001\n\noperations\030\002 \003(\0132,.scalekit.v1.b" +
+      "illing.SupportBillingOperationB6\222A321Ord" +
+      "ered operations, 1-50, applied all or no" +
+      "thing.R\noperations\022P\n\004etag\030\003 \001(\tB<\222A927T" +
+      "he environment\'s etag from GetSupportWor" +
+      "kspaceBilling.R\004etag\022\215\001\n\014effective_at\030\004 " +
+      "\001(\tBj\222Ag2MWhen the change takes effect, " +
+      "RFC 3339. Defaults to the start of today" +
+      " (UTC).J\026\"2026-10-01T00:00:00Z\"R\013effecti" +
+      "veAt\022w\n\006reason\030\005 \001(\tB_\222A\\2,Deal or ticke" +
+      "t reference, 10-500 characters.J,\"SK-123" +
+      "4: enterprise deal signed 2026-09-30\"R\006r" +
+      "eason\022V\n\007dry_run\030\006 \001(\010B=\222A:28Validate an" +
+      "d return the result without writing anyt" +
+      "hing.R\006dryRun\"\213\002\n\027SupportBillingOperatio" +
+      "n\022:\n\010set_plan\030\001 \001(\0132\035.scalekit.v1.billin" +
+      "g.LinePlanH\000R\007setPlan\022\036\n\nadd_add_on\030\002 \001(" +
+      "\tH\000R\010addAddOn\022$\n\rremove_add_on\030\003 \001(\tH\000R\013" +
+      "removeAddOn\022C\n\tset_grant\030\004 \001(\0132$.scaleki" +
+      "t.v1.billing.NegotiatedGrantH\000R\010setGrant" +
+      "\022#\n\014remove_grant\030\005 \001(\tH\000R\013removeGrantB\004\n" +
+      "\002op\"\343\002\n\'UpdateSupportEnvironmentBillingR" +
+      "esponse\022%\n\016environment_id\030\001 \001(\tR\renviron" +
+      "mentId\022!\n\014workspace_id\030\002 \001(\tR\013workspaceI" +
+      "d\022\027\n\007dry_run\030\003 \001(\010R\006dryRun\022>\n\005state\030\004 \001(" +
+      "\0132(.scalekit.v1.billing.SupportBillingSt" +
+      "ateR\005state\022B\n\006change\030\005 \001(\0132*.scalekit.v1" +
+      ".billing.SupportContractChangeR\006change\022!" +
+      "\n\014effective_at\030\006 \001(\tR\013effectiveAt\022\022\n\004eta" +
+      "g\030\007 \001(\tR\004etag\022\032\n\010warnings\030\010 \003(\tR\010warning" +
+      "s\"\363\002\n\025SupportContractChange\022/\n\023subscript" +
+      "ions_added\030\001 \003(\tR\022subscriptionsAdded\022/\n\023" +
+      "subscriptions_ended\030\002 \003(\tR\022subscriptions" +
+      "Ended\022\'\n\017overrides_added\030\003 \003(\tR\016override" +
+      "sAdded\022+\n\021overrides_removed\030\004 \003(\tR\020overr" +
+      "idesRemoved\022a\n\rcustom_fields\030\005 \003(\0132<.sca" +
+      "lekit.v1.billing.SupportContractChange.C" +
+      "ustomFieldsEntryR\014customFields\032?\n\021Custom" +
+      "FieldsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002" +
+      " \001(\tR\005value:\0028\001\"\364\002\n+UpdateSupportWorkspa" +
+      "ceBillingAccountRequest\022W\n\014workspace_id\030" +
+      "\001 \001(\tB4\222A12\035Customer workspace to change" +
+      ".J\020\"wks_1234567890\"R\013workspaceId\022C\n\035set_" +
+      "production_card_exemption\030\002 \001(\010H\000R\032setPr" +
+      "oductionCardExemption\022I\n\006reason\030\003 \001(\tB1\222" +
+      "A.2,Deal or ticket reference, 10-500 cha" +
+      "racters.R\006reason\022V\n\007dry_run\030\004 \001(\010B=\222A:28" +
+      "Validate and return the result without w" +
+      "riting anything.R\006dryRunB\004\n\002op\"\251\001\n,Updat" +
+      "eSupportWorkspaceBillingAccountResponse\022" +
+      "D\n\007account\030\001 \001(\0132*.scalekit.v1.billing.S" +
+      "upportBillingAccountR\007account\022\027\n\007dry_run" +
+      "\030\002 \001(\010R\006dryRun\022\032\n\010warnings\030\003 \003(\tR\010warnin" +
+      "gs\"#\n!GetEnvironmentEntitlementsRequest\"" +
+      "\216\n\n\"GetEnvironmentEntitlementsResponse\022\267" +
+      "\003\n\010recorded\030\001 \001(\010B\232\003\222A\226\0032\223\003True when the" +
+      " values come from the selected recorded " +
+      "terms: the terms in force, or the latest" +
+      " scheduled terms when none are in force " +
+      "yet. False when they were resolved again" +
+      "st the catalog instead: from the contrac" +
+      "t when no terms are recorded yet or the " +
+      "recorded terms no longer match it, and f" +
+      "rom the selected terms when they carry n" +
+      "o entitlement values; terms_version and " +
+      "effective_from are then empty.R\010recorded" +
+      "\022{\n\rterms_version\030\002 \001(\005BV\222AS2QVersion of" +
+      " the recorded terms, counting from 1 per" +
+      " contract; 0 when not recorded.R\014termsVe" +
+      "rsion\022X\n\017catalog_version\030\003 \001(\005B/\222A,2*Cat" +
+      "alog version the terms resolve against.R" +
+      "\016catalogVersion\022\233\002\n\016effective_from\030\004 \001(\t" +
+      "B\363\001\222A\357\0012\324\001When the selected terms took e" +
+      "ffect, RFC 3339 timestamp: the terms in " +
+      "force now, or, when no recorded terms ar" +
+      "e in force yet, the start of the latest " +
+      "scheduled terms (a future time). Empty w" +
+      "hen recorded is false.J\026\"2026-11-23T07:2" +
+      "0:51Z\"R\reffectiveFrom\022X\n\005plans\030\005 \003(\0132\035.s" +
+      "calekit.v1.billing.LinePlanB#\222A 2\036The ti" +
+      "er of each product line.R\005plans\022Y\n\007add_o" +
+      "ns\030\006 \003(\tB@\222A=2;Keys of the standalone ad" +
+      "d-ons bought for this environment.R\006addO" +
+      "ns\022\203\001\n\014entitlements\030\007 \003(\0132%.scalekit.v1." +
+      "billing.EntitlementValueB8\222A523One resol" +
+      "ved value per entitlement, ordered by ke" +
+      "y.R\014entitlements\"\262\007\n\020EntitlementValue\0226\n" +
+      "\003key\030\001 \001(\tB$\222A!2\030Catalog entitlement key" +
+      ".J\005\"mau\"R\003key\022I\n\014display_name\030\002 \001(\tB&\222A#" +
+      "2!Name to show for the entitlement.R\013dis" +
+      "playName\022\177\n\004kind\030\003 \001(\0162$.scalekit.v1.bil" +
+      "ling.EntitlementKindBE\222AB2@What the enti" +
+      "tlement is, which decides which value fi" +
+      "elds apply.R\004kind\022O\n\007enabled\030\004 \001(\010B5\222A22" +
+      "0Whether the environment may use the ent" +
+      "itlement.R\007enabled\022\207\001\n\010quantity\030\005 \001(\003Bf\222" +
+      "Ac2aIncluded allowance (metered entitlem" +
+      "ents) or numeric level; absent when unli" +
+      "mited or not numeric.H\000R\010quantity\210\001\001\022?\n\t" +
+      "unlimited\030\006 \001(\010B!\222A\0362\034True when there is" +
+      " no limit.R\tunlimited\022f\n\014scalar_value\030\007 " +
+      "\001(\tB>\222A;2,Named level, for entitlements " +
+      "that have one.J\013\"community\"H\001R\013scalarVal" +
+      "ue\210\001\001\022a\n\ton_exceed\030\010 \001(\0162\035.scalekit.v1.b" +
+      "illing.OnExceedB%\222A\"2 What happens past " +
+      "the allowance.R\010onExceed\022\224\001\n\006source\030\t \001(" +
+      "\0162&.scalekit.v1.billing.EntitlementSourc" +
+      "eBT\222AQ2OWhether the value comes from the" +
+      " plan, a purchased add-on or a negotiate" +
+      "d deal.R\006sourceB\013\n\t_quantityB\017\n\r_scalar_" +
+      "value\"\277\002\n\037ListSupportContractTermsReques" +
+      "t\022f\n\016environment_id\030\001 \001(\tB?\222A<2(Customer" +
+      " production environment to read.J\020\"env_1" +
+      "234567890\"R\renvironmentId\022M\n\tpage_size\030\002" +
+      " \001(\005B0\222A-2+Versions per page, 1 to 50; d",
+      "efaults to 20.R\010pageSize\022e\n\npage_token\030\003" +
+      " \001(\tBF\222AC2Anext_page_token from the prev" +
+      "ious page; empty for the first page.R\tpa" +
+      "geToken\"\374\003\n ListSupportContractTermsResp" +
+      "onse\022A\n\016environment_id\030\001 \001(\tB\032\222A\0272\025The e" +
+      "nvironment read.R\renvironmentId\022^\n\013contr" +
+      "act_id\030\002 \001(\tB=\222A:28The billing provider\'" +
+      "s contract ID for this environment.R\ncon" +
+      "tractId\022j\n\017current_version\030\003 \001(\005BA\222A>2<T" +
+      "he latest recorded version; 0 when nothi" +
+      "ng is recorded yet.R\016currentVersion\022j\n\005t" +
+      "erms\030\004 \003(\0132).scalekit.v1.billing.Support" +
+      "ContractTermsB)\222A&2$This page of version" +
+      "s, newest first.R\005terms\022]\n\017next_page_tok" +
+      "en\030\005 \001(\tB5\222A220Token for the next page; " +
+      "empty on the last page.R\rnextPageToken\"\270" +
+      "\014\n\024SupportContractTerms\0229\n\010terms_id\030\001 \001(" +
+      "\tB\036\222A\0332\031ID of this terms version.R\007terms" +
+      "Id\022L\n\007version\030\002 \001(\005B2\222A/2-Version number" +
+      ", counting from 1 per contract.R\007version" +
+      "\022b\n\006reason\030\003 \001(\0162(.scalekit.v1.billing.C" +
+      "ontractTermsReasonB \222A\0352\033What produced t" +
+      "his version.R\006reason\022\217\001\n\013sync_status\030\004 \001" +
+      "(\0162,.scalekit.v1.billing.ContractTermsSy" +
+      "ncStatusB@\222A=2;Whether these terms are o" +
+      "n the billing provider\'s contract.R\nsync" +
+      "Status\022^\n\016effective_from\030\005 \001(\tB7\222A422Whe" +
+      "n this version took effect, RFC 3339 tim" +
+      "estamp.R\reffectiveFrom\022\177\n\017effective_unti" +
+      "l\030\006 \001(\tBV\222AS2QWhen the next version took" +
+      " over, RFC 3339 timestamp; empty on the " +
+      "latest version.R\016effectiveUntil\022X\n\017catal" +
+      "og_version\030\007 \001(\005B/\222A,2*Catalog version t" +
+      "he terms resolve against.R\016catalogVersio" +
+      "n\022\203\001\n\005state\030\010 \001(\0132(.scalekit.v1.billing." +
+      "SupportBillingStateBC\222A@2>Plans, add-ons" +
+      " and negotiated entitlements under this " +
+      "version.R\005state\022\300\001\n\017audit_available\030\t \001(" +
+      "\010B\226\001\222A\222\0012\217\001False when the change\'s audit" +
+      " details are no longer kept (after 90 da" +
+      "ys) or could not be read for this respon" +
+      "se; actor and note are then empty.R\016audi" +
+      "tAvailable\022\\\n\nactor_type\030\n \001(\tB=\222A:2-Who" +
+      " made the change: USER, SUPPORT or SYSTE" +
+      "M.J\t\"SUPPORT\"R\tactorType\022W\n\010actor_id\030\013 \001" +
+      "(\tB<\222A927The user who made the change; e" +
+      "mpty for system changes.R\007actorId\022J\n\004not" +
+      "e\030\014 \001(\tB6\222A321The support reason or syst" +
+      "em note for the change.R\004note\022x\n\nchange_" +
+      "ops\030\r \001(\0132\027.google.protobuf.StructB@\222A=2" +
+      ";What the change requested; its shape de" +
+      "pends on the reason.R\tchangeOps\022\237\001\n\007chan" +
+      "ges\030\016 \003(\0132&.scalekit.v1.billing.Entitlem" +
+      "entChangeB]\222AZ2XEntitlements whose value" +
+      " differs from the previous version; empt" +
+      "y for the first version.R\007changes\"\220\002\n\021En" +
+      "titlementChange\022/\n\003key\030\001 \001(\tB\035\222A\0322\030Catal" +
+      "og entitlement key.R\003key\022i\n\006before\030\002 \001(\013" +
+      "2%.scalekit.v1.billing.EntitlementValueB" +
+      "*\222A\'2%The value under the previous versi" +
+      "on.R\006before\022_\n\005after\030\003 \001(\0132%.scalekit.v1" +
+      ".billing.EntitlementValueB\"\222A\0372\035The valu" +
+      "e under this version.R\005after*b\n\017Entitlem" +
+      "entKind\022 \n\034ENTITLEMENT_KIND_UNSPECIFIED\020" +
+      "\000\022\n\n\006VOLUME\020\001\022\010\n\004FLAT\020\002\022\013\n\007BOOLEAN\020\003\022\n\n\006" +
+      "SCALAR\020\004*I\n\005Grant\022\025\n\021GRANT_UNSPECIFIED\020\000" +
+      "\022\014\n\010INCLUDED\020\001\022\017\n\013PURCHASABLE\020\002\022\n\n\006ABSEN" +
+      "T\020\003*G\n\010OnExceed\022\031\n\025ON_EXCEED_UNSPECIFIED" +
+      "\020\000\022\010\n\004BILL\020\001\022\t\n\005BLOCK\020\002\022\013\n\007UPGRADE\020\003*b\n\013" +
+      "BillingMode\022\034\n\030BILLING_MODE_UNSPECIFIED\020" +
+      "\000\022\n\n\006STRIPE\020\001\022\r\n\tMETRONOME\020\003\"\004\010\002\020\002*\024STRI" +
+      "PE_AND_METRONOME*f\n\024BillingAccountStatus" +
+      "\022&\n\"BILLING_ACCOUNT_STATUS_UNSPECIFIED\020\000" +
+      "\022\013\n\007PENDING\020\001\022\n\n\006ACTIVE\020\002\022\r\n\tSUSPENDED\020\003" +
+      "*S\n\nCardStatus\022\033\n\027CARD_STATUS_UNSPECIFIE" +
+      "D\020\000\022\010\n\004NONE\020\001\022\020\n\014CARD_PENDING\020\002\022\014\n\010VERIF" +
+      "IED\020\003*J\n\rPaymentStatus\022\036\n\032PAYMENT_STATUS" +
+      "_UNSPECIFIED\020\000\022\013\n\007CURRENT\020\001\022\014\n\010PAST_DUE\020" +
+      "\002*x\n\016ContractStatus\022\037\n\033CONTRACT_STATUS_U" +
+      "NSPECIFIED\020\000\022\023\n\017CONTRACT_ACTIVE\020\001\022\025\n\021CON" +
+      "TRACT_ARCHIVED\020\002\022\031\n\025CONTRACT_PROVISIONIN" +
+      "G\020\003*\225\001\n\021EntitlementSource\022\"\n\036ENTITLEMENT" +
+      "_SOURCE_UNSPECIFIED\020\000\022\033\n\027ENTITLEMENT_SOU" +
+      "RCE_PLAN\020\001\022\034\n\030ENTITLEMENT_SOURCE_ADDON\020\002" +
+      "\022!\n\035ENTITLEMENT_SOURCE_NEGOTIATED\020\003*\231\002\n\023" +
+      "ContractTermsReason\022%\n!CONTRACT_TERMS_RE" +
+      "ASON_UNSPECIFIED\020\000\022 \n\034CONTRACT_TERMS_REA" +
+      "SON_SIGNUP\020\001\022$\n CONTRACT_TERMS_REASON_SE" +
+      "LF_SERVE\020\002\022!\n\035CONTRACT_TERMS_REASON_SUPP" +
+      "ORT\020\003\022&\n\"CONTRACT_TERMS_REASON_AUTO_UPGR" +
+      "ADE\020\004\022$\n CONTRACT_TERMS_REASON_PROJECTIO" +
+      "N\020\005\022\"\n\036CONTRACT_TERMS_REASON_BACKFILL\020\006*" +
+      "\346\001\n\027ContractTermsSyncStatus\022*\n&CONTRACT_" +
+      "TERMS_SYNC_STATUS_UNSPECIFIED\020\000\022&\n\"CONTR" +
+      "ACT_TERMS_SYNC_STATUS_PENDING\020\001\022%\n!CONTR" +
+      "ACT_TERMS_SYNC_STATUS_SYNCED\020\002\022%\n!CONTRA" +
+      "CT_TERMS_SYNC_STATUS_FAILED\020\003\022)\n%CONTRAC" +
+      "T_TERMS_SYNC_STATUS_SUPERSEDED\020\0042\374\220\001\n\016Bi" +
+      "llingService\022\364\004\n\020GetBillingConfig\022,.scal" +
+      "ekit.v1.billing.GetBillingConfigRequest\032" +
+      "-.scalekit.v1.billing.GetBillingConfigRe" +
+      "sponse\"\202\004\222A\313\003\n\007Billing\022\031Get billing conf" +
+      "iguration\032\321\002Returns configuration needed" +
+      " to bootstrap client-side billing integr" +
+      "ations, such as the Stripe publishable k" +
+      "ey used to initialize Stripe.js before m" +
+      "ounting an embedded Checkout session. Th" +
+      "is is a single deployment-wide value, no" +
+      "t scoped to the workspace\'s enrolment st" +
+      "ate, so it is available even before AddP" +
+      "aymentMethod has been called.JQ\n\003200\022J\n\025" +
+      "Billing configuration\0221\n/\032-.scalekit.v1." +
+      "billing.GetBillingConfigResponse\202\265\030\002\030D\372\322" +
+      "\344\223\002\t\022\007PREVIEW\202\323\344\223\002\030\022\026/api/v1/billing:con" +
+      "fig\022\334\005\n\021GetBillingCatalog\022-.scalekit.v1." +
+      "billing.GetBillingCatalogRequest\032..scale" +
+      "kit.v1.billing.GetBillingCatalogResponse" +
+      "\"\347\004\222A\241\004\n\007Billing\022\027Get the billing catalo" +
+      "g\032\342\002Returns the product lines, plans and" +
+      " prices to render a pricing or plan page" +
+      ". Resolves the catalog version the calle" +
+      "r should see: an explicitly requested ve" +
+      "rsion, else the version this workspace i" +
+      "s pinned to, else the region\'s current v" +
+      "ersion. A workspace keeps seeing its own" +
+      " pinned version\'s allowances after new c" +
+      "ustomers have moved on to a later one.Ja" +
+      "\n\003200\022Z\n$The catalog for the resolved ve" +
+      "rsion\0222\n0\032..scalekit.v1.billing.GetBilli" +
+      "ngCatalogResponseJ5\n\003404\022.\n,The requeste" +
+      "d catalog version does not exist\202\265\030\020\n\014bi" +
+      "lling:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\031\022\027/api/" +
+      "v1/billing/catalog\022\364\006\n\021GetBillingAccount" +
+      "\022-.scalekit.v1.billing.GetBillingAccount" +
+      "Request\032..scalekit.v1.billing.GetBilling" +
+      "AccountResponse\"\377\005\222A\271\005\n\007Billing\022!Get the" +
+      " workspace billing account\032\256\004Returns the" +
+      " workspace\'s billing state regardless of" +
+      " billing generation: lifecycle status, w" +
+      "hether a payment method has been capture" +
+      "d, payment health, billing identifiers, " +
+      "and the pinned catalog version. A worksp" +
+      "ace with no billing artifacts yet report" +
+      "s a pending account with no card \342\200\224 tha" +
+      "t is data, not an error. Card capture is" +
+      " asynchronous \342\200\224 AddPaymentMethod retur" +
+      "ns a Checkout session for the client to " +
+      "mount, and the card is only verified whe" +
+      "n Stripe reports the session complete \342\200" +
+      "\224 so poll this to know when production e" +
+      "nvironments can be created.JZ\n\003200\022S\n\035Th" +
+      "e workspace\'s billing state\0222\n0\032..scalek" +
+      "it.v1.billing.GetBillingAccountResponse\202" +
+      "\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\031" +
+      "\022\027/api/v1/billing/account\022\363\010\n\020AddPayment" +
+      "Method\022,.scalekit.v1.billing.AddPaymentM" +
+      "ethodRequest\032-.scalekit.v1.billing.AddPa" +
+      "ymentMethodResponse\"\201\010\222A\254\007\n\007Billing\022\024Add" +
+      " a payment method\032\274\005Starts Stripe Checko" +
+      "ut in setup mode to capture a payment me" +
+      "thod, enrolling the workspace in billing" +
+      " when it is not already. No charge is ma" +
+      "de \342\200\224 setup mode stores a card for late" +
+      "r use. Use this before creating a produc" +
+      "tion environment, which requires a verif" +
+      "ied payment method. The session is alway" +
+      "s embedded: mount it in your own page wi" +
+      "th Stripe.js EmbeddedCheckout using the " +
+      "returned client_secret and the publishab" +
+      "le key from GetBillingConfig. The accoun" +
+      "t becomes active once the card is verifi" +
+      "ed via the checkout completion webhook, " +
+      "so poll GetBillingAccount to learn when " +
+      "that has happened. Idempotent \342\200\224 a work" +
+      "space that already has a payment method " +
+      "gets no new session unless force is set." +
+      "J\226\001\n\003200\022\216\001\nYIncludes the client secret " +
+      "for mounting embedded Checkout, and the " +
+      "billing account status\0221\n/\032-.scalekit.v1" +
+      ".billing.AddPaymentMethodResponseJ3\n\003400" +
+      "\022,\n*Billing is not enabled for this depl" +
+      "oyment\202\265\030\021\n\rbilling:write\030D\372\322\344\223\002\t\022\007PREVI" +
+      "EW\202\323\344\223\002\'\"\"/api/v1/billing:add-payment-me" +
+      "thod:\001*\022\245\010\n\022ListPaymentMethods\022..scaleki" +
+      "t.v1.billing.ListPaymentMethodsRequest\032/" +
+      ".scalekit.v1.billing.ListPaymentMethodsR" +
+      "esponse\"\255\007\222A\337\006\n\007Billing\022$List the worksp" +
+      "ace\'s payment methods\032\213\004Lists the paymen" +
+      "t methods saved for the workspace, newes" +
+      "t first, with the card brand, last four " +
+      "digits and expiry, never the full card n" +
+      "umber. The method invoices and paid plan" +
+      " changes charge is marked as the default" +
+      "; when none is set, the newest usable ca" +
+      "rd is made the default first. Each metho" +
+      "d reports whether it can still be charge" +
+      "d, so a client knows which ones may beco" +
+      "me the default. Use AddPaymentMethod wit" +
+      "h force to add a card, SetDefaultPayment" +
+      "Method to switch the default and RemoveP" +
+      "aymentMethod to delete one.Jw\n\003200\022p\n9Th" +
+      "e workspace\'s payment methods; empty whe" +
+      "n none is saved\0223\n1\032/.scalekit.v1.billin" +
+      "g.ListPaymentMethodsResponseJ\246\001\n\003400\022\236\001\n" +
+      "\233\001Billing is not enabled for this deploy" +
+      "ment, or the workspace is not billed thr" +
+      "ough Metronome (legacy workspaces manage" +
+      " cards in the Stripe customer portal)\202\265\030" +
+      "\020\n\014billing:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002!\022\037" +
+      "/api/v1/billing/payment-methods\022\377\007\n\027SetD" +
+      "efaultPaymentMethod\0223.scalekit.v1.billin" +
+      "g.SetDefaultPaymentMethodRequest\0324.scale" +
+      "kit.v1.billing.SetDefaultPaymentMethodRe" +
+      "sponse\"\370\006\222A\206\006\n\007Billing\022\036Set the default " +
+      "payment method\032\212\003Makes a saved payment m" +
+      "ethod the one future invoices and paid p" +
+      "lan changes charge. Use this to switch b" +
+      "ack to a card added earlier without ente" +
+      "ring it again. Only a method saved for t" +
+      "his workspace is accepted, and only one " +
+      "that can still be charged: an expired ca" +
+      "rd, or one that failed the bank\'s checks" +
+      " when it was saved, is refused. Setting " +
+      "the current default again succeeds witho" +
+      "ut changes.Jh\n\003200\022a\n%The payment method" +
+      " is now the default\0228\n6\0324.scalekit.v1.bi" +
+      "lling.SetDefaultPaymentMethodResponseJ\237\001" +
+      "\n\003400\022\227\001\n\224\001The payment method cannot be " +
+      "charged (expired or failed the bank\'s ch" +
+      "ecks), billing is not enabled, or the wo" +
+      "rkspace is not billed through MetronomeJ" +
+      "B\n\003404\022;\n9No payment method with this id" +
+      " is saved for the workspace\202\265\030\021\n\rbilling" +
+      ":write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002D\"?/api/v1/b" +
+      "illing/payment-methods/{payment_method_i" +
+      "d}:set-default:\001*\022\270\006\n\023RemovePaymentMetho" +
+      "d\022/.scalekit.v1.billing.RemovePaymentMet" +
+      "hodRequest\0320.scalekit.v1.billing.RemoveP" +
+      "aymentMethodResponse\"\275\005\222A\332\004\n\007Billing\022\027Re" +
+      "move a payment method\032\234\002Deletes a saved " +
+      "payment method from the workspace for go" +
+      "od; it cannot be charged again and must " +
+      "be entered again to be reused. The defau" +
+      "lt payment method cannot be removed, so " +
+      "invoices always have a method to charge:" +
+      " make another method the default with Se" +
+      "tDefaultPaymentMethod first.J]\n\003200\022V\n\036T" +
+      "he payment method was removed\0224\n2\0320.scal" +
+      "ekit.v1.billing.RemovePaymentMethodRespo" +
+      "nseJt\n\003400\022m\nkThe payment method is the " +
+      "default, billing is not enabled, or the " +
+      "workspace is not billed through Metronom" +
+      "eJB\n\003404\022;\n9No payment method with this " +
+      "id is saved for the workspace\202\265\030\021\n\rbilli" +
+      "ng:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\0025*3/api/v1" +
+      "/billing/payment-methods/{payment_method" +
+      "_id}\022\372\004\n\026ListEnvironmentBilling\0222.scalek" +
+      "it.v1.billing.ListEnvironmentBillingRequ" +
+      "est\0323.scalekit.v1.billing.ListEnvironmen" +
+      "tBillingResponse\"\366\003\222A\253\003\n\007Billing\022\030List e" +
+      "nvironment billing\032\241\002Lists every product" +
+      "ion environment in the workspace with th" +
+      "e plan it is on for each product line, s" +
+      "tandalone add-ons it pays for, add-ons i" +
+      "t can still buy, its billing contract, a" +
+      "nd the catalog version its prices are pi" +
+      "nned to. Development environments are no" +
+      "t billed and are not returned.Jb\n\003200\022[\n" +
+      " One entry per billed environment\0227\n5\0323." +
       "scalekit.v1.billing.ListEnvironmentBilli" +
-      "ngResponse\"\366\003\222A\253\003\n\007Billing\022\030List environ" +
-      "ment billing\032\241\002Lists every production en" +
-      "vironment in the workspace with the plan" +
-      " it is on for each product line, standal" +
-      "one add-ons it pays for, add-ons it can " +
-      "still buy, its billing contract, and the" +
-      " catalog version its prices are pinned t" +
-      "o. Development environments are not bill" +
-      "ed and are not returned.Jb\n\003200\022[\n One e" +
-      "ntry per billed environment\0227\n5\0323.scalek" +
-      "it.v1.billing.ListEnvironmentBillingResp" +
-      "onse\202\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022\007PREVIEW\202" +
-      "\323\344\223\002\036\022\034/api/v1/billing/environments\022\330\022\n\021" +
-      "UpdateBillingPlan\022-.scalekit.v1.billing." +
-      "UpdateBillingPlanRequest\032..scalekit.v1.b" +
-      "illing.UpdateBillingPlanResponse\"\343\021\222A\234\021\n" +
-      "\007Billing\022%Change the current environment" +
-      "\'s plan\032\302\nMoves the CURRENT production e" +
-      "nvironment \342\200\224 the one this request\'s en" +
-      "vironment context resolves to \342\200\224 to a d" +
-      "ifferent plan on one or more product lin" +
-      "es. Lines omitted from the request keep " +
-      "their current plan. Prices stay pinned t" +
-      "o the workspace\'s catalog version, so a " +
-      "plan change never re-prices the lines it" +
-      " does not touch. A downgrade is applied " +
-      "even when current usage exceeds the new " +
-      "plan\'s allowance. The exceeded-allowance" +
-      " list in the response is reserved for th" +
-      "at reporting and is not populated yet, s" +
-      "o a caller cannot currently tell from th" +
-      "is response what the change constrained." +
-      " add_ons is the complete set of standalo" +
-      "ne add-ons after the call. Omit it or se" +
-      "nd an empty list to cancel every add-on." +
-      " Resubmit EnvironmentBilling.add_ons whe" +
-      "n you only want to change the plan. A ch" +
-      "ange that adds recurring cost is first a" +
-      "uthorized on the workspace\'s default car" +
-      "d for the increase; the authorization is" +
-      " released once the change is applied, an" +
-      "d the first invoice does the charge. Wit" +
-      "h no usable card, or when the card is de" +
-      "clined, the change is refused and nothin" +
-      "g is applied. When the bank requires aut" +
-      "hentication (3-D Secure), the response c" +
-      "arries payment_action and the plan is le" +
-      "ft unchanged: complete the action with S" +
-      "tripe.js, then resend the same request w" +
-      "ith payment_authorization_id set to paym" +
-      "ent_action.payment_authorization_id.J\207\002\n" +
-      "\003200\022\377\001\n\310\001The environment\'s plan after t" +
-      "he call. When payment_action is set, the" +
-      " change was not applied and the plan ret" +
-      "urned is the unchanged one. The exceeded" +
-      "-allowance list is reserved and not popu" +
-      "lated yet.\0222\n0\032..scalekit.v1.billing.Upd" +
-      "ateBillingPlanResponseJ\362\002\n\003400\022\352\002\n\347\002Unkn" +
-      "own product line or plan; or the change " +
-      "was refused at the payment step and noth" +
-      "ing was applied: PAYMENT_METHOD_REQUIRED" +
-      " (no usable card on file), PAYMENT_DECLI" +
-      "NED (the card declined the authorization" +
-      "), or PAYMENT_AUTHORIZATION_INVALID (pay" +
-      "ment_authorization_id is not this enviro" +
-      "nment\'s authorization for this change, o" +
-      "r authentication was not completed)J0\n\0034" +
-      "04\022)\n\'The environment has no billing con" +
-      "tractJt\n\003500\022m\nkThe card could not be ch" +
-      "ecked with the payment provider; nothing" +
-      " was applied and the request can be retr" +
-      "ied\202\265\030\021\n\rbilling:write\030D\372\322\344\223\002\t\022\007PREVIEW\202" +
-      "\323\344\223\002\0312\024/api/v1/billing/plan:\001*\022\343\005\n\017GetBi" +
-      "llingUsage\022+.scalekit.v1.billing.GetBill" +
-      "ingUsageRequest\032,.scalekit.v1.billing.Ge" +
-      "tBillingUsageResponse\"\364\004\222A\260\004\n\007Billing\0222G" +
-      "et the current environment\'s current-per" +
-      "iod usage\032\321\001Returns current-period usage" +
-      " against allowance for every metered ent" +
-      "itlement on this environment\'s plan. Onl" +
-      "y meaningful on a Metronome-generation b" +
-      "illing account; a Stripe-generation acco" +
-      "unt returns an error.J\177\n\003200\022x\nDOne entr" +
-      "y per metered entitlement governed by th" +
-      "e environment\'s plan\0220\n.\032,.scalekit.v1.b" +
-      "illing.GetBillingUsageResponseJ2\n\003400\022+\n" +
-      ")The workspace has no billing customer y" +
-      "etJh\n\003404\022a\n_The environment has no bill" +
-      "ing contract, or this account is not on " +
-      "Metronome-generation billing\202\265\030\020\n\014billin" +
-      "g:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\027\022\025/api/v1/b" +
-      "illing/usage\022\235\006\n\032GetBillingConnectionCou" +
-      "nts\0226.scalekit.v1.billing.GetBillingConn" +
-      "ectionCountsRequest\0327.scalekit.v1.billin" +
-      "g.GetBillingConnectionCountsResponse\"\215\005\222" +
-      "A\275\004\n\007Billing\022KGet the current environmen" +
-      "t\'s live SSO connection and SCIM directo" +
-      "ry counts\032\371\001Returns the live count of ac" +
-      "tive SSO connections and active SCIM dir" +
-      "ectories in this environment, read from " +
-      "the database. Do not use GetBillingUsage" +
-      " for this: that value is fractional conn" +
-      "ection-months accrued this period, not a" +
-      " point-in-time count.J\177\n\003200\022x\n9Live con" +
-      "nection and directory counts for this en" +
-      "vironment\022;\n9\0327.scalekit.v1.billing.GetB" +
-      "illingConnectionCountsResponseJh\n\003404\022a\n" +
-      "_The environment has no billing contract" +
-      ", or this account is not on Metronome-ge" +
-      "neration billing\202\265\030\020\n\014billing:read\030D\372\322\344\223" +
-      "\002\t\022\007PREVIEW\202\323\344\223\002#\022!/api/v1/billing/conne" +
-      "ction-counts\022\256\007\n\027GetInvoicesDashboardUrl" +
-      "\0223.scalekit.v1.billing.GetInvoicesDashbo" +
-      "ardUrlRequest\0324.scalekit.v1.billing.GetI" +
-      "nvoicesDashboardUrlResponse\"\247\006\222A\326\005\n\007Bill" +
-      "ing\022DGet an embeddable invoices dashboar" +
-      "d URL for the current environment\032\307\002Retu" +
-      "rns a short-lived, authenticated URL for" +
-      " Metronome\'s hosted invoices dashboard, " +
-      "scoped to this environment\'s billing con" +
-      "tract. Mint a fresh URL per view rather " +
-      "than caching it \342\200\224 the URL itself is a " +
-      "bearer credential. Only meaningful on a " +
-      "Metronome-generation billing account; a " +
-      "Stripe-generation account returns an err" +
-      "or.J^\n\003200\022W\n\033An embeddable dashboard UR" +
-      "L\0228\n6\0324.scalekit.v1.billing.GetInvoicesD" +
-      "ashboardUrlResponseJq\n\003400\022j\nhThe worksp" +
-      "ace has no billing customer yet, or this" +
-      " environment\'s billing contract is not p" +
-      "rovisioned yetJh\n\003404\022a\n_The environment" +
-      " has no billing contract, or this accoun" +
-      "t is not on Metronome-generation billing" +
-      "\202\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002" +
-      "$\022\"/api/v1/billing/invoices-dashboard\022\367\010" +
-      "\n\032GetSupportWorkspaceBilling\0226.scalekit." +
-      "v1.billing.GetSupportWorkspaceBillingReq" +
-      "uest\0327.scalekit.v1.billing.GetSupportWor" +
-      "kspaceBillingResponse\"\347\007\222A\207\007\n\007Billing\022(G" +
-      "et a customer workspace\'s billing state\032" +
-      "\326\004Returns the billing account and, for e" +
-      "very environment of a customer workspace" +
-      " that has a billing contract (production" +
-      " environments; environments without a co" +
-      "ntract are not listed), its plan, add-on" +
-      "s and negotiated entitlements. Contracts" +
-      " are listed whatever their status. Use i" +
-      "t before changing a customer\'s billing o" +
-      "n their behalf: each environment carries" +
-      " the etag that UpdateSupportEnvironmentB" +
-      "illing requires. With include_live, also" +
-      " reads each contract from the billing pr" +
-      "ovider and reports where it disagrees wi" +
-      "th the stored copy. Callable only by mem" +
-      "bers of the Scalekit platform workspace." +
-      "J\201\001\n\003200\022z\n;The workspace\'s billing acco" +
-      "unt and production environments\022;\n9\0327.sc" +
+      "ngResponse\202\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022\007PR" +
+      "EVIEW\202\323\344\223\002\036\022\034/api/v1/billing/environment" +
+      "s\022\330\022\n\021UpdateBillingPlan\022-.scalekit.v1.bi" +
+      "lling.UpdateBillingPlanRequest\032..scaleki" +
+      "t.v1.billing.UpdateBillingPlanResponse\"\343" +
+      "\021\222A\234\021\n\007Billing\022%Change the current envir" +
+      "onment\'s plan\032\302\nMoves the CURRENT produc" +
+      "tion environment \342\200\224 the one this reques" +
+      "t\'s environment context resolves to \342\200\224 " +
+      "to a different plan on one or more produ" +
+      "ct lines. Lines omitted from the request" +
+      " keep their current plan. Prices stay pi" +
+      "nned to the workspace\'s catalog version," +
+      " so a plan change never re-prices the li" +
+      "nes it does not touch. A downgrade is ap" +
+      "plied even when current usage exceeds th" +
+      "e new plan\'s allowance. The exceeded-all" +
+      "owance list in the response is reserved " +
+      "for that reporting and is not populated " +
+      "yet, so a caller cannot currently tell f" +
+      "rom this response what the change constr" +
+      "ained. add_ons is the complete set of st" +
+      "andalone add-ons after the call. Omit it" +
+      " or send an empty list to cancel every a" +
+      "dd-on. Resubmit EnvironmentBilling.add_o" +
+      "ns when you only want to change the plan" +
+      ". A change that adds recurring cost is f" +
+      "irst authorized on the workspace\'s defau" +
+      "lt card for the increase; the authorizat" +
+      "ion is released once the change is appli" +
+      "ed, and the first invoice does the charg" +
+      "e. With no usable card, or when the card" +
+      " is declined, the change is refused and " +
+      "nothing is applied. When the bank requir" +
+      "es authentication (3-D Secure), the resp" +
+      "onse carries payment_action and the plan" +
+      " is left unchanged: complete the action " +
+      "with Stripe.js, then resend the same req" +
+      "uest with payment_authorization_id set t" +
+      "o payment_action.payment_authorization_i" +
+      "d.J\207\002\n\003200\022\377\001\n\310\001The environment\'s plan a" +
+      "fter the call. When payment_action is se" +
+      "t, the change was not applied and the pl" +
+      "an returned is the unchanged one. The ex" +
+      "ceeded-allowance list is reserved and no" +
+      "t populated yet.\0222\n0\032..scalekit.v1.billi" +
+      "ng.UpdateBillingPlanResponseJ\362\002\n\003400\022\352\002\n" +
+      "\347\002Unknown product line or plan; or the c" +
+      "hange was refused at the payment step an" +
+      "d nothing was applied: PAYMENT_METHOD_RE" +
+      "QUIRED (no usable card on file), PAYMENT" +
+      "_DECLINED (the card declined the authori" +
+      "zation), or PAYMENT_AUTHORIZATION_INVALI" +
+      "D (payment_authorization_id is not this " +
+      "environment\'s authorization for this cha" +
+      "nge, or authentication was not completed" +
+      ")J0\n\003404\022)\n\'The environment has no billi" +
+      "ng contractJt\n\003500\022m\nkThe card could not" +
+      " be checked with the payment provider; n" +
+      "othing was applied and the request can b" +
+      "e retried\202\265\030\021\n\rbilling:write\030D\372\322\344\223\002\t\022\007PR" +
+      "EVIEW\202\323\344\223\002\0312\024/api/v1/billing/plan:\001*\022\343\005\n" +
+      "\017GetBillingUsage\022+.scalekit.v1.billing.G" +
+      "etBillingUsageRequest\032,.scalekit.v1.bill" +
+      "ing.GetBillingUsageResponse\"\364\004\222A\260\004\n\007Bill" +
+      "ing\0222Get the current environment\'s curre" +
+      "nt-period usage\032\321\001Returns current-period" +
+      " usage against allowance for every meter" +
+      "ed entitlement on this environment\'s pla" +
+      "n. Only meaningful on a Metronome-genera" +
+      "tion billing account; a Stripe-generatio" +
+      "n account returns an error.J\177\n\003200\022x\nDOn" +
+      "e entry per metered entitlement governed" +
+      " by the environment\'s plan\0220\n.\032,.scaleki" +
+      "t.v1.billing.GetBillingUsageResponseJ2\n\003" +
+      "400\022+\n)The workspace has no billing cust" +
+      "omer yetJh\n\003404\022a\n_The environment has n" +
+      "o billing contract, or this account is n" +
+      "ot on Metronome-generation billing\202\265\030\020\n\014" +
+      "billing:read\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\027\022\025/ap" +
+      "i/v1/billing/usage\022\235\006\n\032GetBillingConnect" +
+      "ionCounts\0226.scalekit.v1.billing.GetBilli" +
+      "ngConnectionCountsRequest\0327.scalekit.v1." +
+      "billing.GetBillingConnectionCountsRespon" +
+      "se\"\215\005\222A\275\004\n\007Billing\022KGet the current envi" +
+      "ronment\'s live SSO connection and SCIM d" +
+      "irectory counts\032\371\001Returns the live count" +
+      " of active SSO connections and active SC" +
+      "IM directories in this environment, read" +
+      " from the database. Do not use GetBillin" +
+      "gUsage for this: that value is fractiona" +
+      "l connection-months accrued this period," +
+      " not a point-in-time count.J\177\n\003200\022x\n9Li" +
+      "ve connection and directory counts for t" +
+      "his environment\022;\n9\0327.scalekit.v1.billin" +
+      "g.GetBillingConnectionCountsResponseJh\n\003" +
+      "404\022a\n_The environment has no billing co" +
+      "ntract, or this account is not on Metron" +
+      "ome-generation billing\202\265\030\020\n\014billing:read" +
+      "\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002#\022!/api/v1/billing" +
+      "/connection-counts\022\256\007\n\027GetInvoicesDashbo" +
+      "ardUrl\0223.scalekit.v1.billing.GetInvoices" +
+      "DashboardUrlRequest\0324.scalekit.v1.billin" +
+      "g.GetInvoicesDashboardUrlResponse\"\247\006\222A\326\005" +
+      "\n\007Billing\022DGet an embeddable invoices da" +
+      "shboard URL for the current environment\032" +
+      "\307\002Returns a short-lived, authenticated U" +
+      "RL for Metronome\'s hosted invoices dashb" +
+      "oard, scoped to this environment\'s billi" +
+      "ng contract. Mint a fresh URL per view r" +
+      "ather than caching it \342\200\224 the URL itself" +
+      " is a bearer credential. Only meaningful" +
+      " on a Metronome-generation billing accou" +
+      "nt; a Stripe-generation account returns " +
+      "an error.J^\n\003200\022W\n\033An embeddable dashbo" +
+      "ard URL\0228\n6\0324.scalekit.v1.billing.GetInv" +
+      "oicesDashboardUrlResponseJq\n\003400\022j\nhThe " +
+      "workspace has no billing customer yet, o" +
+      "r this environment\'s billing contract is" +
+      " not provisioned yetJh\n\003404\022a\n_The envir" +
+      "onment has no billing contract, or this " +
+      "account is not on Metronome-generation b" +
+      "illing\202\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022\007PREVIE" +
+      "W\202\323\344\223\002$\022\"/api/v1/billing/invoices-dashbo" +
+      "ard\022\256\t\n\032GetEnvironmentEntitlements\0226.sca" +
+      "lekit.v1.billing.GetEnvironmentEntitleme" +
+      "ntsRequest\0327.scalekit.v1.billing.GetEnvi" +
+      "ronmentEntitlementsResponse\"\236\010\222A\323\007\n\007Bill" +
+      "ing\022*Get the current environment\'s entit" +
+      "lements\032\241\005Returns every entitlement the ",
+      "current environment\'s plan, add-ons and " +
+      "negotiated terms give it, one value per " +
+      "entitlement: whether it is enabled, its " +
+      "included quantity or level, what happens" +
+      " past the allowance, and whether the val" +
+      "ue comes from the plan, a purchased add-" +
+      "on or a negotiated deal. Use it to show " +
+      "what an environment is entitled to. A ch" +
+      "ange scheduled for a later date appears " +
+      "once it takes effect; only when no recor" +
+      "ded terms are in force yet are the lates" +
+      "t scheduled terms returned, with their f" +
+      "uture effective_from when the response i" +
+      "s recorded. Usage is not included; read " +
+      "it with GetBillingUsage. Only meaningful" +
+      " on a Metronome-generation billing accou" +
+      "nt.J\215\001\n\003200\022\205\001\nFThe environment\'s curren" +
+      "t terms and one resolved value per entit" +
+      "lement\022;\n9\0327.scalekit.v1.billing.GetEnvi" +
+      "ronmentEntitlementsResponseJh\n\003404\022a\n_Th" +
+      "e environment has no billing contract, o" +
+      "r this account is not on Metronome-gener" +
+      "ation billing\202\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022" +
+      "\007PREVIEW\202\323\344\223\002\036\022\034/api/v1/billing/entitlem" +
+      "ents\022\367\010\n\032GetSupportWorkspaceBilling\0226.sc" +
       "alekit.v1.billing.GetSupportWorkspaceBil" +
-      "lingResponseJF\n\003403\022?\n=The caller is not" +
-      " a member of the Scalekit platform works" +
-      "paceJ-\n\003404\022&\n$The workspace has no bill" +
-      "ing account\202\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022\007P" +
-      "REVIEW\202\323\344\223\0023\0221/api/v1/billing/support/wo" +
-      "rkspaces/{workspace_id}\022\205\016\n\037UpdateSuppor" +
-      "tEnvironmentBilling\022;.scalekit.v1.billin" +
-      "g.UpdateSupportEnvironmentBillingRequest" +
-      "\032<.scalekit.v1.billing.UpdateSupportEnvi" +
-      "ronmentBillingResponse\"\346\014\222A\376\013\n\007Billing\0227" +
-      "Change a customer environment\'s billing " +
-      "on their behalf\032\225\006Applies an ordered lis" +
-      "t of operations to one customer producti" +
-      "on environment: set a product line\'s pla" +
-      "n (negotiated tiers included), add or re" +
-      "move a paid add-on, and set or remove a " +
-      "negotiated entitlement. Items not named " +
-      "keep their current state. All operations" +
-      " are compiled into a single contract edi" +
-      "t and applied all-or-nothing. Requires t" +
-      "he etag from GetSupportWorkspaceBilling," +
-      " so a change computed against stale stat" +
-      "e is refused, and a reason of 10 to 500 " +
-      "characters naming the deal or ticket, wh" +
-      "ich is recorded in the audit event. A ne" +
-      "gotiated entitlement must be at or above" +
-      " the resulting plan\'s stock terms. With " +
-      "dry_run, validates and returns the resul" +
-      "ting state and the exact contract change" +
-      " without writing anything. Callable only" +
+      "lingRequest\0327.scalekit.v1.billing.GetSup" +
+      "portWorkspaceBillingResponse\"\347\007\222A\207\007\n\007Bil" +
+      "ling\022(Get a customer workspace\'s billing" +
+      " state\032\326\004Returns the billing account and" +
+      ", for every environment of a customer wo" +
+      "rkspace that has a billing contract (pro" +
+      "duction environments; environments witho" +
+      "ut a contract are not listed), its plan," +
+      " add-ons and negotiated entitlements. Co" +
+      "ntracts are listed whatever their status" +
+      ". Use it before changing a customer\'s bi" +
+      "lling on their behalf: each environment " +
+      "carries the etag that UpdateSupportEnvir" +
+      "onmentBilling requires. With include_liv" +
+      "e, also reads each contract from the bil" +
+      "ling provider and reports where it disag" +
+      "rees with the stored copy. Callable only" +
       " by members of the Scalekit platform wor" +
-      "kspace.J\235\001\n\003200\022\225\001\nQThe resulting (or, f" +
-      "or a dry run, would-be) billing state an" +
-      "d the contract change\022@\n>\032<.scalekit.v1." +
-      "billing.UpdateSupportEnvironmentBillingR" +
-      "esponseJ\217\002\n\003400\022\207\002\n\204\002The request is inva" +
-      "lid: reason missing or not 10 to 500 cha" +
-      "racters, etag missing, no operations or " +
-      "more than 50, or an operation is invalid" +
-      " (unknown line, tier or entitlement, wro" +
-      "ng value kind, a value below the plan\'s " +
-      "stock terms, or contradicting operations" +
-      ")JF\n\003403\022?\n=The caller is not a member o" +
-      "f the Scalekit platform workspaceJ0\n\003404" +
-      "\022)\n\'The environment has no billing contr" +
-      "actJv\n\003409\022o\nmThe etag no longer matches" +
-      " the environment\'s billing state, or ano" +
-      "ther change on this contract is in progr" +
-      "ess\202\265\030\021\n\rbilling:write\030D\372\322\344\223\002\t\022\007PREVIEW\202" +
-      "\323\344\223\002:25/api/v1/billing/support/environme" +
-      "nts/{environment_id}:\001*\022\310\t\n$UpdateSuppor" +
-      "tWorkspaceBillingAccount\022@.scalekit.v1.b" +
-      "illing.UpdateSupportWorkspaceBillingAcco" +
-      "untRequest\032A.scalekit.v1.billing.UpdateS" +
-      "upportWorkspaceBillingAccountResponse\"\232\010" +
-      "\222A\256\007\n\007Billing\0223Change a customer\'s billi" +
-      "ng account on their behalf\032\220\004Grants or r" +
-      "emoves the production card exemption for" +
-      " a customer workspace. An exempt workspa" +
-      "ce can create and use production environ" +
-      "ments without a payment method on file, " +
-      "for customers who pay by invoice. Removi" +
-      "ng the exemption restores the verified s" +
-      "tate when the payments provider has a de" +
-      "fault payment method for the customer, a" +
-      "nd clears it otherwise; existing product" +
-      "ion environments are never removed. With" +
-      " dry_run, returns the resulting account " +
-      "without writing. Callable only by member" +
-      "s of the Scalekit platform workspace.J\214\001" +
-      "\n\003200\022\204\001\n;The resulting (or, for a dry r" +
-      "un, would-be) billing account\022E\nC\032A.scal" +
-      "ekit.v1.billing.UpdateSupportWorkspaceBi" +
-      "llingAccountResponseJU\n\003400\022N\nLNo operat" +
-      "ion was given, or the reason is missing " +
-      "or not 10 to 500 charactersJF\n\003403\022?\n=Th" +
-      "e caller is not a member of the Scalekit" +
-      " platform workspaceJ-\n\003404\022&\n$The worksp" +
-      "ace has no billing account\202\265\030\021\n\rbilling:" +
-      "write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002>29/api/v1/bi" +
-      "lling/support/workspaces/{workspace_id}/" +
-      "account:\001*B\326\001\n%com.scalekit.grpc.scaleki" +
-      "t.v1.billingB\014BillingProtoP\001Z1github.com" +
-      "/scalekit-inc/scalekit/pkg/grpc/billing\242" +
-      "\002\003SVB\252\002\023Scalekit.V1.Billing\312\002\023Scalekit\\V" +
-      "1\\Billing\342\002\037Scalekit\\V1\\Billing\\GPBMetad" +
-      "ata\352\002\025Scalekit::V1::Billingb\006proto3"
+      "kspace.J\201\001\n\003200\022z\n;The workspace\'s billi" +
+      "ng account and production environments\022;" +
+      "\n9\0327.scalekit.v1.billing.GetSupportWorks" +
+      "paceBillingResponseJF\n\003403\022?\n=The caller" +
+      " is not a member of the Scalekit platfor" +
+      "m workspaceJ-\n\003404\022&\n$The workspace has " +
+      "no billing account\202\265\030\020\n\014billing:read\030D\372\322" +
+      "\344\223\002\t\022\007PREVIEW\202\323\344\223\0023\0221/api/v1/billing/sup" +
+      "port/workspaces/{workspace_id}\022\205\016\n\037Updat" +
+      "eSupportEnvironmentBilling\022;.scalekit.v1" +
+      ".billing.UpdateSupportEnvironmentBilling" +
+      "Request\032<.scalekit.v1.billing.UpdateSupp" +
+      "ortEnvironmentBillingResponse\"\346\014\222A\376\013\n\007Bi" +
+      "lling\0227Change a customer environment\'s b" +
+      "illing on their behalf\032\225\006Applies an orde" +
+      "red list of operations to one customer p" +
+      "roduction environment: set a product lin" +
+      "e\'s plan (negotiated tiers included), ad" +
+      "d or remove a paid add-on, and set or re" +
+      "move a negotiated entitlement. Items not" +
+      " named keep their current state. All ope" +
+      "rations are compiled into a single contr" +
+      "act edit and applied all-or-nothing. Req" +
+      "uires the etag from GetSupportWorkspaceB" +
+      "illing, so a change computed against sta" +
+      "le state is refused, and a reason of 10 " +
+      "to 500 characters naming the deal or tic" +
+      "ket, which is recorded in the audit even" +
+      "t. A negotiated entitlement must be at o" +
+      "r above the resulting plan\'s stock terms" +
+      ". With dry_run, validates and returns th" +
+      "e resulting state and the exact contract" +
+      " change without writing anything. Callab" +
+      "le only by members of the Scalekit platf" +
+      "orm workspace.J\235\001\n\003200\022\225\001\nQThe resulting" +
+      " (or, for a dry run, would-be) billing s" +
+      "tate and the contract change\022@\n>\032<.scale" +
+      "kit.v1.billing.UpdateSupportEnvironmentB" +
+      "illingResponseJ\217\002\n\003400\022\207\002\n\204\002The request " +
+      "is invalid: reason missing or not 10 to " +
+      "500 characters, etag missing, no operati" +
+      "ons or more than 50, or an operation is " +
+      "invalid (unknown line, tier or entitleme" +
+      "nt, wrong value kind, a value below the " +
+      "plan\'s stock terms, or contradicting ope" +
+      "rations)JF\n\003403\022?\n=The caller is not a m" +
+      "ember of the Scalekit platform workspace" +
+      "J0\n\003404\022)\n\'The environment has no billin" +
+      "g contractJv\n\003409\022o\nmThe etag no longer " +
+      "matches the environment\'s billing state," +
+      " or another change on this contract is i" +
+      "n progress\202\265\030\021\n\rbilling:write\030D\372\322\344\223\002\t\022\007P" +
+      "REVIEW\202\323\344\223\002:25/api/v1/billing/support/en" +
+      "vironments/{environment_id}:\001*\022\310\t\n$Updat" +
+      "eSupportWorkspaceBillingAccount\022@.scalek" +
+      "it.v1.billing.UpdateSupportWorkspaceBill" +
+      "ingAccountRequest\032A.scalekit.v1.billing." +
+      "UpdateSupportWorkspaceBillingAccountResp" +
+      "onse\"\232\010\222A\256\007\n\007Billing\0223Change a customer\'" +
+      "s billing account on their behalf\032\220\004Gran" +
+      "ts or removes the production card exempt" +
+      "ion for a customer workspace. An exempt " +
+      "workspace can create and use production " +
+      "environments without a payment method on" +
+      " file, for customers who pay by invoice." +
+      " Removing the exemption restores the ver" +
+      "ified state when the payments provider h" +
+      "as a default payment method for the cust" +
+      "omer, and clears it otherwise; existing " +
+      "production environments are never remove" +
+      "d. With dry_run, returns the resulting a" +
+      "ccount without writing. Callable only by" +
+      " members of the Scalekit platform worksp" +
+      "ace.J\214\001\n\003200\022\204\001\n;The resulting (or, for " +
+      "a dry run, would-be) billing account\022E\nC" +
+      "\032A.scalekit.v1.billing.UpdateSupportWork" +
+      "spaceBillingAccountResponseJU\n\003400\022N\nLNo" +
+      " operation was given, or the reason is m" +
+      "issing or not 10 to 500 charactersJF\n\00340" +
+      "3\022?\n=The caller is not a member of the S" +
+      "calekit platform workspaceJ-\n\003404\022&\n$The" +
+      " workspace has no billing account\202\265\030\021\n\rb" +
+      "illing:write\030D\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002>29/ap" +
+      "i/v1/billing/support/workspaces/{workspa" +
+      "ce_id}/account:\001*\022\264\n\n\030ListSupportContrac" +
+      "tTerms\0224.scalekit.v1.billing.ListSupport" +
+      "ContractTermsRequest\0325.scalekit.v1.billi" +
+      "ng.ListSupportContractTermsResponse\"\252\t\222A" +
+      "\300\010\n\007Billing\0224List a customer environment" +
+      "\'s contract terms history\032\263\005Returns the " +
+      "recorded versions of a customer producti" +
+      "on environment\'s contract terms, newest " +
+      "first. Each version carries its plans, a" +
+      "dd-ons and negotiated entitlements, what" +
+      " produced it (signup, self-serve change," +
+      " support change, automatic upgrade, or a" +
+      " change seen on the billing provider\'s c" +
+      "ontract), when it applied, and the entit" +
+      "lements whose values changed from the pr" +
+      "evious version. Who made the change, the" +
+      " support note and the requested operatio" +
+      "ns come from the change\'s audit event an" +
+      "d are kept for 90 days; older versions s" +
+      "how what changed but not who. Use it to " +
+      "answer how a customer\'s billing reached " +
+      "its current state. Callable only by memb" +
+      "ers of the Scalekit platform workspace.J" +
+      "\215\001\n\003200\022\205\001\nHOne page of terms versions, " +
+      "newest first, with a token for the next " +
+      "page\0229\n7\0325.scalekit.v1.billing.ListSuppo" +
+      "rtContractTermsResponseJ?\n\003400\0228\n6The en" +
+      "vironment ID, page size or page token is" +
+      " invalidJF\n\003403\022?\n=The caller is not a m" +
+      "ember of the Scalekit platform workspace" +
+      "J0\n\003404\022)\n\'The environment has no billin" +
+      "g contract\202\265\030\020\n\014billing:read\030D\372\322\344\223\002\t\022\007PR" +
+      "EVIEW\202\323\344\223\002=\022;/api/v1/billing/support/env" +
+      "ironments/{environment_id}/termsB\326\001\n%com" +
+      ".scalekit.grpc.scalekit.v1.billingB\014Bill" +
+      "ingProtoP\001Z1github.com/scalekit-inc/scal" +
+      "ekit/pkg/grpc/billing\242\002\003SVB\252\002\023Scalekit.V" +
+      "1.Billing\312\002\023Scalekit\\V1\\Billing\342\002\037Scalek" +
+      "it\\V1\\Billing\\GPBMetadata\352\002\025Scalekit::V1" +
+      "::Billingb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
           com.scalekit.grpc.google.api.AnnotationsProto.getDescriptor(),
           com.scalekit.grpc.google.api.VisibilityProto.getDescriptor(),
+          com.google.protobuf.StructProto.getDescriptor(),
           com.scalekit.grpc.grpc.gateway.protoc_gen_openapiv2.options.AnnotationsProto.getDescriptor(),
           com.scalekit.grpc.scalekit.v1.options.OptionsProto.getDescriptor(),
         });
@@ -1334,6 +1576,48 @@ public final class BillingProto {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_billing_UpdateSupportWorkspaceBillingAccountResponse_descriptor,
         new java.lang.String[] { "Account", "DryRun", "Warnings", });
+    internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(48);
+    internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsRequest_descriptor,
+        new java.lang.String[] { });
+    internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(49);
+    internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_billing_GetEnvironmentEntitlementsResponse_descriptor,
+        new java.lang.String[] { "Recorded", "TermsVersion", "CatalogVersion", "EffectiveFrom", "Plans", "AddOns", "Entitlements", });
+    internal_static_scalekit_v1_billing_EntitlementValue_descriptor =
+      getDescriptor().getMessageTypes().get(50);
+    internal_static_scalekit_v1_billing_EntitlementValue_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_billing_EntitlementValue_descriptor,
+        new java.lang.String[] { "Key", "DisplayName", "Kind", "Enabled", "Quantity", "Unlimited", "ScalarValue", "OnExceed", "Source", });
+    internal_static_scalekit_v1_billing_ListSupportContractTermsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(51);
+    internal_static_scalekit_v1_billing_ListSupportContractTermsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_billing_ListSupportContractTermsRequest_descriptor,
+        new java.lang.String[] { "EnvironmentId", "PageSize", "PageToken", });
+    internal_static_scalekit_v1_billing_ListSupportContractTermsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(52);
+    internal_static_scalekit_v1_billing_ListSupportContractTermsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_billing_ListSupportContractTermsResponse_descriptor,
+        new java.lang.String[] { "EnvironmentId", "ContractId", "CurrentVersion", "Terms", "NextPageToken", });
+    internal_static_scalekit_v1_billing_SupportContractTerms_descriptor =
+      getDescriptor().getMessageTypes().get(53);
+    internal_static_scalekit_v1_billing_SupportContractTerms_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_billing_SupportContractTerms_descriptor,
+        new java.lang.String[] { "TermsId", "Version", "Reason", "SyncStatus", "EffectiveFrom", "EffectiveUntil", "CatalogVersion", "State", "AuditAvailable", "ActorType", "ActorId", "Note", "ChangeOps", "Changes", });
+    internal_static_scalekit_v1_billing_EntitlementChange_descriptor =
+      getDescriptor().getMessageTypes().get(54);
+    internal_static_scalekit_v1_billing_EntitlementChange_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_billing_EntitlementChange_descriptor,
+        new java.lang.String[] { "Key", "Before", "After", });
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.scalekit.grpc.google.api.AnnotationsProto.http);
@@ -1345,6 +1629,7 @@ public final class BillingProto {
         .internalUpdateFileDescriptor(descriptor, registry);
     com.scalekit.grpc.google.api.AnnotationsProto.getDescriptor();
     com.scalekit.grpc.google.api.VisibilityProto.getDescriptor();
+    com.google.protobuf.StructProto.getDescriptor();
     com.scalekit.grpc.grpc.gateway.protoc_gen_openapiv2.options.AnnotationsProto.getDescriptor();
     com.scalekit.grpc.scalekit.v1.options.OptionsProto.getDescriptor();
   }

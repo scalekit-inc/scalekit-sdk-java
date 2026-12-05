@@ -6,8 +6,10 @@ package com.scalekit.grpc.scalekit.v1.triggers;
 
 /**
  * <pre>
- * Where a provider posts a connection's events, and the state of the secret those events are
- * signed with.
+ * Where a provider posts a connection's events — or, for a trigger delivered through one URL per
+ * connected account (ingress_per_account), one connected account's events (scope ACCOUNT, naming
+ * connected_account_id) — and the state of the secret those events are signed with. Each URL has
+ * its own secret.
  *
  * The signing secret itself is absent by construction, not filtered on the way out. It is stored
  * encrypted under the owning environment's key and is only ever decrypted on the event path to
@@ -31,6 +33,8 @@ private static final long serialVersionUID = 0L;
     connectionId_ = "";
     url_ = "";
     maskedSigningSecret_ = "";
+    connectedAccountId_ = "";
+    scope_ = 0;
   }
 
   @java.lang.Override
@@ -269,6 +273,63 @@ private static final long serialVersionUID = 0L;
     return signingSecretRotationId_;
   }
 
+  public static final int CONNECTED_ACCOUNT_ID_FIELD_NUMBER = 9;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object connectedAccountId_ = "";
+  /**
+   * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The connectedAccountId.
+   */
+  @java.lang.Override
+  public java.lang.String getConnectedAccountId() {
+    java.lang.Object ref = connectedAccountId_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      connectedAccountId_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The bytes for connectedAccountId.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getConnectedAccountIdBytes() {
+    java.lang.Object ref = connectedAccountId_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      connectedAccountId_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int SCOPE_FIELD_NUMBER = 10;
+  private int scope_ = 0;
+  /**
+   * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The enum numeric value on the wire for scope.
+   */
+  @java.lang.Override public int getScopeValue() {
+    return scope_;
+  }
+  /**
+   * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The scope.
+   */
+  @java.lang.Override public com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope getScope() {
+    com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope result = com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope.forNumber(scope_);
+    return result == null ? com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope.UNRECOGNIZED : result;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -307,6 +368,12 @@ private static final long serialVersionUID = 0L;
     if (signingSecretRotationId_ != 0L) {
       output.writeInt64(8, signingSecretRotationId_);
     }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(connectedAccountId_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 9, connectedAccountId_);
+    }
+    if (scope_ != com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope.TRIGGER_DELIVERY_SCOPE_UNSPECIFIED.getNumber()) {
+      output.writeEnum(10, scope_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -344,6 +411,13 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeInt64Size(8, signingSecretRotationId_);
     }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(connectedAccountId_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, connectedAccountId_);
+    }
+    if (scope_ != com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope.TRIGGER_DELIVERY_SCOPE_UNSPECIFIED.getNumber()) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeEnumSize(10, scope_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -378,6 +452,9 @@ private static final long serialVersionUID = 0L;
     }
     if (getSigningSecretRotationId()
         != other.getSigningSecretRotationId()) return false;
+    if (!getConnectedAccountId()
+        .equals(other.getConnectedAccountId())) return false;
+    if (scope_ != other.scope_) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -410,6 +487,10 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + SIGNING_SECRET_ROTATION_ID_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
         getSigningSecretRotationId());
+    hash = (37 * hash) + CONNECTED_ACCOUNT_ID_FIELD_NUMBER;
+    hash = (53 * hash) + getConnectedAccountId().hashCode();
+    hash = (37 * hash) + SCOPE_FIELD_NUMBER;
+    hash = (53 * hash) + scope_;
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -509,8 +590,10 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * Where a provider posts a connection's events, and the state of the secret those events are
-   * signed with.
+   * Where a provider posts a connection's events — or, for a trigger delivered through one URL per
+   * connected account (ingress_per_account), one connected account's events (scope ACCOUNT, naming
+   * connected_account_id) — and the state of the secret those events are signed with. Each URL has
+   * its own secret.
    *
    * The signing secret itself is absent by construction, not filtered on the way out. It is stored
    * encrypted under the owning environment's key and is only ever decrypted on the event path to
@@ -569,6 +652,8 @@ private static final long serialVersionUID = 0L;
         previousSigningSecretExpiresAtBuilder_ = null;
       }
       signingSecretRotationId_ = 0L;
+      connectedAccountId_ = "";
+      scope_ = 0;
       return this;
     }
 
@@ -629,6 +714,12 @@ private static final long serialVersionUID = 0L;
       }
       if (((from_bitField0_ & 0x00000080) != 0)) {
         result.signingSecretRotationId_ = signingSecretRotationId_;
+      }
+      if (((from_bitField0_ & 0x00000100) != 0)) {
+        result.connectedAccountId_ = connectedAccountId_;
+      }
+      if (((from_bitField0_ & 0x00000200) != 0)) {
+        result.scope_ = scope_;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -709,6 +800,14 @@ private static final long serialVersionUID = 0L;
       if (other.getSigningSecretRotationId() != 0L) {
         setSigningSecretRotationId(other.getSigningSecretRotationId());
       }
+      if (!other.getConnectedAccountId().isEmpty()) {
+        connectedAccountId_ = other.connectedAccountId_;
+        bitField0_ |= 0x00000100;
+        onChanged();
+      }
+      if (other.scope_ != 0) {
+        setScopeValue(other.getScopeValue());
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -777,6 +876,16 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000080;
               break;
             } // case 64
+            case 74: {
+              connectedAccountId_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000100;
+              break;
+            } // case 74
+            case 80: {
+              scope_ = input.readEnum();
+              bitField0_ |= 0x00000200;
+              break;
+            } // case 80
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1295,6 +1404,131 @@ private static final long serialVersionUID = 0L;
     public Builder clearSigningSecretRotationId() {
       bitField0_ = (bitField0_ & ~0x00000080);
       signingSecretRotationId_ = 0L;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object connectedAccountId_ = "";
+    /**
+     * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The connectedAccountId.
+     */
+    public java.lang.String getConnectedAccountId() {
+      java.lang.Object ref = connectedAccountId_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        connectedAccountId_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The bytes for connectedAccountId.
+     */
+    public com.google.protobuf.ByteString
+        getConnectedAccountIdBytes() {
+      java.lang.Object ref = connectedAccountId_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        connectedAccountId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The connectedAccountId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setConnectedAccountId(
+        java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      connectedAccountId_ = value;
+      bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearConnectedAccountId() {
+      connectedAccountId_ = getDefaultInstance().getConnectedAccountId();
+      bitField0_ = (bitField0_ & ~0x00000100);
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The bytes for connectedAccountId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setConnectedAccountIdBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      connectedAccountId_ = value;
+      bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+
+    private int scope_ = 0;
+    /**
+     * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The enum numeric value on the wire for scope.
+     */
+    @java.lang.Override public int getScopeValue() {
+      return scope_;
+    }
+    /**
+     * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The enum numeric value on the wire for scope to set.
+     * @return This builder for chaining.
+     */
+    public Builder setScopeValue(int value) {
+      scope_ = value;
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The scope.
+     */
+    @java.lang.Override
+    public com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope getScope() {
+      com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope result = com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope.forNumber(scope_);
+      return result == null ? com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope.UNRECOGNIZED : result;
+    }
+    /**
+     * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The scope to set.
+     * @return This builder for chaining.
+     */
+    public Builder setScope(com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000200;
+      scope_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearScope() {
+      bitField0_ = (bitField0_ & ~0x00000200);
+      scope_ = 0;
       onChanged();
       return this;
     }

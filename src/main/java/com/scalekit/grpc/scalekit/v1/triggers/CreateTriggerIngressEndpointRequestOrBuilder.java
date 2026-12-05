@@ -19,4 +19,16 @@ public interface CreateTriggerIngressEndpointRequestOrBuilder extends
    */
   com.google.protobuf.ByteString
       getConnectionIdBytes();
+
+  /**
+   * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The connectedAccountId.
+   */
+  java.lang.String getConnectedAccountId();
+  /**
+   * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The bytes for connectedAccountId.
+   */
+  com.google.protobuf.ByteString
+      getConnectedAccountIdBytes();
 }

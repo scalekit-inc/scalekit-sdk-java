@@ -23,9 +23,11 @@ public enum TriggerDeliveryScope
   TRIGGER_DELIVERY_SCOPE_UNSPECIFIED(0),
   /**
    * <pre>
-   * One event per subscribed connected account. For a webhook trigger, only when the account's
-   * captured workspace and user both match the event's; a polled trigger polls per account, on
-   * that account's own credential. Subscribed on a specific connected account.
+   * One event per subscribed connected account. For a webhook trigger routed by the event's
+   * payload, only when the account's captured workspace and user both match the event's; for one
+   * delivered through a URL per connected account (ingress_per_account), only to the account whose
+   * URL the event was posted to, with no identity read from the event. A polled trigger polls per
+   * account, on that account's own credential. Subscribed on a specific connected account.
    * </pre>
    *
    * <code>ACCOUNT = 1;</code>
@@ -49,9 +51,11 @@ public enum TriggerDeliveryScope
   public static final int TRIGGER_DELIVERY_SCOPE_UNSPECIFIED_VALUE = 0;
   /**
    * <pre>
-   * One event per subscribed connected account. For a webhook trigger, only when the account's
-   * captured workspace and user both match the event's; a polled trigger polls per account, on
-   * that account's own credential. Subscribed on a specific connected account.
+   * One event per subscribed connected account. For a webhook trigger routed by the event's
+   * payload, only when the account's captured workspace and user both match the event's; for one
+   * delivered through a URL per connected account (ingress_per_account), only to the account whose
+   * URL the event was posted to, with no identity read from the event. A polled trigger polls per
+   * account, on that account's own credential. Subscribed on a specific connected account.
    * </pre>
    *
    * <code>ACCOUNT = 1;</code>

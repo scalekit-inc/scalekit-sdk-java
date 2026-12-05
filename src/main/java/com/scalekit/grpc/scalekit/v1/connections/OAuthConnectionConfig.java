@@ -25,6 +25,10 @@ private static final long serialVersionUID = 0L;
     requiredOptionalScopes_ =
         com.google.protobuf.LazyStringArrayList.emptyList();
     tokenEndpointAuthType_ = 0;
+    scalekitCredsAllowedScopes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    scalekitCredsAllowedOptionalScopes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
   }
 
   @java.lang.Override
@@ -571,7 +575,7 @@ private static final long serialVersionUID = 0L;
   /**
    * <code>.google.protobuf.StringValue token_endpoint_auth_method = 25 [json_name = "tokenEndpointAuthMethod", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    * @deprecated scalekit.v1.connections.OAuthConnectionConfig.token_endpoint_auth_method is deprecated.
-   *     See scalekit/v1/connections/connections.proto;l=1822
+   *     See scalekit/v1/connections/connections.proto;l=1843
    * @return Whether the tokenEndpointAuthMethod field is set.
    */
   @java.lang.Override
@@ -581,7 +585,7 @@ private static final long serialVersionUID = 0L;
   /**
    * <code>.google.protobuf.StringValue token_endpoint_auth_method = 25 [json_name = "tokenEndpointAuthMethod", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    * @deprecated scalekit.v1.connections.OAuthConnectionConfig.token_endpoint_auth_method is deprecated.
-   *     See scalekit/v1/connections/connections.proto;l=1822
+   *     See scalekit/v1/connections/connections.proto;l=1843
    * @return The tokenEndpointAuthMethod.
    */
   @java.lang.Override
@@ -747,6 +751,91 @@ private static final long serialVersionUID = 0L;
     return result == null ? com.scalekit.grpc.scalekit.v1.connections.TokenAuthType.UNRECOGNIZED : result;
   }
 
+  public static final int SCALEKIT_CREDS_ALLOWED_SCOPES_FIELD_NUMBER = 41;
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList scalekitCredsAllowedScopes_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return A list containing the scalekitCredsAllowedScopes.
+   */
+  public com.google.protobuf.ProtocolStringList
+      getScalekitCredsAllowedScopesList() {
+    return scalekitCredsAllowedScopes_;
+  }
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The count of scalekitCredsAllowedScopes.
+   */
+  public int getScalekitCredsAllowedScopesCount() {
+    return scalekitCredsAllowedScopes_.size();
+  }
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The scalekitCredsAllowedScopes at the given index.
+   */
+  public java.lang.String getScalekitCredsAllowedScopes(int index) {
+    return scalekitCredsAllowedScopes_.get(index);
+  }
+  /**
+   * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the scalekitCredsAllowedScopes at the given index.
+   */
+  public com.google.protobuf.ByteString
+      getScalekitCredsAllowedScopesBytes(int index) {
+    return scalekitCredsAllowedScopes_.getByteString(index);
+  }
+
+  public static final int SCALEKIT_CREDS_ALLOWED_OPTIONAL_SCOPES_FIELD_NUMBER = 42;
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList scalekitCredsAllowedOptionalScopes_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return A list containing the scalekitCredsAllowedOptionalScopes.
+   */
+  public com.google.protobuf.ProtocolStringList
+      getScalekitCredsAllowedOptionalScopesList() {
+    return scalekitCredsAllowedOptionalScopes_;
+  }
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The count of scalekitCredsAllowedOptionalScopes.
+   */
+  public int getScalekitCredsAllowedOptionalScopesCount() {
+    return scalekitCredsAllowedOptionalScopes_.size();
+  }
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The scalekitCredsAllowedOptionalScopes at the given index.
+   */
+  public java.lang.String getScalekitCredsAllowedOptionalScopes(int index) {
+    return scalekitCredsAllowedOptionalScopes_.get(index);
+  }
+  /**
+   * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the scalekitCredsAllowedOptionalScopes at the given index.
+   */
+  public com.google.protobuf.ByteString
+      getScalekitCredsAllowedOptionalScopesBytes(int index) {
+    return scalekitCredsAllowedOptionalScopes_.getByteString(index);
+  }
+
+  public static final int SCALEKIT_CREDS_SCOPE_LIMITED_FIELD_NUMBER = 43;
+  private boolean scalekitCredsScopeLimited_ = false;
+  /**
+   * <code>bool scalekit_creds_scope_limited = 43 [json_name = "scalekitCredsScopeLimited", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The scalekitCredsScopeLimited.
+   */
+  @java.lang.Override
+  public boolean getScalekitCredsScopeLimited() {
+    return scalekitCredsScopeLimited_;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -835,6 +924,15 @@ private static final long serialVersionUID = 0L;
     }
     if (((bitField0_ & 0x00100000) != 0)) {
       output.writeEnum(30, tokenEndpointAuthType_);
+    }
+    for (int i = 0; i < scalekitCredsAllowedScopes_.size(); i++) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 41, scalekitCredsAllowedScopes_.getRaw(i));
+    }
+    for (int i = 0; i < scalekitCredsAllowedOptionalScopes_.size(); i++) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 42, scalekitCredsAllowedOptionalScopes_.getRaw(i));
+    }
+    if (scalekitCredsScopeLimited_ != false) {
+      output.writeBool(43, scalekitCredsScopeLimited_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -955,6 +1053,26 @@ private static final long serialVersionUID = 0L;
     if (((bitField0_ & 0x00100000) != 0)) {
       size += com.google.protobuf.CodedOutputStream
         .computeEnumSize(30, tokenEndpointAuthType_);
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < scalekitCredsAllowedScopes_.size(); i++) {
+        dataSize += computeStringSizeNoTag(scalekitCredsAllowedScopes_.getRaw(i));
+      }
+      size += dataSize;
+      size += 2 * getScalekitCredsAllowedScopesList().size();
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < scalekitCredsAllowedOptionalScopes_.size(); i++) {
+        dataSize += computeStringSizeNoTag(scalekitCredsAllowedOptionalScopes_.getRaw(i));
+      }
+      size += dataSize;
+      size += 2 * getScalekitCredsAllowedOptionalScopesList().size();
+    }
+    if (scalekitCredsScopeLimited_ != false) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeBoolSize(43, scalekitCredsScopeLimited_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -1083,6 +1201,12 @@ private static final long serialVersionUID = 0L;
     if (hasTokenEndpointAuthType()) {
       if (tokenEndpointAuthType_ != other.tokenEndpointAuthType_) return false;
     }
+    if (!getScalekitCredsAllowedScopesList()
+        .equals(other.getScalekitCredsAllowedScopesList())) return false;
+    if (!getScalekitCredsAllowedOptionalScopesList()
+        .equals(other.getScalekitCredsAllowedOptionalScopesList())) return false;
+    if (getScalekitCredsScopeLimited()
+        != other.getScalekitCredsScopeLimited()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -1192,6 +1316,17 @@ private static final long serialVersionUID = 0L;
       hash = (37 * hash) + TOKEN_ENDPOINT_AUTH_TYPE_FIELD_NUMBER;
       hash = (53 * hash) + tokenEndpointAuthType_;
     }
+    if (getScalekitCredsAllowedScopesCount() > 0) {
+      hash = (37 * hash) + SCALEKIT_CREDS_ALLOWED_SCOPES_FIELD_NUMBER;
+      hash = (53 * hash) + getScalekitCredsAllowedScopesList().hashCode();
+    }
+    if (getScalekitCredsAllowedOptionalScopesCount() > 0) {
+      hash = (37 * hash) + SCALEKIT_CREDS_ALLOWED_OPTIONAL_SCOPES_FIELD_NUMBER;
+      hash = (53 * hash) + getScalekitCredsAllowedOptionalScopesList().hashCode();
+    }
+    hash = (37 * hash) + SCALEKIT_CREDS_SCOPE_LIMITED_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+        getScalekitCredsScopeLimited());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -1456,6 +1591,11 @@ private static final long serialVersionUID = 0L;
       requiredOptionalScopes_ =
           com.google.protobuf.LazyStringArrayList.emptyList();
       tokenEndpointAuthType_ = 0;
+      scalekitCredsAllowedScopes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      scalekitCredsAllowedOptionalScopes_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+      scalekitCredsScopeLimited_ = false;
       return this;
     }
 
@@ -1629,6 +1769,17 @@ private static final long serialVersionUID = 0L;
         result.tokenEndpointAuthType_ = tokenEndpointAuthType_;
         to_bitField0_ |= 0x00100000;
       }
+      if (((from_bitField0_ & 0x02000000) != 0)) {
+        scalekitCredsAllowedScopes_.makeImmutable();
+        result.scalekitCredsAllowedScopes_ = scalekitCredsAllowedScopes_;
+      }
+      if (((from_bitField0_ & 0x04000000) != 0)) {
+        scalekitCredsAllowedOptionalScopes_.makeImmutable();
+        result.scalekitCredsAllowedOptionalScopes_ = scalekitCredsAllowedOptionalScopes_;
+      }
+      if (((from_bitField0_ & 0x08000000) != 0)) {
+        result.scalekitCredsScopeLimited_ = scalekitCredsScopeLimited_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -1773,6 +1924,29 @@ private static final long serialVersionUID = 0L;
       }
       if (other.hasTokenEndpointAuthType()) {
         setTokenEndpointAuthType(other.getTokenEndpointAuthType());
+      }
+      if (!other.scalekitCredsAllowedScopes_.isEmpty()) {
+        if (scalekitCredsAllowedScopes_.isEmpty()) {
+          scalekitCredsAllowedScopes_ = other.scalekitCredsAllowedScopes_;
+          bitField0_ |= 0x02000000;
+        } else {
+          ensureScalekitCredsAllowedScopesIsMutable();
+          scalekitCredsAllowedScopes_.addAll(other.scalekitCredsAllowedScopes_);
+        }
+        onChanged();
+      }
+      if (!other.scalekitCredsAllowedOptionalScopes_.isEmpty()) {
+        if (scalekitCredsAllowedOptionalScopes_.isEmpty()) {
+          scalekitCredsAllowedOptionalScopes_ = other.scalekitCredsAllowedOptionalScopes_;
+          bitField0_ |= 0x04000000;
+        } else {
+          ensureScalekitCredsAllowedOptionalScopesIsMutable();
+          scalekitCredsAllowedOptionalScopes_.addAll(other.scalekitCredsAllowedOptionalScopes_);
+        }
+        onChanged();
+      }
+      if (other.getScalekitCredsScopeLimited() != false) {
+        setScalekitCredsScopeLimited(other.getScalekitCredsScopeLimited());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -1968,6 +2142,23 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x01000000;
               break;
             } // case 240
+            case 330: {
+              java.lang.String s = input.readStringRequireUtf8();
+              ensureScalekitCredsAllowedScopesIsMutable();
+              scalekitCredsAllowedScopes_.add(s);
+              break;
+            } // case 330
+            case 338: {
+              java.lang.String s = input.readStringRequireUtf8();
+              ensureScalekitCredsAllowedOptionalScopesIsMutable();
+              scalekitCredsAllowedOptionalScopes_.add(s);
+              break;
+            } // case 338
+            case 344: {
+              scalekitCredsScopeLimited_ = input.readBool();
+              bitField0_ |= 0x08000000;
+              break;
+            } // case 344
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -4231,7 +4422,7 @@ private static final long serialVersionUID = 0L;
     /**
      * <code>.google.protobuf.StringValue token_endpoint_auth_method = 25 [json_name = "tokenEndpointAuthMethod", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      * @deprecated scalekit.v1.connections.OAuthConnectionConfig.token_endpoint_auth_method is deprecated.
-     *     See scalekit/v1/connections/connections.proto;l=1822
+     *     See scalekit/v1/connections/connections.proto;l=1843
      * @return Whether the tokenEndpointAuthMethod field is set.
      */
     @java.lang.Deprecated public boolean hasTokenEndpointAuthMethod() {
@@ -4240,7 +4431,7 @@ private static final long serialVersionUID = 0L;
     /**
      * <code>.google.protobuf.StringValue token_endpoint_auth_method = 25 [json_name = "tokenEndpointAuthMethod", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      * @deprecated scalekit.v1.connections.OAuthConnectionConfig.token_endpoint_auth_method is deprecated.
-     *     See scalekit/v1/connections/connections.proto;l=1822
+     *     See scalekit/v1/connections/connections.proto;l=1843
      * @return The tokenEndpointAuthMethod.
      */
     @java.lang.Deprecated public com.google.protobuf.StringValue getTokenEndpointAuthMethod() {
@@ -4870,6 +5061,260 @@ private static final long serialVersionUID = 0L;
     public Builder clearTokenEndpointAuthType() {
       bitField0_ = (bitField0_ & ~0x01000000);
       tokenEndpointAuthType_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList scalekitCredsAllowedScopes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    private void ensureScalekitCredsAllowedScopesIsMutable() {
+      if (!scalekitCredsAllowedScopes_.isModifiable()) {
+        scalekitCredsAllowedScopes_ = new com.google.protobuf.LazyStringArrayList(scalekitCredsAllowedScopes_);
+      }
+      bitField0_ |= 0x02000000;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return A list containing the scalekitCredsAllowedScopes.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getScalekitCredsAllowedScopesList() {
+      scalekitCredsAllowedScopes_.makeImmutable();
+      return scalekitCredsAllowedScopes_;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The count of scalekitCredsAllowedScopes.
+     */
+    public int getScalekitCredsAllowedScopesCount() {
+      return scalekitCredsAllowedScopes_.size();
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index of the element to return.
+     * @return The scalekitCredsAllowedScopes at the given index.
+     */
+    public java.lang.String getScalekitCredsAllowedScopes(int index) {
+      return scalekitCredsAllowedScopes_.get(index);
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the scalekitCredsAllowedScopes at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getScalekitCredsAllowedScopesBytes(int index) {
+      return scalekitCredsAllowedScopes_.getByteString(index);
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index to set the value at.
+     * @param value The scalekitCredsAllowedScopes to set.
+     * @return This builder for chaining.
+     */
+    public Builder setScalekitCredsAllowedScopes(
+        int index, java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      ensureScalekitCredsAllowedScopesIsMutable();
+      scalekitCredsAllowedScopes_.set(index, value);
+      bitField0_ |= 0x02000000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The scalekitCredsAllowedScopes to add.
+     * @return This builder for chaining.
+     */
+    public Builder addScalekitCredsAllowedScopes(
+        java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      ensureScalekitCredsAllowedScopesIsMutable();
+      scalekitCredsAllowedScopes_.add(value);
+      bitField0_ |= 0x02000000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param values The scalekitCredsAllowedScopes to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllScalekitCredsAllowedScopes(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureScalekitCredsAllowedScopesIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, scalekitCredsAllowedScopes_);
+      bitField0_ |= 0x02000000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearScalekitCredsAllowedScopes() {
+      scalekitCredsAllowedScopes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x02000000);;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_scopes = 41 [json_name = "scalekitCredsAllowedScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The bytes of the scalekitCredsAllowedScopes to add.
+     * @return This builder for chaining.
+     */
+    public Builder addScalekitCredsAllowedScopesBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      ensureScalekitCredsAllowedScopesIsMutable();
+      scalekitCredsAllowedScopes_.add(value);
+      bitField0_ |= 0x02000000;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList scalekitCredsAllowedOptionalScopes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    private void ensureScalekitCredsAllowedOptionalScopesIsMutable() {
+      if (!scalekitCredsAllowedOptionalScopes_.isModifiable()) {
+        scalekitCredsAllowedOptionalScopes_ = new com.google.protobuf.LazyStringArrayList(scalekitCredsAllowedOptionalScopes_);
+      }
+      bitField0_ |= 0x04000000;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return A list containing the scalekitCredsAllowedOptionalScopes.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getScalekitCredsAllowedOptionalScopesList() {
+      scalekitCredsAllowedOptionalScopes_.makeImmutable();
+      return scalekitCredsAllowedOptionalScopes_;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The count of scalekitCredsAllowedOptionalScopes.
+     */
+    public int getScalekitCredsAllowedOptionalScopesCount() {
+      return scalekitCredsAllowedOptionalScopes_.size();
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index of the element to return.
+     * @return The scalekitCredsAllowedOptionalScopes at the given index.
+     */
+    public java.lang.String getScalekitCredsAllowedOptionalScopes(int index) {
+      return scalekitCredsAllowedOptionalScopes_.get(index);
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the scalekitCredsAllowedOptionalScopes at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getScalekitCredsAllowedOptionalScopesBytes(int index) {
+      return scalekitCredsAllowedOptionalScopes_.getByteString(index);
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index to set the value at.
+     * @param value The scalekitCredsAllowedOptionalScopes to set.
+     * @return This builder for chaining.
+     */
+    public Builder setScalekitCredsAllowedOptionalScopes(
+        int index, java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      ensureScalekitCredsAllowedOptionalScopesIsMutable();
+      scalekitCredsAllowedOptionalScopes_.set(index, value);
+      bitField0_ |= 0x04000000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The scalekitCredsAllowedOptionalScopes to add.
+     * @return This builder for chaining.
+     */
+    public Builder addScalekitCredsAllowedOptionalScopes(
+        java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      ensureScalekitCredsAllowedOptionalScopesIsMutable();
+      scalekitCredsAllowedOptionalScopes_.add(value);
+      bitField0_ |= 0x04000000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param values The scalekitCredsAllowedOptionalScopes to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllScalekitCredsAllowedOptionalScopes(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureScalekitCredsAllowedOptionalScopesIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, scalekitCredsAllowedOptionalScopes_);
+      bitField0_ |= 0x04000000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearScalekitCredsAllowedOptionalScopes() {
+      scalekitCredsAllowedOptionalScopes_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x04000000);;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string scalekit_creds_allowed_optional_scopes = 42 [json_name = "scalekitCredsAllowedOptionalScopes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The bytes of the scalekitCredsAllowedOptionalScopes to add.
+     * @return This builder for chaining.
+     */
+    public Builder addScalekitCredsAllowedOptionalScopesBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      ensureScalekitCredsAllowedOptionalScopesIsMutable();
+      scalekitCredsAllowedOptionalScopes_.add(value);
+      bitField0_ |= 0x04000000;
+      onChanged();
+      return this;
+    }
+
+    private boolean scalekitCredsScopeLimited_ ;
+    /**
+     * <code>bool scalekit_creds_scope_limited = 43 [json_name = "scalekitCredsScopeLimited", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The scalekitCredsScopeLimited.
+     */
+    @java.lang.Override
+    public boolean getScalekitCredsScopeLimited() {
+      return scalekitCredsScopeLimited_;
+    }
+    /**
+     * <code>bool scalekit_creds_scope_limited = 43 [json_name = "scalekitCredsScopeLimited", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The scalekitCredsScopeLimited to set.
+     * @return This builder for chaining.
+     */
+    public Builder setScalekitCredsScopeLimited(boolean value) {
+
+      scalekitCredsScopeLimited_ = value;
+      bitField0_ |= 0x08000000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>bool scalekit_creds_scope_limited = 43 [json_name = "scalekitCredsScopeLimited", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearScalekitCredsScopeLimited() {
+      bitField0_ = (bitField0_ & ~0x08000000);
+      scalekitCredsScopeLimited_ = false;
       onChanged();
       return this;
     }

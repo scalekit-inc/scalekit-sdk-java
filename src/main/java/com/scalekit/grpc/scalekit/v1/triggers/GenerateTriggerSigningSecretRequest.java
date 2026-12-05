@@ -18,6 +18,7 @@ private static final long serialVersionUID = 0L;
   }
   private GenerateTriggerSigningSecretRequest() {
     connectionId_ = "";
+    connectedAccountId_ = "";
   }
 
   @java.lang.Override
@@ -79,6 +80,45 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int CONNECTED_ACCOUNT_ID_FIELD_NUMBER = 2;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object connectedAccountId_ = "";
+  /**
+   * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The connectedAccountId.
+   */
+  @java.lang.Override
+  public java.lang.String getConnectedAccountId() {
+    java.lang.Object ref = connectedAccountId_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      connectedAccountId_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The bytes for connectedAccountId.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getConnectedAccountIdBytes() {
+    java.lang.Object ref = connectedAccountId_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      connectedAccountId_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -96,6 +136,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(connectionId_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 1, connectionId_);
     }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(connectedAccountId_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 2, connectedAccountId_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -107,6 +150,9 @@ private static final long serialVersionUID = 0L;
     size = 0;
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(connectionId_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, connectionId_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(connectedAccountId_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, connectedAccountId_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -125,6 +171,8 @@ private static final long serialVersionUID = 0L;
 
     if (!getConnectionId()
         .equals(other.getConnectionId())) return false;
+    if (!getConnectedAccountId()
+        .equals(other.getConnectedAccountId())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -138,6 +186,8 @@ private static final long serialVersionUID = 0L;
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + CONNECTION_ID_FIELD_NUMBER;
     hash = (53 * hash) + getConnectionId().hashCode();
+    hash = (37 * hash) + CONNECTED_ACCOUNT_ID_FIELD_NUMBER;
+    hash = (53 * hash) + getConnectedAccountId().hashCode();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -270,6 +320,7 @@ private static final long serialVersionUID = 0L;
       super.clear();
       bitField0_ = 0;
       connectionId_ = "";
+      connectedAccountId_ = "";
       return this;
     }
 
@@ -305,6 +356,9 @@ private static final long serialVersionUID = 0L;
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
         result.connectionId_ = connectionId_;
+      }
+      if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.connectedAccountId_ = connectedAccountId_;
       }
     }
 
@@ -357,6 +411,11 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000001;
         onChanged();
       }
+      if (!other.getConnectedAccountId().isEmpty()) {
+        connectedAccountId_ = other.connectedAccountId_;
+        bitField0_ |= 0x00000002;
+        onChanged();
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -388,6 +447,11 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000001;
               break;
             } // case 10
+            case 18: {
+              connectedAccountId_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000002;
+              break;
+            } // case 18
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -473,6 +537,78 @@ private static final long serialVersionUID = 0L;
       checkByteStringIsUtf8(value);
       connectionId_ = value;
       bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object connectedAccountId_ = "";
+    /**
+     * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The connectedAccountId.
+     */
+    public java.lang.String getConnectedAccountId() {
+      java.lang.Object ref = connectedAccountId_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        connectedAccountId_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The bytes for connectedAccountId.
+     */
+    public com.google.protobuf.ByteString
+        getConnectedAccountIdBytes() {
+      java.lang.Object ref = connectedAccountId_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        connectedAccountId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The connectedAccountId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setConnectedAccountId(
+        java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      connectedAccountId_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearConnectedAccountId() {
+      connectedAccountId_ = getDefaultInstance().getConnectedAccountId();
+      bitField0_ = (bitField0_ & ~0x00000002);
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string connected_account_id = 2 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The bytes for connectedAccountId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setConnectedAccountIdBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      connectedAccountId_ = value;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }

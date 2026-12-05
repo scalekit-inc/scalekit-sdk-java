@@ -578,6 +578,17 @@ private static final long serialVersionUID = 0L;
     return providesBearerSecret_;
   }
 
+  public static final int INGRESS_PER_ACCOUNT_FIELD_NUMBER = 21;
+  private boolean ingressPerAccount_ = false;
+  /**
+   * <code>bool ingress_per_account = 21 [json_name = "ingressPerAccount", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The ingressPerAccount.
+   */
+  @java.lang.Override
+  public boolean getIngressPerAccount() {
+    return ingressPerAccount_;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -648,6 +659,9 @@ private static final long serialVersionUID = 0L;
     }
     if (providesBearerSecret_ != false) {
       output.writeBool(20, providesBearerSecret_);
+    }
+    if (ingressPerAccount_ != false) {
+      output.writeBool(21, ingressPerAccount_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -726,6 +740,10 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeBoolSize(20, providesBearerSecret_);
     }
+    if (ingressPerAccount_ != false) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeBoolSize(21, ingressPerAccount_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -775,6 +793,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getSecretHint())) return false;
     if (getProvidesBearerSecret()
         != other.getProvidesBearerSecret()) return false;
+    if (getIngressPerAccount()
+        != other.getIngressPerAccount()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -831,6 +851,9 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + PROVIDES_BEARER_SECRET_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getProvidesBearerSecret());
+    hash = (37 * hash) + INGRESS_PER_ACCOUNT_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+        getIngressPerAccount());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -997,6 +1020,7 @@ private static final long serialVersionUID = 0L;
       registerHint_ = "";
       secretHint_ = "";
       providesBearerSecret_ = false;
+      ingressPerAccount_ = false;
       return this;
     }
 
@@ -1102,6 +1126,9 @@ private static final long serialVersionUID = 0L;
       }
       if (((from_bitField0_ & 0x00040000) != 0)) {
         result.providesBearerSecret_ = providesBearerSecret_;
+      }
+      if (((from_bitField0_ & 0x00080000) != 0)) {
+        result.ingressPerAccount_ = ingressPerAccount_;
       }
     }
 
@@ -1268,6 +1295,9 @@ private static final long serialVersionUID = 0L;
       if (other.getProvidesBearerSecret() != false) {
         setProvidesBearerSecret(other.getProvidesBearerSecret());
       }
+      if (other.getIngressPerAccount() != false) {
+        setIngressPerAccount(other.getIngressPerAccount());
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -1405,6 +1435,11 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00040000;
               break;
             } // case 160
+            case 168: {
+              ingressPerAccount_ = input.readBool();
+              bitField0_ |= 0x00080000;
+              break;
+            } // case 168
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -2846,6 +2881,38 @@ private static final long serialVersionUID = 0L;
     public Builder clearProvidesBearerSecret() {
       bitField0_ = (bitField0_ & ~0x00040000);
       providesBearerSecret_ = false;
+      onChanged();
+      return this;
+    }
+
+    private boolean ingressPerAccount_ ;
+    /**
+     * <code>bool ingress_per_account = 21 [json_name = "ingressPerAccount", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The ingressPerAccount.
+     */
+    @java.lang.Override
+    public boolean getIngressPerAccount() {
+      return ingressPerAccount_;
+    }
+    /**
+     * <code>bool ingress_per_account = 21 [json_name = "ingressPerAccount", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The ingressPerAccount to set.
+     * @return This builder for chaining.
+     */
+    public Builder setIngressPerAccount(boolean value) {
+
+      ingressPerAccount_ = value;
+      bitField0_ |= 0x00080000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>bool ingress_per_account = 21 [json_name = "ingressPerAccount", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearIngressPerAccount() {
+      bitField0_ = (bitField0_ & ~0x00080000);
+      ingressPerAccount_ = false;
       onChanged();
       return this;
     }

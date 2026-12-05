@@ -209,7 +209,7 @@ private static final long serialVersionUID = 0L;
     return internalGetConfig().getMap().size();
   }
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   @java.lang.Override
   public boolean containsConfig(
@@ -226,14 +226,14 @@ private static final long serialVersionUID = 0L;
     return getConfigMap();
   }
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   @java.lang.Override
   public java.util.Map<java.lang.String, java.lang.String> getConfigMap() {
     return internalGetConfig().getMap();
   }
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   @java.lang.Override
   public /* nullable */
@@ -247,7 +247,7 @@ java.lang.String defaultValue) {
     return map.containsKey(key) ? map.get(key) : defaultValue;
   }
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   @java.lang.Override
   public java.lang.String getConfigOrThrow(
@@ -994,7 +994,7 @@ java.lang.String defaultValue) {
       return internalGetConfig().getMap().size();
     }
     /**
-     * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+     * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      */
     @java.lang.Override
     public boolean containsConfig(
@@ -1011,14 +1011,14 @@ java.lang.String defaultValue) {
       return getConfigMap();
     }
     /**
-     * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+     * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      */
     @java.lang.Override
     public java.util.Map<java.lang.String, java.lang.String> getConfigMap() {
       return internalGetConfig().getMap();
     }
     /**
-     * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+     * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      */
     @java.lang.Override
     public /* nullable */
@@ -1032,7 +1032,7 @@ java.lang.String defaultValue) {
       return map.containsKey(key) ? map.get(key) : defaultValue;
     }
     /**
-     * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+     * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      */
     @java.lang.Override
     public java.lang.String getConfigOrThrow(
@@ -1052,7 +1052,7 @@ java.lang.String defaultValue) {
       return this;
     }
     /**
-     * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+     * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      */
     public Builder removeConfig(
         java.lang.String key) {
@@ -1071,7 +1071,7 @@ java.lang.String defaultValue) {
       return internalGetMutableConfig().getMutableMap();
     }
     /**
-     * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+     * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      */
     public Builder putConfig(
         java.lang.String key,
@@ -1084,7 +1084,7 @@ java.lang.String defaultValue) {
       return this;
     }
     /**
-     * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+     * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
      */
     public Builder putAllConfig(
         java.util.Map<java.lang.String, java.lang.String> values) {

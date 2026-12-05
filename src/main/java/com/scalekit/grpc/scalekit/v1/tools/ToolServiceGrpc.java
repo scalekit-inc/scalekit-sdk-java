@@ -263,6 +263,37 @@ public final class ToolServiceGrpc {
     return getDeleteToolMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest,
+      com.google.protobuf.Empty> getDeleteCustomToolMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteCustomTool",
+      requestType = com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest,
+      com.google.protobuf.Empty> getDeleteCustomToolMethod() {
+    io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest, com.google.protobuf.Empty> getDeleteCustomToolMethod;
+    if ((getDeleteCustomToolMethod = ToolServiceGrpc.getDeleteCustomToolMethod) == null) {
+      synchronized (ToolServiceGrpc.class) {
+        if ((getDeleteCustomToolMethod = ToolServiceGrpc.getDeleteCustomToolMethod) == null) {
+          ToolServiceGrpc.getDeleteCustomToolMethod = getDeleteCustomToolMethod =
+              io.grpc.MethodDescriptor.<com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest, com.google.protobuf.Empty>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteCustomTool"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.google.protobuf.Empty.getDefaultInstance()))
+              .setSchemaDescriptor(new ToolServiceMethodDescriptorSupplier("DeleteCustomTool"))
+              .build();
+        }
+      }
+    }
+    return getDeleteCustomToolMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.tools.ExecuteToolRequest,
       com.scalekit.grpc.scalekit.v1.tools.ExecuteToolResponse> getExecuteToolMethod;
 
@@ -433,6 +464,13 @@ public final class ToolServiceGrpc {
     }
 
     /**
+     */
+    default void deleteCustomTool(com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteCustomToolMethod(), responseObserver);
+    }
+
+    /**
      * <pre>
      * Execute Tool
      * </pre>
@@ -545,6 +583,14 @@ public final class ToolServiceGrpc {
     }
 
     /**
+     */
+    public void deleteCustomTool(com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteCustomToolMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
      * <pre>
      * Execute Tool
      * </pre>
@@ -637,6 +683,13 @@ public final class ToolServiceGrpc {
     public com.google.protobuf.Empty deleteTool(com.scalekit.grpc.scalekit.v1.tools.DeleteToolRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getDeleteToolMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public com.google.protobuf.Empty deleteCustomTool(com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteCustomToolMethod(), getCallOptions(), request);
     }
 
     /**
@@ -741,6 +794,14 @@ public final class ToolServiceGrpc {
     }
 
     /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty> deleteCustomTool(
+        com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteCustomToolMethod(), getCallOptions()), request);
+    }
+
+    /**
      * <pre>
      * Execute Tool
      * </pre>
@@ -768,8 +829,9 @@ public final class ToolServiceGrpc {
   private static final int METHODID_SET_TOOL_DEFAULT = 5;
   private static final int METHODID_UPDATE_TOOL = 6;
   private static final int METHODID_DELETE_TOOL = 7;
-  private static final int METHODID_EXECUTE_TOOL = 8;
-  private static final int METHODID_REFRESH_TOOLS = 9;
+  private static final int METHODID_DELETE_CUSTOM_TOOL = 8;
+  private static final int METHODID_EXECUTE_TOOL = 9;
+  private static final int METHODID_REFRESH_TOOLS = 10;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -818,6 +880,10 @@ public final class ToolServiceGrpc {
           break;
         case METHODID_DELETE_TOOL:
           serviceImpl.deleteTool((com.scalekit.grpc.scalekit.v1.tools.DeleteToolRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
+          break;
+        case METHODID_DELETE_CUSTOM_TOOL:
+          serviceImpl.deleteCustomTool((com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest) request,
               (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
           break;
         case METHODID_EXECUTE_TOOL:
@@ -903,6 +969,13 @@ public final class ToolServiceGrpc {
               com.google.protobuf.Empty>(
                 service, METHODID_DELETE_TOOL)))
         .addMethod(
+          getDeleteCustomToolMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.scalekit.grpc.scalekit.v1.tools.DeleteCustomToolRequest,
+              com.google.protobuf.Empty>(
+                service, METHODID_DELETE_CUSTOM_TOOL)))
+        .addMethod(
           getExecuteToolMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -972,6 +1045,7 @@ public final class ToolServiceGrpc {
               .addMethod(getSetToolDefaultMethod())
               .addMethod(getUpdateToolMethod())
               .addMethod(getDeleteToolMethod())
+              .addMethod(getDeleteCustomToolMethod())
               .addMethod(getExecuteToolMethod())
               .addMethod(getRefreshToolsMethod())
               .build();
