@@ -51,11 +51,11 @@ public interface CreateTriggerSubscriptionRequestOrBuilder extends
   int getIntervalSeconds();
 
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   int getConfigCount();
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   boolean containsConfig(
       java.lang.String key);
@@ -66,12 +66,12 @@ public interface CreateTriggerSubscriptionRequestOrBuilder extends
   java.util.Map<java.lang.String, java.lang.String>
   getConfig();
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   java.util.Map<java.lang.String, java.lang.String>
   getConfigMap();
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   /* nullable */
 java.lang.String getConfigOrDefault(
@@ -79,7 +79,7 @@ java.lang.String getConfigOrDefault(
       /* nullable */
 java.lang.String defaultValue);
   /**
-   * <code>map&lt;string, string&gt; config = 5 [json_name = "config"];</code>
+   * <code>map&lt;string, string&gt; config = 5 [json_name = "config", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   java.lang.String getConfigOrThrow(
       java.lang.String key);

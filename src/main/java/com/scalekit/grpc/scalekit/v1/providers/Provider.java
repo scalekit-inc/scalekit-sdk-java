@@ -30,6 +30,8 @@ private static final long serialVersionUID = 0L;
     iconSrc_ = "";
     proxyUrl_ = "";
     openapiSpecUrl_ = "";
+    allowedHosts_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
   }
 
   @java.lang.Override
@@ -535,6 +537,43 @@ java.lang.String defaultValue) {
     }
   }
 
+  public static final int ALLOWED_HOSTS_FIELD_NUMBER = 16;
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList allowedHosts_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return A list containing the allowedHosts.
+   */
+  public com.google.protobuf.ProtocolStringList
+      getAllowedHostsList() {
+    return allowedHosts_;
+  }
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The count of allowedHosts.
+   */
+  public int getAllowedHostsCount() {
+    return allowedHosts_.size();
+  }
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The allowedHosts at the given index.
+   */
+  public java.lang.String getAllowedHosts(int index) {
+    return allowedHosts_.get(index);
+  }
+  /**
+   * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the allowedHosts at the given index.
+   */
+  public com.google.protobuf.ByteString
+      getAllowedHostsBytes(int index) {
+    return allowedHosts_.getByteString(index);
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -596,6 +635,9 @@ java.lang.String defaultValue) {
         14);
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(openapiSpecUrl_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 15, openapiSpecUrl_);
+    }
+    for (int i = 0; i < allowedHosts_.size(); i++) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 16, allowedHosts_.getRaw(i));
     }
     getUnknownFields().writeTo(output);
   }
@@ -669,6 +711,14 @@ java.lang.String defaultValue) {
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(openapiSpecUrl_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(15, openapiSpecUrl_);
     }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < allowedHosts_.size(); i++) {
+        dataSize += computeStringSizeNoTag(allowedHosts_.getRaw(i));
+      }
+      size += dataSize;
+      size += 2 * getAllowedHostsList().size();
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -717,6 +767,8 @@ java.lang.String defaultValue) {
         other.internalGetMetadata())) return false;
     if (!getOpenapiSpecUrl()
         .equals(other.getOpenapiSpecUrl())) return false;
+    if (!getAllowedHostsList()
+        .equals(other.getAllowedHostsList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -768,6 +820,10 @@ java.lang.String defaultValue) {
     }
     hash = (37 * hash) + OPENAPI_SPEC_URL_FIELD_NUMBER;
     hash = (53 * hash) + getOpenapiSpecUrl().hashCode();
+    if (getAllowedHostsCount() > 0) {
+      hash = (37 * hash) + ALLOWED_HOSTS_FIELD_NUMBER;
+      hash = (53 * hash) + getAllowedHostsList().hashCode();
+    }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -951,6 +1007,8 @@ java.lang.String defaultValue) {
       isCustomMcp_ = false;
       internalGetMutableMetadata().clear();
       openapiSpecUrl_ = "";
+      allowedHosts_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
       return this;
     }
 
@@ -1034,6 +1092,10 @@ java.lang.String defaultValue) {
       }
       if (((from_bitField0_ & 0x00004000) != 0)) {
         result.openapiSpecUrl_ = openapiSpecUrl_;
+      }
+      if (((from_bitField0_ & 0x00008000) != 0)) {
+        allowedHosts_.makeImmutable();
+        result.allowedHosts_ = allowedHosts_;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -1148,6 +1210,16 @@ java.lang.String defaultValue) {
         bitField0_ |= 0x00004000;
         onChanged();
       }
+      if (!other.allowedHosts_.isEmpty()) {
+        if (allowedHosts_.isEmpty()) {
+          allowedHosts_ = other.allowedHosts_;
+          bitField0_ |= 0x00008000;
+        } else {
+          ensureAllowedHostsIsMutable();
+          allowedHosts_.addAll(other.allowedHosts_);
+        }
+        onChanged();
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -1256,6 +1328,12 @@ java.lang.String defaultValue) {
               bitField0_ |= 0x00004000;
               break;
             } // case 122
+            case 130: {
+              java.lang.String s = input.readStringRequireUtf8();
+              ensureAllowedHostsIsMutable();
+              allowedHosts_.add(s);
+              break;
+            } // case 130
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -2292,6 +2370,117 @@ java.lang.String defaultValue) {
       checkByteStringIsUtf8(value);
       openapiSpecUrl_ = value;
       bitField0_ |= 0x00004000;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList allowedHosts_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    private void ensureAllowedHostsIsMutable() {
+      if (!allowedHosts_.isModifiable()) {
+        allowedHosts_ = new com.google.protobuf.LazyStringArrayList(allowedHosts_);
+      }
+      bitField0_ |= 0x00008000;
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return A list containing the allowedHosts.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getAllowedHostsList() {
+      allowedHosts_.makeImmutable();
+      return allowedHosts_;
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The count of allowedHosts.
+     */
+    public int getAllowedHostsCount() {
+      return allowedHosts_.size();
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index of the element to return.
+     * @return The allowedHosts at the given index.
+     */
+    public java.lang.String getAllowedHosts(int index) {
+      return allowedHosts_.get(index);
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the allowedHosts at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getAllowedHostsBytes(int index) {
+      return allowedHosts_.getByteString(index);
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param index The index to set the value at.
+     * @param value The allowedHosts to set.
+     * @return This builder for chaining.
+     */
+    public Builder setAllowedHosts(
+        int index, java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      ensureAllowedHostsIsMutable();
+      allowedHosts_.set(index, value);
+      bitField0_ |= 0x00008000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The allowedHosts to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllowedHosts(
+        java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      ensureAllowedHostsIsMutable();
+      allowedHosts_.add(value);
+      bitField0_ |= 0x00008000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param values The allowedHosts to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllAllowedHosts(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureAllowedHostsIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, allowedHosts_);
+      bitField0_ |= 0x00008000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearAllowedHosts() {
+      allowedHosts_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00008000);;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>repeated string allowed_hosts = 16 [json_name = "allowedHosts", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The bytes of the allowedHosts to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllowedHostsBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      ensureAllowedHostsIsMutable();
+      allowedHosts_.add(value);
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }

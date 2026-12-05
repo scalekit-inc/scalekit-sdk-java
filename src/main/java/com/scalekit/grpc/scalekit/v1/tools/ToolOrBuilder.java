@@ -116,4 +116,42 @@ public interface ToolOrBuilder extends
    * <code>.google.protobuf.Timestamp updated_at = 7 [json_name = "updatedAt", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
    */
   com.google.protobuf.TimestampOrBuilder getUpdatedAtOrBuilder();
+
+  /**
+   * <pre>
+   * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+   * emits default values, but never an unset optional field. Output only:
+   * CreateTool and UpdateTool ignore it and still require `definition`, so a
+   * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+   * </pre>
+   *
+   * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return Whether the definitionJson field is set.
+   */
+  boolean hasDefinitionJson();
+  /**
+   * <pre>
+   * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+   * emits default values, but never an unset optional field. Output only:
+   * CreateTool and UpdateTool ignore it and still require `definition`, so a
+   * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+   * </pre>
+   *
+   * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The definitionJson.
+   */
+  java.lang.String getDefinitionJson();
+  /**
+   * <pre>
+   * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+   * emits default values, but never an unset optional field. Output only:
+   * CreateTool and UpdateTool ignore it and still require `definition`, so a
+   * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+   * </pre>
+   *
+   * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The bytes for definitionJson.
+   */
+  com.google.protobuf.ByteString
+      getDefinitionJsonBytes();
 }

@@ -37,4 +37,15 @@ public interface ListAvailableToolsRequestOrBuilder extends
    */
   com.google.protobuf.ByteString
       getPageTokenBytes();
+
+  /**
+   * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 4 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The enum numeric value on the wire for definitionFormat.
+   */
+  int getDefinitionFormatValue();
+  /**
+   * <code>.scalekit.v1.tools.DefinitionFormat definition_format = 4 [json_name = "definitionFormat", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The definitionFormat.
+   */
+  com.scalekit.grpc.scalekit.v1.tools.DefinitionFormat getDefinitionFormat();
 }

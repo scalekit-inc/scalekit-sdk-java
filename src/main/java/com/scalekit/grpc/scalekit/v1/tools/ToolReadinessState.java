@@ -158,7 +158,7 @@ public enum ToolReadinessState
   }
   public static final com.google.protobuf.Descriptors.EnumDescriptor
       getDescriptor() {
-    return com.scalekit.grpc.scalekit.v1.tools.ToolsProto.getDescriptor().getEnumTypes().get(0);
+    return com.scalekit.grpc.scalekit.v1.tools.ToolsProto.getDescriptor().getEnumTypes().get(1);
   }
 
   private static final ToolReadinessState[] VALUES = values();

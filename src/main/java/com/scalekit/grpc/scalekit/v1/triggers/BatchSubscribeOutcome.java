@@ -59,6 +59,16 @@ public enum BatchSubscribeOutcome
    * <code>FAILED = 5;</code>
    */
   FAILED(5),
+  /**
+   * <pre>
+   * This account was not attempted: either the provider was unreachable while checking an earlier
+   * account's query, or the batch ran out of its time budget. Nothing was created for it, retrying
+   * is safe, and reason says which.
+   * </pre>
+   *
+   * <code>NOT_ATTEMPTED = 6;</code>
+   */
+  NOT_ATTEMPTED(6),
   UNRECOGNIZED(-1),
   ;
 
@@ -108,6 +118,16 @@ public enum BatchSubscribeOutcome
    * <code>FAILED = 5;</code>
    */
   public static final int FAILED_VALUE = 5;
+  /**
+   * <pre>
+   * This account was not attempted: either the provider was unreachable while checking an earlier
+   * account's query, or the batch ran out of its time budget. Nothing was created for it, retrying
+   * is safe, and reason says which.
+   * </pre>
+   *
+   * <code>NOT_ATTEMPTED = 6;</code>
+   */
+  public static final int NOT_ATTEMPTED_VALUE = 6;
 
 
   public final int getNumber() {
@@ -140,6 +160,7 @@ public enum BatchSubscribeOutcome
       case 3: return REFUSED;
       case 4: return NOT_FOUND;
       case 5: return FAILED;
+      case 6: return NOT_ATTEMPTED;
       default: return null;
     }
   }

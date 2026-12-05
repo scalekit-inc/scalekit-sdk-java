@@ -41,4 +41,16 @@ public interface SetTriggerSigningSecretRequestOrBuilder extends
    */
   com.google.protobuf.ByteString
       getSigningSecretBytes();
+
+  /**
+   * <code>string connected_account_id = 3 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The connectedAccountId.
+   */
+  java.lang.String getConnectedAccountId();
+  /**
+   * <code>string connected_account_id = 3 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The bytes for connectedAccountId.
+   */
+  com.google.protobuf.ByteString
+      getConnectedAccountIdBytes();
 }

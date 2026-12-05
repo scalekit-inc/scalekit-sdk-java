@@ -88,4 +88,27 @@ public interface TriggerIngressEndpointOrBuilder extends
    * @return The signingSecretRotationId.
    */
   long getSigningSecretRotationId();
+
+  /**
+   * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The connectedAccountId.
+   */
+  java.lang.String getConnectedAccountId();
+  /**
+   * <code>string connected_account_id = 9 [json_name = "connectedAccountId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The bytes for connectedAccountId.
+   */
+  com.google.protobuf.ByteString
+      getConnectedAccountIdBytes();
+
+  /**
+   * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The enum numeric value on the wire for scope.
+   */
+  int getScopeValue();
+  /**
+   * <code>.scalekit.v1.triggers.TriggerDeliveryScope scope = 10 [json_name = "scope", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The scope.
+   */
+  com.scalekit.grpc.scalekit.v1.triggers.TriggerDeliveryScope getScope();
 }

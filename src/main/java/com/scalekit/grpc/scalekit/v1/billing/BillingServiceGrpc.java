@@ -394,6 +394,37 @@ public final class BillingServiceGrpc {
     return getGetInvoicesDashboardUrlMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest,
+      com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse> getGetEnvironmentEntitlementsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetEnvironmentEntitlements",
+      requestType = com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest.class,
+      responseType = com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest,
+      com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse> getGetEnvironmentEntitlementsMethod() {
+    io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest, com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse> getGetEnvironmentEntitlementsMethod;
+    if ((getGetEnvironmentEntitlementsMethod = BillingServiceGrpc.getGetEnvironmentEntitlementsMethod) == null) {
+      synchronized (BillingServiceGrpc.class) {
+        if ((getGetEnvironmentEntitlementsMethod = BillingServiceGrpc.getGetEnvironmentEntitlementsMethod) == null) {
+          BillingServiceGrpc.getGetEnvironmentEntitlementsMethod = getGetEnvironmentEntitlementsMethod =
+              io.grpc.MethodDescriptor.<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest, com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetEnvironmentEntitlements"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new BillingServiceMethodDescriptorSupplier("GetEnvironmentEntitlements"))
+              .build();
+        }
+      }
+    }
+    return getGetEnvironmentEntitlementsMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.billing.GetSupportWorkspaceBillingRequest,
       com.scalekit.grpc.scalekit.v1.billing.GetSupportWorkspaceBillingResponse> getGetSupportWorkspaceBillingMethod;
 
@@ -485,6 +516,37 @@ public final class BillingServiceGrpc {
       }
     }
     return getUpdateSupportWorkspaceBillingAccountMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest,
+      com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse> getListSupportContractTermsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListSupportContractTerms",
+      requestType = com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest.class,
+      responseType = com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest,
+      com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse> getListSupportContractTermsMethod() {
+    io.grpc.MethodDescriptor<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest, com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse> getListSupportContractTermsMethod;
+    if ((getListSupportContractTermsMethod = BillingServiceGrpc.getListSupportContractTermsMethod) == null) {
+      synchronized (BillingServiceGrpc.class) {
+        if ((getListSupportContractTermsMethod = BillingServiceGrpc.getListSupportContractTermsMethod) == null) {
+          BillingServiceGrpc.getListSupportContractTermsMethod = getListSupportContractTermsMethod =
+              io.grpc.MethodDescriptor.<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest, com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListSupportContractTerms"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new BillingServiceMethodDescriptorSupplier("ListSupportContractTerms"))
+              .build();
+        }
+      }
+    }
+    return getListSupportContractTermsMethod;
   }
 
   /**
@@ -689,6 +751,24 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * GetEnvironmentEntitlements returns what the environment's billing contract entitles it to right now:
+     * one resolved value per entitlement, from the recorded terms in force now. A change scheduled for a
+     * later date is not returned until it takes effect (the support terms history lists it ahead of time),
+     * unless no recorded terms are in force yet, in which case the latest scheduled terms are returned and
+     * effective_from (on a recorded = true response) shows when they start.
+     * The values are resolved against the catalog instead, and the response says so (recorded = false):
+     * from the contract when no terms are recorded yet (the contract predates terms recording and the
+     * backfill has not reached it) or the recorded terms no longer match it, and from the selected terms when
+     * they carry no entitlement values.
+     * </pre>
+     */
+    default void getEnvironmentEntitlements(com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest request,
+        io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetEnvironmentEntitlementsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetSupportWorkspaceBilling returns a customer workspace's full billing state for support.
      * </pre>
      */
@@ -715,6 +795,18 @@ public final class BillingServiceGrpc {
     default void updateSupportWorkspaceBillingAccount(com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountRequest request,
         io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateSupportWorkspaceBillingAccountMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListSupportContractTerms returns a customer environment's contract terms history for support: every
+     * recorded version, newest first, with who made each change and why, and which entitlements it
+     * changed.
+     * </pre>
+     */
+    default void listSupportContractTerms(com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest request,
+        io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListSupportContractTermsMethod(), responseObserver);
     }
   }
 
@@ -918,6 +1010,25 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * GetEnvironmentEntitlements returns what the environment's billing contract entitles it to right now:
+     * one resolved value per entitlement, from the recorded terms in force now. A change scheduled for a
+     * later date is not returned until it takes effect (the support terms history lists it ahead of time),
+     * unless no recorded terms are in force yet, in which case the latest scheduled terms are returned and
+     * effective_from (on a recorded = true response) shows when they start.
+     * The values are resolved against the catalog instead, and the response says so (recorded = false):
+     * from the contract when no terms are recorded yet (the contract predates terms recording and the
+     * backfill has not reached it) or the recorded terms no longer match it, and from the selected terms when
+     * they carry no entitlement values.
+     * </pre>
+     */
+    public void getEnvironmentEntitlements(com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest request,
+        io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetEnvironmentEntitlementsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetSupportWorkspaceBilling returns a customer workspace's full billing state for support.
      * </pre>
      */
@@ -947,6 +1058,19 @@ public final class BillingServiceGrpc {
         io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getUpdateSupportWorkspaceBillingAccountMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * ListSupportContractTerms returns a customer environment's contract terms history for support: every
+     * recorded version, newest first, with who made each change and why, and which entitlements it
+     * changed.
+     * </pre>
+     */
+    public void listSupportContractTerms(com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest request,
+        io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListSupportContractTermsMethod(), getCallOptions()), request, responseObserver);
     }
   }
 
@@ -1120,6 +1244,24 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * GetEnvironmentEntitlements returns what the environment's billing contract entitles it to right now:
+     * one resolved value per entitlement, from the recorded terms in force now. A change scheduled for a
+     * later date is not returned until it takes effect (the support terms history lists it ahead of time),
+     * unless no recorded terms are in force yet, in which case the latest scheduled terms are returned and
+     * effective_from (on a recorded = true response) shows when they start.
+     * The values are resolved against the catalog instead, and the response says so (recorded = false):
+     * from the contract when no terms are recorded yet (the contract predates terms recording and the
+     * backfill has not reached it) or the recorded terms no longer match it, and from the selected terms when
+     * they carry no entitlement values.
+     * </pre>
+     */
+    public com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse getEnvironmentEntitlements(com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetEnvironmentEntitlementsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * GetSupportWorkspaceBilling returns a customer workspace's full billing state for support.
      * </pre>
      */
@@ -1146,6 +1288,18 @@ public final class BillingServiceGrpc {
     public com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountResponse updateSupportWorkspaceBillingAccount(com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getUpdateSupportWorkspaceBillingAccountMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * ListSupportContractTerms returns a customer environment's contract terms history for support: every
+     * recorded version, newest first, with who made each change and why, and which entitlements it
+     * changed.
+     * </pre>
+     */
+    public com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse listSupportContractTerms(com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListSupportContractTermsMethod(), getCallOptions(), request);
     }
   }
 
@@ -1331,6 +1485,25 @@ public final class BillingServiceGrpc {
 
     /**
      * <pre>
+     * GetEnvironmentEntitlements returns what the environment's billing contract entitles it to right now:
+     * one resolved value per entitlement, from the recorded terms in force now. A change scheduled for a
+     * later date is not returned until it takes effect (the support terms history lists it ahead of time),
+     * unless no recorded terms are in force yet, in which case the latest scheduled terms are returned and
+     * effective_from (on a recorded = true response) shows when they start.
+     * The values are resolved against the catalog instead, and the response says so (recorded = false):
+     * from the contract when no terms are recorded yet (the contract predates terms recording and the
+     * backfill has not reached it) or the recorded terms no longer match it, and from the selected terms when
+     * they carry no entitlement values.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse> getEnvironmentEntitlements(
+        com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetEnvironmentEntitlementsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * GetSupportWorkspaceBilling returns a customer workspace's full billing state for support.
      * </pre>
      */
@@ -1361,6 +1534,19 @@ public final class BillingServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getUpdateSupportWorkspaceBillingAccountMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * ListSupportContractTerms returns a customer environment's contract terms history for support: every
+     * recorded version, newest first, with who made each change and why, and which entitlements it
+     * changed.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse> listSupportContractTerms(
+        com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListSupportContractTermsMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_GET_BILLING_CONFIG = 0;
@@ -1375,9 +1561,11 @@ public final class BillingServiceGrpc {
   private static final int METHODID_GET_BILLING_USAGE = 9;
   private static final int METHODID_GET_BILLING_CONNECTION_COUNTS = 10;
   private static final int METHODID_GET_INVOICES_DASHBOARD_URL = 11;
-  private static final int METHODID_GET_SUPPORT_WORKSPACE_BILLING = 12;
-  private static final int METHODID_UPDATE_SUPPORT_ENVIRONMENT_BILLING = 13;
-  private static final int METHODID_UPDATE_SUPPORT_WORKSPACE_BILLING_ACCOUNT = 14;
+  private static final int METHODID_GET_ENVIRONMENT_ENTITLEMENTS = 12;
+  private static final int METHODID_GET_SUPPORT_WORKSPACE_BILLING = 13;
+  private static final int METHODID_UPDATE_SUPPORT_ENVIRONMENT_BILLING = 14;
+  private static final int METHODID_UPDATE_SUPPORT_WORKSPACE_BILLING_ACCOUNT = 15;
+  private static final int METHODID_LIST_SUPPORT_CONTRACT_TERMS = 16;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1444,6 +1632,10 @@ public final class BillingServiceGrpc {
           serviceImpl.getInvoicesDashboardUrl((com.scalekit.grpc.scalekit.v1.billing.GetInvoicesDashboardUrlRequest) request,
               (io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.GetInvoicesDashboardUrlResponse>) responseObserver);
           break;
+        case METHODID_GET_ENVIRONMENT_ENTITLEMENTS:
+          serviceImpl.getEnvironmentEntitlements((com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest) request,
+              (io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse>) responseObserver);
+          break;
         case METHODID_GET_SUPPORT_WORKSPACE_BILLING:
           serviceImpl.getSupportWorkspaceBilling((com.scalekit.grpc.scalekit.v1.billing.GetSupportWorkspaceBillingRequest) request,
               (io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.GetSupportWorkspaceBillingResponse>) responseObserver);
@@ -1455,6 +1647,10 @@ public final class BillingServiceGrpc {
         case METHODID_UPDATE_SUPPORT_WORKSPACE_BILLING_ACCOUNT:
           serviceImpl.updateSupportWorkspaceBillingAccount((com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountRequest) request,
               (io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountResponse>) responseObserver);
+          break;
+        case METHODID_LIST_SUPPORT_CONTRACT_TERMS:
+          serviceImpl.listSupportContractTerms((com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest) request,
+              (io.grpc.stub.StreamObserver<com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -1559,6 +1755,13 @@ public final class BillingServiceGrpc {
               com.scalekit.grpc.scalekit.v1.billing.GetInvoicesDashboardUrlResponse>(
                 service, METHODID_GET_INVOICES_DASHBOARD_URL)))
         .addMethod(
+          getGetEnvironmentEntitlementsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsRequest,
+              com.scalekit.grpc.scalekit.v1.billing.GetEnvironmentEntitlementsResponse>(
+                service, METHODID_GET_ENVIRONMENT_ENTITLEMENTS)))
+        .addMethod(
           getGetSupportWorkspaceBillingMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -1579,6 +1782,13 @@ public final class BillingServiceGrpc {
               com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountRequest,
               com.scalekit.grpc.scalekit.v1.billing.UpdateSupportWorkspaceBillingAccountResponse>(
                 service, METHODID_UPDATE_SUPPORT_WORKSPACE_BILLING_ACCOUNT)))
+        .addMethod(
+          getListSupportContractTermsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsRequest,
+              com.scalekit.grpc.scalekit.v1.billing.ListSupportContractTermsResponse>(
+                service, METHODID_LIST_SUPPORT_CONTRACT_TERMS)))
         .build();
   }
 
@@ -1639,9 +1849,11 @@ public final class BillingServiceGrpc {
               .addMethod(getGetBillingUsageMethod())
               .addMethod(getGetBillingConnectionCountsMethod())
               .addMethod(getGetInvoicesDashboardUrlMethod())
+              .addMethod(getGetEnvironmentEntitlementsMethod())
               .addMethod(getGetSupportWorkspaceBillingMethod())
               .addMethod(getUpdateSupportEnvironmentBillingMethod())
               .addMethod(getUpdateSupportWorkspaceBillingAccountMethod())
+              .addMethod(getListSupportContractTermsMethod())
               .build();
         }
       }

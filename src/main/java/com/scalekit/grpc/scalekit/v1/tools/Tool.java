@@ -21,6 +21,7 @@ private static final long serialVersionUID = 0L;
     provider_ = "";
     tags_ =
         com.google.protobuf.LazyStringArrayList.emptyList();
+    definitionJson_ = "";
   }
 
   @java.lang.Override
@@ -263,6 +264,74 @@ private static final long serialVersionUID = 0L;
     return updatedAt_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : updatedAt_;
   }
 
+  public static final int DEFINITION_JSON_FIELD_NUMBER = 8;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object definitionJson_ = "";
+  /**
+   * <pre>
+   * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+   * emits default values, but never an unset optional field. Output only:
+   * CreateTool and UpdateTool ignore it and still require `definition`, so a
+   * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+   * </pre>
+   *
+   * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return Whether the definitionJson field is set.
+   */
+  @java.lang.Override
+  public boolean hasDefinitionJson() {
+    return ((bitField0_ & 0x00000010) != 0);
+  }
+  /**
+   * <pre>
+   * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+   * emits default values, but never an unset optional field. Output only:
+   * CreateTool and UpdateTool ignore it and still require `definition`, so a
+   * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+   * </pre>
+   *
+   * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The definitionJson.
+   */
+  @java.lang.Override
+  public java.lang.String getDefinitionJson() {
+    java.lang.Object ref = definitionJson_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      definitionJson_ = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+   * emits default values, but never an unset optional field. Output only:
+   * CreateTool and UpdateTool ignore it and still require `definition`, so a
+   * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+   * </pre>
+   *
+   * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+   * @return The bytes for definitionJson.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getDefinitionJsonBytes() {
+    java.lang.Object ref = definitionJson_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      definitionJson_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -297,6 +366,9 @@ private static final long serialVersionUID = 0L;
     }
     if (((bitField0_ & 0x00000008) != 0)) {
       output.writeMessage(7, getUpdatedAt());
+    }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 8, definitionJson_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -336,6 +408,9 @@ private static final long serialVersionUID = 0L;
     if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream
         .computeMessageSize(7, getUpdatedAt());
+    }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, definitionJson_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -378,6 +453,11 @@ private static final long serialVersionUID = 0L;
       if (!getUpdatedAt()
           .equals(other.getUpdatedAt())) return false;
     }
+    if (hasDefinitionJson() != other.hasDefinitionJson()) return false;
+    if (hasDefinitionJson()) {
+      if (!getDefinitionJson()
+          .equals(other.getDefinitionJson())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -412,6 +492,10 @@ private static final long serialVersionUID = 0L;
     if (hasUpdatedAt()) {
       hash = (37 * hash) + UPDATED_AT_FIELD_NUMBER;
       hash = (53 * hash) + getUpdatedAt().hashCode();
+    }
+    if (hasDefinitionJson()) {
+      hash = (37 * hash) + DEFINITION_JSON_FIELD_NUMBER;
+      hash = (53 * hash) + getDefinitionJson().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -577,6 +661,7 @@ private static final long serialVersionUID = 0L;
         updatedAtBuilder_.dispose();
         updatedAtBuilder_ = null;
       }
+      definitionJson_ = "";
       return this;
     }
 
@@ -644,6 +729,10 @@ private static final long serialVersionUID = 0L;
             ? updatedAt_
             : updatedAtBuilder_.build();
         to_bitField0_ |= 0x00000008;
+      }
+      if (((from_bitField0_ & 0x00000080) != 0)) {
+        result.definitionJson_ = definitionJson_;
+        to_bitField0_ |= 0x00000010;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -724,6 +813,11 @@ private static final long serialVersionUID = 0L;
       if (other.hasUpdatedAt()) {
         mergeUpdatedAt(other.getUpdatedAt());
       }
+      if (other.hasDefinitionJson()) {
+        definitionJson_ = other.definitionJson_;
+        bitField0_ |= 0x00000080;
+        onChanged();
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -794,6 +888,11 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000040;
               break;
             } // case 58
+            case 66: {
+              definitionJson_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000080;
+              break;
+            } // case 66
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1548,6 +1647,127 @@ private static final long serialVersionUID = 0L;
         updatedAt_ = null;
       }
       return updatedAtBuilder_;
+    }
+
+    private java.lang.Object definitionJson_ = "";
+    /**
+     * <pre>
+     * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+     * emits default values, but never an unset optional field. Output only:
+     * CreateTool and UpdateTool ignore it and still require `definition`, so a
+     * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+     * </pre>
+     *
+     * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return Whether the definitionJson field is set.
+     */
+    public boolean hasDefinitionJson() {
+      return ((bitField0_ & 0x00000080) != 0);
+    }
+    /**
+     * <pre>
+     * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+     * emits default values, but never an unset optional field. Output only:
+     * CreateTool and UpdateTool ignore it and still require `definition`, so a
+     * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+     * </pre>
+     *
+     * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The definitionJson.
+     */
+    public java.lang.String getDefinitionJson() {
+      java.lang.Object ref = definitionJson_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        definitionJson_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+     * emits default values, but never an unset optional field. Output only:
+     * CreateTool and UpdateTool ignore it and still require `definition`, so a
+     * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+     * </pre>
+     *
+     * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return The bytes for definitionJson.
+     */
+    public com.google.protobuf.ByteString
+        getDefinitionJsonBytes() {
+      java.lang.Object ref = definitionJson_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        definitionJson_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+     * emits default values, but never an unset optional field. Output only:
+     * CreateTool and UpdateTool ignore it and still require `definition`, so a
+     * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+     * </pre>
+     *
+     * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The definitionJson to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDefinitionJson(
+        java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      definitionJson_ = value;
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+     * emits default values, but never an unset optional field. Output only:
+     * CreateTool and UpdateTool ignore it and still require `definition`, so a
+     * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+     * </pre>
+     *
+     * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearDefinitionJson() {
+      definitionJson_ = getDefaultInstance().getDefinitionJson();
+      bitField0_ = (bitField0_ & ~0x00000080);
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * Proto3 `optional` keeps this out of REST responses when unset: the gateway
+     * emits default values, but never an unset optional field. Output only:
+     * CreateTool and UpdateTool ignore it and still require `definition`, so a
+     * Tool listed with DEFINITION_FORMAT_JSON_STRING must not be sent back as is.
+     * </pre>
+     *
+     * <code>optional string definition_json = 8 [json_name = "definitionJson", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { ... }</code>
+     * @param value The bytes for definitionJson to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDefinitionJsonBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      definitionJson_ = value;
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
     }
     @java.lang.Override
     public final Builder setUnknownFields(

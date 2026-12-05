@@ -96,6 +96,11 @@ public final class ToolsProto {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_scalekit_v1_tools_DeleteToolRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_scalekit_v1_tools_DeleteCustomToolRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_scalekit_v1_tools_DeleteCustomToolRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_scalekit_v1_tools_ListScopedToolsRequest_descriptor;
   static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -164,7 +169,7 @@ public final class ToolsProto {
       "a version, and definition\272H\003\310\001\001R\004tool\"c\n" +
       "\022CreateToolResponse\022M\n\004tool\030\001 \001(\0132\027.scal" +
       "ekit.v1.tools.ToolB \222A\0352\033Details of the " +
-      "created toolR\004tool\"\360\005\n\004Tool\0228\n\002id\030\001 \001(\tB" +
+      "created toolR\004tool\"\270\010\n\004Tool\0228\n\002id\030\001 \001(\tB" +
       "(\222A\"2\025Unique ID of the toolJ\t\"tol_123\"\340A" +
       "\003R\002id\022I\n\010provider\030\002 \001(\tB-\222A\'2\033Provider n" +
       "ame (e.g. GOOGLE)J\010\"GOOGLE\"\340A\003R\010provider" +
@@ -183,245 +188,296 @@ public final class ToolsProto {
       "\203\001\n\nupdated_at\030\007 \001(\0132\032.google.protobuf.T" +
       "imestampBH\222AB2(Timestamp when the tool w" +
       "as last updatedJ\026\"2023-10-01T12:00:00Z\"\340" +
-      "A\003R\tupdatedAt\"\323\001\n\nScopedTool\022+\n\004tool\030\001 \001" +
-      "(\0132\027.scalekit.v1.tools.ToolR\004tool\022\036\n\nide" +
-      "ntifier\030\002 \001(\tR\nidentifier\022x\n\024connected_a" +
-      "ccount_id\030\003 \001(\tBF\222A<20ID of the connecte" +
-      "d account for this scoped toolJ\010\"ca_123\"" +
-      "\272H\004r\002\030dR\022connectedAccountId\"\265\004\n\020ListTool" +
-      "sRequest\022[\n\006filter\030\001 \001(\0132\031.scalekit.v1.t" +
-      "ools.FilterB(\222A%2#Filter parameters for " +
-      "listing toolsR\006filter\022\321\002\n\tpage_size\030\002 \001(" +
-      "\rB\263\002\222A\257\0022\247\002Maximum number of tools to re" +
-      "turn per page. Defaults to 300 when omit" +
-      "ted or set to 0. The maximum allowed val" +
-      "ue is 1000; larger values are reduced to" +
-      " 1000 instead of being rejected. When `f" +
-      "ilter.query` is set, results are served " +
-      "by the tool search path, which returns a" +
-      "t most 100 tools per page.J\003300R\010pageSiz" +
-      "e\022p\n\npage_token\030\003 \001(\tBQ\222AN2.Token from a" +
-      " previous response for pagination.J\034eyJw" +
-      "YWdlIjoyLCJsaW1pdCI6MzB9R\tpageToken\"\225\016\n\006" +
-      "Filter\022t\n\007summary\030\001 \001(\0132\032.google.protobu" +
-      "f.BoolValueB>\222A;23Return only tool names" +
-      " instead of full tool detailsJ\004trueR\007sum" +
-      "mary\022]\n\010provider\030\002 \001(\tBA\222A72+Filter by t" +
-      "ool provider (e.g. GMAIL, SLACK)J\010\"GOOGL" +
-      "E\"\272H\004r\002\0302R\010provider\022j\n\nidentifier\030\003 \001(\tB" +
-      "J\222A@2&Filter by connected account identi" +
-      "fierJ\026\"app_google_workspace\"\272H\004r\002\030dR\nide" +
-      "ntifier\022M\n\ttool_name\030\004 \003(\tB0\222A-2\023Filter " +
-      "by tool nameJ\026[\"gmail_send_message\"]R\010to" +
-      "olName\022\356\002\n\005query\030\005 \001(\tB\322\002\222A\305\0022\252\002Search t" +
-      "ools by name. The query is split on spac" +
-      "es and underscores, and every token must" +
-      " appear in the tool name (case-insensiti" +
-      "ve), so `gmail get attachment` matches `" +
-      "gmail_get_attachment`. Must be 3-100 cha" +
-      "racters. Searches global tools only, and" +
-      " a page of search results holds at most " +
-      "100 tools.J\026\"gmail get attachment\"\272H\006r\004\020" +
-      "\003\030dH\000R\005query\210\001\001\022\317\003\n\tconnector\030\006 \001(\tB\253\003\222A" +
-      "\213\0032\374\002Connection name (e.g., \'My Gmail\')." +
-      " Alphanumeric characters, spaces, hyphen" +
-      "s, underscores, and colons are allowed. " +
-      "A connection name on its own does not id" +
-      "entify a connected account, so send `ide" +
-      "ntifier` alongside it (or send `connecte" +
-      "d_account_id` instead). Given that pair," +
-      " this endpoint resolves the matching con" +
-      "nected account and includes its custom M" +
-      "CP tools in the response.J\n\"My Gmail\"\272H\031" +
-      "r\027\030\220\0032\022^[a-zA-Z0-9_: -]*$H\001R\tconnector\210\001" +
-      "\001\022\207\001\n\017organization_id\030\007 \001(\tBY\222AO26Organi" +
-      "zation ID to scope the connected account" +
-      " lookup.J\025\"org_121312434123312\"\272H\004r\002\030 H\002" +
-      "R\016organizationId\210\001\001\022p\n\007user_id\030\010 \001(\tBR\222A" +
-      "H2.User ID to scope the connected accoun" +
-      "t lookup.J\026\"user_121312434123312\"\272H\004r\002\030 " +
-      "H\003R\006userId\210\001\001\022\352\001\n\024connected_account_id\030\t" +
-      " \001(\tB\262\001\222A\242\0012\225\001Connected account ID. Alte" +
-      "rnative to identifier + connector for di" +
-      "rectly identifying the connected account" +
-      " whose custom MCP tools should be includ" +
-      "ed.J\010\"ca_123\"\272H\tr\007\030d:\003ca_H\004R\022connectedAc" +
-      "countId\210\001\001B\010\n\006_queryB\014\n\n_connectorB\022\n\020_o" +
-      "rganization_idB\n\n\010_user_idB\027\n\025_connected" +
-      "_account_id\"\235\004\n\021ListToolsResponse\022v\n\017nex" +
-      "t_page_token\030\001 \001(\tBN\222AK2)Token for fetch" +
-      "ing the next page of toolsJ\036\"eyJwYWdlIjo" +
-      "zLCJsaW1pdCI6MzB9\"R\rnextPageToken\022Q\n\ntot" +
-      "al_size\030\002 \001(\rB2\222A/2(Total number of tool" +
-      "s matching the queryJ\003104R\ttotalSize\022z\n\017" +
-      "prev_page_token\030\003 \001(\tBR\222AO2-Token for fe" +
-      "tching the previous page of toolsJ\036\"eyJw" +
-      "YWdlIjoxLCJsaW1pdCI6MzB9\"R\rprevPageToken" +
-      "\022`\n\ntool_names\030\004 \003(\tBA\222A>2$List of tool " +
-      "names (if summary=true)J\026[\"gmail_send_me" +
-      "ssage\"]R\ttoolNames\022_\n\005tools\030\005 \003(\0132\027.scal" +
-      "ekit.v1.tools.ToolB0\222A-2+List of tools (" +
-      "if summary=false or omitted)R\005tools\"\252\023\n\022" +
-      "ExecuteToolRequest\022Q\n\ttool_name\030\001 \001(\tB4\222" +
-      "A+2\033Name of the tool to executeJ\014\"send_e" +
-      "mail\"\272H\003\310\001\001R\010toolName\022\231\002\n\nidentifier\030\002 \001" +
-      "(\tB\363\001\222A\357\0012\330\001Optional. The unique identif" +
-      "ier for the connected account within the" +
-      " third-party service (e.g., email addres" +
-      "s, user ID, workspace identifier). Use t" +
-      "his in combination with connector to ide" +
-      "ntify the connected account.J\022\"user@exam" +
-      "ple.com\"H\000R\nidentifier\210\001\001\022\374\001\n\006params\030\003 \001" +
-      "(\0132\027.google.protobuf.StructB\312\001\222A\306\0012}JSON" +
-      " object containing the parameters requir" +
-      "ed for tool execution. The structure dep" +
-      "ends on the specific tool being executed" +
-      ".JE{\"to\": \"user@example.com\", \"subject\":" +
-      " \"Hello\", \"body\": \"Hello World\"}R\006params" +
-      "\022\352\001\n\024connected_account_id\030\004 \001(\tB\262\001\222A\247\0012\232" +
-      "\001Optional. The unique ID of the connecte" +
-      "d account. Use this to directly identify" +
-      " the connected account instead of using " +
-      "identifier + connector combination.J\010\"ca" +
-      "_123\"\272H\004r\002\030dH\001R\022connectedAccountId\210\001\001\022\320\002" +
-      "\n\tconnector\030\005 \001(\tB\254\002\222A\214\0022\365\001Optional. The" +
-      " name of the connector/provider (e.g., \'" +
-      "Google Workspace\', \'Slack\', \'Notion\'). A" +
-      "lphanumeric characters, spaces, hyphens," +
-      " underscores, and colons are allowed. Us" +
-      "e this in combination with identifier to" +
-      " identify the connected account.J\022\"Googl" +
-      "e Workspace\"\272H\031r\027\030\220\0032\022^[a-zA-Z0-9_: -]*$" +
-      "H\002R\tconnector\210\001\001\022\356\001\n\017organization_id\030\006 \001" +
-      "(\tB\277\001\222A\264\0012\246\001Optional. The organization I" +
-      "D to scope the connected account lookup." +
-      " Use this to narrow down the search when" +
-      " the same identifier exists across multi" +
-      "ple organizations.J\t\"org_123\"\272H\004r\002\030dH\003R\016" +
-      "organizationId\210\001\001\022\317\001\n\007user_id\030\007 \001(\tB\260\001\222A" +
-      "\245\0012\226\001Optional. The user ID to scope the " +
-      "connected account lookup. Use this to na" +
-      "rrow down the search when the same ident" +
-      "ifier exists across multiple users.J\n\"us" +
-      "er_123\"\272H\004r\002\030dH\004R\006userId\210\001\001\022\331\001\n\014agent_ru" +
-      "n_id\030\010 \001(\tB\261\001\222A\245\0012\224\001Optional. Customer-s" +
-      "upplied identifier grouping multiple too" +
-      "l calls into a single agent run. Useful " +
-      "for correlating logs across an agentic w" +
-      "orkflow.J\014\"run_abc123\"\272H\005r\003\030\377\001H\005R\nagentR" +
-      "unId\210\001\001\022\304\003\n\026trigger_correlation_id\030\t \001(\t" +
-      "B\210\003\222A\374\0022\323\002Optional. The `correlation_id`" +
-      " from an AgentKit Triggers envelope, ech" +
-      "oed when this call is the agent\'s follow" +
-      "-up to that event. Distinct from `agent_" +
-      "run_id`, which groups the calls of one r" +
-      "un: this names the event that caused the" +
-      " run. Nothing breaks without it, but a c" +
-      "all made without it can never be linked " +
-      "back to the event afterwards.J!\"ca_25977" +
-      "114280919144.Ev0PV52K25\"x\377\001\272H\005r\003\030\377\001H\006R\024t" +
-      "riggerCorrelationId\210\001\001B\r\n\013_identifierB\027\n" +
-      "\025_connected_account_idB\014\n\n_connectorB\022\n\020" +
-      "_organization_idB\n\n\010_user_idB\017\n\r_agent_r" +
-      "un_idB\031\n\027_trigger_correlation_id\"\243\002\n\023Exe" +
-      "cuteToolResponse\022\254\001\n\004data\030\001 \001(\0132\027.google" +
-      ".protobuf.StructB\177\222A|23Free-flowing JSON" +
-      " parameters for the tool executionJE{\"to" +
-      "\": \"user@example.com\", \"subject\": \"Hello" +
-      "\", \"body\": \"Hello World\"}R\004data\022]\n\014execu" +
-      "tion_id\030\002 \001(\tB:\222A72(Unique identifier fo" +
-      "r the tool executionJ\013\"123456789\"R\013execu" +
-      "tionId\"\221\013\n\023RefreshToolsRequest\022\240\002\n\nident" +
-      "ifier\030\001 \001(\tB\372\001\222A\357\0012\330\001Optional. The uniqu" +
-      "e identifier for the connected account w" +
-      "ithin the third-party service (e.g., ema" +
-      "il address, user ID, workspace identifie" +
-      "r). Use this in combination with connect" +
-      "or to identify the connected account.J\022\"" +
-      "user@example.com\"\272H\004r\002\030dH\000R\nidentifier\210\001" +
-      "\001\022\352\001\n\024connected_account_id\030\002 \001(\tB\262\001\222A\247\0012" +
-      "\232\001Optional. The unique ID of the connect" +
-      "ed account. Use this to directly identif" +
-      "y the connected account instead of using" +
-      " identifier + connector combination.J\010\"c" +
-      "a_123\"\272H\004r\002\030dH\001R\022connectedAccountId\210\001\001\022\320" +
-      "\002\n\tconnector\030\003 \001(\tB\254\002\222A\214\0022\365\001Optional. Th" +
-      "e name of the connector/provider (e.g., " +
-      "\'Google Workspace\', \'Slack\', \'Notion\'). " +
-      "Alphanumeric characters, spaces, hyphens" +
-      ", underscores, and colons are allowed. U" +
-      "se this in combination with identifier t" +
-      "o identify the connected account.J\022\"Goog" +
-      "le Workspace\"\272H\031r\027\030\220\0032\022^[a-zA-Z0-9_: -]*" +
-      "$H\002R\tconnector\210\001\001\022\356\001\n\017organization_id\030\004 " +
-      "\001(\tB\277\001\222A\264\0012\246\001Optional. The organization " +
-      "ID to scope the connected account lookup" +
-      ". Use this to narrow down the search whe" +
-      "n the same identifier exists across mult" +
-      "iple organizations.J\t\"org_123\"\272H\004r\002\030dH\003R" +
-      "\016organizationId\210\001\001\022\317\001\n\007user_id\030\005 \001(\tB\260\001\222" +
-      "A\245\0012\226\001Optional. The user ID to scope the" +
-      " connected account lookup. Use this to n" +
-      "arrow down the search when the same iden" +
-      "tifier exists across multiple users.J\n\"u" +
-      "ser_123\"\272H\004r\002\030dH\004R\006userId\210\001\001B\r\n\013_identif" +
-      "ierB\027\n\025_connected_account_idB\014\n\n_connect" +
-      "orB\022\n\020_organization_idB\n\n\010_user_id\"\210\002\n\024R" +
-      "efreshToolsResponse\022\177\n\005tools\030\001 \003(\0132\027.sca" +
-      "lekit.v1.tools.ToolBP\222AM2KThe full list " +
-      "of tools for the connected account after" +
-      " the resync completesR\005tools\022o\n\ntotal_si" +
-      "ze\030\002 \001(\rBP\222AM2GTotal number of tools cac" +
-      "hed for the connected account after the " +
-      "resyncJ\00212R\ttotalSize\"\257\002\n\025SetToolDefault" +
-      "Request\022c\n\004name\030\001 \001(\tBO\222A12\031Fully qualif" +
-      "ied tool nameJ\024\"gmail_send_message\"\272H\030r\023" +
-      "\020\001\030d2\r^[a-z0-9_].*$\310\001\001R\004name\022W\n\016schema_v" +
-      "ersion\030\002 \001(\tB0\222A!2\032Schema version of the" +
-      " toolJ\003\"1\"\272H\tr\004\020\001\030\n\310\001\001R\rschemaVersion\022X\n" +
-      "\014tool_version\030\003 \001(\tB5\222A&2\037Tool version t" +
-      "o mark as defaultJ\003\"1\"\272H\tr\004\020\001\030\n\310\001\001R\013tool" +
-      "Version\"j\n\026SetToolDefaultResponse\022P\n\004too" +
-      "l\030\001 \001(\0132\027.scalekit.v1.tools.ToolB#\222A 2\036T" +
-      "he tool now marked as defaultR\004tool\"^\n\021U" +
-      "pdateToolRequest\022I\n\004tool\030\001 \001(\0132\027.scaleki" +
-      "t.v1.tools.ToolB\034\222A\0232\021Updated tool data\272" +
-      "H\003\310\001\001R\004tool\"X\n\022UpdateToolResponse\022B\n\004too" +
-      "l\030\001 \001(\0132\027.scalekit.v1.tools.ToolB\025\222A\0222\020T" +
-      "he updated toolR\004tool\"0\n\021DeleteToolReque" +
-      "st\022\033\n\002id\030\001 \001(\tB\013\272H\010r\006:\004tol_R\002id\"\227\003\n\026List" +
-      "ScopedToolsRequest\022z\n\nidentifier\030\001 \001(\tBZ" +
-      "\222AM23Identifier of the connected account" +
-      " to filter toolsJ\026\"app_google_workspace\"" +
-      "\272H\007r\002\030d\310\001\001R\nidentifier\022r\n\006filter\030\002 \001(\0132#" +
-      ".scalekit.v1.tools.ScopedToolFilterB5\222A," +
-      "2*Filter parameters for listing scoped t" +
-      "ools\272H\003\310\001\001R\006filter\022\033\n\tpage_size\030\003 \001(\rR\010p" +
-      "ageSize\022p\n\npage_token\030\004 \001(\tBQ\222AN2.Token " +
-      "from a previous response for pagination." +
-      "J\034eyJwYWdlIjoyLCJsaW1pdCI6MzB9R\tpageToke" +
-      "n\"\225\003\n\027ListScopedToolsResponse\022v\n\017next_pa" +
-      "ge_token\030\001 \001(\tBN\222AK2)Token for fetching " +
-      "the next page of toolsJ\036\"eyJwYWdlIjozLCJ" +
-      "saW1pdCI6MzB9\"R\rnextPageToken\022Q\n\ntotal_s" +
-      "ize\030\002 \001(\rB2\222A/2(Total number of tools ma" +
-      "tching the queryJ\003104R\ttotalSize\022z\n\017prev" +
-      "_page_token\030\003 \001(\tBR\222AO2-Token for fetchi" +
-      "ng the previous page of toolsJ\036\"eyJwYWdl" +
-      "IjoxLCJsaW1pdCI6MzB9\"R\rprevPageToken\0223\n\005" +
-      "tools\030\005 \003(\0132\035.scalekit.v1.tools.ScopedTo" +
-      "olR\005tools\"z\n\020ScopedToolFilter\022\034\n\tprovide" +
-      "rs\030\001 \003(\tR\tproviders\022\035\n\ntool_names\030\002 \003(\tR" +
-      "\ttoolNames\022)\n\020connection_names\030\003 \003(\tR\017co" +
-      "nnectionNames\"\263\002\n\031ListAvailableToolsRequ" +
-      "est\022\206\001\n\nidentifier\030\001 \001(\tBf\222AY2?Identifie" +
-      "r of the connected account to list avail" +
-      "able tools forJ\026\"app_google_workspace\"\272H" +
-      "\007r\002\030d\310\001\001R\nidentifier\022\033\n\tpage_size\030\002 \001(\rR" +
+      "A\003R\tupdatedAt\022\261\002\n\017definition_json\030\010 \001(\tB" +
+      "\202\002\222A\373\0012\256\001Tool definition as JSON text. S" +
+      "et only when the list request sets `defi" +
+      "nition_format` to `DEFINITION_FORMAT_JSO" +
+      "N_STRING`; `definition` is then unset. N" +
+      "ever accepted on input.JH\"{\\\"name\\\":\\\"gm" +
+      "ail_send_email\\\",\\\"input_schema\\\":{\\\"typ" +
+      "e\\\":\\\"object\\\"}}\"\340A\003H\000R\016definitionJson\210\001" +
+      "\001B\022\n\020_definition_json\"\323\001\n\nScopedTool\022+\n\004" +
+      "tool\030\001 \001(\0132\027.scalekit.v1.tools.ToolR\004too" +
+      "l\022\036\n\nidentifier\030\002 \001(\tR\nidentifier\022x\n\024con" +
+      "nected_account_id\030\003 \001(\tBF\222A<20ID of the " +
+      "connected account for this scoped toolJ\010" +
+      "\"ca_123\"\272H\004r\002\030dR\022connectedAccountId\"\220\007\n\020" +
+      "ListToolsRequest\022[\n\006filter\030\001 \001(\0132\031.scale" +
+      "kit.v1.tools.FilterB(\222A%2#Filter paramet" +
+      "ers for listing toolsR\006filter\022\321\002\n\tpage_s" +
+      "ize\030\002 \001(\rB\263\002\222A\257\0022\247\002Maximum number of too" +
+      "ls to return per page. Defaults to 300 w" +
+      "hen omitted or set to 0. The maximum all" +
+      "owed value is 1000; larger values are re" +
+      "duced to 1000 instead of being rejected." +
+      " When `filter.query` is set, results are" +
+      " served by the tool search path, which r" +
+      "eturns at most 100 tools per page.J\003300R" +
       "\010pageSize\022p\n\npage_token\030\003 \001(\tBQ\222AN2.Toke" +
       "n from a previous response for paginatio" +
       "n.J\034eyJwYWdlIjoyLCJsaW1pdCI6MzB9R\tpageTo" +
-      "ken\"\315\003\n\032ListAvailableToolsResponse\022v\n\017ne" +
+      "ken\022\330\002\n\021definition_format\030\004 \001(\0162#.scalek" +
+      "it.v1.tools.DefinitionFormatB\205\002\222A\201\0022\376\001Ho" +
+      "w each tool\'s definition is returned. Un" +
+      "set returns `definition` as a JSON objec" +
+      "t, unchanged. `DEFINITION_FORMAT_JSON_ST" +
+      "RING` returns it as JSON text in `defini" +
+      "tion_json` instead, which the Scalekit S" +
+      "DKs use so deeply nested definitions sta" +
+      "y decodable.R\020definitionFormat\"\225\016\n\006Filte" +
+      "r\022t\n\007summary\030\001 \001(\0132\032.google.protobuf.Boo" +
+      "lValueB>\222A;23Return only tool names inst" +
+      "ead of full tool detailsJ\004trueR\007summary\022" +
+      "]\n\010provider\030\002 \001(\tBA\222A72+Filter by tool p" +
+      "rovider (e.g. GMAIL, SLACK)J\010\"GOOGLE\"\272H\004" +
+      "r\002\0302R\010provider\022j\n\nidentifier\030\003 \001(\tBJ\222A@2" +
+      "&Filter by connected account identifierJ" +
+      "\026\"app_google_workspace\"\272H\004r\002\030dR\nidentifi" +
+      "er\022M\n\ttool_name\030\004 \003(\tB0\222A-2\023Filter by to" +
+      "ol nameJ\026[\"gmail_send_message\"]R\010toolNam" +
+      "e\022\356\002\n\005query\030\005 \001(\tB\322\002\222A\305\0022\252\002Search tools " +
+      "by name. The query is split on spaces an" +
+      "d underscores, and every token must appe" +
+      "ar in the tool name (case-insensitive), " +
+      "so `gmail get attachment` matches `gmail" +
+      "_get_attachment`. Must be 3-100 characte" +
+      "rs. Searches global tools only, and a pa" +
+      "ge of search results holds at most 100 t" +
+      "ools.J\026\"gmail get attachment\"\272H\006r\004\020\003\030dH\000" +
+      "R\005query\210\001\001\022\317\003\n\tconnector\030\006 \001(\tB\253\003\222A\213\0032\374\002" +
+      "Connection name (e.g., \'My Gmail\'). Alph" +
+      "anumeric characters, spaces, hyphens, un" +
+      "derscores, and colons are allowed. A con" +
+      "nection name on its own does not identif" +
+      "y a connected account, so send `identifi" +
+      "er` alongside it (or send `connected_acc" +
+      "ount_id` instead). Given that pair, this" +
+      " endpoint resolves the matching connecte" +
+      "d account and includes its custom MCP to" +
+      "ols in the response.J\n\"My Gmail\"\272H\031r\027\030\220\003" +
+      "2\022^[a-zA-Z0-9_: -]*$H\001R\tconnector\210\001\001\022\207\001\n" +
+      "\017organization_id\030\007 \001(\tBY\222AO26Organizatio" +
+      "n ID to scope the connected account look" +
+      "up.J\025\"org_121312434123312\"\272H\004r\002\030 H\002R\016org" +
+      "anizationId\210\001\001\022p\n\007user_id\030\010 \001(\tBR\222AH2.Us" +
+      "er ID to scope the connected account loo" +
+      "kup.J\026\"user_121312434123312\"\272H\004r\002\030 H\003R\006u" +
+      "serId\210\001\001\022\352\001\n\024connected_account_id\030\t \001(\tB" +
+      "\262\001\222A\242\0012\225\001Connected account ID. Alternati" +
+      "ve to identifier + connector for directl" +
+      "y identifying the connected account whos" +
+      "e custom MCP tools should be included.J\010" +
+      "\"ca_123\"\272H\tr\007\030d:\003ca_H\004R\022connectedAccount" +
+      "Id\210\001\001B\010\n\006_queryB\014\n\n_connectorB\022\n\020_organi" +
+      "zation_idB\n\n\010_user_idB\027\n\025_connected_acco" +
+      "unt_id\"\235\004\n\021ListToolsResponse\022v\n\017next_pag" +
+      "e_token\030\001 \001(\tBN\222AK2)Token for fetching t" +
+      "he next page of toolsJ\036\"eyJwYWdlIjozLCJs" +
+      "aW1pdCI6MzB9\"R\rnextPageToken\022Q\n\ntotal_si" +
+      "ze\030\002 \001(\rB2\222A/2(Total number of tools mat" +
+      "ching the queryJ\003104R\ttotalSize\022z\n\017prev_" +
+      "page_token\030\003 \001(\tBR\222AO2-Token for fetchin" +
+      "g the previous page of toolsJ\036\"eyJwYWdlI" +
+      "joxLCJsaW1pdCI6MzB9\"R\rprevPageToken\022`\n\nt" +
+      "ool_names\030\004 \003(\tBA\222A>2$List of tool names" +
+      " (if summary=true)J\026[\"gmail_send_message" +
+      "\"]R\ttoolNames\022_\n\005tools\030\005 \003(\0132\027.scalekit." +
+      "v1.tools.ToolB0\222A-2+List of tools (if su" +
+      "mmary=false or omitted)R\005tools\"\252\023\n\022Execu" +
+      "teToolRequest\022Q\n\ttool_name\030\001 \001(\tB4\222A+2\033N" +
+      "ame of the tool to executeJ\014\"send_email\"" +
+      "\272H\003\310\001\001R\010toolName\022\231\002\n\nidentifier\030\002 \001(\tB\363\001" +
+      "\222A\357\0012\330\001Optional. The unique identifier f" +
+      "or the connected account within the thir" +
+      "d-party service (e.g., email address, us" +
+      "er ID, workspace identifier). Use this i" +
+      "n combination with connector to identify" +
+      " the connected account.J\022\"user@example.c" +
+      "om\"H\000R\nidentifier\210\001\001\022\374\001\n\006params\030\003 \001(\0132\027." +
+      "google.protobuf.StructB\312\001\222A\306\0012}JSON obje" +
+      "ct containing the parameters required fo" +
+      "r tool execution. The structure depends " +
+      "on the specific tool being executed.JE{\"" +
+      "to\": \"user@example.com\", \"subject\": \"Hel" +
+      "lo\", \"body\": \"Hello World\"}R\006params\022\352\001\n\024" +
+      "connected_account_id\030\004 \001(\tB\262\001\222A\247\0012\232\001Opti" +
+      "onal. The unique ID of the connected acc" +
+      "ount. Use this to directly identify the " +
+      "connected account instead of using ident" +
+      "ifier + connector combination.J\010\"ca_123\"" +
+      "\272H\004r\002\030dH\001R\022connectedAccountId\210\001\001\022\320\002\n\tcon" +
+      "nector\030\005 \001(\tB\254\002\222A\214\0022\365\001Optional. The name" +
+      " of the connector/provider (e.g., \'Googl" +
+      "e Workspace\', \'Slack\', \'Notion\'). Alphan" +
+      "umeric characters, spaces, hyphens, unde" +
+      "rscores, and colons are allowed. Use thi" +
+      "s in combination with identifier to iden" +
+      "tify the connected account.J\022\"Google Wor" +
+      "kspace\"\272H\031r\027\030\220\0032\022^[a-zA-Z0-9_: -]*$H\002R\tc" +
+      "onnector\210\001\001\022\356\001\n\017organization_id\030\006 \001(\tB\277\001" +
+      "\222A\264\0012\246\001Optional. The organization ID to " +
+      "scope the connected account lookup. Use " +
+      "this to narrow down the search when the " +
+      "same identifier exists across multiple o" +
+      "rganizations.J\t\"org_123\"\272H\004r\002\030dH\003R\016organ" +
+      "izationId\210\001\001\022\317\001\n\007user_id\030\007 \001(\tB\260\001\222A\245\0012\226\001" +
+      "Optional. The user ID to scope the conne" +
+      "cted account lookup. Use this to narrow " +
+      "down the search when the same identifier" +
+      " exists across multiple users.J\n\"user_12" +
+      "3\"\272H\004r\002\030dH\004R\006userId\210\001\001\022\331\001\n\014agent_run_id\030" +
+      "\010 \001(\tB\261\001\222A\245\0012\224\001Optional. Customer-suppli" +
+      "ed identifier grouping multiple tool cal" +
+      "ls into a single agent run. Useful for c" +
+      "orrelating logs across an agentic workfl" +
+      "ow.J\014\"run_abc123\"\272H\005r\003\030\377\001H\005R\nagentRunId\210" +
+      "\001\001\022\304\003\n\026trigger_correlation_id\030\t \001(\tB\210\003\222A" +
+      "\374\0022\323\002Optional. The `correlation_id` from" +
+      " an AgentKit Triggers envelope, echoed w" +
+      "hen this call is the agent\'s follow-up t" +
+      "o that event. Distinct from `agent_run_i" +
+      "d`, which groups the calls of one run: t" +
+      "his names the event that caused the run." +
+      " Nothing breaks without it, but a call m" +
+      "ade without it can never be linked back " +
+      "to the event afterwards.J!\"ca_2597711428" +
+      "0919144.Ev0PV52K25\"x\377\001\272H\005r\003\030\377\001H\006R\024trigge" +
+      "rCorrelationId\210\001\001B\r\n\013_identifierB\027\n\025_con" +
+      "nected_account_idB\014\n\n_connectorB\022\n\020_orga" +
+      "nization_idB\n\n\010_user_idB\017\n\r_agent_run_id" +
+      "B\031\n\027_trigger_correlation_id\"\243\002\n\023ExecuteT" +
+      "oolResponse\022\254\001\n\004data\030\001 \001(\0132\027.google.prot" +
+      "obuf.StructB\177\222A|23Free-flowing JSON para" +
+      "meters for the tool executionJE{\"to\": \"u" +
+      "ser@example.com\", \"subject\": \"Hello\", \"b" +
+      "ody\": \"Hello World\"}R\004data\022]\n\014execution_" +
+      "id\030\002 \001(\tB:\222A72(Unique identifier for the" +
+      " tool executionJ\013\"123456789\"R\013executionI" +
+      "d\"\354\r\n\023RefreshToolsRequest\022\240\002\n\nidentifier" +
+      "\030\001 \001(\tB\372\001\222A\357\0012\330\001Optional. The unique ide" +
+      "ntifier for the connected account within" +
+      " the third-party service (e.g., email ad" +
+      "dress, user ID, workspace identifier). U" +
+      "se this in combination with connector to" +
+      " identify the connected account.J\022\"user@" +
+      "example.com\"\272H\004r\002\030dH\000R\nidentifier\210\001\001\022\352\001\n" +
+      "\024connected_account_id\030\002 \001(\tB\262\001\222A\247\0012\232\001Opt" +
+      "ional. The unique ID of the connected ac" +
+      "count. Use this to directly identify the" +
+      " connected account instead of using iden" +
+      "tifier + connector combination.J\010\"ca_123" +
+      "\"\272H\004r\002\030dH\001R\022connectedAccountId\210\001\001\022\320\002\n\tco" +
+      "nnector\030\003 \001(\tB\254\002\222A\214\0022\365\001Optional. The nam" +
+      "e of the connector/provider (e.g., \'Goog" +
+      "le Workspace\', \'Slack\', \'Notion\'). Alpha" +
+      "numeric characters, spaces, hyphens, und" +
+      "erscores, and colons are allowed. Use th" +
+      "is in combination with identifier to ide" +
+      "ntify the connected account.J\022\"Google Wo" +
+      "rkspace\"\272H\031r\027\030\220\0032\022^[a-zA-Z0-9_: -]*$H\002R\t" +
+      "connector\210\001\001\022\356\001\n\017organization_id\030\004 \001(\tB\277" +
+      "\001\222A\264\0012\246\001Optional. The organization ID to" +
+      " scope the connected account lookup. Use" +
+      " this to narrow down the search when the" +
+      " same identifier exists across multiple " +
+      "organizations.J\t\"org_123\"\272H\004r\002\030dH\003R\016orga" +
+      "nizationId\210\001\001\022\317\001\n\007user_id\030\005 \001(\tB\260\001\222A\245\0012\226" +
+      "\001Optional. The user ID to scope the conn" +
+      "ected account lookup. Use this to narrow" +
+      " down the search when the same identifie" +
+      "r exists across multiple users.J\n\"user_1" +
+      "23\"\272H\004r\002\030dH\004R\006userId\210\001\001\022\330\002\n\021definition_f" +
+      "ormat\030\006 \001(\0162#.scalekit.v1.tools.Definiti" +
+      "onFormatB\205\002\222A\201\0022\376\001How each tool\'s defini" +
+      "tion is returned. Unset returns `definit" +
+      "ion` as a JSON object, unchanged. `DEFIN" +
+      "ITION_FORMAT_JSON_STRING` returns it as " +
+      "JSON text in `definition_json` instead, " +
+      "which the Scalekit SDKs use so deeply ne" +
+      "sted definitions stay decodable.R\020defini" +
+      "tionFormatB\r\n\013_identifierB\027\n\025_connected_" +
+      "account_idB\014\n\n_connectorB\022\n\020_organizatio" +
+      "n_idB\n\n\010_user_id\"\210\002\n\024RefreshToolsRespons" +
+      "e\022\177\n\005tools\030\001 \003(\0132\027.scalekit.v1.tools.Too" +
+      "lBP\222AM2KThe full list of tools for the c" +
+      "onnected account after the resync comple" +
+      "tesR\005tools\022o\n\ntotal_size\030\002 \001(\rBP\222AM2GTot" +
+      "al number of tools cached for the connec" +
+      "ted account after the resyncJ\00212R\ttotalS" +
+      "ize\"\257\002\n\025SetToolDefaultRequest\022c\n\004name\030\001 " +
+      "\001(\tBO\222A12\031Fully qualified tool nameJ\024\"gm" +
+      "ail_send_message\"\272H\030r\023\020\001\030d2\r^[a-z0-9_].*" +
+      "$\310\001\001R\004name\022W\n\016schema_version\030\002 \001(\tB0\222A!2" +
+      "\032Schema version of the toolJ\003\"1\"\272H\tr\004\020\001\030" +
+      "\n\310\001\001R\rschemaVersion\022X\n\014tool_version\030\003 \001(" +
+      "\tB5\222A&2\037Tool version to mark as defaultJ" +
+      "\003\"1\"\272H\tr\004\020\001\030\n\310\001\001R\013toolVersion\"j\n\026SetTool" +
+      "DefaultResponse\022P\n\004tool\030\001 \001(\0132\027.scalekit" +
+      ".v1.tools.ToolB#\222A 2\036The tool now marked" +
+      " as defaultR\004tool\"^\n\021UpdateToolRequest\022I" +
+      "\n\004tool\030\001 \001(\0132\027.scalekit.v1.tools.ToolB\034\222" +
+      "A\0232\021Updated tool data\272H\003\310\001\001R\004tool\"X\n\022Upd" +
+      "ateToolResponse\022B\n\004tool\030\001 \001(\0132\027.scalekit" +
+      ".v1.tools.ToolB\025\222A\0222\020The updated toolR\004t" +
+      "ool\"0\n\021DeleteToolRequest\022\033\n\002id\030\001 \001(\tB\013\272H" +
+      "\010r\006:\004tol_R\002id\"\301\002\n\027DeleteCustomToolReques" +
+      "t\022\245\002\n\017tool_identifier\030\001 \001(\tB\373\001\222A\351\0012\323\001Nam" +
+      "e or id of the custom tool to delete. An" +
+      " id starts with tol_ and is the id field" +
+      " of each tool in the response of GET /ap" +
+      "i/v1/tools with filter.provider set to t" +
+      "he connector\'s identifier (not in summar" +
+      "y mode).J\021\"a-acme_get_user\"\340A\002\272H\010r\003\030\200\020\310\001" +
+      "\001R\016toolIdentifier\"\362\005\n\026ListScopedToolsReq" +
+      "uest\022z\n\nidentifier\030\001 \001(\tBZ\222AM23Identifie" +
+      "r of the connected account to filter too" +
+      "lsJ\026\"app_google_workspace\"\272H\007r\002\030d\310\001\001R\nid" +
+      "entifier\022r\n\006filter\030\002 \001(\0132#.scalekit.v1.t" +
+      "ools.ScopedToolFilterB5\222A,2*Filter param" +
+      "eters for listing scoped tools\272H\003\310\001\001R\006fi" +
+      "lter\022\033\n\tpage_size\030\003 \001(\rR\010pageSize\022p\n\npag" +
+      "e_token\030\004 \001(\tBQ\222AN2.Token from a previou" +
+      "s response for pagination.J\034eyJwYWdlIjoy" +
+      "LCJsaW1pdCI6MzB9R\tpageToken\022\330\002\n\021definiti" +
+      "on_format\030\005 \001(\0162#.scalekit.v1.tools.Defi" +
+      "nitionFormatB\205\002\222A\201\0022\376\001How each tool\'s de" +
+      "finition is returned. Unset returns `def" +
+      "inition` as a JSON object, unchanged. `D" +
+      "EFINITION_FORMAT_JSON_STRING` returns it" +
+      " as JSON text in `definition_json` inste" +
+      "ad, which the Scalekit SDKs use so deepl" +
+      "y nested definitions stay decodable.R\020de" +
+      "finitionFormat\"\225\003\n\027ListScopedToolsRespon" +
+      "se\022v\n\017next_page_token\030\001 \001(\tBN\222AK2)Token " +
+      "for fetching the next page of toolsJ\036\"ey" +
+      "JwYWdlIjozLCJsaW1pdCI6MzB9\"R\rnextPageTok" +
+      "en\022Q\n\ntotal_size\030\002 \001(\rB2\222A/2(Total numbe" +
+      "r of tools matching the queryJ\003104R\ttota" +
+      "lSize\022z\n\017prev_page_token\030\003 \001(\tBR\222AO2-Tok" +
+      "en for fetching the previous page of too" +
+      "lsJ\036\"eyJwYWdlIjoxLCJsaW1pdCI6MzB9\"R\rprev" +
+      "PageToken\0223\n\005tools\030\005 \003(\0132\035.scalekit.v1.t" +
+      "ools.ScopedToolR\005tools\"z\n\020ScopedToolFilt" +
+      "er\022\034\n\tproviders\030\001 \003(\tR\tproviders\022\035\n\ntool" +
+      "_names\030\002 \003(\tR\ttoolNames\022)\n\020connection_na" +
+      "mes\030\003 \003(\tR\017connectionNames\"\216\005\n\031ListAvail" +
+      "ableToolsRequest\022\206\001\n\nidentifier\030\001 \001(\tBf\222" +
+      "AY2?Identifier of the connected account " +
+      "to list available tools forJ\026\"app_google" +
+      "_workspace\"\272H\007r\002\030d\310\001\001R\nidentifier\022\033\n\tpag" +
+      "e_size\030\002 \001(\rR\010pageSize\022p\n\npage_token\030\003 \001" +
+      "(\tBQ\222AN2.Token from a previous response " +
+      "for pagination.J\034eyJwYWdlIjoyLCJsaW1pdCI" +
+      "6MzB9R\tpageToken\022\330\002\n\021definition_format\030\004" +
+      " \001(\0162#.scalekit.v1.tools.DefinitionForma" +
+      "tB\205\002\222A\201\0022\376\001How each tool\'s definition is" +
+      " returned. Unset returns `definition` as" +
+      " a JSON object, unchanged. `DEFINITION_F" +
+      "ORMAT_JSON_STRING` returns it as JSON te" +
+      "xt in `definition_json` instead, which t" +
+      "he Scalekit SDKs use so deeply nested de" +
+      "finitions stay decodable.R\020definitionFor" +
+      "mat\"\315\003\n\032ListAvailableToolsResponse\022v\n\017ne" +
       "xt_page_token\030\001 \001(\tBN\222AK2)Token for fetc" +
       "hing the next page of toolsJ\036\"eyJwYWdlIj" +
       "ozLCJsaW1pdCI6MzB9\"R\rnextPageToken\022[\n\nto" +
@@ -497,7 +553,7 @@ public final class ToolsProto {
       "his entry is present, regardless of read" +
       "iness_state \342\200\224 check readiness_state be" +
       "fore using it: only TOOL_READINESS_STATE" +
-      "_READY means it is safe to pass to Execu" +
+      "_READY means it is safe to pass to Execu",
       "teTool now. For TOOL_READINESS_STATE_NEE" +
       "DS_REAUTH or TOOL_READINESS_STATE_NEEDS_" +
       "CONNECTION, this id refers to an existin" +
@@ -524,203 +580,241 @@ public final class ToolsProto {
       "t usable until reconnected. A connection" +
       " the identifier has never connected at a" +
       "ll does not appear in the connections li" +
-      "st at all.R\016readinessState*\254\001\n\022ToolReadi" +
-      "nessState\022$\n TOOL_READINESS_STATE_UNSPEC" +
-      "IFIED\020\000\022\036\n\032TOOL_READINESS_STATE_READY\020\001\022" +
-      ")\n%TOOL_READINESS_STATE_NEEDS_CONNECTION" +
-      "\020\002\022%\n!TOOL_READINESS_STATE_NEEDS_REAUTH\020" +
-      "\0032\3747\n\013ToolService\022\362\001\n\nCreateTool\022$.scale" +
-      "kit.v1.tools.CreateToolRequest\032%.scaleki" +
-      "t.v1.tools.CreateToolResponse\"\226\001\222Ac\n\005Too" +
-      "ls\022\021Create a new tool\032GRegister a new to" +
-      "ol with its schema, metadata, and other " +
-      "configuration.\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002" +
-      "\025\"\r/api/v1/tools:\004tool\022\340\005\n\tListTools\022#.s" +
-      "calekit.v1.tools.ListToolsRequest\032$.scal" +
-      "ekit.v1.tools.ListToolsResponse\"\207\005\222A\321\004\n\014" +
-      "Tool Calling\022\nList tools\032_Fetch tools by" +
-      " provider, identifier, and connector. If" +
-      " `summary=true`, returns only tool names" +
-      ".J\213\001\n\003200\022\203\001\nWPaginated list of tools, w" +
-      "ith the pagination tokens and total coun" +
-      "t for the matched set\022(\n&\032$.scalekit.v1." +
-      "tools.ListToolsResponseJy\n\003400\022r\npInvali" +
-      "d request - a filter value exceeds its a" +
-      "llowed length or the search query is sho" +
-      "rter than three charactersJB\n\003401\022;\n9Aut" +
-      "hentication required - missing or invali",
-      "d access tokenJ\206\001\n\003404\022\177\n}Connected acco" +
-      "unt not found - no connected account mat" +
-      "ches the supplied connector, identifier," +
-      " or connected_account_id filter\202\265\030\031\n\025age" +
-      "nt_connectors:read\030d\202\323\344\223\002\017\022\r/api/v1/tool" +
-      "s\022\233\001\n\017ListScopedTools\022).scalekit.v1.tool" +
-      "s.ListScopedToolsRequest\032*.scalekit.v1.t" +
-      "ools.ListScopedToolsResponse\"1\202\265\030\002\030\004\372\322\344\223" +
-      "\002\t\022\007PREVIEW\202\323\344\223\002\026\022\024/api/v1/tools/scoped\022" +
-      "\204\004\n\022ListAvailableTools\022,.scalekit.v1.too" +
-      "ls.ListAvailableToolsRequest\032-.scalekit." +
-      "v1.tools.ListAvailableToolsResponse\"\220\003\222A" +
-      "\330\002\n\005Tools\0221List all tools for a connecte" +
-      "d account identifier\032QLists all tools fo" +
-      "r a given Connected Account Identifier. " +
-      "Identifier is required.J*\n\003200\022#\n!Pagina" +
-      "ted list of available toolsJ:\n\003400\0223\n1In" +
-      "valid request - missing or malformed ide" +
-      "ntifierJB\n\003401\022;\n9Authentication require" +
-      "d - missing or invalid access tokenJ\035\n\0034" +
-      "04\022\026\n\024Identifier not found\202\265\030\002\030\004\372\322\344\223\002\t\022\007" +
-      "PREVIEW\202\323\344\223\002\031\022\027/api/v1/tools/available\022\242" +
-      "\016\n\013SearchTools\022%.scalekit.v1.tools.Searc" +
-      "hToolsRequest\032&.scalekit.v1.tools.Search" +
-      "ToolsResponse\"\303\r\222A\213\r\n\005Tools\022\025Search tool" +
-      "s by query\032\303\nRanks tools in the environm" +
-      "ent against a natural-language query and" +
-      " returns the best matches. Use this to l" +
-      "et an agent (or a dashboard) discover wh" +
-      "ich tool fits a job to be done before ex" +
-      "ecuting it. Results are drawn from the t" +
-      "ools of every connection enabled in the " +
-      "environment and ranked by relevance. Whe" +
-      "n an `identifier` is supplied, each resu" +
-      "lt also carries a `connections` list cov" +
-      "ering the connections for that tool\'s pr" +
-      "ovider that this identifier has an accou" +
-      "nt on \342\200\224 each entry has its own readine" +
-      "ss state and connected_account_id \342\200\224 `r" +
-      "eady` (usable now, safe to pass connecte" +
-      "d_account_id to ExecuteTool), `needs_rea" +
-      "uth` (an account exists but its token ex" +
-      "pired), or `needs_connection` (an accoun" +
-      "t exists but is disconnected or otherwis" +
-      "e inactive). The connected_account_id is" +
-      " always returned for a listed entry rega" +
-      "rdless of readiness state, so the caller" +
-      " can reference or manage the account eve" +
-      "n when it isn\'t usable yet; only `ready`" +
-      " means it is safe to execute with. A con" +
-      "nection this identifier has never connec" +
-      "ted at all is left out of the list entir" +
-      "ely rather than listed as needs_connecti" +
-      "on \342\200\224 an empty `connections` array (`[]" +
-      "`) means this identifier does not have a" +
-      "ny connection at all for this tool\'s pro" +
-      "vider, not an error. Returns the ranked " +
-      "tool name, provider, description, releva" +
-      "nce score, and per-connection readiness." +
-      "J\223\001\n\003200\022\213\001\n]Ranked tools matching the q" +
-      "uery, with per-identifier readiness when" +
-      " an identifier is supplied\022*\n(\032&.scaleki" +
-      "t.v1.tools.SearchToolsResponseJK\n\003400\022D\n" +
-      "BInvalid request - the query is empty or" +
-      " exceeds the maximum lengthJB\n\003401\022;\n9Au" +
-      "thentication required - missing or inval" +
-      "id access token\202\265\030\002\030d\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223" +
-      "\002\031\"\024/api/v1/tools:search:\001*\022\254\002\n\016SetToolD" +
-      "efault\022(.scalekit.v1.tools.SetToolDefaul" +
-      "tRequest\032).scalekit.v1.tools.SetToolDefa" +
-      "ultResponse\"\304\001\222A\207\001\n\005Tools\022#Marks a tool " +
-      "as the default version\032YSet a specific t" +
-      "ool (by name, schema version, tool versi" +
-      "on, and provider) as the default.\202\265\030\002\030\004\372" +
-      "\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\036\"\031/api/v1/tools:set_" +
-      "default:\001*\022\330\001\n\nUpdateTool\022$.scalekit.v1." +
-      "tools.UpdateToolRequest\032%.scalekit.v1.to" +
-      "ols.UpdateToolResponse\"}\222AJ\n\005Tools\022\rUpda" +
-      "te a tool\0322Update an existing tool by pr" +
-      "ovider and tool name.\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVI" +
-      "EW\202\323\344\223\002\025\032\r/api/v1/tools:\004tool\022\331\001\n\nDelete" +
-      "Tool\022$.scalekit.v1.tools.DeleteToolReque" +
-      "st\032\026.google.protobuf.Empty\"\214\001\222AZ\n\005Tools\022" +
-      "\rDelete a tool\032BDelete a tool by name, s" +
-      "chema version, tool version, and provide" +
-      "r.\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\024*\022/api/v1/t" +
-      "ools/{id}\022\356\013\n\013ExecuteTool\022%.scalekit.v1." +
-      "tools.ExecuteToolRequest\032&.scalekit.v1.t" +
-      "ools.ExecuteToolResponse\"\217\013\222A\314\n\n\014Tool Ca" +
-      "lling\022(Execute a tool using a connected " +
-      "account\032\237\005Executes a tool action using a" +
-      "uthentication credentials from a connect" +
-      "ed account. Specify the tool by name and" +
-      " provide required parameters as JSON. Th" +
-      "e connected account can be identified by" +
-      " ID, or by combination of organization/u" +
-      "ser, connector, and identifier. The conn" +
-      "ected account must belong to the tool\'s " +
-      "provider \342\200\224 a tool and an account from " +
-      "different providers are rejected before " +
-      "any request is made to the provider, so " +
-      "the account\'s credential is never sent. " +
-      "Returns the execution result data and a " +
-      "unique execution ID for tracking. Use th" +
-      "is endpoint to perform actions like send" +
-      "ing emails, creating calendar events, or" +
-      " managing resources in external services" +
-      ".Jq\n\003200\022j\n<Tool executed successfully w" +
-      "ith result data and execution ID\022*\n(\032&.s" +
-      "calekit.v1.tools.ExecuteToolResponseJ\301\001\n" +
-      "\003400\022\271\001\n\266\001Invalid request - occurs when " +
-      "tool name is missing, parameters are mal" +
-      "formed, tool definition validation fails" +
-      ", or the connected account belongs to a " +
-      "different provider than the toolJB\n\003401\022" +
-      ";\n9Authentication required - missing or " +
-      "invalid access tokenJv\n\003404\022o\nmTool or c" +
-      "onnected account not found - occurs when" +
-      " the specified tool name or connected ac" +
-      "count does not existJ}\n\003500\022v\ntTool exec" +
-      "ution failed - occurs when the external " +
-      "service returns an error or the tool enc" +
-      "ounters a runtime exception\202\265\030\034\n\030agent_c" +
-      "onnectors:execute\030d\202\323\344\223\002\031\"\024/api/v1/execu" +
-      "te_tool:\001*\022\363\n\n\014RefreshTools\022&.scalekit.v" +
-      "1.tools.RefreshToolsRequest\032\'.scalekit.v" +
-      "1.tools.RefreshToolsResponse\"\221\n\222A\276\t\n\005Too" +
-      "ls\022%Refresh tools for a connected accoun" +
-      "t\032\224\005Resyncs the cached tool catalog for " +
-      "a custom Model Context Protocol (MCP) co" +
-      "nnected account by re-querying the upstr" +
-      "eam connector\'s tool list. Use this endp" +
-      "oint when the upstream connector has add" +
-      "ed, renamed, or removed tools and the ca" +
-      "ched catalog has gone stale between the " +
-      "incidental resyncs that happen on accoun" +
-      "t creation, reauthentication, and metada" +
-      "ta updates. Identify the connected accou" +
-      "nt either by its ID, or by the combinati" +
-      "on of connector and identifier (optional" +
-      "ly scoped by organization or user). New " +
-      "and changed tools are upserted and tools" +
-      " no longer present upstream are removed." +
-      " Returns the full refreshed tool list fo" +
-      "r the connected account.J\227\001\n\003200\022\217\001\n`Too" +
-      "ls refreshed successfully; includes the " +
-      "full tool list for the connected account" +
-      " after resync\022+\n)\032\'.scalekit.v1.tools.Re" +
-      "freshToolsResponseJ\247\001\n\003400\022\237\001\n\234\001Invalid " +
-      "request - occurs when no connected accou" +
-      "nt can be resolved from the supplied fie" +
-      "lds, or the resolved connected account i" +
-      "s not a custom MCP connectorJB\n\003401\022;\n9A" +
-      "uthentication required - missing or inva" +
-      "lid access tokenJo\n\003404\022h\nfConnected acc" +
-      "ount not found - no connected account ma" +
-      "tches the supplied ID or connector and i" +
-      "dentifier\202\265\030\034\n\030agent_connectors:execute\030" +
-      "d\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\032\"\025/api/v1/tools:re" +
-      "fresh:\001*B\345\003\n#com.scalekit.grpc.scalekit." +
-      "v1.toolsB\nToolsProtoP\001Z/github.com/scale" +
-      "kit-inc/scalekit/pkg/grpc/tools\242\002\003SVT\252\002\021" +
-      "Scalekit.V1.Tools\312\002\021Scalekit\\V1\\Tools\342\002\035" +
-      "Scalekit\\V1\\Tools\\GPBMetadata\352\002\023Scalekit" +
-      "::V1::Tools\222A\231\002j\226\002\n\014Tool Calling\022\205\002Disco" +
-      "ver and execute tools on behalf of a con" +
-      "nected account. This is the primary publ" +
-      "ic surface for listing the tools availab" +
-      "le in an environment and then running ac" +
-      "tions like sending emails, creating cale" +
-      "ndar events, or managing resources in ex" +
-      "ternal services.b\006proto3"
+      "st at all.R\016readinessState*X\n\020Definition" +
+      "Format\022!\n\035DEFINITION_FORMAT_UNSPECIFIED\020" +
+      "\000\022!\n\035DEFINITION_FORMAT_JSON_STRING\020\001*\254\001\n" +
+      "\022ToolReadinessState\022$\n TOOL_READINESS_ST" +
+      "ATE_UNSPECIFIED\020\000\022\036\n\032TOOL_READINESS_STAT" +
+      "E_READY\020\001\022)\n%TOOL_READINESS_STATE_NEEDS_" +
+      "CONNECTION\020\002\022%\n!TOOL_READINESS_STATE_NEE" +
+      "DS_REAUTH\020\0032\204C\n\013ToolService\022\362\001\n\nCreateTo" +
+      "ol\022$.scalekit.v1.tools.CreateToolRequest" +
+      "\032%.scalekit.v1.tools.CreateToolResponse\"" +
+      "\226\001\222Ac\n\005Tools\022\021Create a new tool\032GRegiste" +
+      "r a new tool with its schema, metadata, " +
+      "and other configuration.\202\265\030\002\030\004\372\322\344\223\002\t\022\007PR" +
+      "EVIEW\202\323\344\223\002\025\"\r/api/v1/tools:\004tool\022\340\005\n\tLis" +
+      "tTools\022#.scalekit.v1.tools.ListToolsRequ" +
+      "est\032$.scalekit.v1.tools.ListToolsRespons" +
+      "e\"\207\005\222A\321\004\n\014Tool Calling\022\nList tools\032_Fetc" +
+      "h tools by provider, identifier, and con" +
+      "nector. If `summary=true`, returns only " +
+      "tool names.J\213\001\n\003200\022\203\001\nWPaginated list o" +
+      "f tools, with the pagination tokens and " +
+      "total count for the matched set\022(\n&\032$.sc" +
+      "alekit.v1.tools.ListToolsResponseJy\n\003400" +
+      "\022r\npInvalid request - a filter value exc" +
+      "eeds its allowed length or the search qu" +
+      "ery is shorter than three charactersJB\n\003" +
+      "401\022;\n9Authentication required - missing" +
+      " or invalid access tokenJ\206\001\n\003404\022\177\n}Conn" +
+      "ected account not found - no connected a" +
+      "ccount matches the supplied connector, i" +
+      "dentifier, or connected_account_id filte" +
+      "r\202\265\030\031\n\025agent_connectors:read\030d\202\323\344\223\002\017\022\r/a" +
+      "pi/v1/tools\022\233\001\n\017ListScopedTools\022).scalek" +
+      "it.v1.tools.ListScopedToolsRequest\032*.sca" +
+      "lekit.v1.tools.ListScopedToolsResponse\"1" +
+      "\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\026\022\024/api/v1/too" +
+      "ls/scoped\022\204\004\n\022ListAvailableTools\022,.scale" +
+      "kit.v1.tools.ListAvailableToolsRequest\032-" +
+      ".scalekit.v1.tools.ListAvailableToolsRes" +
+      "ponse\"\220\003\222A\330\002\n\005Tools\0221List all tools for " +
+      "a connected account identifier\032QLists al" +
+      "l tools for a given Connected Account Id" +
+      "entifier. Identifier is required.J*\n\003200" +
+      "\022#\n!Paginated list of available toolsJ:\n" +
+      "\003400\0223\n1Invalid request - missing or mal" +
+      "formed identifierJB\n\003401\022;\n9Authenticati" +
+      "on required - missing or invalid access " +
+      "tokenJ\035\n\003404\022\026\n\024Identifier not found\202\265\030\002" +
+      "\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\031\022\027/api/v1/tools/a" +
+      "vailable\022\242\016\n\013SearchTools\022%.scalekit.v1.t" +
+      "ools.SearchToolsRequest\032&.scalekit.v1.to" +
+      "ols.SearchToolsResponse\"\303\r\222A\213\r\n\005Tools\022\025S" +
+      "earch tools by query\032\303\nRanks tools in th" +
+      "e environment against a natural-language" +
+      " query and returns the best matches. Use" +
+      " this to let an agent (or a dashboard) d" +
+      "iscover which tool fits a job to be done" +
+      " before executing it. Results are drawn " +
+      "from the tools of every connection enabl" +
+      "ed in the environment and ranked by rele" +
+      "vance. When an `identifier` is supplied," +
+      " each result also carries a `connections" +
+      "` list covering the connections for that" +
+      " tool\'s provider that this identifier ha" +
+      "s an account on \342\200\224 each entry has its o" +
+      "wn readiness state and connected_account" +
+      "_id \342\200\224 `ready` (usable now, safe to pas" +
+      "s connected_account_id to ExecuteTool), " +
+      "`needs_reauth` (an account exists but it" +
+      "s token expired), or `needs_connection` " +
+      "(an account exists but is disconnected o" +
+      "r otherwise inactive). The connected_acc" +
+      "ount_id is always returned for a listed " +
+      "entry regardless of readiness state, so " +
+      "the caller can reference or manage the a" +
+      "ccount even when it isn\'t usable yet; on" +
+      "ly `ready` means it is safe to execute w" +
+      "ith. A connection this identifier has ne" +
+      "ver connected at all is left out of the " +
+      "list entirely rather than listed as need" +
+      "s_connection \342\200\224 an empty `connections` " +
+      "array (`[]`) means this identifier does " +
+      "not have any connection at all for this " +
+      "tool\'s provider, not an error. Returns t" +
+      "he ranked tool name, provider, descripti" +
+      "on, relevance score, and per-connection " +
+      "readiness.J\223\001\n\003200\022\213\001\n]Ranked tools matc" +
+      "hing the query, with per-identifier read" +
+      "iness when an identifier is supplied\022*\n(" +
+      "\032&.scalekit.v1.tools.SearchToolsResponse" +
+      "JK\n\003400\022D\nBInvalid request - the query i" +
+      "s empty or exceeds the maximum lengthJB\n" +
+      "\003401\022;\n9Authentication required - missin" +
+      "g or invalid access token\202\265\030\002\030d\372\322\344\223\002\t\022\007P" +
+      "REVIEW\202\323\344\223\002\031\"\024/api/v1/tools:search:\001*\022\254\002" +
+      "\n\016SetToolDefault\022(.scalekit.v1.tools.Set" +
+      "ToolDefaultRequest\032).scalekit.v1.tools.S" +
+      "etToolDefaultResponse\"\304\001\222A\207\001\n\005Tools\022#Mar" +
+      "ks a tool as the default version\032YSet a " +
+      "specific tool (by name, schema version, " +
+      "tool version, and provider) as the defau" +
+      "lt.\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\036\"\031/api/v1/" +
+      "tools:set_default:\001*\022\330\001\n\nUpdateTool\022$.sc" +
+      "alekit.v1.tools.UpdateToolRequest\032%.scal" +
+      "ekit.v1.tools.UpdateToolResponse\"}\222AJ\n\005T" +
+      "ools\022\rUpdate a tool\0322Update an existing " +
+      "tool by provider and tool name.\202\265\030\002\030\004\372\322\344" +
+      "\223\002\t\022\007PREVIEW\202\323\344\223\002\025\032\r/api/v1/tools:\004tool\022" +
+      "\331\001\n\nDeleteTool\022$.scalekit.v1.tools.Delet" +
+      "eToolRequest\032\026.google.protobuf.Empty\"\214\001\222" +
+      "AZ\n\005Tools\022\rDelete a tool\032BDelete a tool " +
+      "by name, schema version, tool version, a" +
+      "nd provider.\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\024*" +
+      "\022/api/v1/tools/{id}\022\205\013\n\020DeleteCustomTool" +
+      "\022*.scalekit.v1.tools.DeleteCustomToolReq" +
+      "uest\032\026.google.protobuf.Empty\"\254\n\222A\334\t\n\nCon" +
+      "nectors\022\024Delete a custom tool\032\273\003Deletes " +
+      "one tool of an OpenAPI-sourced custom co" +
+      "nnector, by tool id or by tool name. Use" +
+      " it to stop agents from calling one oper" +
+      "ation of a connector without changing th" +
+      "e connector\'s spec.\n\nSet tool_identifier" +
+      " to the tool\'s name or to its id.\n\nOnly " +
+      "API tools of an OpenAPI-sourced custom c" +
+      "onnector in the caller\'s environment can" +
+      " be deleted. To keep a re-sync from crea" +
+      "ting the tool again, remove its endpoint" +
+      " from the connector\'s OpenAPI spec.J9\n\0032" +
+      "00\0222\n0The custom tool was deleted. No co" +
+      "ntent returnedJ\214\001\n\003400\022\204\001\n\201\001Invalid requ" +
+      "est - error code INVALID_ARGUMENT: tool_" +
+      "identifier is missing, longer than 2048 " +
+      "characters or has a control characterJo\n" +
+      "\003404\022h\nfNot Found - no deletable custom " +
+      "tool has this id or name; the response d" +
+      "oes not say which check failedJ\276\003\n\003409\022\266" +
+      "\003\n\263\003Conflict - nothing was deleted. RESO" +
+      "URCE_ALREADY_EXISTS: a sync of the conne" +
+      "ctor is queued or running (the message n" +
+      "ames the connector, the run and its stat" +
+      "us); poll GetToolCollectionRun with that" +
+      " connector and run_id, and retry once it" +
+      " has finished. TOOL_NAME_AMBIGUOUS: when" +
+      " deleting by name, tools of more than on" +
+      "e connector have this name (the message " +
+      "names two of the connectors and the id o" +
+      "f each tool); delete the tool by its id\202" +
+      "\265\030\032\n\026agent_connectors:write\030D\202\323\344\223\002(*&/ap" +
+      "i/v1/custom-tools/{tool_identifier}\022\356\013\n\013" +
+      "ExecuteTool\022%.scalekit.v1.tools.ExecuteT" +
+      "oolRequest\032&.scalekit.v1.tools.ExecuteTo" +
+      "olResponse\"\217\013\222A\314\n\n\014Tool Calling\022(Execute" +
+      " a tool using a connected account\032\237\005Exec" +
+      "utes a tool action using authentication " +
+      "credentials from a connected account. Sp" +
+      "ecify the tool by name and provide requi" +
+      "red parameters as JSON. The connected ac" +
+      "count can be identified by ID, or by com" +
+      "bination of organization/user, connector" +
+      ", and identifier. The connected account " +
+      "must belong to the tool\'s provider \342\200\224 a" +
+      " tool and an account from different prov" +
+      "iders are rejected before any request is" +
+      " made to the provider, so the account\'s " +
+      "credential is never sent. Returns the ex" +
+      "ecution result data and a unique executi" +
+      "on ID for tracking. Use this endpoint to" +
+      " perform actions like sending emails, cr" +
+      "eating calendar events, or managing reso" +
+      "urces in external services.Jq\n\003200\022j\n<To" +
+      "ol executed successfully with result dat" +
+      "a and execution ID\022*\n(\032&.scalekit.v1.too" +
+      "ls.ExecuteToolResponseJ\301\001\n\003400\022\271\001\n\266\001Inva" +
+      "lid request - occurs when tool name is m" +
+      "issing, parameters are malformed, tool d" +
+      "efinition validation fails, or the conne" +
+      "cted account belongs to a different prov" +
+      "ider than the toolJB\n\003401\022;\n9Authenticat" +
+      "ion required - missing or invalid access" +
+      " tokenJv\n\003404\022o\nmTool or connected accou" +
+      "nt not found - occurs when the specified" +
+      " tool name or connected account does not" +
+      " existJ}\n\003500\022v\ntTool execution failed -" +
+      " occurs when the external service return" +
+      "s an error or the tool encounters a runt" +
+      "ime exception\202\265\030\034\n\030agent_connectors:exec" +
+      "ute\030d\202\323\344\223\002\031\"\024/api/v1/execute_tool:\001*\022\363\n\n" +
+      "\014RefreshTools\022&.scalekit.v1.tools.Refres" +
+      "hToolsRequest\032\'.scalekit.v1.tools.Refres" +
+      "hToolsResponse\"\221\n\222A\276\t\n\005Tools\022%Refresh to" +
+      "ols for a connected account\032\224\005Resyncs th" +
+      "e cached tool catalog for a custom Model" +
+      " Context Protocol (MCP) connected accoun" +
+      "t by re-querying the upstream connector\'" +
+      "s tool list. Use this endpoint when the " +
+      "upstream connector has added, renamed, o" +
+      "r removed tools and the cached catalog h" +
+      "as gone stale between the incidental res" +
+      "yncs that happen on account creation, re" +
+      "authentication, and metadata updates. Id" +
+      "entify the connected account either by i" +
+      "ts ID, or by the combination of connecto" +
+      "r and identifier (optionally scoped by o" +
+      "rganization or user). New and changed to" +
+      "ols are upserted and tools no longer pre" +
+      "sent upstream are removed. Returns the f" +
+      "ull refreshed tool list for the connecte" +
+      "d account.J\227\001\n\003200\022\217\001\n`Tools refreshed s" +
+      "uccessfully; includes the full tool list" +
+      " for the connected account after resync\022" +
+      "+\n)\032\'.scalekit.v1.tools.RefreshToolsResp" +
+      "onseJ\247\001\n\003400\022\237\001\n\234\001Invalid request - occu" +
+      "rs when no connected account can be reso" +
+      "lved from the supplied fields, or the re" +
+      "solved connected account is not a custom" +
+      " MCP connectorJB\n\003401\022;\n9Authentication " +
+      "required - missing or invalid access tok" +
+      "enJo\n\003404\022h\nfConnected account not found" +
+      " - no connected account matches the supp" +
+      "lied ID or connector and identifier\202\265\030\034\n" +
+      "\030agent_connectors:execute\030d\372\322\344\223\002\t\022\007PREVI" +
+      "EW\202\323\344\223\002\032\"\025/api/v1/tools:refresh:\001*B\345\003\n#c" +
+      "om.scalekit.grpc.scalekit.v1.toolsB\nTool" +
+      "sProtoP\001Z/github.com/scalekit-inc/scalek" +
+      "it/pkg/grpc/tools\242\002\003SVT\252\002\021Scalekit.V1.To" +
+      "ols\312\002\021Scalekit\\V1\\Tools\342\002\035Scalekit\\V1\\To" +
+      "ols\\GPBMetadata\352\002\023Scalekit::V1::Tools\222A\231" +
+      "\002j\226\002\n\014Tool Calling\022\205\002Discover and execut" +
+      "e tools on behalf of a connected account" +
+      ". This is the primary public surface for" +
+      " listing the tools available in an envir" +
+      "onment and then running actions like sen" +
+      "ding emails, creating calendar events, o" +
+      "r managing resources in external service" +
+      "s.b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -753,7 +847,7 @@ public final class ToolsProto {
     internal_static_scalekit_v1_tools_Tool_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_Tool_descriptor,
-        new java.lang.String[] { "Id", "Provider", "Definition", "Metadata", "Tags", "IsDefault", "UpdatedAt", });
+        new java.lang.String[] { "Id", "Provider", "Definition", "Metadata", "Tags", "IsDefault", "UpdatedAt", "DefinitionJson", });
     internal_static_scalekit_v1_tools_ScopedTool_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_scalekit_v1_tools_ScopedTool_fieldAccessorTable = new
@@ -765,7 +859,7 @@ public final class ToolsProto {
     internal_static_scalekit_v1_tools_ListToolsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_ListToolsRequest_descriptor,
-        new java.lang.String[] { "Filter", "PageSize", "PageToken", });
+        new java.lang.String[] { "Filter", "PageSize", "PageToken", "DefinitionFormat", });
     internal_static_scalekit_v1_tools_Filter_descriptor =
       getDescriptor().getMessageTypes().get(5);
     internal_static_scalekit_v1_tools_Filter_fieldAccessorTable = new
@@ -795,7 +889,7 @@ public final class ToolsProto {
     internal_static_scalekit_v1_tools_RefreshToolsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_RefreshToolsRequest_descriptor,
-        new java.lang.String[] { "Identifier", "ConnectedAccountId", "Connector", "OrganizationId", "UserId", });
+        new java.lang.String[] { "Identifier", "ConnectedAccountId", "Connector", "OrganizationId", "UserId", "DefinitionFormat", });
     internal_static_scalekit_v1_tools_RefreshToolsResponse_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_scalekit_v1_tools_RefreshToolsResponse_fieldAccessorTable = new
@@ -832,56 +926,62 @@ public final class ToolsProto {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_DeleteToolRequest_descriptor,
         new java.lang.String[] { "Id", });
-    internal_static_scalekit_v1_tools_ListScopedToolsRequest_descriptor =
+    internal_static_scalekit_v1_tools_DeleteCustomToolRequest_descriptor =
       getDescriptor().getMessageTypes().get(16);
+    internal_static_scalekit_v1_tools_DeleteCustomToolRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_scalekit_v1_tools_DeleteCustomToolRequest_descriptor,
+        new java.lang.String[] { "ToolIdentifier", });
+    internal_static_scalekit_v1_tools_ListScopedToolsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(17);
     internal_static_scalekit_v1_tools_ListScopedToolsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_ListScopedToolsRequest_descriptor,
-        new java.lang.String[] { "Identifier", "Filter", "PageSize", "PageToken", });
+        new java.lang.String[] { "Identifier", "Filter", "PageSize", "PageToken", "DefinitionFormat", });
     internal_static_scalekit_v1_tools_ListScopedToolsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_scalekit_v1_tools_ListScopedToolsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_ListScopedToolsResponse_descriptor,
         new java.lang.String[] { "NextPageToken", "TotalSize", "PrevPageToken", "Tools", });
     internal_static_scalekit_v1_tools_ScopedToolFilter_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_scalekit_v1_tools_ScopedToolFilter_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_ScopedToolFilter_descriptor,
         new java.lang.String[] { "Providers", "ToolNames", "ConnectionNames", });
     internal_static_scalekit_v1_tools_ListAvailableToolsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(19);
+      getDescriptor().getMessageTypes().get(20);
     internal_static_scalekit_v1_tools_ListAvailableToolsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_ListAvailableToolsRequest_descriptor,
-        new java.lang.String[] { "Identifier", "PageSize", "PageToken", });
+        new java.lang.String[] { "Identifier", "PageSize", "PageToken", "DefinitionFormat", });
     internal_static_scalekit_v1_tools_ListAvailableToolsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(20);
+      getDescriptor().getMessageTypes().get(21);
     internal_static_scalekit_v1_tools_ListAvailableToolsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_ListAvailableToolsResponse_descriptor,
         new java.lang.String[] { "NextPageToken", "TotalSize", "PrevPageToken", "Tools", });
     internal_static_scalekit_v1_tools_SearchToolsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(21);
+      getDescriptor().getMessageTypes().get(22);
     internal_static_scalekit_v1_tools_SearchToolsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_SearchToolsRequest_descriptor,
         new java.lang.String[] { "Query", "Identifier", "TopK", });
     internal_static_scalekit_v1_tools_SearchToolsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(22);
+      getDescriptor().getMessageTypes().get(23);
     internal_static_scalekit_v1_tools_SearchToolsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_SearchToolsResponse_descriptor,
         new java.lang.String[] { "Tools", });
     internal_static_scalekit_v1_tools_SearchedTool_descriptor =
-      getDescriptor().getMessageTypes().get(23);
+      getDescriptor().getMessageTypes().get(24);
     internal_static_scalekit_v1_tools_SearchedTool_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_SearchedTool_descriptor,
         new java.lang.String[] { "Name", "Provider", "Description", "Score", "Connections", });
     internal_static_scalekit_v1_tools_ConnectionReadiness_descriptor =
-      getDescriptor().getMessageTypes().get(24);
+      getDescriptor().getMessageTypes().get(25);
     internal_static_scalekit_v1_tools_ConnectionReadiness_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_tools_ConnectionReadiness_descriptor,

@@ -148,7 +148,7 @@ public final class ProvidersProto {
       ".proto\032\036google/protobuf/wrappers.proto\032." +
       "protoc-gen-openapiv2/options/annotations" +
       ".proto\032!scalekit/v1/options/options.prot" +
-      "o\"\204\023\n\010Provider\022B\n\002id\030\001 \001(\tB2\222A/2-System-" +
+      "o\"\223\027\n\010Provider\022B\n\002id\030\001 \001(\tB2\222A/2-System-" +
       "generated id for this provider record.R\002" +
       "id\022\200\001\n\nidentifier\030\002 \001(\tB`\222A]2[Unique ide" +
       "ntifier for the connected app provider, " +
@@ -207,471 +207,522 @@ public final class ProvidersProto {
       "ector was sourced from. Set only for an " +
       "API-mode custom connector; empty otherwi" +
       "se.J&\"https://api.example.com/openapi.js" +
-      "on\"R\016openapiSpecUrl\032;\n\rMetadataEntry\022\020\n\003" +
-      "key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001" +
-      "\"\334\013\n\016CreateProvider\022\367\001\n\nidentifier\030\002 \001(\t" +
-      "B\326\001\222A\264\0012\235\001Unique identifier for the conn" +
-      "ected app provider. Spaces are not allow" +
-      "ed, and the character : is reserved for " +
-      "internal suffixing and cannot be used in" +
-      " input.J\022\"google_workspace\"\272H\033r\026\020\001\030d2\020^[" +
-      "a-zA-Z0-9_-]*$\310\001\001R\nidentifier\022t\n\014display" +
-      "_name\030\003 \001(\tBQ\222AA2+Display name for the c" +
-      "onnected app providerJ\022\"Google Workspace" +
-      "\"\272H\nr\005\020\001\030\310\001\310\001\001R\013displayName\022\222\001\n\013descript" +
-      "ion\030\004 \001(\tBp\222Am2)Description of the conne" +
-      "cted app providerJ@\"Connect to Google Wo" +
-      "rkspace for email and calendar integrati" +
-      "on\"R\013description\022i\n\ncategories\030\005 \003(\tBI\222A" +
-      "F2)Categories for the connected app prov" +
-      "iderJ\031[\"productivity\", \"email\"]R\ncategor" +
-      "ies\022\202\001\n\rauth_patterns\030\006 \001(\0132\032.google.pro" +
-      "tobuf.ListValueBA\222A826Authentication pat" +
-      "terns for the connected app provider\272H\003\310" +
-      "\001\001R\014authPatterns\022\202\001\n\010icon_src\030\007 \001(\tBg\222Ad" +
-      "2/Image source URL for the connected app" +
-      " providerJ1\"https://example.com/images/g" +
-      "oogle_workspace.png\"R\007iconSrc\022\223\001\n\020displa" +
-      "y_priority\030\010 \001(\005Bh\222Ae2cRelative ordering" +
-      " for this provider within its environmen" +
-      "t\'s catalog; lower values are shown firs" +
-      "t.R\017displayPriority\022c\n\013coming_soon\030\t \001(\010" +
-      "BB\222A?26Indicates if the connected app pr" +
-      "ovider is coming soonJ\005falseR\ncomingSoon" +
-      "\022k\n\tproxy_url\030\n \001(\tBN\222AK2(Proxy URL for " +
-      "the connected app providerJ\037\"https://wor" +
-      "kspace.google.com/\"R\010proxyUrl\022\341\001\n\rproxy_" +
-      "enabled\030\013 \001(\010B\273\001\222A\267\0012\256\001This flag indicat" +
-      "es whether proxying is turned on for the" +
-      " connected app provider. When enabled, r" +
-      "equests are routed through the provider " +
-      "proxy instead of being sent directly.J\004t" +
-      "rueR\014proxyEnabledJ\004\010\001\020\002\"\226\001\n\025CreateProvid" +
-      "erRequest\022}\n\010provider\030\001 \001(\0132%.scalekit.v" +
-      "1.providers.CreateProviderB:\222A12/Details" +
-      " of the connected app provider to create" +
-      "\272H\003\310\001\001R\010provider\"\301\020\n\024CreateCustomProvide" +
-      "r\022\235\001\n\014display_name\030\001 \001(\tBz\222AA2+Display n" +
-      "ame for the connected app providerJ\022\"Goo" +
-      "gle Workspace\"\272H3r.\020\001\030\310\0012\'^[a-zA-Z0-9 ]*" +
-      "[a-zA-Z0-9][a-zA-Z0-9 ]*$\310\001\001R\013displayNam" +
-      "e\022\222\001\n\013description\030\002 \001(\tBp\222Am2)Descriptio" +
-      "n of the connected app providerJ@\"Connec" +
-      "t to Google Workspace for email and cale" +
-      "ndar integration\"R\013description\022\202\001\n\rauth_" +
-      "patterns\030\004 \001(\0132\032.google.protobuf.ListVal" +
-      "ueBA\222A826Authentication patterns for the" +
-      " connected app provider\272H\003\310\001\001R\014authPatte" +
-      "rns\022\376\002\n\tproxy_url\030\007 \001(\tB\340\002\222A\306\0022\244\002For an " +
-      "MCP-sourced connector (no openapi_spec_u" +
-      "rl), the MCP server URL. Not accepted al" +
-      "ongside openapi_spec_url \342\200\224 an OpenAPI-" +
-      "sourced connector\'s base URL is populate" +
-      "d automatically from the spec itself; se" +
-      "t an override afterwards via UpdateCusto" +
-      "mProvider if needed. Must start with htt" +
-      "ps://J\035\"https://mcp.example.com/mcp\"\272H\023r" +
-      "\016\030\200\0202\t^https://\330\001\001R\010proxyUrl\022\341\001\n\rproxy_e" +
-      "nabled\030\010 \001(\010B\273\001\222A\267\0012\256\001This flag indicate" +
-      "s whether proxying is turned on for the " +
-      "connected app provider. When enabled, re" +
-      "quests are routed through the provider p" +
-      "roxy instead of being sent directly.J\004tr" +
-      "ueR\014proxyEnabled\022\317\001\n\010icon_src\030\t \001(\tB\263\001\222A" +
-      "\226\0012eURL for the provider icon. Should be" +
-      " an SVG image sized 800x800 pixels for b" +
-      "est rendering experience.J-\"https://exam" +
-      "ple.com/images/my-connector.svg\"\272H\026r\024\030\200\020" +
-      "2\017^(https://.*)?$R\007iconSrc\022\267\002\n\010metadata\030" +
-      "\n \003(\01329.scalekit.v1.providers.CreateCust" +
-      "omProvider.MetadataEntryB\337\001\222A\302\0012\221\001Custom" +
-      " key-value metadata for this provider. K" +
-      "eys must be 3-25 characters, values must" +
-      " be 1-256 characters, with a maximum of " +
-      "20 key-value pairs.J,{\"api_version\": \"v2" +
-      "\", \"region\": \"us-east-1\"}\272H\026\232\001\023\020\024\"\006r\004\020\003\030" +
-      "\031*\007r\005\020\001\030\200\002R\010metadata\022\256\003\n\020openapi_spec_ur" +
-      "l\030\014 \001(\tB\203\003\222A\351\0022\276\002URL of the OpenAPI spec" +
-      " (JSON or YAML) to source this connector" +
-      "\'s tools from. Exactly one of openapi_sp" +
-      "ec_url or proxy_url is required \342\200\224 sett" +
-      "ing both is rejected; the connector\'s ba" +
-      "se URL is instead derived from the spec\'" +
-      "s own server URL and can be overridden l" +
-      "ater via UpdateCustomProvider. Must star" +
-      "t with https://J&\"https://api.example.co" +
-      "m/openapi.json\"\272H\023r\016\030\200\0202\t^https://\330\001\001R\016o" +
-      "penapiSpecUrl\032;\n\rMetadataEntry\022\020\n\003key\030\001 " +
-      "\001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001J\004\010\003\020\004" +
-      "J\004\010\005\020\006J\004\010\006\020\007\"\255\002\n\033CreateCustomProviderReq" +
-      "uest\022\215\002\n\010provider\030\001 \001(\0132+.scalekit.v1.pr" +
-      "oviders.CreateCustomProviderB\303\001\222A\271\0012\266\001De" +
-      "tails of the custom connected app provid" +
-      "er to create. Identifier is derived by t" +
-      "he system and the identifier returned in" +
-      " the response must be used for update an" +
-      "d delete operations.\272H\003\310\001\001R\010provider\"\243\001\n" +
-      "\026CreateProviderResponse\022\210\001\n\010provider\030\001 \001" +
-      "(\0132\037.scalekit.v1.providers.ProviderBK\222AH" +
-      "2FThe newly created provider, including " +
-      "its system-generated identifier.R\010provid" +
-      "er\"\244\t\n\016UpdateProvider\022t\n\014display_name\030\003 " +
-      "\001(\tBQ\222AA2+Display name for the connected" +
-      " app providerJ\022\"Google Workspace\"\272H\nr\005\020\001" +
-      "\030\310\001\310\001\001R\013displayName\022\222\001\n\013description\030\004 \001(" +
-      "\tBp\222Am2)Description of the connected app" +
-      " providerJ@\"Connect to Google Workspace " +
-      "for email and calendar integration\"R\013des" +
-      "cription\022i\n\ncategories\030\005 \003(\tBI\222AF2)Categ" +
-      "ories for the connected app providerJ\031[\"" +
-      "productivity\", \"email\"]R\ncategories\022|\n\ra" +
-      "uth_patterns\030\006 \001(\0132\032.google.protobuf.Lis" +
-      "tValueB;\222A826Authentication patterns for" +
-      " the connected app providerR\014authPattern" +
-      "s\022\202\001\n\010icon_src\030\007 \001(\tBg\222Ad2/Image source " +
-      "URL for the connected app providerJ1\"htt" +
-      "ps://example.com/images/google_workspace" +
-      ".png\"R\007iconSrc\022\223\001\n\020display_priority\030\010 \001(" +
-      "\005Bh\222Ae2cRelative ordering for this provi" +
-      "der within its environment\'s catalog; lo" +
-      "wer values are shown first.R\017displayPrio" +
-      "rity\022\177\n\013coming_soon\030\t \001(\0132\032.google.proto" +
-      "buf.BoolValueBB\222A?26Indicates if the con" +
-      "nected app provider is coming soonJ\005fals" +
-      "eR\ncomingSoon\022k\n\tproxy_url\030\n \001(\tBN\222AK2(P" +
-      "roxy URL for the connected app providerJ" +
-      "\037\"https://workspace.google.com/\"R\010proxyU" +
-      "rl\022\210\001\n\rproxy_enabled\030\013 \001(\0132\032.google.prot" +
-      "obuf.BoolValueBG\222AD2<Indicates if proxy " +
-      "is enabled for the connected app provide" +
-      "rJ\004trueR\014proxyEnabledJ\004\010\001\020\002J\004\010\002\020\003\"\216\002\n\025Up" +
-      "dateProviderRequest\022v\n\nidentifier\030\001 \001(\tB" +
-      "V\222AI23Identifier of the connected app pr" +
-      "ovider to update.J\022\"google_workspace\"\272H\007" +
-      "r\005\020\000\030\377\001R\nidentifier\022}\n\010provider\030\002 \001(\0132%." +
-      "scalekit.v1.providers.UpdateProviderB:\222A" +
-      "12/Fields to update for the connected ap" +
-      "p provider\272H\003\310\001\001R\010provider\"\207\023\n\024UpdateCus" +
-      "tomProvider\022\235\001\n\014display_name\030\001 \001(\tBz\222AA2" +
-      "+Display name for the connected app prov" +
-      "iderJ\022\"Google Workspace\"\272H3r.\020\001\030\310\0012\'^[a-" +
-      "zA-Z0-9 ]*[a-zA-Z0-9][a-zA-Z0-9 ]*$\310\001\001R\013" +
-      "displayName\022\222\001\n\013description\030\002 \001(\tBp\222Am2)" +
-      "Description of the connected app provide" +
-      "rJ@\"Connect to Google Workspace for emai" +
-      "l and calendar integration\"R\013description" +
-      "\022\202\001\n\rauth_patterns\030\004 \001(\0132\032.google.protob" +
-      "uf.ListValueBA\222A826Authentication patter" +
-      "ns for the connected app provider\272H\003\310\001\001R" +
-      "\014authPatterns\022\237\003\n\tproxy_url\030\007 \001(\tB\201\003\222A\347\002" +
-      "2\305\002For an MCP-sourced connector (no open" +
-      "api_spec_url), the MCP server URL. For a" +
-      "n OpenAPI-sourced connector, this is ins" +
-      "tead its base URL \342\200\224 populated automati" +
-      "cally from the spec\'s own server URL if " +
-      "never set explicitly, and overridable he" +
-      "re. Changing it re-ingests every tool ag" +
-      "ainst the new base URL. Must start with " +
-      "https://J\035\"https://mcp.example.com/mcp\"\272" +
-      "H\023r\016\030\200\0202\t^https://\330\001\001R\010proxyUrl\022\341\001\n\rprox" +
-      "y_enabled\030\010 \001(\010B\273\001\222A\267\0012\256\001This flag indic" +
-      "ates whether proxying is turned on for t" +
-      "he connected app provider. When enabled," +
-      " requests are routed through the provide" +
-      "r proxy instead of being sent directly.J" +
-      "\004trueR\014proxyEnabled\022\317\001\n\010icon_src\030\t \001(\tB\263" +
-      "\001\222A\226\0012eURL for the provider icon. Should" +
-      " be an SVG image sized 800x800 pixels fo" +
-      "r best rendering experience.J-\"https://e" +
-      "xample.com/images/my-connector.svg\"\272H\026r\024" +
-      "\030\200\0202\017^(https://.*)?$R\007iconSrc\022\267\002\n\010metada" +
-      "ta\030\n \003(\01329.scalekit.v1.providers.UpdateC" +
-      "ustomProvider.MetadataEntryB\337\001\222A\302\0012\221\001Cus" +
-      "tom key-value metadata for this provider" +
-      ". Keys must be 3-25 characters, values m" +
-      "ust be 1-256 characters, with a maximum " +
-      "of 20 key-value pairs.J,{\"api_version\": " +
-      "\"v2\", \"region\": \"us-east-1\"}\272H\026\232\001\023\020\024\"\006r\004" +
-      "\020\003\030\031*\007r\005\020\001\030\200\002R\010metadata\022\323\005\n\020openapi_spec" +
-      "_url\030\014 \001(\tB\250\005\222A\216\0052\343\004An OpenAPI-sourced c" +
-      "onnector\'s spec URL is create-time-only " +
-      "by default; any non-empty value here is " +
-      "rejected unless the workspace has the ca" +
-      "pability enabled to change it (e.g. migr" +
-      "ating a connector from its spec\'s v1 to " +
-      "v2). When enabled and the value genuinel" +
-      "y differs from the one stored, every too" +
-      "l is re-ingested against the new spec \342\200" +
-      "\224 poll GetToolCollectionRun (run_id \"lat" +
-      "est\") for progress. Omit this field for " +
-      "an update that does not touch the spec s" +
-      "ource. To re-ingest an existing connecto" +
-      "r\'s tools against its CURRENT spec with " +
-      "no change, call TriggerToolCollection in" +
-      "stead. Must start with https://J&\"https:" +
-      "//api.example.com/openapi.json\"\272H\023r\016\030\200\0202" +
-      "\t^https://\330\001\001R\016openapiSpecUrl\032;\n\rMetadat" +
-      "aEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR" +
-      "\005value:\0028\001J\004\010\003\020\004J\004\010\005\020\006J\004\010\006\020\007\"\345\002\n\033UpdateC" +
-      "ustomProviderRequest\022\202\001\n\nidentifier\030\001 \001(" +
-      "\tBb\222AU2:Identifier of the custom connect" +
-      "ed app provider to update.J\027\"GOOGLEWORKS" +
-      "PACE:12345\"\272H\007r\005\020\000\030\377\001R\nidentifier\022\300\001\n\010pr" +
-      "ovider\030\002 \001(\0132+.scalekit.v1.providers.Upd" +
-      "ateCustomProviderBw\222An2lFields to update" +
-      " for the custom connected app provider. " +
-      "This aligns with the create custom provi" +
-      "der payload.\272H\003\310\001\001R\010provider\"\234\001\n\026UpdateP" +
-      "roviderResponse\022\201\001\n\010provider\030\001 \001(\0132\037.sca" +
-      "lekit.v1.providers.ProviderBD\222AA2?The pr" +
-      "ovider\'s current configuration after app" +
-      "lying the update.R\010provider\"\227\010\n\024ListProv" +
-      "idersRequest\022\277\001\n\nidentifier\030\001 \001(\tB\236\001\222A~2" +
-      "|Optional \342\200\224 restricts the results to t" +
-      "he single provider with this identifier." +
-      " Omit to list every provider matching fi" +
-      "lter.\272H\032r\030\020\000\030\377\0012\021^[a-zA-Z0-9_:-]*$R\niden" +
-      "tifier\022Q\n\tpage_size\030\002 \001(\rB4\222A12/Maximum " +
-      "number of providers to return per page.R" +
-      "\010pageSize\022\206\001\n\npage_token\030\003 \001(\tBg\222Ad2bOpa" +
-      "que pagination cursor from a previous re" +
-      "sponse\'s next_page_token. Omit to fetch " +
-      "the first page.R\tpageToken\022\313\002\n\006filter\030\004 " +
-      "\001(\01322.scalekit.v1.providers.ListProvider" +
-      "sRequest.FilterB\376\001\222A\372\0012\367\001Filters provide" +
-      "rs by type. DEFAULT (or omitted) keeps e" +
-      "xisting behavior. CUSTOM returns only en" +
-      "vironment-scoped providers. ALL returns " +
-      "both default (null environment) and curr" +
-      "ent-environment custom providers. Any un" +
-      "supported type returns an error.R\006filter" +
-      "\032\222\002\n\006Filter\022\207\002\n\rprovider_type\030\001 \001(\0162#.sc" +
-      "alekit.v1.providers.ProviderTypeB\274\001\222A\270\0012" +
-      "\262\001Provider type filter values: DEFAULT (" +
-      "0) returns default providers, CUSTOM (1)" +
-      " returns environment-scoped custom provi" +
-      "ders, and ALL (2) returns both default a" +
-      "nd custom providers.J\0011R\014providerType\"\357\003" +
-      "\n\025ListProvidersResponse\022t\n\tproviders\030\001 \003" +
-      "(\0132\037.scalekit.v1.providers.ProviderB5\222A2" +
-      "20The providers matching this page of th" +
-      "e request.R\tproviders\022y\n\017next_page_token" +
-      "\030\002 \001(\tBQ\222AN2LPass as page_token to fetch" +
-      " the next page. Empty when this is the l" +
-      "ast page.R\rnextPageToken\022e\n\ntotal_size\030\003" +
-      " \001(\rBF\222AC2ATotal number of providers mat" +
-      "ching the request, across all pages.R\tto" +
-      "talSize\022~\n\017prev_page_token\030\004 \001(\tBV\222AS2QP" +
-      "ass as page_token to fetch the previous " +
-      "page. Empty when this is the first page." +
-      "R\rprevPageToken\"\364\001\n\026ListMyProvidersReque" +
-      "st\022Q\n\tpage_size\030\001 \001(\rB4\222A12/Maximum numb" +
-      "er of providers to return per page.R\010pag" +
-      "eSize\022\206\001\n\npage_token\030\002 \001(\tBg\222Ad2bOpaque " +
-      "pagination cursor from a previous respon" +
-      "se\'s next_page_token. Omit to fetch the " +
-      "first page.R\tpageToken\"{\n\025DeleteProvider" +
-      "Request\022b\n\nidentifier\030\001 \001(\tBB\222A523Identi" +
-      "fier of the connected app provider to de" +
-      "lete.\272H\007r\005\020\000\030\377\001R\nidentifier\"\030\n\026DeletePro" +
-      "viderResponse\"\244\001\n\034TriggerToolCollectionR" +
-      "equest\022\203\001\n\023provider_identifier\030\001 \001(\tBR\222A" +
-      "E2CIdentifier of the OpenAPI-sourced con" +
-      "nector to re-ingest tools for.\272H\007r\005\020\001\030\377\001" +
-      "R\022providerIdentifier\"\227\002\n\033GetToolCollecti" +
-      "onRunRequest\022p\n\023provider_identifier\030\001 \001(" +
-      "\tB?\222A220Identifier of the connector this" +
-      " run belongs to.\272H\007r\005\020\001\030\377\001R\022providerIden" +
-      "tifier\022\205\001\n\006run_id\030\002 \001(\tBn\222Ac2aThe run to" +
-      " fetch. Omit (or pass the literal string" +
-      " \"latest\") for the connector\'s most rece" +
-      "nt run.\272H\005r\003\030\377\001R\005runId\"\337\014\n\021ToolCollectio" +
-      "nRun\022.\n\006run_id\030\001 \001(\tB\027\222A\0242\022This run\'s ow" +
-      "n id.R\005runId\022f\n\023provider_identifier\030\002 \001(" +
-      "\tB5\222A220Identifier of the connector this" +
-      " run belongs to.R\022providerIdentifier\022F\n\006" +
-      "status\030\003 \001(\tB.\222A+2)QUEUED, PROCESSING, C" +
-      "OMPLETED, or FAILED.R\006status\022\220\001\n\017total_e" +
-      "ndpoints\030\004 \001(\005Bg\222Ad2bNumber of operation" +
-      "s found in the spec, before filtering ou" +
-      "t any that can\'t be converted to tools.R" +
-      "\016totalEndpoints\022\223\001\n\rtools_created\030\005 \001(\005B" +
-      "n\222Ak2iNumber of tools newly inserted by " +
-      "this run \342\200\224 an endpoint this connector " +
-      "didn\'t already have a tool for.R\014toolsCr" +
-      "eated\022\235\001\n\rtools_updated\030\006 \001(\005Bx\222Au2sNumb" +
-      "er of already-existing tools refreshed b" +
-      "y this run \342\200\224 same endpoint, redefined " +
-      "(e.g. after a base_url change).R\014toolsUp" +
-      "dated\022\264\001\n\rtools_deleted\030\007 \001(\005B\216\001\222A\212\0012\207\001N" +
-      "umber of tools deleted because their end" +
-      "point is no longer in the spec. Re-addin" +
-      "g the endpoint to the spec creates a fre" +
-      "sh tool again.R\014toolsDeleted\022\251\002\n\022skipped" +
-      "_tools_json\030\010 \001(\tB\372\001\222A\366\0012\363\001JSON-encoded " +
-      "array of {operation_id, method, path, re" +
-      "ason} objects, one per spec operation th" +
-      "is run could not convert into a tool (e." +
-      "g. an unsupported auth requirement or a " +
-      "non-JSON request body). Empty until the " +
-      "run reaches a terminal status.R\020skippedT" +
-      "oolsJson\022\\\n\rerror_message\030\t \001(\tB7\222A422Wh" +
-      "y the run failed. Empty unless status is" +
-      " FAILED.R\014errorMessage\022Y\n\ncreated_at\030\n \001" +
-      "(\0132\032.google.protobuf.TimestampB\036\222A\0332\031Whe" +
-      "n this run was queued.R\tcreatedAt\022x\n\nsta" +
-      "rted_at\030\013 \001(\0132\032.google.protobuf.Timestam" +
-      "pB=\222A:28When ingestion actually began. U" +
-      "nset while still QUEUED.R\tstartedAt\022\212\001\n\013" +
-      "finished_at\030\014 \001(\0132\032.google.protobuf.Time" +
-      "stampBM\222AJ2HWhen the run reached a termi" +
-      "nal status. Unset until COMPLETED or FAI" +
-      "LED.R\nfinishedAt*0\n\014ProviderType\022\013\n\007DEFA" +
-      "ULT\020\000\022\n\n\006CUSTOM\020\001\022\007\n\003ALL\020\0022\243)\n\017ProviderS" +
-      "ervice\022\247\001\n\016CreateProvider\022,.scalekit.v1." +
-      "providers.CreateProviderRequest\032-.scalek" +
-      "it.v1.providers.CreateProviderResponse\"8" +
-      "\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\035\"\021/api/v1/pro" +
-      "viders:\010provider\022\251\t\n\024CreateCustomProvide" +
-      "r\0222.scalekit.v1.providers.CreateCustomPr" +
-      "oviderRequest\032-.scalekit.v1.providers.Cr" +
-      "eateProviderResponse\"\255\010\222A\341\007\n\nConnectors\022" +
-      "\030Create a custom provider\032\233\005Creates an e" +
-      "nvironment-scoped custom provider (conne" +
-      "ctor) with authentication patterns, sour",
-      "ced from an MCP server (proxy_url) or an" +
-      " OpenAPI spec (openapi_spec_url) \342\200\224 exa" +
-      "ctly one is required; setting both is re" +
-      "jected. An OpenAPI-sourced connector\'s b" +
-      "ase URL (proxy_url) is populated automat" +
-      "ically from the spec\'s own server URL \342\200" +
-      "\224 set an override afterwards via UpdateC" +
-      "ustomProvider if needed. An OpenAPI-sour" +
-      "ced connector\'s tools are generated by a" +
-      "n async ToolCollectionRun; poll GetToolC" +
-      "ollectionRun (run_id \"latest\" for the mo" +
-      "st recent run) for its progress. The ret" +
-      "urned identifier must be used for all su" +
-      "bsequent update and delete operations on" +
-      " this provider.J\243\001\n\003201\022\233\001\nfReturns the " +
-      "newly created custom provider, including" +
-      " its system-generated identifier and con" +
-      "figuration\0221\n/\032-.scalekit.v1.providers.C" +
-      "reateProviderResponseJu\n\003400\022n\nlInvalid " +
-      "request - the provider payload failed va" +
-      "lidation (e.g. missing required fields o" +
-      "r invalid proxy URL)\202\265\030\032\n\026agent_connecto" +
-      "rs:write\030D\202\323\344\223\002$\"\030/api/v1/custom-provide" +
-      "rs:\010provider\022\264\001\n\016UpdateProvider\022,.scalek" +
-      "it.v1.providers.UpdateProviderRequest\032-." +
-      "scalekit.v1.providers.UpdateProviderResp" +
-      "onse\"E\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002*\032\036/api/" +
-      "v1/providers/{identifier}:\010provider\022\235\t\n\024" +
-      "UpdateCustomProvider\0222.scalekit.v1.provi" +
-      "ders.UpdateCustomProviderRequest\032-.scale" +
-      "kit.v1.providers.UpdateProviderResponse\"" +
-      "\241\010\222A\310\007\n\nConnectors\022\030Update a custom prov" +
-      "ider\032\224\005Updates an existing environment-s" +
-      "coped custom provider (connector) by its" +
-      " identifier. Only the fields provided in" +
-      " the request are modified. Once a connec" +
-      "tor is OpenAPI-sourced, only display_nam" +
-      "e, metadata, description, icon_src and p" +
-      "roxy_url may be changed, and any other f" +
-      "ield is rejected \342\200\224 unless the workspac" +
-      "e has the capability enabled to change o" +
-      "penapi_spec_url itself (e.g. migrating a" +
-      " connector from its spec\'s v1 to v2), in" +
-      " which case that field may also be chang" +
-      "ed. Changing proxy_url (the connector\'s " +
-      "base URL) or, when enabled, openapi_spec" +
-      "_url re-ingests every tool against the n" +
-      "ew value; poll GetToolCollectionRun (run" +
-      "_id \"latest\") for progress.J~\n\003200\022w\nBRe" +
-      "turns the updated custom provider with i" +
-      "ts current configuration\0221\n/\032-.scalekit." +
-      "v1.providers.UpdateProviderResponseJ?\n\0034" +
-      "00\0228\n6Invalid request - the update paylo" +
-      "ad failed validationJH\n\003404\022A\n?Not Found" +
-      " - no custom provider exists with the gi" +
-      "ven identifier\202\265\030\032\n\026agent_connectors:wri" +
-      "te\030D\202\323\344\223\0021\032%/api/v1/custom-providers/{id" +
-      "entifier}:\010provider\022\252\001\n\016DeleteProvider\022," +
-      ".scalekit.v1.providers.DeleteProviderReq" +
-      "uest\032-.scalekit.v1.providers.DeleteProvi" +
-      "derResponse\";\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002 " +
-      "*\036/api/v1/providers/{identifier}\022\332\004\n\024Del" +
-      "eteCustomProvider\022,.scalekit.v1.provider" +
-      "s.DeleteProviderRequest\032-.scalekit.v1.pr" +
-      "oviders.DeleteProviderResponse\"\344\003\222A\225\003\n\nC" +
-      "onnectors\022\030Delete a custom provider\032\242\001De" +
-      "letes an environment-scoped custom provi" +
-      "der (connector) by its identifier. This " +
-      "operation is permanent and removes the p" +
-      "rovider definition from the environment." +
-      "J~\n\003200\022w\nBThe custom provider was succe" +
-      "ssfully deleted (no content returned)\0221\n" +
-      "/\032-.scalekit.v1.providers.DeleteProvider" +
-      "ResponseJH\n\003404\022A\n?Not Found - no custom" +
-      " provider exists with the given identifi" +
-      "er\202\265\030\032\n\026agent_connectors:write\030D\202\323\344\223\002\'*%" +
-      "/api/v1/custom-providers/{identifier}\022\200\005" +
-      "\n\025TriggerToolCollection\0223.scalekit.v1.pr" +
-      "oviders.TriggerToolCollectionRequest\032(.s" +
-      "calekit.v1.providers.ToolCollectionRun\"\207" +
-      "\004\222A\241\003\n\nConnectors\022.Re-ingest an OpenAPI-" +
-      "sourced connector\'s tools\032\275\001Triggers a n" +
-      "ew asynchronous ingestion run against th" +
-      "e connector\'s currently configured OpenA" +
-      "PI spec source. Returns immediately with" +
-      " a QUEUED run \342\200\224 poll GetToolCollection" +
-      "Run for progress.JS\n\003200\022L\n\034The ingestio" +
-      "n run was queued\022,\n*\032(.scalekit.v1.provi" +
-      "ders.ToolCollectionRunJN\n\003409\022G\nEConflic" +
-      "t - an ingestion run is already in progr" +
-      "ess for this connector\202\265\030\032\n\026agent_connec" +
-      "tors:write\030D\202\323\344\223\002>\"</api/v1/custom-provi" +
-      "ders/{provider_identifier}:collect-tools" +
-      "\022\374\004\n\024GetToolCollectionRun\0222.scalekit.v1." +
-      "providers.GetToolCollectionRunRequest\032(." +
-      "scalekit.v1.providers.ToolCollectionRun\"" +
-      "\205\004\222A\220\003\n\nConnectors\022\"Get an OpenAPI tool " +
-      "collection run\032\310\001Returns one ingestion r" +
-      "un\'s status, progress counters, and (onc" +
-      "e terminal) the list of operations that " +
-      "were skipped and why. run_id \"latest\" (o" +
-      "r omitted) returns the most recent run f" +
-      "or the connector.JN\n\003200\022G\n\027The tool col" +
-      "lection run\022,\n*\032(.scalekit.v1.providers." +
-      "ToolCollectionRunJC\n\003404\022<\n:Not Found - " +
-      "no such run (or no run yet) for this con" +
-      "nector\202\265\030\031\n\025agent_connectors:read\030D\202\323\344\223\002" +
-      "N\022L/api/v1/custom-providers/{provider_id" +
-      "entifier}/tool-collection-runs/{run_id}\022" +
-      "\262\001\n\rListProviders\022+.scalekit.v1.provider" +
-      "s.ListProvidersRequest\032,.scalekit.v1.pro" +
-      "viders.ListProvidersResponse\"F\202\265\030\032\n\025agen" +
-      "t_connectors:read\030\304\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002" +
-      "\023\022\021/api/v1/providers\022\241\001\n\017ListMyProviders" +
-      "\022-.scalekit.v1.providers.ListMyProviders" +
-      "Request\032,.scalekit.v1.providers.ListProv" +
-      "idersResponse\"1\202\265\030\002\030\030\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223" +
-      "\002\026\022\024/api/v1/my-providers\032~\222A{\n\nConnector" +
-      "s\022mManage connectors (also called provid" +
-      "ers) that your agents can use to authent" +
-      "icate with third-party services.B\270\003\n\'com" +
-      ".scalekit.grpc.scalekit.v1.providersB\016Pr" +
-      "ovidersProtoP\001Z3github.com/scalekit-inc/" +
-      "scalekit/pkg/grpc/providers\242\002\003SVP\252\002\025Scal" +
-      "ekit.V1.Providers\312\002\025Scalekit\\V1\\Provider" +
-      "s\342\002!Scalekit\\V1\\Providers\\GPBMetadata\352\002\027" +
-      "Scalekit::V1::Providers\222A\320\001j\315\001\n\nConnecto" +
-      "rs\022\276\001Manage connectors (also called prov" +
-      "iders) that your agents can use to authe" +
-      "nticate with third-party services. This " +
-      "includes both built-in connectors and en" +
-      "vironment-scoped custom connectors.b\006pro" +
-      "to3"
+      "on\"R\016openapiSpecUrl\022\214\004\n\rallowed_hosts\030\020 " +
+      "\003(\tB\346\003\222A\342\0032\315\003Hosts that a connected acco" +
+      "unt\'s domain value may resolve to (the h" +
+      "ost of the provider URL after the domain" +
+      " is filled in). \".zendesk.com\" allows ze" +
+      "ndesk.com and any subdomain of it; \"api." +
+      "mailgun.net\" allows exactly that host. E" +
+      "mpty means no host restriction. Public s" +
+      "uffixes (e.g. \".com\", \".herokuapp.com\") " +
+      "are rejected. The list is enforced only " +
+      "where the connected-account domain check" +
+      " is in enforce mode; elsewhere a domain " +
+      "outside it is logged, not refused.J\020[\".z" +
+      "endesk.com\"]R\014allowedHosts\032;\n\rMetadataEn" +
+      "try\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005va" +
+      "lue:\0028\001\"\353\017\n\016CreateProvider\022\367\001\n\nidentifie" +
+      "r\030\002 \001(\tB\326\001\222A\264\0012\235\001Unique identifier for t" +
+      "he connected app provider. Spaces are no" +
+      "t allowed, and the character : is reserv" +
+      "ed for internal suffixing and cannot be " +
+      "used in input.J\022\"google_workspace\"\272H\033r\026\020" +
+      "\001\030d2\020^[a-zA-Z0-9_-]*$\310\001\001R\nidentifier\022t\n\014" +
+      "display_name\030\003 \001(\tBQ\222AA2+Display name fo" +
+      "r the connected app providerJ\022\"Google Wo" +
+      "rkspace\"\272H\nr\005\020\001\030\310\001\310\001\001R\013displayName\022\222\001\n\013d" +
+      "escription\030\004 \001(\tBp\222Am2)Description of th" +
+      "e connected app providerJ@\"Connect to Go" +
+      "ogle Workspace for email and calendar in" +
+      "tegration\"R\013description\022i\n\ncategories\030\005 " +
+      "\003(\tBI\222AF2)Categories for the connected a" +
+      "pp providerJ\031[\"productivity\", \"email\"]R\n" +
+      "categories\022\202\001\n\rauth_patterns\030\006 \001(\0132\032.goo" +
+      "gle.protobuf.ListValueBA\222A826Authenticat" +
+      "ion patterns for the connected app provi" +
+      "der\272H\003\310\001\001R\014authPatterns\022\202\001\n\010icon_src\030\007 \001" +
+      "(\tBg\222Ad2/Image source URL for the connec" +
+      "ted app providerJ1\"https://example.com/i" +
+      "mages/google_workspace.png\"R\007iconSrc\022\223\001\n" +
+      "\020display_priority\030\010 \001(\005Bh\222Ae2cRelative o" +
+      "rdering for this provider within its env" +
+      "ironment\'s catalog; lower values are sho" +
+      "wn first.R\017displayPriority\022c\n\013coming_soo" +
+      "n\030\t \001(\010BB\222A?26Indicates if the connected" +
+      " app provider is coming soonJ\005falseR\ncom" +
+      "ingSoon\022k\n\tproxy_url\030\n \001(\tBN\222AK2(Proxy U" +
+      "RL for the connected app providerJ\037\"http" +
+      "s://workspace.google.com/\"R\010proxyUrl\022\341\001\n" +
+      "\rproxy_enabled\030\013 \001(\010B\273\001\222A\267\0012\256\001This flag " +
+      "indicates whether proxying is turned on " +
+      "for the connected app provider. When ena" +
+      "bled, requests are routed through the pr" +
+      "ovider proxy instead of being sent direc" +
+      "tly.J\004trueR\014proxyEnabled\022\214\004\n\rallowed_hos" +
+      "ts\030\014 \003(\tB\346\003\222A\342\0032\315\003Hosts that a connected" +
+      " account\'s domain value may resolve to (" +
+      "the host of the provider URL after the d" +
+      "omain is filled in). \".zendesk.com\" allo" +
+      "ws zendesk.com and any subdomain of it; " +
+      "\"api.mailgun.net\" allows exactly that ho" +
+      "st. Empty means no host restriction. Pub" +
+      "lic suffixes (e.g. \".com\", \".herokuapp.c" +
+      "om\") are rejected. The list is enforced " +
+      "only where the connected-account domain " +
+      "check is in enforce mode; elsewhere a do" +
+      "main outside it is logged, not refused.J" +
+      "\020[\".zendesk.com\"]R\014allowedHostsJ\004\010\001\020\002\"\226\001" +
+      "\n\025CreateProviderRequest\022}\n\010provider\030\001 \001(" +
+      "\0132%.scalekit.v1.providers.CreateProvider" +
+      "B:\222A12/Details of the connected app prov" +
+      "ider to create\272H\003\310\001\001R\010provider\"\301\020\n\024Creat" +
+      "eCustomProvider\022\235\001\n\014display_name\030\001 \001(\tBz" +
+      "\222AA2+Display name for the connected app " +
+      "providerJ\022\"Google Workspace\"\272H3r.\020\001\030\310\0012\'" +
+      "^[a-zA-Z0-9 ]*[a-zA-Z0-9][a-zA-Z0-9 ]*$\310" +
+      "\001\001R\013displayName\022\222\001\n\013description\030\002 \001(\tBp\222" +
+      "Am2)Description of the connected app pro" +
+      "viderJ@\"Connect to Google Workspace for " +
+      "email and calendar integration\"R\013descrip" +
+      "tion\022\202\001\n\rauth_patterns\030\004 \001(\0132\032.google.pr" +
+      "otobuf.ListValueBA\222A826Authentication pa" +
+      "tterns for the connected app provider\272H\003" +
+      "\310\001\001R\014authPatterns\022\376\002\n\tproxy_url\030\007 \001(\tB\340\002" +
+      "\222A\306\0022\244\002For an MCP-sourced connector (no " +
+      "openapi_spec_url), the MCP server URL. N" +
+      "ot accepted alongside openapi_spec_url \342" +
+      "\200\224 an OpenAPI-sourced connector\'s base U" +
+      "RL is populated automatically from the s" +
+      "pec itself; set an override afterwards v" +
+      "ia UpdateCustomProvider if needed. Must " +
+      "start with https://J\035\"https://mcp.exampl" +
+      "e.com/mcp\"\272H\023r\016\030\200\0202\t^https://\330\001\001R\010proxyU" +
+      "rl\022\341\001\n\rproxy_enabled\030\010 \001(\010B\273\001\222A\267\0012\256\001This" +
+      " flag indicates whether proxying is turn" +
+      "ed on for the connected app provider. Wh" +
+      "en enabled, requests are routed through " +
+      "the provider proxy instead of being sent" +
+      " directly.J\004trueR\014proxyEnabled\022\317\001\n\010icon_" +
+      "src\030\t \001(\tB\263\001\222A\226\0012eURL for the provider i" +
+      "con. Should be an SVG image sized 800x80" +
+      "0 pixels for best rendering experience.J" +
+      "-\"https://example.com/images/my-connecto" +
+      "r.svg\"\272H\026r\024\030\200\0202\017^(https://.*)?$R\007iconSrc" +
+      "\022\267\002\n\010metadata\030\n \003(\01329.scalekit.v1.provid" +
+      "ers.CreateCustomProvider.MetadataEntryB\337" +
+      "\001\222A\302\0012\221\001Custom key-value metadata for th" +
+      "is provider. Keys must be 3-25 character" +
+      "s, values must be 1-256 characters, with" +
+      " a maximum of 20 key-value pairs.J,{\"api" +
+      "_version\": \"v2\", \"region\": \"us-east-1\"}\272" +
+      "H\026\232\001\023\020\024\"\006r\004\020\003\030\031*\007r\005\020\001\030\200\002R\010metadata\022\256\003\n\020o" +
+      "penapi_spec_url\030\014 \001(\tB\203\003\222A\351\0022\276\002URL of th" +
+      "e OpenAPI spec (JSON or YAML) to source " +
+      "this connector\'s tools from. Exactly one" +
+      " of openapi_spec_url or proxy_url is req" +
+      "uired \342\200\224 setting both is rejected; the " +
+      "connector\'s base URL is instead derived " +
+      "from the spec\'s own server URL and can b" +
+      "e overridden later via UpdateCustomProvi" +
+      "der. Must start with https://J&\"https://" +
+      "api.example.com/openapi.json\"\272H\023r\016\030\200\0202\t^" +
+      "https://\330\001\001R\016openapiSpecUrl\032;\n\rMetadataE" +
+      "ntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005v" +
+      "alue:\0028\001J\004\010\003\020\004J\004\010\005\020\006J\004\010\006\020\007\"\255\002\n\033CreateCus" +
+      "tomProviderRequest\022\215\002\n\010provider\030\001 \001(\0132+." +
+      "scalekit.v1.providers.CreateCustomProvid" +
+      "erB\303\001\222A\271\0012\266\001Details of the custom connec" +
+      "ted app provider to create. Identifier i" +
+      "s derived by the system and the identifi" +
+      "er returned in the response must be used" +
+      " for update and delete operations.\272H\003\310\001\001" +
+      "R\010provider\"\243\001\n\026CreateProviderResponse\022\210\001" +
+      "\n\010provider\030\001 \001(\0132\037.scalekit.v1.providers" +
+      ".ProviderBK\222AH2FThe newly created provid" +
+      "er, including its system-generated ident" +
+      "ifier.R\010provider\"\341\r\n\016UpdateProvider\022t\n\014d" +
+      "isplay_name\030\003 \001(\tBQ\222AA2+Display name for" +
+      " the connected app providerJ\022\"Google Wor" +
+      "kspace\"\272H\nr\005\020\001\030\310\001\310\001\001R\013displayName\022\222\001\n\013de" +
+      "scription\030\004 \001(\tBp\222Am2)Description of the" +
+      " connected app providerJ@\"Connect to Goo" +
+      "gle Workspace for email and calendar int" +
+      "egration\"R\013description\022i\n\ncategories\030\005 \003" +
+      "(\tBI\222AF2)Categories for the connected ap" +
+      "p providerJ\031[\"productivity\", \"email\"]R\nc" +
+      "ategories\022|\n\rauth_patterns\030\006 \001(\0132\032.googl" +
+      "e.protobuf.ListValueB;\222A826Authenticatio" +
+      "n patterns for the connected app provide" +
+      "rR\014authPatterns\022\202\001\n\010icon_src\030\007 \001(\tBg\222Ad2" +
+      "/Image source URL for the connected app " +
+      "providerJ1\"https://example.com/images/go" +
+      "ogle_workspace.png\"R\007iconSrc\022\223\001\n\020display" +
+      "_priority\030\010 \001(\005Bh\222Ae2cRelative ordering " +
+      "for this provider within its environment" +
+      "\'s catalog; lower values are shown first" +
+      ".R\017displayPriority\022\177\n\013coming_soon\030\t \001(\0132" +
+      "\032.google.protobuf.BoolValueBB\222A?26Indica" +
+      "tes if the connected app provider is com" +
+      "ing soonJ\005falseR\ncomingSoon\022k\n\tproxy_url" +
+      "\030\n \001(\tBN\222AK2(Proxy URL for the connected" +
+      " app providerJ\037\"https://workspace.google" +
+      ".com/\"R\010proxyUrl\022\210\001\n\rproxy_enabled\030\013 \001(\013" +
+      "2\032.google.protobuf.BoolValueBG\222AD2<Indic" +
+      "ates if proxy is enabled for the connect" +
+      "ed app providerJ\004trueR\014proxyEnabled\022\272\004\n\r" +
+      "allowed_hosts\030\014 \003(\tB\224\004\222A\220\0042\373\003Hosts that " +
+      "a connected account\'s domain value may r" +
+      "esolve to (the host of the provider URL " +
+      "after the domain is filled in). \".zendes" +
+      "k.com\" allows zendesk.com and any subdom" +
+      "ain of it; \"api.mailgun.net\" allows exac" +
+      "tly that host. Empty means no host restr" +
+      "iction. Public suffixes (e.g. \".com\", \"." +
+      "herokuapp.com\") are rejected. The list i" +
+      "s enforced only where the connected-acco" +
+      "unt domain check is in enforce mode; els" +
+      "ewhere a domain outside it is logged, no" +
+      "t refused. Omitting the field on update " +
+      "clears the list.J\020[\".zendesk.com\"]R\014allo" +
+      "wedHostsJ\004\010\001\020\002J\004\010\002\020\003\"\216\002\n\025UpdateProviderR" +
+      "equest\022v\n\nidentifier\030\001 \001(\tBV\222AI23Identif" +
+      "ier of the connected app provider to upd" +
+      "ate.J\022\"google_workspace\"\272H\007r\005\020\000\030\377\001R\niden" +
+      "tifier\022}\n\010provider\030\002 \001(\0132%.scalekit.v1.p" +
+      "roviders.UpdateProviderB:\222A12/Fields to " +
+      "update for the connected app provider\272H\003" +
+      "\310\001\001R\010provider\"\207\023\n\024UpdateCustomProvider\022\235" +
+      "\001\n\014display_name\030\001 \001(\tBz\222AA2+Display name" +
+      " for the connected app providerJ\022\"Google" +
+      " Workspace\"\272H3r.\020\001\030\310\0012\'^[a-zA-Z0-9 ]*[a-" +
+      "zA-Z0-9][a-zA-Z0-9 ]*$\310\001\001R\013displayName\022\222" +
+      "\001\n\013description\030\002 \001(\tBp\222Am2)Description o" +
+      "f the connected app providerJ@\"Connect t" +
+      "o Google Workspace for email and calenda" +
+      "r integration\"R\013description\022\202\001\n\rauth_pat" +
+      "terns\030\004 \001(\0132\032.google.protobuf.ListValueB" +
+      "A\222A826Authentication patterns for the co" +
+      "nnected app provider\272H\003\310\001\001R\014authPatterns" +
+      "\022\237\003\n\tproxy_url\030\007 \001(\tB\201\003\222A\347\0022\305\002For an MCP" +
+      "-sourced connector (no openapi_spec_url)" +
+      ", the MCP server URL. For an OpenAPI-sou" +
+      "rced connector, this is instead its base" +
+      " URL \342\200\224 populated automatically from th" +
+      "e spec\'s own server URL if never set exp" +
+      "licitly, and overridable here. Changing " +
+      "it re-ingests every tool against the new" +
+      " base URL. Must start with https://J\035\"ht" +
+      "tps://mcp.example.com/mcp\"\272H\023r\016\030\200\0202\t^htt" +
+      "ps://\330\001\001R\010proxyUrl\022\341\001\n\rproxy_enabled\030\010 \001" +
+      "(\010B\273\001\222A\267\0012\256\001This flag indicates whether " +
+      "proxying is turned on for the connected " +
+      "app provider. When enabled, requests are" +
+      " routed through the provider proxy inste" +
+      "ad of being sent directly.J\004trueR\014proxyE" +
+      "nabled\022\317\001\n\010icon_src\030\t \001(\tB\263\001\222A\226\0012eURL fo" +
+      "r the provider icon. Should be an SVG im" +
+      "age sized 800x800 pixels for best render" +
+      "ing experience.J-\"https://example.com/im" +
+      "ages/my-connector.svg\"\272H\026r\024\030\200\0202\017^(https:" +
+      "//.*)?$R\007iconSrc\022\267\002\n\010metadata\030\n \003(\01329.sc" +
+      "alekit.v1.providers.UpdateCustomProvider" +
+      ".MetadataEntryB\337\001\222A\302\0012\221\001Custom key-value" +
+      " metadata for this provider. Keys must b" +
+      "e 3-25 characters, values must be 1-256 " +
+      "characters, with a maximum of 20 key-val" +
+      "ue pairs.J,{\"api_version\": \"v2\", \"region" +
+      "\": \"us-east-1\"}\272H\026\232\001\023\020\024\"\006r\004\020\003\030\031*\007r\005\020\001\030\200\002" +
+      "R\010metadata\022\323\005\n\020openapi_spec_url\030\014 \001(\tB\250\005" +
+      "\222A\216\0052\343\004An OpenAPI-sourced connector\'s sp" +
+      "ec URL is create-time-only by default; a" +
+      "ny non-empty value here is rejected unle" +
+      "ss the workspace has the capability enab" +
+      "led to change it (e.g. migrating a conne" +
+      "ctor from its spec\'s v1 to v2). When ena" +
+      "bled and the value genuinely differs fro" +
+      "m the one stored, every tool is re-inges" +
+      "ted against the new spec \342\200\224 poll GetToo" +
+      "lCollectionRun (run_id \"latest\") for pro" +
+      "gress. Omit this field for an update tha" +
+      "t does not touch the spec source. To re-" +
+      "ingest an existing connector\'s tools aga" +
+      "inst its CURRENT spec with no change, ca" +
+      "ll TriggerToolCollection instead. Must s" +
+      "tart with https://J&\"https://api.example" +
+      ".com/openapi.json\"\272H\023r\016\030\200\0202\t^https://\330\001\001" +
+      "R\016openapiSpecUrl\032;\n\rMetadataEntry\022\020\n\003key" +
+      "\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001J\004\010" +
+      "\003\020\004J\004\010\005\020\006J\004\010\006\020\007\"\345\002\n\033UpdateCustomProvider" +
+      "Request\022\202\001\n\nidentifier\030\001 \001(\tBb\222AU2:Ident" +
+      "ifier of the custom connected app provid" +
+      "er to update.J\027\"GOOGLEWORKSPACE:12345\"\272H" +
+      "\007r\005\020\000\030\377\001R\nidentifier\022\300\001\n\010provider\030\002 \001(\0132" +
+      "+.scalekit.v1.providers.UpdateCustomProv" +
+      "iderBw\222An2lFields to update for the cust" +
+      "om connected app provider. This aligns w" +
+      "ith the create custom provider payload.\272" +
+      "H\003\310\001\001R\010provider\"\234\001\n\026UpdateProviderRespon" +
+      "se\022\201\001\n\010provider\030\001 \001(\0132\037.scalekit.v1.prov" +
+      "iders.ProviderBD\222AA2?The provider\'s curr" +
+      "ent configuration after applying the upd" +
+      "ate.R\010provider\"\227\010\n\024ListProvidersRequest\022" +
+      "\277\001\n\nidentifier\030\001 \001(\tB\236\001\222A~2|Optional \342\200\224" +
+      " restricts the results to the single pro" +
+      "vider with this identifier. Omit to list" +
+      " every provider matching filter.\272H\032r\030\020\000\030" +
+      "\377\0012\021^[a-zA-Z0-9_:-]*$R\nidentifier\022Q\n\tpag" +
+      "e_size\030\002 \001(\rB4\222A12/Maximum number of pro" +
+      "viders to return per page.R\010pageSize\022\206\001\n" +
+      "\npage_token\030\003 \001(\tBg\222Ad2bOpaque paginatio" +
+      "n cursor from a previous response\'s next" +
+      "_page_token. Omit to fetch the first pag" +
+      "e.R\tpageToken\022\313\002\n\006filter\030\004 \001(\01322.scaleki" +
+      "t.v1.providers.ListProvidersRequest.Filt" +
+      "erB\376\001\222A\372\0012\367\001Filters providers by type. D" +
+      "EFAULT (or omitted) keeps existing behav" +
+      "ior. CUSTOM returns only environment-sco" +
+      "ped providers. ALL returns both default " +
+      "(null environment) and current-environme" +
+      "nt custom providers. Any unsupported typ" +
+      "e returns an error.R\006filter\032\222\002\n\006Filter\022\207" +
+      "\002\n\rprovider_type\030\001 \001(\0162#.scalekit.v1.pro" +
+      "viders.ProviderTypeB\274\001\222A\270\0012\262\001Provider ty" +
+      "pe filter values: DEFAULT (0) returns de" +
+      "fault providers, CUSTOM (1) returns envi" +
+      "ronment-scoped custom providers, and ALL" +
+      " (2) returns both default and custom pro" +
+      "viders.J\0011R\014providerType\"\357\003\n\025ListProvide" +
+      "rsResponse\022t\n\tproviders\030\001 \003(\0132\037.scalekit" +
+      ".v1.providers.ProviderB5\222A220The provide" +
+      "rs matching this page of the request.R\tp" +
+      "roviders\022y\n\017next_page_token\030\002 \001(\tBQ\222AN2L" +
+      "Pass as page_token to fetch the next pag" +
+      "e. Empty when this is the last page.R\rne" +
+      "xtPageToken\022e\n\ntotal_size\030\003 \001(\rBF\222AC2ATo" +
+      "tal number of providers matching the req" +
+      "uest, across all pages.R\ttotalSize\022~\n\017pr" +
+      "ev_page_token\030\004 \001(\tBV\222AS2QPass as page_t" +
+      "oken to fetch the previous page. Empty w" +
+      "hen this is the first page.R\rprevPageTok" +
+      "en\"\364\001\n\026ListMyProvidersRequest\022Q\n\tpage_si" +
+      "ze\030\001 \001(\rB4\222A12/Maximum number of provide" +
+      "rs to return per page.R\010pageSize\022\206\001\n\npag" +
+      "e_token\030\002 \001(\tBg\222Ad2bOpaque pagination cu" +
+      "rsor from a previous response\'s next_pag" +
+      "e_token. Omit to fetch the first page.R\t" +
+      "pageToken\"{\n\025DeleteProviderRequest\022b\n\nid" +
+      "entifier\030\001 \001(\tBB\222A523Identifier of the c" +
+      "onnected app provider to delete.\272H\007r\005\020\000\030" +
+      "\377\001R\nidentifier\"\030\n\026DeleteProviderResponse" +
+      "\"\244\001\n\034TriggerToolCollectionRequest\022\203\001\n\023pr" +
+      "ovider_identifier\030\001 \001(\tBR\222AE2CIdentifier" +
+      " of the OpenAPI-sourced connector to re-" +
+      "ingest tools for.\272H\007r\005\020\001\030\377\001R\022providerIde" +
+      "ntifier\"\227\002\n\033GetToolCollectionRunRequest\022" +
+      "p\n\023provider_identifier\030\001 \001(\tB?\222A220Ident" +
+      "ifier of the connector this run belongs " +
+      "to.\272H\007r\005\020\001\030\377\001R\022providerIdentifier\022\205\001\n\006ru" +
+      "n_id\030\002 \001(\tBn\222Ac2aThe run to fetch. Omit " +
+      "(or pass the literal string \"latest\") fo" +
+      "r the connector\'s most recent run.\272H\005r\003\030" +
+      "\377\001R\005runId\"\337\014\n\021ToolCollectionRun\022.\n\006run_i" +
+      "d\030\001 \001(\tB\027\222A\0242\022This run\'s own id.R\005runId\022" +
+      "f\n\023provider_identifier\030\002 \001(\tB5\222A220Ident" +
+      "ifier of the connector this run belongs " +
+      "to.R\022providerIdentifier\022F\n\006status\030\003 \001(\tB" +
+      ".\222A+2)QUEUED, PROCESSING, COMPLETED, or " +
+      "FAILED.R\006status\022\220\001\n\017total_endpoints\030\004 \001(" +
+      "\005Bg\222Ad2bNumber of operations found in th" +
+      "e spec, before filtering out any that ca" +
+      "n\'t be converted to tools.R\016totalEndpoin" +
+      "ts\022\223\001\n\rtools_created\030\005 \001(\005Bn\222Ak2iNumber " +
+      "of tools newly inserted by this run \342\200\224 " +
+      "an endpoint this connector didn\'t alread",
+      "y have a tool for.R\014toolsCreated\022\235\001\n\rtoo" +
+      "ls_updated\030\006 \001(\005Bx\222Au2sNumber of already" +
+      "-existing tools refreshed by this run \342\200" +
+      "\224 same endpoint, redefined (e.g. after a" +
+      " base_url change).R\014toolsUpdated\022\264\001\n\rtoo" +
+      "ls_deleted\030\007 \001(\005B\216\001\222A\212\0012\207\001Number of tool" +
+      "s deleted because their endpoint is no l" +
+      "onger in the spec. Re-adding the endpoin" +
+      "t to the spec creates a fresh tool again" +
+      ".R\014toolsDeleted\022\251\002\n\022skipped_tools_json\030\010" +
+      " \001(\tB\372\001\222A\366\0012\363\001JSON-encoded array of {ope" +
+      "ration_id, method, path, reason} objects" +
+      ", one per spec operation this run could " +
+      "not convert into a tool (e.g. an unsuppo" +
+      "rted auth requirement or a non-JSON requ" +
+      "est body). Empty until the run reaches a" +
+      " terminal status.R\020skippedToolsJson\022\\\n\re" +
+      "rror_message\030\t \001(\tB7\222A422Why the run fai" +
+      "led. Empty unless status is FAILED.R\014err" +
+      "orMessage\022Y\n\ncreated_at\030\n \001(\0132\032.google.p" +
+      "rotobuf.TimestampB\036\222A\0332\031When this run wa" +
+      "s queued.R\tcreatedAt\022x\n\nstarted_at\030\013 \001(\013" +
+      "2\032.google.protobuf.TimestampB=\222A:28When " +
+      "ingestion actually began. Unset while st" +
+      "ill QUEUED.R\tstartedAt\022\212\001\n\013finished_at\030\014" +
+      " \001(\0132\032.google.protobuf.TimestampBM\222AJ2HW" +
+      "hen the run reached a terminal status. U" +
+      "nset until COMPLETED or FAILED.R\nfinishe" +
+      "dAt*0\n\014ProviderType\022\013\n\007DEFAULT\020\000\022\n\n\006CUST" +
+      "OM\020\001\022\007\n\003ALL\020\0022\322,\n\017ProviderService\022\247\001\n\016Cr" +
+      "eateProvider\022,.scalekit.v1.providers.Cre" +
+      "ateProviderRequest\032-.scalekit.v1.provide" +
+      "rs.CreateProviderResponse\"8\202\265\030\002\030\004\372\322\344\223\002\t\022" +
+      "\007PREVIEW\202\323\344\223\002\035\"\021/api/v1/providers:\010provi" +
+      "der\022\251\t\n\024CreateCustomProvider\0222.scalekit." +
+      "v1.providers.CreateCustomProviderRequest" +
+      "\032-.scalekit.v1.providers.CreateProviderR" +
+      "esponse\"\255\010\222A\341\007\n\nConnectors\022\030Create a cus" +
+      "tom provider\032\233\005Creates an environment-sc" +
+      "oped custom provider (connector) with au" +
+      "thentication patterns, sourced from an M" +
+      "CP server (proxy_url) or an OpenAPI spec" +
+      " (openapi_spec_url) \342\200\224 exactly one is r" +
+      "equired; setting both is rejected. An Op" +
+      "enAPI-sourced connector\'s base URL (prox" +
+      "y_url) is populated automatically from t" +
+      "he spec\'s own server URL \342\200\224 set an over" +
+      "ride afterwards via UpdateCustomProvider" +
+      " if needed. An OpenAPI-sourced connector" +
+      "\'s tools are generated by an async ToolC" +
+      "ollectionRun; poll GetToolCollectionRun " +
+      "(run_id \"latest\" for the most recent run" +
+      ") for its progress. The returned identif" +
+      "ier must be used for all subsequent upda" +
+      "te and delete operations on this provide" +
+      "r.J\243\001\n\003201\022\233\001\nfReturns the newly created" +
+      " custom provider, including its system-g" +
+      "enerated identifier and configuration\0221\n" +
+      "/\032-.scalekit.v1.providers.CreateProvider" +
+      "ResponseJu\n\003400\022n\nlInvalid request - the" +
+      " provider payload failed validation (e.g" +
+      ". missing required fields or invalid pro" +
+      "xy URL)\202\265\030\032\n\026agent_connectors:write\030D\202\323\344" +
+      "\223\002$\"\030/api/v1/custom-providers:\010provider\022" +
+      "\264\001\n\016UpdateProvider\022,.scalekit.v1.provide" +
+      "rs.UpdateProviderRequest\032-.scalekit.v1.p" +
+      "roviders.UpdateProviderResponse\"E\202\265\030\002\030\004\372" +
+      "\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002*\032\036/api/v1/providers/" +
+      "{identifier}:\010provider\022\235\t\n\024UpdateCustomP" +
+      "rovider\0222.scalekit.v1.providers.UpdateCu" +
+      "stomProviderRequest\032-.scalekit.v1.provid" +
+      "ers.UpdateProviderResponse\"\241\010\222A\310\007\n\nConne" +
+      "ctors\022\030Update a custom provider\032\224\005Update" +
+      "s an existing environment-scoped custom " +
+      "provider (connector) by its identifier. " +
+      "Only the fields provided in the request " +
+      "are modified. Once a connector is OpenAP" +
+      "I-sourced, only display_name, metadata, " +
+      "description, icon_src and proxy_url may " +
+      "be changed, and any other field is rejec" +
+      "ted \342\200\224 unless the workspace has the cap" +
+      "ability enabled to change openapi_spec_u" +
+      "rl itself (e.g. migrating a connector fr" +
+      "om its spec\'s v1 to v2), in which case t" +
+      "hat field may also be changed. Changing " +
+      "proxy_url (the connector\'s base URL) or," +
+      " when enabled, openapi_spec_url re-inges" +
+      "ts every tool against the new value; pol" +
+      "l GetToolCollectionRun (run_id \"latest\")" +
+      " for progress.J~\n\003200\022w\nBReturns the upd" +
+      "ated custom provider with its current co" +
+      "nfiguration\0221\n/\032-.scalekit.v1.providers." +
+      "UpdateProviderResponseJ?\n\003400\0228\n6Invalid" +
+      " request - the update payload failed val" +
+      "idationJH\n\003404\022A\n?Not Found - no custom " +
+      "provider exists with the given identifie" +
+      "r\202\265\030\032\n\026agent_connectors:write\030D\202\323\344\223\0021\032%/" +
+      "api/v1/custom-providers/{identifier}:\010pr" +
+      "ovider\022\252\001\n\016DeleteProvider\022,.scalekit.v1." +
+      "providers.DeleteProviderRequest\032-.scalek" +
+      "it.v1.providers.DeleteProviderResponse\";" +
+      "\202\265\030\002\030\004\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002 *\036/api/v1/pro" +
+      "viders/{identifier}\022\211\010\n\024DeleteCustomProv" +
+      "ider\022,.scalekit.v1.providers.DeleteProvi" +
+      "derRequest\032-.scalekit.v1.providers.Delet" +
+      "eProviderResponse\"\223\007\222A\304\006\n\nConnectors\022\030De" +
+      "lete a custom provider\032\224\002Deletes an envi" +
+      "ronment-scoped custom provider (connecto" +
+      "r) by its identifier. This operation is " +
+      "permanent and removes the provider defin" +
+      "ition from the environment. Answers 409 " +
+      "while an ingestion run of the connector " +
+      "is queued or processing; poll GetToolCol" +
+      "lectionRun and retry.J~\n\003200\022w\nBThe cust" +
+      "om provider was successfully deleted (no" +
+      " content returned)\0221\n/\032-.scalekit.v1.pro" +
+      "viders.DeleteProviderResponseJ\223\001\n\003400\022\213\001" +
+      "\n\210\001Bad Request - the connector still has" +
+      " connections (error code PROVIDER_HAS_EX" +
+      "ISTING_CONNECTIONS); remove them first. " +
+      "Nothing was deletedJH\n\003404\022A\n?Not Found " +
+      "- no custom provider exists with the giv" +
+      "en identifierJ\244\001\n\003409\022\234\001\n\231\001Conflict - an" +
+      " ingestion run of the connector is queue" +
+      "d or processing (error code RESOURCE_ALR" +
+      "EADY_EXISTS; the message names the run);" +
+      " nothing was deleted\202\265\030\032\n\026agent_connecto" +
+      "rs:write\030D\202\323\344\223\002\'*%/api/v1/custom-provide" +
+      "rs/{identifier}\022\200\005\n\025TriggerToolCollectio" +
+      "n\0223.scalekit.v1.providers.TriggerToolCol" +
+      "lectionRequest\032(.scalekit.v1.providers.T" +
+      "oolCollectionRun\"\207\004\222A\241\003\n\nConnectors\022.Re-" +
+      "ingest an OpenAPI-sourced connector\'s to" +
+      "ols\032\275\001Triggers a new asynchronous ingest" +
+      "ion run against the connector\'s currentl" +
+      "y configured OpenAPI spec source. Return" +
+      "s immediately with a QUEUED run \342\200\224 poll" +
+      " GetToolCollectionRun for progress.JS\n\0032" +
+      "00\022L\n\034The ingestion run was queued\022,\n*\032(" +
+      ".scalekit.v1.providers.ToolCollectionRun" +
+      "JN\n\003409\022G\nEConflict - an ingestion run i" +
+      "s already in progress for this connector" +
+      "\202\265\030\032\n\026agent_connectors:write\030D\202\323\344\223\002>\"</a" +
+      "pi/v1/custom-providers/{provider_identif" +
+      "ier}:collect-tools\022\374\004\n\024GetToolCollection" +
+      "Run\0222.scalekit.v1.providers.GetToolColle" +
+      "ctionRunRequest\032(.scalekit.v1.providers." +
+      "ToolCollectionRun\"\205\004\222A\220\003\n\nConnectors\022\"Ge" +
+      "t an OpenAPI tool collection run\032\310\001Retur" +
+      "ns one ingestion run\'s status, progress " +
+      "counters, and (once terminal) the list o" +
+      "f operations that were skipped and why. " +
+      "run_id \"latest\" (or omitted) returns the" +
+      " most recent run for the connector.JN\n\0032" +
+      "00\022G\n\027The tool collection run\022,\n*\032(.scal" +
+      "ekit.v1.providers.ToolCollectionRunJC\n\0034" +
+      "04\022<\n:Not Found - no such run (or no run" +
+      " yet) for this connector\202\265\030\031\n\025agent_conn" +
+      "ectors:read\030D\202\323\344\223\002N\022L/api/v1/custom-prov" +
+      "iders/{provider_identifier}/tool-collect" +
+      "ion-runs/{run_id}\022\262\001\n\rListProviders\022+.sc" +
+      "alekit.v1.providers.ListProvidersRequest" +
+      "\032,.scalekit.v1.providers.ListProvidersRe" +
+      "sponse\"F\202\265\030\032\n\025agent_connectors:read\030\304\001\372\322" +
+      "\344\223\002\t\022\007PREVIEW\202\323\344\223\002\023\022\021/api/v1/providers\022\241" +
+      "\001\n\017ListMyProviders\022-.scalekit.v1.provide" +
+      "rs.ListMyProvidersRequest\032,.scalekit.v1." +
+      "providers.ListProvidersResponse\"1\202\265\030\002\030\030\372" +
+      "\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\026\022\024/api/v1/my-provide" +
+      "rs\032~\222A{\n\nConnectors\022mManage connectors (" +
+      "also called providers) that your agents " +
+      "can use to authenticate with third-party" +
+      " services.B\270\003\n\'com.scalekit.grpc.scaleki" +
+      "t.v1.providersB\016ProvidersProtoP\001Z3github" +
+      ".com/scalekit-inc/scalekit/pkg/grpc/prov" +
+      "iders\242\002\003SVP\252\002\025Scalekit.V1.Providers\312\002\025Sc" +
+      "alekit\\V1\\Providers\342\002!Scalekit\\V1\\Provid" +
+      "ers\\GPBMetadata\352\002\027Scalekit::V1::Provider" +
+      "s\222A\320\001j\315\001\n\nConnectors\022\276\001Manage connectors" +
+      " (also called providers) that your agent" +
+      "s can use to authenticate with third-par" +
+      "ty services. This includes both built-in" +
+      " connectors and environment-scoped custo" +
+      "m connectors.b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -691,7 +742,7 @@ public final class ProvidersProto {
     internal_static_scalekit_v1_providers_Provider_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_providers_Provider_descriptor,
-        new java.lang.String[] { "Id", "Identifier", "DisplayName", "Description", "Categories", "AuthPatterns", "IconSrc", "DisplayPriority", "ComingSoon", "ProxyUrl", "ProxyEnabled", "IsCustom", "IsCustomMcp", "Metadata", "OpenapiSpecUrl", });
+        new java.lang.String[] { "Id", "Identifier", "DisplayName", "Description", "Categories", "AuthPatterns", "IconSrc", "DisplayPriority", "ComingSoon", "ProxyUrl", "ProxyEnabled", "IsCustom", "IsCustomMcp", "Metadata", "OpenapiSpecUrl", "AllowedHosts", });
     internal_static_scalekit_v1_providers_Provider_MetadataEntry_descriptor =
       internal_static_scalekit_v1_providers_Provider_descriptor.getNestedTypes().get(0);
     internal_static_scalekit_v1_providers_Provider_MetadataEntry_fieldAccessorTable = new
@@ -703,7 +754,7 @@ public final class ProvidersProto {
     internal_static_scalekit_v1_providers_CreateProvider_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_providers_CreateProvider_descriptor,
-        new java.lang.String[] { "Identifier", "DisplayName", "Description", "Categories", "AuthPatterns", "IconSrc", "DisplayPriority", "ComingSoon", "ProxyUrl", "ProxyEnabled", });
+        new java.lang.String[] { "Identifier", "DisplayName", "Description", "Categories", "AuthPatterns", "IconSrc", "DisplayPriority", "ComingSoon", "ProxyUrl", "ProxyEnabled", "AllowedHosts", });
     internal_static_scalekit_v1_providers_CreateProviderRequest_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_scalekit_v1_providers_CreateProviderRequest_fieldAccessorTable = new
@@ -739,7 +790,7 @@ public final class ProvidersProto {
     internal_static_scalekit_v1_providers_UpdateProvider_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_scalekit_v1_providers_UpdateProvider_descriptor,
-        new java.lang.String[] { "DisplayName", "Description", "Categories", "AuthPatterns", "IconSrc", "DisplayPriority", "ComingSoon", "ProxyUrl", "ProxyEnabled", });
+        new java.lang.String[] { "DisplayName", "Description", "Categories", "AuthPatterns", "IconSrc", "DisplayPriority", "ComingSoon", "ProxyUrl", "ProxyEnabled", "AllowedHosts", });
     internal_static_scalekit_v1_providers_UpdateProviderRequest_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_scalekit_v1_providers_UpdateProviderRequest_fieldAccessorTable = new

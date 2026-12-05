@@ -89,6 +89,17 @@ public enum AuthState
    * <code>VERIFICATION_COMPLETED = 19;</code>
    */
   VERIFICATION_COMPLETED(19),
+  /**
+   * <pre>
+   * The login cannot be continued on the login box (its auth request is gone, the browser's _auth
+   * cookie is missing, unreadable or from another environment or browser session, or the request
+   * carries the dashboard's Try login hints). The client goes to /sso/v1/login/initiate, which sends
+   * the browser back to the application. Only sent when the environment's login_requires_org feature is on.
+   * </pre>
+   *
+   * <code>AUTHENTICATION_NOT_RESUMABLE = 20;</code>
+   */
+  AUTHENTICATION_NOT_RESUMABLE(20),
   UNRECOGNIZED(-1),
   ;
 
@@ -172,6 +183,17 @@ public enum AuthState
    * <code>VERIFICATION_COMPLETED = 19;</code>
    */
   public static final int VERIFICATION_COMPLETED_VALUE = 19;
+  /**
+   * <pre>
+   * The login cannot be continued on the login box (its auth request is gone, the browser's _auth
+   * cookie is missing, unreadable or from another environment or browser session, or the request
+   * carries the dashboard's Try login hints). The client goes to /sso/v1/login/initiate, which sends
+   * the browser back to the application. Only sent when the environment's login_requires_org feature is on.
+   * </pre>
+   *
+   * <code>AUTHENTICATION_NOT_RESUMABLE = 20;</code>
+   */
+  public static final int AUTHENTICATION_NOT_RESUMABLE_VALUE = 20;
 
 
   public final int getNumber() {
@@ -218,6 +240,7 @@ public enum AuthState
       case 17: return VERIFICATION_MAGIC_LINK_OTP_SENT;
       case 18: return VERIFICATION_OTP_SENT;
       case 19: return VERIFICATION_COMPLETED;
+      case 20: return AUTHENTICATION_NOT_RESUMABLE;
       default: return null;
     }
   }

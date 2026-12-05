@@ -472,7 +472,7 @@ public final class AuthProto {
       "errorId\"Y\n\024GetAuthErrorResponse\022\024\n\005error" +
       "\030\001 \001(\tR\005error\022+\n\021error_description\030\002 \001(\t" +
       "R\020errorDescription*:\n\006Intent\022\026\n\022INTENT_U" +
-      "NSPECIFIED\020\000\022\013\n\007sign_in\020\001\022\013\n\007sign_up\020\002*\264" +
+      "NSPECIFIED\020\000\022\013\n\007sign_in\020\001\022\013\n\007sign_up\020\002*\326" +
       "\004\n\tAuthState\022\032\n\026AUTH_STATE_UNSPECIFIED\020\000" +
       "\022\036\n\032AUTHENTICATION_IN_PROGRESS\020\001\022\031\n\025ORGA" +
       "NIZATION_SWITCHER\020\002\022\031\n\025ORGANIZATION_SELE" +
@@ -487,117 +487,118 @@ public final class AuthProto {
       "\n\034VERIFICATION_MAGIC_LINK_SENT\020\020\022$\n VERI" +
       "FICATION_MAGIC_LINK_OTP_SENT\020\021\022\031\n\025VERIFI" +
       "CATION_OTP_SENT\020\022\022\032\n\026VERIFICATION_COMPLE" +
-      "TED\020\0232\373 \n\013AuthService\022\230\001\n\017ListAuthMethod" +
-      "s\022(.scalekit.v1.auth.ListAuthMethodsRequ" +
-      "est\032).scalekit.v1.auth.ListAuthMethodsRe" +
-      "sponse\"0\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\025\022\023/ap" +
-      "i/v1/authmethods\022\272\001\n\023DiscoveryAuthMethod" +
-      "\022,.scalekit.v1.auth.DiscoveryAuthMethodR" +
-      "equest\032-.scalekit.v1.auth.DiscoveryAuthM" +
-      "ethodResponse\"F\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223" +
-      "\002+\"\026/api/v1/auth:discovery:\021discovery_re" +
-      "quest\022\300\001\n\025VerifyPasswordLessOtp\022..scalek" +
-      "it.v1.auth.VerifyPasswordLessOtpRequest\032" +
-      "/.scalekit.v1.auth.VerifyPasswordLessOtp" +
-      "Response\"F\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002+\" /" +
-      "api/v1/auth/passwordless:verify:\007otp_req" +
-      "\022\243\001\n\026ResendAuthPasswordless\022/.scalekit.v" +
-      "1.auth.ResendAuthPasswordlessRequest\032\026.g" +
-      "oogle.protobuf.Empty\"@\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREV" +
-      "IEW\202\323\344\223\002%\" /api/v1/auth/passwordless:res" +
-      "end:\001*\022\231\001\n\025ListUserOrganizations\022\026.googl" +
-      "e.protobuf.Empty\032/.scalekit.v1.auth.List" +
-      "UserOrganizationsResponse\"7\202\265\030\002\030\001\372\322\344\223\002\t\022" +
-      "\007PREVIEW\202\323\344\223\002\034\022\032/api/v1/auth:organizatio" +
-      "ns\022\244\001\n\022SignupOrganization\022+.scalekit.v1." +
-      "auth.SignupOrganizationRequest\032,.scaleki" +
-      "t.v1.auth.SignupOrganizationResponse\"3\202\265" +
-      "\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\030\"\023/api/v1/auth:" +
-      "signup:\001*\022\216\001\n\014GetAuthState\022%.scalekit.v1" +
-      ".auth.GetAuthStateRequest\032&.scalekit.v1." +
-      "auth.GetAuthStateResponse\"/\202\265\030\002\030\001\372\322\344\223\002\t\022" +
-      "\007PREVIEW\202\323\344\223\002\024\022\022/api/v1/auth/state\022\266\001\n\014G" +
-      "etAuthError\022%.scalekit.v1.auth.GetAuthEr" +
-      "rorRequest\032&.scalekit.v1.auth.GetAuthErr" +
-      "orResponse\"W\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002<\022" +
-      "\031/api/v1/errors/{error_id}Z\037\022\035/api/v1/au" +
-      "th/error/{error_id}\022j\n\006Logout\022\026.google.p" +
-      "rotobuf.Empty\032\026.google.protobuf.Empty\"0\202" +
-      "\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\025\"\023/api/v1/auth" +
-      "/logout\022\262\001\n\025GetAuthCustomizations\022..scal" +
-      "ekit.v1.auth.GetAuthCustomizationsReques" +
-      "t\032/.scalekit.v1.auth.GetAuthCustomizatio" +
-      "nsResponse\"8\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\035\022" +
-      "\033/api/v1/auth:customizations\022\210\001\n\017GetAuth" +
-      "Features\022\026.google.protobuf.Empty\032).scale" +
-      "kit.v1.auth.GetAuthFeaturesResponse\"2\202\265\030" +
-      "\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\027\022\025/api/v1/auth:f" +
-      "eatures\022\353\003\n\026UpdateLoginUserDetails\022/.sca" +
-      "lekit.v1.auth.UpdateLoginUserDetailsRequ" +
-      "est\0320.scalekit.v1.auth.UpdateLoginUserDe" +
-      "tailsResponse\"\355\002\222A\375\001\n\013Connections\022%Updat" +
-      "e User Details for login request\032%Update" +
-      " User Details for login requestJ\237\001\n\003200\022" +
-      "\227\001\n_User details submitted successfully;" +
-      " returns the auth request ID for the aut" +
-      "hentication journey\0224\n2\0320.scalekit.v1.au" +
-      "th.UpdateLoginUserDetailsResponse\202\265\030\002\030\004\372" +
-      "\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002Q\"I/api/v1/connection" +
-      "s/{connection_id}/auth-requests/{login_r" +
-      "equest_id}/user:\004user\022\203\017\n\026GetLoginReques" +
-      "tDetails\022/.scalekit.v1.auth.GetLoginRequ" +
-      "estDetailsRequest\0320.scalekit.v1.auth.Get" +
-      "LoginRequestDetailsResponse\"\205\016\222A\313\r\n\013Conn" +
-      "ections\022\031Get login request details\032\303\nRes" +
-      "olves a login request ID into the authen" +
-      "tication request it was issued for, toge" +
-      "ther with the OAuth client that started " +
-      "it. This endpoint applies to Auth for MC" +
-      "P in Bring Your Own Auth mode, where Sca" +
-      "lekit hands the user off to your own log" +
-      "in page instead of hosting the login its" +
-      "elf. Use this endpoint when your identit" +
-      "y provider receives a login request ID o" +
-      "n the authorize redirect and needs to kn" +
-      "ow which client is asking and which scop" +
-      "es were requested, before it collects cr" +
-      "edentials and calls the update-user endp" +
-      "oint. The login request ID is ephemeral:" +
-      " it is created when the authorization re" +
-      "quest is handed off to your identity pro" +
-      "vider and lives for 15 minutes. It is de" +
-      "leted automatically when that time to li" +
-      "ve elapses, at which point the authoriza" +
-      "tion request has expired too and the log" +
-      "in request ID can no longer be exchanged" +
-      " for a session, so this endpoint returns" +
-      " 400 for it from then on. The window is " +
-      "not extended by calling this endpoint, a" +
-      "nd it is not shortened when the authenti" +
-      "cation journey finishes, so a login requ" +
-      "est ID stays readable for the remainder " +
-      "of its 15 minutes even after the authori" +
-      "zation request is complete. The response" +
-      " reports the authorization request ID an",
-      "d its requested scopes, and identifies t" +
-      "he client by both the identifier it auth" +
-      "enticated with and the `m2m_` identifier" +
-      " Scalekit issued for it.J\240\001\n\003200\022\230\001\n`Log" +
-      "in request resolved; returns the authori" +
-      "zation request and the OAuth client that" +
-      " initiated it\0224\n2\0320.scalekit.v1.auth.Get" +
-      "LoginRequestDetailsResponseJP\n\003400\022I\nGIn" +
-      "valid login request ID - the ID is malfo" +
-      "rmed, unknown, or has expiredJf\n\003404\022_\n]" +
-      "Client not found - the authorization req" +
-      "uest references an OAuth client that no " +
-      "longer exists\202\265\030\002\030\004\202\323\344\223\002*\022(/api/v1/auth-" +
-      "requests/{login_request_id}B\301\001\n\"com.scal" +
-      "ekit.grpc.scalekit.v1.authB\tAuthProtoP\001Z" +
-      ".github.com/scalekit-inc/scalekit/pkg/gr" +
-      "pc/auth\242\002\003SVA\252\002\020Scalekit.V1.Auth\312\002\020Scale" +
-      "kit\\V1\\Auth\342\002\034Scalekit\\V1\\Auth\\GPBMetada" +
-      "ta\352\002\022Scalekit::V1::Authb\006proto3"
+      "TED\020\023\022 \n\034AUTHENTICATION_NOT_RESUMABLE\020\0242" +
+      "\373 \n\013AuthService\022\230\001\n\017ListAuthMethods\022(.sc" +
+      "alekit.v1.auth.ListAuthMethodsRequest\032)." +
+      "scalekit.v1.auth.ListAuthMethodsResponse" +
+      "\"0\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\025\022\023/api/v1/a" +
+      "uthmethods\022\272\001\n\023DiscoveryAuthMethod\022,.sca" +
+      "lekit.v1.auth.DiscoveryAuthMethodRequest" +
+      "\032-.scalekit.v1.auth.DiscoveryAuthMethodR" +
+      "esponse\"F\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002+\"\026/a" +
+      "pi/v1/auth:discovery:\021discovery_request\022" +
+      "\300\001\n\025VerifyPasswordLessOtp\022..scalekit.v1." +
+      "auth.VerifyPasswordLessOtpRequest\032/.scal" +
+      "ekit.v1.auth.VerifyPasswordLessOtpRespon" +
+      "se\"F\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002+\" /api/v1" +
+      "/auth/passwordless:verify:\007otp_req\022\243\001\n\026R" +
+      "esendAuthPasswordless\022/.scalekit.v1.auth" +
+      ".ResendAuthPasswordlessRequest\032\026.google." +
+      "protobuf.Empty\"@\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344" +
+      "\223\002%\" /api/v1/auth/passwordless:resend:\001*" +
+      "\022\231\001\n\025ListUserOrganizations\022\026.google.prot" +
+      "obuf.Empty\032/.scalekit.v1.auth.ListUserOr" +
+      "ganizationsResponse\"7\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVI" +
+      "EW\202\323\344\223\002\034\022\032/api/v1/auth:organizations\022\244\001\n" +
+      "\022SignupOrganization\022+.scalekit.v1.auth.S" +
+      "ignupOrganizationRequest\032,.scalekit.v1.a" +
+      "uth.SignupOrganizationResponse\"3\202\265\030\002\030\001\372\322" +
+      "\344\223\002\t\022\007PREVIEW\202\323\344\223\002\030\"\023/api/v1/auth:signup" +
+      ":\001*\022\216\001\n\014GetAuthState\022%.scalekit.v1.auth." +
+      "GetAuthStateRequest\032&.scalekit.v1.auth.G" +
+      "etAuthStateResponse\"/\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVI" +
+      "EW\202\323\344\223\002\024\022\022/api/v1/auth/state\022\266\001\n\014GetAuth" +
+      "Error\022%.scalekit.v1.auth.GetAuthErrorReq" +
+      "uest\032&.scalekit.v1.auth.GetAuthErrorResp" +
+      "onse\"W\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002<\022\031/api/" +
+      "v1/errors/{error_id}Z\037\022\035/api/v1/auth/err" +
+      "or/{error_id}\022j\n\006Logout\022\026.google.protobu" +
+      "f.Empty\032\026.google.protobuf.Empty\"0\202\265\030\002\030\001\372" +
+      "\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\025\"\023/api/v1/auth/logou" +
+      "t\022\262\001\n\025GetAuthCustomizations\022..scalekit.v" +
+      "1.auth.GetAuthCustomizationsRequest\032/.sc" +
+      "alekit.v1.auth.GetAuthCustomizationsResp" +
+      "onse\"8\202\265\030\002\030\001\372\322\344\223\002\t\022\007PREVIEW\202\323\344\223\002\035\022\033/api/" +
+      "v1/auth:customizations\022\210\001\n\017GetAuthFeatur" +
+      "es\022\026.google.protobuf.Empty\032).scalekit.v1" +
+      ".auth.GetAuthFeaturesResponse\"2\202\265\030\002\030\001\372\322\344" +
+      "\223\002\t\022\007PREVIEW\202\323\344\223\002\027\022\025/api/v1/auth:feature" +
+      "s\022\353\003\n\026UpdateLoginUserDetails\022/.scalekit." +
+      "v1.auth.UpdateLoginUserDetailsRequest\0320." +
+      "scalekit.v1.auth.UpdateLoginUserDetailsR" +
+      "esponse\"\355\002\222A\375\001\n\013Connections\022%Update User" +
+      " Details for login request\032%Update User " +
+      "Details for login requestJ\237\001\n\003200\022\227\001\n_Us" +
+      "er details submitted successfully; retur" +
+      "ns the auth request ID for the authentic" +
+      "ation journey\0224\n2\0320.scalekit.v1.auth.Upd" +
+      "ateLoginUserDetailsResponse\202\265\030\002\030\004\372\322\344\223\002\t\022" +
+      "\007PREVIEW\202\323\344\223\002Q\"I/api/v1/connections/{con" +
+      "nection_id}/auth-requests/{login_request" +
+      "_id}/user:\004user\022\203\017\n\026GetLoginRequestDetai" +
+      "ls\022/.scalekit.v1.auth.GetLoginRequestDet" +
+      "ailsRequest\0320.scalekit.v1.auth.GetLoginR" +
+      "equestDetailsResponse\"\205\016\222A\313\r\n\013Connection" +
+      "s\022\031Get login request details\032\303\nResolves " +
+      "a login request ID into the authenticati" +
+      "on request it was issued for, together w" +
+      "ith the OAuth client that started it. Th" +
+      "is endpoint applies to Auth for MCP in B" +
+      "ring Your Own Auth mode, where Scalekit " +
+      "hands the user off to your own login pag" +
+      "e instead of hosting the login itself. U" +
+      "se this endpoint when your identity prov" +
+      "ider receives a login request ID on the " +
+      "authorize redirect and needs to know whi" +
+      "ch client is asking and which scopes wer" +
+      "e requested, before it collects credenti" +
+      "als and calls the update-user endpoint. " +
+      "The login request ID is ephemeral: it is" +
+      " created when the authorization request " +
+      "is handed off to your identity provider " +
+      "and lives for 15 minutes. It is deleted " +
+      "automatically when that time to live ela" +
+      "pses, at which point the authorization r" +
+      "equest has expired too and the login req" +
+      "uest ID can no longer be exchanged for a" +
+      " session, so this endpoint returns 400 f" +
+      "or it from then on. The window is not ex" +
+      "tended by calling this endpoint, and it " +
+      "is not shortened when the authentication" +
+      " journey finishes, so a login request ID" +
+      " stays readable for the remainder of its" +
+      " 15 minutes even after the authorization" +
+      " request is complete. The response repor",
+      "ts the authorization request ID and its " +
+      "requested scopes, and identifies the cli" +
+      "ent by both the identifier it authentica" +
+      "ted with and the `m2m_` identifier Scale" +
+      "kit issued for it.J\240\001\n\003200\022\230\001\n`Login req" +
+      "uest resolved; returns the authorization" +
+      " request and the OAuth client that initi" +
+      "ated it\0224\n2\0320.scalekit.v1.auth.GetLoginR" +
+      "equestDetailsResponseJP\n\003400\022I\nGInvalid " +
+      "login request ID - the ID is malformed, " +
+      "unknown, or has expiredJf\n\003404\022_\n]Client" +
+      " not found - the authorization request r" +
+      "eferences an OAuth client that no longer" +
+      " exists\202\265\030\002\030\004\202\323\344\223\002*\022(/api/v1/auth-reques" +
+      "ts/{login_request_id}B\301\001\n\"com.scalekit.g" +
+      "rpc.scalekit.v1.authB\tAuthProtoP\001Z.githu" +
+      "b.com/scalekit-inc/scalekit/pkg/grpc/aut" +
+      "h\242\002\003SVA\252\002\020Scalekit.V1.Auth\312\002\020Scalekit\\V1" +
+      "\\Auth\342\002\034Scalekit\\V1\\Auth\\GPBMetadata\352\002\022S" +
+      "calekit::V1::Authb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
