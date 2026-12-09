@@ -16,19 +16,22 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
 import org.apache.http.util.EntityUtils;
+import org.jose4j.jwa.AlgorithmConstraints;
 import org.jose4j.jwk.JsonWebKey;
-import org.jose4j.jwk.JsonWebKeySet;
 import org.jose4j.jwk.VerificationJwkSelector;
+import org.jose4j.jws.AlgorithmIdentifiers;
 import org.jose4j.jws.JsonWebSignature;
 import org.jose4j.jwt.JwtClaims;
 import org.jose4j.jwt.consumer.InvalidJwtException;
 import org.jose4j.jwt.consumer.JwtConsumer;
 import org.jose4j.jwt.consumer.JwtConsumerBuilder;
+import org.jose4j.lang.JoseException;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.*;
 import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -39,10 +42,22 @@ import static com.scalekit.internal.Constants.*;
 
 public class ScalekitAuthClient implements AuthClient {
 
+    private static final AlgorithmConstraints RS256_ONLY =
+            new AlgorithmConstraints(AlgorithmConstraints.ConstraintType.PERMIT, AlgorithmIdentifiers.RSA_USING_SHA256);
+
     private final CloseableHttpClient httpClient;
     private final ObjectMapper objectMapper;
+    /** Signing keys of the environment, cached per client. */
+    private final JwksCache jwksCache;
 
     public ScalekitAuthClient() {
+        this(System::nanoTime);
+    }
+
+    /** Test seam: the clock used for signing-key cache expiry and cooldown. */
+    ScalekitAuthClient(LongSupplier nanoClock) {
+        this.jwksCache = new JwksCache(this::fetchJsonWebKeys, nanoClock,
+                JwksCache.DEFAULT_TTL_NANOS, JwksCache.DEFAULT_COOLDOWN_NANOS);
 
         PoolingHttpClientConnectionManager connManager = new PoolingHttpClientConnectionManager();
         connManager.setMaxTotal(20);
@@ -174,28 +189,18 @@ public class ScalekitAuthClient implements AuthClient {
      * Returns {@code false} when the signature does not verify. Any other failure
      * (expired token, or an issuer/audience mismatch when the option is set) is
      * thrown as an {@link APIException} rather than returned as {@code false}.
+     * <p>
+     * Only RS256-signed tokens are accepted. Signing keys are cached for up to 10 minutes and
+     * fetched again (at most once every 30 seconds) when the token's key is not cached.
      * @param jwt: The JWT token
      * @param options: Optional issuer/audience validation options (may be null)
      * @return boolean: True if the token is valid
-     * @throws APIException if the token is expired or fails an issuer/audience check
+     * @throws APIException if the token is expired, fails an issuer/audience check, is not
+     *         signed with RS256, names an unknown signing key, or the keys cannot be fetched
      */
     public boolean validateAccessToken(String jwt, TokenValidationOptions options) throws APIException {
         try {
-            // TODO Optimization - Cache the keys
-            String keysJson = fetchJsonWebKeys();
-
-            JsonWebKeySet jsonWebKeySet = new JsonWebKeySet(keysJson);
-
-            JsonWebSignature jws = new JsonWebSignature();
-            jws.setCompactSerialization(jwt);
-
-            VerificationJwkSelector jwkSelector = new VerificationJwkSelector();
-            JsonWebKey jwk = jwkSelector.select(jws, jsonWebKeySet.getJsonWebKeys());
-            jws.setKey(jwk.getKey());
-
-            //  verify the signature
-            boolean isSignatureValid = jws.verifySignature();
-            if (!isSignatureValid) {
+            if (!verifySignature(jwt)) {
                 return false;
             }
 
@@ -207,7 +212,7 @@ public class ScalekitAuthClient implements AuthClient {
 
             return true;
         } catch (Exception e) {
-            throw new APIException("Failed to validate token: " + e.getMessage());
+            throw new APIException("Failed to validate token: " + e.getMessage(), e);
         }
     }
 
@@ -225,28 +230,18 @@ public class ScalekitAuthClient implements AuthClient {
      * expected issuer(s) and audience, and returns the decoded claims. The token is valid if
      * its issuer equals the {@code issuer} value of {@link TokenValidationOptions},
      * or any entry of its {@code issuers} list.
+     * <p>
+     * Only RS256-signed tokens are accepted. Signing keys are cached for up to 10 minutes and
+     * fetched again (at most once every 30 seconds) when the token's key is not cached.
      * @param jwt: The JWT token
      * @param options: Optional issuer/audience validation options (may be null)
      * @return a Map&lt;String, Object&gt; containing the decoded claims from the token
-     * @throws APIException if the signature is invalid, the token is expired, or it fails an issuer/audience check
+     * @throws APIException if the signature is invalid, the token is expired, it fails an issuer/audience check,
+     *         it is not signed with RS256, it names an unknown signing key, or the keys cannot be fetched
      */
     public Map<String, Object> validateAccessTokenAndGetClaims(String jwt, TokenValidationOptions options) throws APIException {
         try {
-            // TODO Optimization - Cache the keys
-            String keysJson = fetchJsonWebKeys();
-
-            JsonWebKeySet jsonWebKeySet = new JsonWebKeySet(keysJson);
-
-            JsonWebSignature jws = new JsonWebSignature();
-            jws.setCompactSerialization(jwt);
-
-            VerificationJwkSelector jwkSelector = new VerificationJwkSelector();
-            JsonWebKey jwk = jwkSelector.select(jws, jsonWebKeySet.getJsonWebKeys());
-            jws.setKey(jwk.getKey());
-
-            //  verify the signature
-            boolean isSignatureValid = jws.verifySignature();
-            if (!isSignatureValid) {
+            if (!verifySignature(jwt)) {
                 throw new APIException("Invalid token signature");
             }
 
@@ -259,7 +254,7 @@ public class ScalekitAuthClient implements AuthClient {
             // Convert JWT claims to Map
             return objectMapper.readValue(jwtClaims.toJson(), new com.fasterxml.jackson.core.type.TypeReference<Map<String, Object>>() {});
         } catch (Exception e) {
-            throw new APIException("Failed to validate token and get claims: " + e.getMessage());
+            throw new APIException("Failed to validate token and get claims: " + e.getMessage(), e);
         }
     }
 
@@ -301,9 +296,87 @@ public class ScalekitAuthClient implements AuthClient {
         return builder.build();
     }
 
-    private String fetchJsonWebKeys() throws IOException {
-        String url = Environment.defaultConfig().siteName + KEYS_ENDPOINT;
+    /**
+     * Verifies the token's RS256 signature with the environment's signing keys. The algorithm is
+     * fixed to RS256 and never taken from the token header. Keys come from {@link #jwksCache}; when
+     * no cached key matches the token, the keys are fetched again once (rate-limited) before giving up.
+     *
+     * @return whether the signature verifies with the selected key
+     * @throws JoseException if the token is malformed, does not use RS256, or no signing key matches it
+     * @throws IOException   if the keys cannot be fetched and none are cached
+     */
+    private boolean verifySignature(String jwt) throws JoseException, IOException {
+        JsonWebSignature jws = new JsonWebSignature();
+        jws.setAlgorithmConstraints(RS256_ONLY);
+        jws.setCompactSerialization(jwt);
 
+        String alg = jws.getAlgorithmHeaderValue();
+        if (!AlgorithmIdentifiers.RSA_USING_SHA256.equals(alg)) {
+            throw new JoseException("Token algorithm " + describe(alg) + " is not allowed; only RS256 is accepted");
+        }
+
+        jws.setKey(selectKey(jws).getKey());
+        return jws.verifySignature();
+    }
+
+    /**
+     * Finds the cached key for the token, refetching the key set once when none matches (for example
+     * right after the environment's signing key was rotated).
+     */
+    private JsonWebKey selectKey(JsonWebSignature jws) throws JoseException, IOException {
+        String url = Environment.defaultConfig().siteName + KEYS_ENDPOINT;
+        VerificationJwkSelector selector = new VerificationJwkSelector();
+
+        JwksCache.Snapshot cached = jwksCache.keys(url);
+        JsonWebKey jwk = pick(selector, jws, cached.keys);
+        if (jwk != null) {
+            return jwk;
+        }
+
+        IOException refreshFailure = null;
+        try {
+            JwksCache.Snapshot refreshed = jwksCache.refreshAfterMiss(url, cached);
+            if (refreshed != cached) {
+                jwk = pick(selector, jws, refreshed.keys);
+            }
+        } catch (IOException e) {
+            refreshFailure = e;
+        }
+        if (jwk == null) {
+            throw new JoseException("No signing key matches the token's key ID " + describe(jws.getKeyIdHeaderValue()),
+                    refreshFailure);
+        }
+        return jwk;
+    }
+
+    /**
+     * Returns the key the token names (by {@code kid}, or by type when it has none), or {@code null}
+     * when none matches. Several candidates are disambiguated by trying the signature; if none verifies,
+     * the first candidate is returned so the caller reports an invalid signature, not a missing key.
+     */
+    private static JsonWebKey pick(VerificationJwkSelector selector, JsonWebSignature jws, List<JsonWebKey> keys)
+            throws JoseException {
+        List<JsonWebKey> candidates = selector.selectList(jws, keys);
+        if (candidates == null || candidates.isEmpty()) {
+            return null;
+        }
+        if (candidates.size() == 1) {
+            return candidates.get(0);
+        }
+        JsonWebKey verified = selector.selectWithVerifySignatureDisambiguate(jws, candidates);
+        return verified != null ? verified : candidates.get(0);
+    }
+
+    /** Quotes and shortens a value read from an untrusted token header for use in an error message. */
+    private static String describe(String headerValue) {
+        if (headerValue == null) {
+            return "(none)";
+        }
+        String value = headerValue.length() > 64 ? headerValue.substring(0, 64) + "..." : headerValue;
+        return "'" + value + "'";
+    }
+
+    private String fetchJsonWebKeys(String url) throws IOException {
         HttpGet httpGet = new HttpGet(URI.create(url));
 
         try (CloseableHttpResponse response = httpClient.execute(httpGet)) {
