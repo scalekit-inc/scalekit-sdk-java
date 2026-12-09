@@ -1,0 +1,8 @@
+kind: fixed
+body: |
+  `client.authentication().validateAccessToken(...)` and `validateAccessTokenAndGetClaims(...)` no longer fetch the environment's signing keys on every call; a key the environment no longer publishes is now rejected at the next successful refresh instead of at once. Keys are cached for 10 minutes and refetched once (at most every 30 seconds) for an unknown key ID; unusable keys are skipped, and while the keys endpoint is unreachable the cached keys stay in use instead of every validation failing. Only RS256 signatures are accepted, and an unknown key ID now throws an `APIException` that names it (previously one caused by a `NullPointerException`).
+time: '2026-12-09T11:52:08.658074+00:00'
+custom:
+  Breaking: 'No'
+  Ticket: SK-3798
+  Migration: ''
