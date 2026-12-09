@@ -27,9 +27,10 @@ import java.util.function.LongSupplier;
  * immediately. Callers with nothing cached, and forced refreshes, wait for the one fetch.
  * <p>
  * A refresh replaces the whole set, so a key the server no longer publishes stops being trusted.
- * Entries that cannot be used to verify RS256 signatures are skipped. A response with no usable key
- * does not replace a non-empty set; it is treated as a failed refresh. With nothing cached, an empty
- * set is stored, so every token fails as having an unknown key.
+ * Entries that cannot be used to verify RS256 signatures, or that have no {@code kid}, are skipped.
+ * A response with no usable key never replaces cached keys: with keys cached it is treated as a
+ * failed refresh; with nothing cached, nothing is stored, the callers waiting for that fetch get an
+ * empty set (so their tokens fail as having an unknown key), and the next call fetches again.
  * <p>
  * The clock is monotonic ({@link System#nanoTime()} in production), so wall-clock changes do not
  * affect expiry or the cooldown.
@@ -72,9 +73,14 @@ final class JwksCache {
     private volatile boolean attempted;
     /** Number of finished fetch attempts. Written under {@link #lock}. */
     private volatile long completedAttempts;
-    /** Failure of the most recent attempt (null if it succeeded) and its URL. Guarded by {@link #lock}. */
+    /**
+     * Outcome of the most recent attempt that callers waiting for it share: its failure, or the
+     * uncached empty set it produced, and its URL. Both null after an attempt that stored keys.
+     * Guarded by {@link #lock}.
+     */
     private IOException lastFailure;
-    private String lastFailureUrl;
+    private Snapshot lastEmpty;
+    private String lastOutcomeUrl;
 
     JwksCache(Fetcher fetcher) {
         this(fetcher, System::nanoTime, DEFAULT_TTL_NANOS, DEFAULT_COOLDOWN_NANOS);
@@ -138,8 +144,13 @@ final class JwksCache {
                     && (now - latest.fetchedAtNanos < ttlNanos || !cooldownElapsed(now))) {
                 return latest;
             }
-            if (completedAttempts != attemptsBeforeWaiting && lastFailure != null && url.equals(lastFailureUrl)) {
-                throw new IOException(lastFailure.getMessage(), lastFailure);
+            if (completedAttempts != attemptsBeforeWaiting && url.equals(lastOutcomeUrl)) {
+                if (lastFailure != null) {
+                    throw new IOException(lastFailure.getMessage(), lastFailure);
+                }
+                if (lastEmpty != null) {
+                    return lastEmpty;
+                }
             }
             return fetchLocked(url);
         } finally {
@@ -179,11 +190,13 @@ final class JwksCache {
         try {
             Snapshot fresh = fetchAndStore(url);
             lastFailure = null;
-            lastFailureUrl = null;
+            lastEmpty = fresh.keys.isEmpty() ? fresh : null;
+            lastOutcomeUrl = fresh.keys.isEmpty() ? url : null;
             return fresh;
         } catch (IOException e) {
             lastFailure = e;
-            lastFailureUrl = url;
+            lastEmpty = null;
+            lastOutcomeUrl = url;
             throw e;
         } finally {
             // Counted on completion, so a caller that read the counter while this attempt was in
@@ -200,10 +213,15 @@ final class JwksCache {
         } catch (JoseException | RuntimeException e) {
             throw new IOException("Failed to parse signing keys: " + e.getMessage(), e);
         }
-        Snapshot previous = snapshot;
-        if (usable.isEmpty() && previous != null && previous.url.equals(url) && !previous.keys.isEmpty()) {
-            // A response with no usable key never wipes out working keys: it counts as a failed refresh.
-            throw new IOException("Signing key response contained no usable RS256 key");
+        if (usable.isEmpty()) {
+            Snapshot previous = snapshot;
+            if (previous != null && previous.url.equals(url)) {
+                // A response with no usable key never wipes out working keys: it counts as a failed refresh.
+                throw new IOException("Signing key response contained no usable RS256 key");
+            }
+            // Nothing cached: store nothing, so the next call fetches again. This call's token fails
+            // as having an unknown key.
+            return new Snapshot(url, usable, nanoClock.getAsLong());
         }
         Snapshot fresh = new Snapshot(url, usable, nanoClock.getAsLong());
         snapshot = fresh;
@@ -211,7 +229,8 @@ final class JwksCache {
     }
 
     /**
-     * Keeps only public RSA keys meant for signatures with RS256 (or no algorithm stated). jose4j
+     * Keeps only public RSA keys with a {@code kid}, meant for signatures with RS256 (or no algorithm
+     * stated). jose4j
      * already drops entries it cannot parse at all (unknown {@code kty}, missing members).
      */
     static List<JsonWebKey> usableKeys(JsonWebKeySet set) {
@@ -230,6 +249,10 @@ final class JwksCache {
             }
             String alg = rsa.getAlgorithm();
             if (alg != null && !AlgorithmIdentifiers.RSA_USING_SHA256.equals(alg)) {
+                continue;
+            }
+            String kid = rsa.getKeyId();
+            if (kid == null || kid.isEmpty()) {
                 continue;
             }
             usable.add(rsa);

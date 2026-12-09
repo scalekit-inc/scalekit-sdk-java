@@ -220,6 +220,9 @@ class JwksCacheTest {
         ec.setKeyId("ec");
         JsonWebKey oct = OctJwkGenerator.generateJwk(256);
         oct.setKeyId("oct");
+        RsaJsonWebKey noKid = RsaJwkGenerator.generateJwk(2048);
+        RsaJsonWebKey emptyKid = RsaJwkGenerator.generateJwk(2048);
+        emptyKid.setKeyId("");
         RsaJsonWebKey good = RsaJwkGenerator.generateJwk(2048);
         good.setKeyId("good");
         good.setUse(Use.SIGNATURE);
@@ -231,6 +234,7 @@ class JwksCacheTest {
                 + "{\"kty\":\"unknown\",\"kid\":\"weird\"},"
                 + "{\"kty\":\"RSA\",\"kid\":\"no-modulus\",\"e\":\"AQAB\"},"
                 + privateRsa + ","
+                + noKid.toJson() + "," + emptyKid.toJson() + ","
                 + enc.toJson() + "," + ps256.toJson() + "," + ec.toJson() + ","
                 + oct.toJson(JsonWebKey.OutputControlLevel.INCLUDE_SYMMETRIC) + ","
                 + good.toJson()
@@ -240,12 +244,38 @@ class JwksCacheTest {
     }
 
     @Test
-    void aSetWithNoUsableKeysIsCachedAsEmpty() throws Exception {
+    void aFirstFetchWithNoUsableKeysCachesNothing() throws Exception {
         JsonWebKey oct = OctJwkGenerator.generateJwk(256);
         server.body.set("{\"keys\":[" + oct.toJson(JsonWebKey.OutputControlLevel.INCLUDE_SYMMETRIC) + "]}");
-        assertTrue(cache.keys(URL).keys.isEmpty());
-        cache.keys(URL);
+        JwksCache.Snapshot empty = cache.keys(URL);
+        assertTrue(empty.keys.isEmpty());
+        assertSame(empty, cache.refreshAfterMiss(URL, empty), "the cooldown still applies to forced refreshes");
         assertEquals(1, server.calls.get());
+
+        assertTrue(cache.keys(URL).keys.isEmpty());
+        assertEquals(2, server.calls.get(), "nothing was cached, so the next call fetches again");
+
+        server.body.set(jwks(k1));
+        assertEquals(singletonKids("k1"), kids(cache.keys(URL)));
+        assertEquals(3, server.calls.get());
+        cache.keys(URL);
+        assertEquals(3, server.calls.get());
+    }
+
+    @Test
+    void concurrentColdCallersShareOneEmptyResult() throws Exception {
+        server.body.set("{\"keys\":[]}");
+        server.gate = new CountDownLatch(1);
+        List<Future<JwksCache.Snapshot>> results = runConcurrently(8, () -> cache.keys(URL));
+        while (server.calls.get() < 1) {
+            Thread.sleep(5);
+        }
+        Thread.sleep(200);
+        server.gate.countDown();
+        for (Future<JwksCache.Snapshot> f : results) {
+            assertTrue(f.get(10, TimeUnit.SECONDS).keys.isEmpty());
+        }
+        assertEquals(1, server.calls.get(), "queued callers reuse the empty result instead of fetching again");
     }
 
     @Test

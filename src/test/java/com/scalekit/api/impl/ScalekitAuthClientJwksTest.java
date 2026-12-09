@@ -322,7 +322,24 @@ class ScalekitAuthClientJwksTest {
         body.set("{\"keys\":[]}");
         APIException e = assertRejected(() -> auth.validateAccessToken(sign(k1)));
         assertTrue(e.getMessage().contains("No signing key matches the token's key ID 'k1'"), e.getMessage());
+        assertEquals(1, hits.get(), "one fetch per validation; the forced refetch is inside the cooldown");
         assertRejected(() -> auth.validateAccessTokenAndGetClaims(sign(k1)));
+        assertEquals(2, hits.get(), "nothing cached, so the next call fetches again");
+
+        publish(k1);
+        assertValid(sign(k1));
+        assertEquals(3, hits.get());
+    }
+
+    @Test
+    void publishedKeyWithoutKeyIdIsNotUsed() throws Exception {
+        RsaJsonWebKey noKid = RsaJwkGenerator.generateJwk(2048);
+        publish(noKid, k1);
+        assertValid(sign(k1));
+        // Signed by the key-ID-less key: only k1 is a candidate, so the signature does not verify.
+        assertFalse(auth.validateAccessToken(
+                sign(noKid.getPrivateKey(), null, AlgorithmIdentifiers.RSA_USING_SHA256)));
+        assertEquals(1, hits.get());
     }
 
     @Test
