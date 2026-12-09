@@ -70,6 +70,11 @@ final class JwksCache {
     /** Time of the last fetch attempt (any kind, success or failure). Written under {@link #lock}. */
     private volatile long lastAttemptNanos;
     private volatile boolean attempted;
+    /** Number of finished fetch attempts. Written under {@link #lock}. */
+    private volatile long completedAttempts;
+    /** Failure of the most recent attempt (null if it succeeded) and its URL. Guarded by {@link #lock}. */
+    private IOException lastFailure;
+    private String lastFailureUrl;
 
     JwksCache(Fetcher fetcher) {
         this(fetcher, System::nanoTime, DEFAULT_TTL_NANOS, DEFAULT_COOLDOWN_NANOS);
@@ -105,8 +110,11 @@ final class JwksCache {
             try {
                 Snapshot latest = snapshot;
                 now = nanoClock.getAsLong();
-                if (latest != current || !cooldownElapsed(now)) {
+                if (latest != current && latest != null && latest.url.equals(url)) {
                     return latest;
+                }
+                if (!cooldownElapsed(now)) {
+                    return current;
                 }
                 try {
                     return fetchLocked(url);
@@ -119,7 +127,9 @@ final class JwksCache {
             }
         }
 
-        // No usable keys for this URL yet: every caller waits for the one fetch.
+        // No usable keys for this URL yet: every caller waits for the one fetch. Callers that were
+        // queued behind a failed attempt get its failure instead of each fetching again in turn.
+        long attemptsBeforeWaiting = completedAttempts;
         lock.lock();
         try {
             Snapshot latest = snapshot;
@@ -127,6 +137,9 @@ final class JwksCache {
             if (latest != null && latest.url.equals(url)
                     && (now - latest.fetchedAtNanos < ttlNanos || !cooldownElapsed(now))) {
                 return latest;
+            }
+            if (completedAttempts != attemptsBeforeWaiting && lastFailure != null && url.equals(lastFailureUrl)) {
+                throw new IOException(lastFailure.getMessage(), lastFailure);
             }
             return fetchLocked(url);
         } finally {
@@ -163,6 +176,23 @@ final class JwksCache {
     private Snapshot fetchLocked(String url) throws IOException {
         lastAttemptNanos = nanoClock.getAsLong();
         attempted = true;
+        try {
+            Snapshot fresh = fetchAndStore(url);
+            lastFailure = null;
+            lastFailureUrl = null;
+            return fresh;
+        } catch (IOException e) {
+            lastFailure = e;
+            lastFailureUrl = url;
+            throw e;
+        } finally {
+            // Counted on completion, so a caller that read the counter while this attempt was in
+            // flight sees it advance and reuses its outcome.
+            completedAttempts++;
+        }
+    }
+
+    private Snapshot fetchAndStore(String url) throws IOException {
         String json = fetcher.fetch(url);
         List<JsonWebKey> usable;
         try {

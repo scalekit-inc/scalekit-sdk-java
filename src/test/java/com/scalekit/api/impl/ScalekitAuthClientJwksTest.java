@@ -55,6 +55,7 @@ class ScalekitAuthClientJwksTest {
     private final AtomicInteger hits = new AtomicInteger();
     private final AtomicLong now = new AtomicLong(1_000_000_000L);
     private volatile CountDownLatch gate;
+    private Environment previousEnvironment;
     private HttpServer server;
     private ScalekitAuthClient auth;
 
@@ -88,6 +89,11 @@ class ScalekitAuthClientJwksTest {
             exchange.close();
         });
         server.start();
+        try {
+            previousEnvironment = Environment.defaultConfig();
+        } catch (RuntimeException notConfigured) {
+            previousEnvironment = null;
+        }
         Environment.configure("http://localhost:" + server.getAddress().getPort(), "cid", "secret");
         auth = new ScalekitAuthClient(now::get);
         publish(k1);
@@ -96,6 +102,11 @@ class ScalekitAuthClientJwksTest {
     @AfterEach
     void stop() {
         server.stop(0);
+        // Environment is process-wide; put back whatever other test classes configured.
+        if (previousEnvironment != null) {
+            Environment.configure(previousEnvironment.siteName, previousEnvironment.clientId,
+                    previousEnvironment.clientSecret);
+        }
     }
 
     private void advance(long nanos) {

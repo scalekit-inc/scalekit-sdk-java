@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -287,6 +288,32 @@ class JwksCacheTest {
         server.body.set(jwks(k2));
         assertEquals(singletonKids("k2"), kids(cache.keys("https://other.example/keys")));
         assertEquals(2, server.calls.get());
+    }
+
+    @Test
+    void concurrentColdCallersShareOneFailedFetch() throws Exception {
+        server.failure.set(new IOException("down"));
+        server.gate = new CountDownLatch(1);
+        List<Future<JwksCache.Snapshot>> results = runConcurrently(8, () -> cache.keys(URL));
+        while (server.calls.get() < 1) {
+            Thread.sleep(5);
+        }
+        Thread.sleep(200); // let the other callers queue behind the in-flight fetch
+        server.gate.countDown();
+        for (Future<JwksCache.Snapshot> f : results) {
+            ExecutionException e = assertThrows(ExecutionException.class, () -> f.get(10, TimeUnit.SECONDS));
+            assertTrue(e.getCause() instanceof IOException, String.valueOf(e.getCause()));
+            assertTrue(e.getCause().getMessage().contains("down"), e.getCause().getMessage());
+        }
+        assertEquals(1, server.calls.get(), "queued callers reuse the failure instead of fetching again");
+
+        server.gate = null;
+        assertThrows(IOException.class, () -> cache.keys(URL));
+        assertEquals(2, server.calls.get(), "a caller arriving after the failure retries");
+        server.failure.set(null);
+        server.body.set(jwks(k1));
+        assertEquals(singletonKids("k1"), kids(cache.keys(URL)));
+        assertEquals(3, server.calls.get());
     }
 
     @Test
