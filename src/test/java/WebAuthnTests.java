@@ -73,9 +73,11 @@ public class WebAuthnTests {
 
     @Test
     public void testUpdateCredential() {
-        // Skip test if credentialId is not provided
-        if (testCredentialId == null || testCredentialId.trim().isEmpty()) {
-            System.out.println("Skipping testUpdateCredential: TEST_CREDENTIAL_ID not set");
+        // Skip test if credentialId or userId is not provided; the user ID is needed
+        // to read the original name for restoring it.
+        if (testCredentialId == null || testCredentialId.trim().isEmpty()
+                || testUserId == null || testUserId.trim().isEmpty()) {
+            System.out.println("Skipping testUpdateCredential: TEST_CREDENTIAL_ID and TEST_USER_ID must both be set");
             return;
         }
 

@@ -4,6 +4,7 @@ import com.scalekit.exceptions.APIException;
 import com.scalekit.grpc.scalekit.v1.connections.*;
 import com.scalekit.grpc.scalekit.v1.organizations.CreateOrganization;
 import com.scalekit.grpc.scalekit.v1.organizations.Organization;
+import io.grpc.Status;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -42,14 +43,19 @@ public class ConnectionTests {
 
     @AfterEach
     void deleteCreatedOrganizations() {
+        List<String> failures = new ArrayList<>();
         for (String orgId : createdOrgIds) {
             try {
                 client.organizations().deleteById(orgId);
             } catch (APIException e) {
-                System.err.println("Could not delete test organization " + orgId + ": " + e.getMessage());
+                // Already gone is fine; any other failure leaves data behind, so report it.
+                if (e.getGrpcStatusCode() != Status.Code.NOT_FOUND.value()) {
+                    failures.add(orgId + ": " + e.getMessage());
+                }
             }
         }
         createdOrgIds.clear();
+        assertTrue(failures.isEmpty(), "Could not delete test organizations: " + failures);
     }
 
     @Test
