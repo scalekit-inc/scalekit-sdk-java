@@ -4,11 +4,14 @@ import com.scalekit.ScalekitClient;
 import com.scalekit.exceptions.APIException;
 import com.scalekit.grpc.scalekit.v1.organizations.*;
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -26,6 +29,29 @@ public class OrganizationTests {
         String apiSecret = System.getenv("SCALEKIT_CLIENT_SECRET");
 
         client = new ScalekitClient(environmentUrl, clientId, apiSecret);
+    }
+
+    // Organizations a test creates; deleted after each test so runs leave no data behind.
+    private final List<String> createdOrgIds = new ArrayList<>();
+
+    @AfterEach
+    void deleteCreatedOrganizations() {
+        for (String orgId : createdOrgIds) {
+            try {
+                client.organizations().deleteById(orgId);
+            } catch (APIException e) {
+                log.warn("Could not delete test organization {}: {}", orgId, e.getMessage());
+            }
+        }
+        createdOrgIds.clear();
+    }
+
+    private Organization createTestOrganization(String displayName) {
+        Organization organization = client.organizations().create(CreateOrganization.newBuilder()
+                .setDisplayName(displayName)
+                .build());
+        createdOrgIds.add(organization.getId());
+        return organization;
     }
 
     @Test
@@ -64,7 +90,8 @@ public class OrganizationTests {
         ListOrganizationsResponse organizations = client.organizations().listOrganizations(10, "");
 
         assertNotNull(organizations);
-        assertTrue(organizations.getTotalSize() > 10);
+        // A fresh test environment holds only its baseline organization.
+        assertTrue(organizations.getTotalSize() > 0);
         assertNotNull(organizations.getNextPageToken());
 
         assertThrows(APIException.class, () -> client.organizations().getById(createdOrganization.getId()));
@@ -100,11 +127,7 @@ public class OrganizationTests {
 
     @Test
     void GeneratePortalLinkTest() {
-        CreateOrganization createOrganization = CreateOrganization.newBuilder()
-                .setDisplayName("tested for creating portal links")
-                .build();
-
-        Organization organization = client.organizations().create(createOrganization);
+        Organization organization = createTestOrganization("tested for creating portal links");
         assertNotNull(organization);
 
         OrganizationSettingsFeature featureSSOEnable = OrganizationSettingsFeature.newBuilder()
@@ -152,11 +175,7 @@ public class OrganizationTests {
 
     @Test
     void GeneratePortalLinkTestException() {
-        CreateOrganization createOrganization = CreateOrganization.newBuilder()
-                .setDisplayName("tested for creating portal links")
-                .build();
-
-        Organization organization = client.organizations().create(createOrganization);
+        Organization organization = createTestOrganization("tested for creating portal links");
         assertNotNull(organization);
 
         OrganizationSettingsFeature featureSSOEnable = OrganizationSettingsFeature.newBuilder()
@@ -185,10 +204,7 @@ public class OrganizationTests {
 
     @Test
     void UpdateOrganizationSettingsTest() {
-        ListOrganizationsResponse organizations = client.organizations().listOrganizations(10, null);
-        assertNotNull(organizations);
-
-        Organization organization = organizations.getOrganizationsList().get(0);
+        Organization organization = createTestOrganization("tested for organization settings");
 
         OrganizationSettingsFeature featureSSOEnable = OrganizationSettingsFeature.newBuilder()
                 .setName("sso")
@@ -228,14 +244,7 @@ public class OrganizationTests {
 
     @Test
     void UpsertUserManagementSettingsTest() {
-        ListOrganizationsResponse organizations = client.organizations().listOrganizations(10, null);
-        assertNotNull(organizations);
-        if (organizations.getOrganizationsCount() == 0) {
-            log.warn("No organizations available to test user management settings");
-            return;
-        }
-
-        Organization organization = organizations.getOrganizationsList().get(0);
+        Organization organization = createTestOrganization("tested for user management settings");
         OrganizationUserManagementSettings settings = OrganizationUserManagementSettings.newBuilder()
                 .setMaxAllowedUsers(Int32Value.newBuilder().setValue(75).build())
                 .build();

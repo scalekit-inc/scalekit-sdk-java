@@ -79,14 +79,28 @@ public class WebAuthnTests {
             return;
         }
 
+        String originalDisplayName = webAuthnClient.listCredentials(testUserId).getCredentialsList().stream()
+                .filter(c -> c.getId().equals(testCredentialId))
+                .map(c -> c.getDisplayName())
+                .findFirst()
+                .orElse("");
+
         // Test updating credential display name
         String newDisplayName = "Updated Test Credential " + System.currentTimeMillis();
-        UpdateCredentialResponse response = webAuthnClient.updateCredential(testCredentialId, newDisplayName);
+        try {
+            UpdateCredentialResponse response = webAuthnClient.updateCredential(testCredentialId, newDisplayName);
 
-        assertNotNull(response);
-        assertNotNull(response.getCredential());
-        assertEquals(testCredentialId, response.getCredential().getId());
-        assertEquals(newDisplayName, response.getCredential().getDisplayName());
+            assertNotNull(response);
+            assertNotNull(response.getCredential());
+            assertEquals(testCredentialId, response.getCredential().getId());
+            assertEquals(newDisplayName, response.getCredential().getDisplayName());
+        } finally {
+            // Restore the original name. The server rejects an empty name and the API
+            // cannot clear one, so a credential that had no name keeps the test name.
+            if (!originalDisplayName.isEmpty()) {
+                webAuthnClient.updateCredential(testCredentialId, originalDisplayName);
+            }
+        }
     }
 
     @Test

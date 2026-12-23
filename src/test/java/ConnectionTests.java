@@ -4,8 +4,12 @@ import com.scalekit.exceptions.APIException;
 import com.scalekit.grpc.scalekit.v1.connections.*;
 import com.scalekit.grpc.scalekit.v1.organizations.CreateOrganization;
 import com.scalekit.grpc.scalekit.v1.organizations.Organization;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,6 +35,21 @@ public class ConnectionTests {
         testConnection = System.getenv("TEST_CONNECTION");
 
         client = new ScalekitClient(environmentUrl, clientId, apiSecret);
+    }
+
+    // Organizations a test creates; deleted after each test so runs leave no data behind.
+    private final List<String> createdOrgIds = new ArrayList<>();
+
+    @AfterEach
+    void deleteCreatedOrganizations() {
+        for (String orgId : createdOrgIds) {
+            try {
+                client.organizations().deleteById(orgId);
+            } catch (APIException e) {
+                System.err.println("Could not delete test organization " + orgId + ": " + e.getMessage());
+            }
+        }
+        createdOrgIds.clear();
     }
 
     @Test
@@ -62,6 +81,7 @@ public class ConnectionTests {
         );
 
         assert organization != null;
+        createdOrgIds.add(organization.getId());
 
         Connection connection = client.connections().createConnection(organization.getId(), CreateConnection.newBuilder()
                         .setProvider(ConnectionProvider.OKTA)
@@ -87,6 +107,7 @@ public class ConnectionTests {
         );
 
         assert organization != null;
+        createdOrgIds.add(organization.getId());
 
         Connection connection = client.connections().createConnection(organization.getId(), CreateConnection.newBuilder()
                         .setProvider(ConnectionProvider.OKTA)
