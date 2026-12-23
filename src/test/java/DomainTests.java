@@ -5,6 +5,8 @@ import com.scalekit.grpc.scalekit.v1.domains.DomainType;
 import com.scalekit.grpc.scalekit.v1.domains.CreateDomainRequest;
 import com.scalekit.grpc.scalekit.v1.domains.CreateDomain;
 import com.scalekit.grpc.scalekit.v1.organizations.Organization;
+import com.scalekit.grpc.scalekit.v1.organizations.CreateOrganization;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -15,6 +17,10 @@ import java.util.UUID;
 public class DomainTests {
 
     private static ScalekitClient client;
+
+    // Deleting this organization after the class also deletes every domain the tests add.
+    private static Organization testOrganization;
+
     @BeforeAll
     static void init(){
         //Init client
@@ -23,11 +29,21 @@ public class DomainTests {
         String apiSecret = System.getenv("SCALEKIT_CLIENT_SECRET");
 
         client = new ScalekitClient(environmentUrl, clientId, apiSecret);
+        testOrganization = client.organizations().create(CreateOrganization.newBuilder()
+                .setDisplayName("Test Organization For Domains")
+                .build());
+    }
+
+    @AfterAll
+    static void cleanup() {
+        if (testOrganization != null) {
+            client.organizations().deleteById(testOrganization.getId());
+        }
     }
 
     @Test
     public void DomainTest(){
-        Organization organization  = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization  = testOrganization;
         assert organization != null;
         String domainName = UUID.randomUUID().toString().substring(0,10) + ".test";
         
@@ -50,7 +66,7 @@ public class DomainTests {
 
     @Test
     public void testCreateDomainWithHomeRealmDiscoveryType() {
-        Organization organization = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization = testOrganization;
         assert organization != null;
         String domainName = UUID.randomUUID().toString().substring(0, 10) + ".test";
         
@@ -69,7 +85,7 @@ public class DomainTests {
 
     @Test
     public void testCreateDomainWithJitProvisioningDomainType() {
-        Organization organization = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization = testOrganization;
         assert organization != null;
         String domainName = UUID.randomUUID().toString().substring(0, 10) + ".test";
         
@@ -88,7 +104,7 @@ public class DomainTests {
 
     @Test
     public void testCreateDomainWithoutDomainType() {
-        Organization organization = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization = testOrganization;
         assert organization != null;
         String domainName = UUID.randomUUID().toString().substring(0, 10) + ".test";
         
@@ -107,7 +123,7 @@ public class DomainTests {
 
     @Test
     public void testDeleteDomain() {
-        Organization organization = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization = testOrganization;
         assert organization != null;
         // Use a more unique domain name to avoid conflicts
         String domainName = UUID.randomUUID().toString().substring(0, 10) + ".test";
@@ -149,7 +165,7 @@ public class DomainTests {
 
     @Test
     public void testListDomainsByOrganizationId() {
-        Organization organization  = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization  = testOrganization;
         assert organization != null;
         String domainName = UUID.randomUUID().toString().substring(0, 10) + ".test";
         CreateDomainRequest request = CreateDomainRequest.newBuilder()
@@ -166,7 +182,7 @@ public class DomainTests {
 
     @Test
     public void testListDomainsByHomeRealmDiscoveryType() {
-        Organization organization  = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization  = testOrganization;
         assert organization != null;
         String domainName = UUID.randomUUID().toString().substring(0, 10) + ".test";
         CreateDomainRequest request = CreateDomainRequest.newBuilder()
@@ -191,7 +207,7 @@ public class DomainTests {
 
     @Test
     public void testListDomainsByJitProvisioningDomainType() {
-        Organization organization = client.organizations().listOrganizations(10, "").getOrganizationsList().get(0);
+        Organization organization = testOrganization;
         assert organization != null;
         String domainName = UUID.randomUUID().toString().substring(0, 10) + ".test";
         CreateDomainRequest request = CreateDomainRequest.newBuilder()

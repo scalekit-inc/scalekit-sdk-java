@@ -194,11 +194,17 @@ public class DirectoryTest {
                 .setDirectoryProvider(DirectoryProvider.OKTA)
                 .build();
         Directory directory = client.directories().createDirectory(organizationId, createDirectory);
-        assertNotNull(directory);
-        assertNotNull(directory.getId());
-        assertEquals(organizationId, directory.getOrganizationId());
-        assertEquals(DirectoryProvider.OKTA, directory.getDirectoryProvider());
-        assertEquals(DirectoryType.SCIM, directory.getDirectoryType());
+        try {
+            assertNotNull(directory);
+            assertNotNull(directory.getId());
+            assertEquals(organizationId, directory.getOrganizationId());
+            assertEquals(DirectoryProvider.OKTA, directory.getDirectoryProvider());
+            assertEquals(DirectoryType.SCIM, directory.getDirectoryType());
+        } finally {
+            // An enabled directory cannot be deleted, so disable it first.
+            client.directories().disableDirectory(directory.getId(), organizationId);
+            client.directories().deleteDirectory(directory.getId(), organizationId);
+        }
     }
 
     @Test

@@ -4,8 +4,13 @@ import com.scalekit.exceptions.APIException;
 import com.scalekit.grpc.scalekit.v1.connections.*;
 import com.scalekit.grpc.scalekit.v1.organizations.CreateOrganization;
 import com.scalekit.grpc.scalekit.v1.organizations.Organization;
+import io.grpc.Status;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,6 +36,26 @@ public class ConnectionTests {
         testConnection = System.getenv("TEST_CONNECTION");
 
         client = new ScalekitClient(environmentUrl, clientId, apiSecret);
+    }
+
+    // Organizations a test creates; deleted after each test so runs leave no data behind.
+    private final List<String> createdOrgIds = new ArrayList<>();
+
+    @AfterEach
+    void deleteCreatedOrganizations() {
+        List<String> failures = new ArrayList<>();
+        for (String orgId : createdOrgIds) {
+            try {
+                client.organizations().deleteById(orgId);
+            } catch (APIException e) {
+                // Already gone is fine; any other failure leaves data behind, so report it.
+                if (e.getGrpcStatusCode() != Status.Code.NOT_FOUND.value()) {
+                    failures.add(orgId + ": " + e.getMessage());
+                }
+            }
+        }
+        createdOrgIds.clear();
+        assertTrue(failures.isEmpty(), "Could not delete test organizations: " + failures);
     }
 
     @Test
@@ -62,6 +87,7 @@ public class ConnectionTests {
         );
 
         assert organization != null;
+        createdOrgIds.add(organization.getId());
 
         Connection connection = client.connections().createConnection(organization.getId(), CreateConnection.newBuilder()
                         .setProvider(ConnectionProvider.OKTA)
@@ -87,6 +113,7 @@ public class ConnectionTests {
         );
 
         assert organization != null;
+        createdOrgIds.add(organization.getId());
 
         Connection connection = client.connections().createConnection(organization.getId(), CreateConnection.newBuilder()
                         .setProvider(ConnectionProvider.OKTA)
